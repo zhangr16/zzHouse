@@ -1,3 +1,5 @@
+import { getAvatarPreset } from "./profile.js?v=20261201profile";
+
 export function createUI({ onChatOpen } = {}) {
   const elements = {
     app: document.getElementById("temple-app"),
@@ -13,6 +15,9 @@ export function createUI({ onChatOpen } = {}) {
     incenseButton: document.getElementById("incense-button"),
     danceButton: document.getElementById("dance-button"),
     musicButton: document.getElementById("music-button"),
+    festivalButton: document.getElementById("festival-button"),
+    sutraButton: document.getElementById("sutra-button"),
+    teaButton: document.getElementById("tea-button"),
     fortunePanel: document.getElementById("fortune-panel"),
     zodiacPanel: document.getElementById("zodiac-panel"),
     weatherPanel: document.getElementById("weather-panel"),
@@ -29,6 +34,9 @@ export function createUI({ onChatOpen } = {}) {
     virtualJoystick: document.getElementById("virtual-joystick"),
     skinButton: document.getElementById("skin-button"),
     skinPanel: document.getElementById("skin-panel"),
+    profileForm: document.getElementById("profile-form"),
+    nicknameInput: document.getElementById("nickname-input"),
+    avatarGrid: document.getElementById("avatar-grid"),
     skinGrid: document.getElementById("skin-grid"),
     timeIndicator: document.getElementById("time-indicator")
   };
@@ -86,13 +94,18 @@ export function createUI({ onChatOpen } = {}) {
     if (message.playerId === getNetwork()?.playerId) item.classList.add("self");
     const head = document.createElement("div");
     head.className = "chat-message-head";
+    const avatar = document.createElement("span");
+    const avatarPreset = getAvatarPreset(message.avatar);
+    avatar.className = "chat-avatar";
+    avatar.textContent = avatarPreset.icon;
+    avatar.style.setProperty("--avatar-color", avatarPreset.color);
     const author = document.createElement("strong");
     author.textContent = message.nickname || "香客";
     const time = document.createElement("time");
     time.textContent = formatChatTime(message.at);
     const body = document.createElement("p");
     body.textContent = text;
-    head.append(author, time);
+    head.append(avatar, author, time);
     item.append(head, body);
     elements.chatMessages.append(item);
     chatHistory.push({ ...message, text });

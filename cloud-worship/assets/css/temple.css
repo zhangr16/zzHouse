@@ -27,12 +27,24 @@
 .action-bar #release-button{background:linear-gradient(135deg,#8ad4c8,#3a8a78);color:#0a3828}
 
 .skin-card{border-color:rgba(255,255,255,.14)}
+.profile-field{display:grid;gap:7px;margin:4px 0 15px}
+.profile-field>span,.profile-section-label{color:#ffcf86;font-size:11px;font-weight:700;letter-spacing:.16em}
+.profile-input{width:100%;height:44px;padding:0 13px;color:#fff7ea;background:rgba(255,244,227,.07);border:1px solid rgba(255,214,152,.2);border-radius:13px;font:600 15px/1 "PingFang SC","Microsoft YaHei",sans-serif;outline:none;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+.profile-input:focus{border-color:rgba(255,207,118,.58);box-shadow:0 0 0 3px rgba(255,190,100,.1)}
+.profile-section-label{margin:13px 0 8px}
+.avatar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.avatar-grid button{display:grid;justify-items:center;gap:4px;padding:10px 6px;color:#fff2df;font-size:12px;font-weight:700;background:rgba(255,244,227,.05);border:1px solid rgba(255,214,152,.14);border-radius:14px;cursor:pointer;touch-action:manipulation;transition:background .18s,border-color .18s,transform .18s}
+.avatar-grid button:active{transform:scale(.96)}
+.avatar-grid button.active{background:rgba(255,184,90,.15);border-color:rgba(255,207,118,.48);box-shadow:inset 0 0 0 1px rgba(255,223,169,.1)}
+.avatar-grid .avatar-icon{display:grid;place-items:center;width:36px;height:36px;font-size:23px;background:color-mix(in srgb,var(--avatar-color,#ffcb62) 24%,transparent);border:1px solid color-mix(in srgb,var(--avatar-color,#ffcb62) 48%,transparent);border-radius:50%}
 .skin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .skin-grid button{display:grid;justify-items:center;gap:4px;padding:14px 8px;color:#fff2df;font-size:13px;font-weight:600;background:rgba(255,244,227,.05);border:1px solid rgba(255,214,152,.14);border-radius:14px;cursor:pointer;touch-action:manipulation;transition:background .18s,border-color .18s}
 .skin-grid button:active{transform:scale(.96)}
 .skin-grid button.active{background:rgba(255,184,90,.14);border-color:rgba(255,207,118,.42)}
 .skin-grid button span{font-size:28px}
 .skin-grid button small{color:rgba(255,236,214,.52);font-size:10px;font-weight:400}
+.profile-save{width:100%;min-height:46px;margin-top:16px;color:#2d1103;background:linear-gradient(135deg,#ffd479,#f28d3d);border:0;border-radius:14px;font:800 14px/1 "PingFang SC","Microsoft YaHei",sans-serif;cursor:pointer;touch-action:manipulation;box-shadow:0 10px 28px rgba(240,140,45,.22)}
+.profile-note{margin:9px 0 0;color:rgba(255,236,214,.48);font-size:10px;line-height:1.55;text-align:center}
 .action-bar #woodfish-button{background:linear-gradient(135deg,#c98d61,#6b3a22);color:#fff1dc}
 .control-tip{position:absolute;z-index:8;left:50%;top:max(76px,calc(66px + env(safe-area-inset-top)));padding:8px 14px;color:var(--muted);font-size:12px;background:rgba(16,8,8,.6);border-radius:999px;backdrop-filter:blur(12px);pointer-events:none;white-space:nowrap}.mobile-tip{display:none}
 .fortune-panel{position:absolute;z-index:26;inset:0;display:grid;place-items:center;padding:20px;background:rgba(9,4,4,.58);backdrop-filter:blur(8px)}
@@ -87,7 +99,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{overscroll-behavio
 .chat-panel{position:absolute;z-index:24;right:max(12px,env(safe-area-inset-right));bottom:max(88px,calc(78px + env(safe-area-inset-bottom)));display:grid;grid-template-rows:auto minmax(110px,1fr) auto;gap:8px;width:min(342px,calc(100vw - 24px));max-height:min(58vh,460px);padding:12px;color:var(--text);background:rgba(16,8,8,.90);border:1px solid rgba(255,214,152,.24);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.42);backdrop-filter:blur(18px)}
 .chat-panel[hidden]{display:none}.chat-head{display:flex;align-items:center;justify-content:space-between;color:var(--gold);font-size:13px}.chat-head button{width:30px;height:30px;padding:0;color:var(--muted);background:transparent;border:0;font-size:22px;line-height:1;touch-action:manipulation}
 .chat-messages{display:flex;flex-direction:column;gap:6px;min-height:110px;overflow-y:auto;padding:2px;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin}.chat-empty{margin:auto;color:var(--muted);font-size:12px;text-align:center;line-height:1.6}
-.chat-message{padding:7px 9px;background:rgba(255,214,164,.06);border:1px solid rgba(255,214,164,.08);border-radius:11px;font-size:12px;line-height:1.45;word-break:break-word}.chat-message.self{background:rgba(255,184,90,.1);border-color:rgba(255,207,118,.16)}.chat-message-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px}.chat-message-head strong{color:#ffdba6;font-size:11px}.chat-message-head time{flex:none;color:rgba(255,236,214,.42);font-size:10px}.chat-message p{margin:0;color:#fff2df}
+.chat-message{padding:7px 9px;background:rgba(255,214,164,.06);border:1px solid rgba(255,214,164,.08);border-radius:11px;font-size:12px;line-height:1.45;word-break:break-word}.chat-message.self{background:rgba(255,184,90,.1);border-color:rgba(255,207,118,.16)}.chat-message-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}.chat-message-head strong{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ffdba6;font-size:11px}.chat-message-head time{flex:none;color:rgba(255,236,214,.42);font-size:10px}.chat-avatar{display:grid;place-items:center;flex:none;width:23px;height:23px;font-size:14px;background:color-mix(in srgb,var(--avatar-color,#ffcb62) 24%,transparent);border:1px solid color-mix(in srgb,var(--avatar-color,#ffcb62) 48%,transparent);border-radius:50%}.chat-message p{margin:0;color:#fff2df}
 .chat-form{display:grid;grid-template-columns:1fr auto;gap:7px}.chat-form input{min-width:0;height:38px;padding:0 11px;color:var(--text);background:rgba(255,214,164,.07);border:1px solid rgba(255,214,152,.18);border-radius:11px;font:inherit;font-size:13px;outline:none;user-select:text;-webkit-user-select:text;touch-action:manipulation}.chat-form input:focus{border-color:rgba(255,207,118,.5)}.chat-form button{height:38px;padding:0 14px;color:#2d1103;background:linear-gradient(135deg,#ffd479,#f28d3d);border:0;border-radius:11px;font-weight:800;font-size:12px;touch-action:manipulation}
 @media(max-width:520px){.control-tip{display:none}.virtual-joystick{left:max(12px,env(safe-area-inset-left));bottom:max(18px,calc(12px + env(safe-area-inset-bottom)))}.joystick-ring{width:108px;height:108px}.joystick-knob{width:44px;height:44px;margin:-22px 0 0 -22px}.skill-fab{right:max(14px,calc(10px + env(safe-area-inset-right)));bottom:max(156px,calc(144px + env(safe-area-inset-bottom)));min-width:108px;min-height:44px;padding:9px 13px;font-size:13px}.chat-fab{right:max(14px,calc(10px + env(safe-area-inset-right)));bottom:max(16px,calc(10px + env(safe-area-inset-bottom)));width:50px;height:50px;font-size:21px}.chat-panel{left:12px;right:12px;bottom:max(78px,calc(68px + env(safe-area-inset-bottom)));width:auto;max-height:min(62vh,460px)}}
 input,textarea{-webkit-user-select:text;user-select:text}
@@ -113,3 +125,39 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .object-tooltip .object-desc{color:rgba(255,236,214,.72);font-size:12px}
 .object-tooltip.show{display:block;animation:tooltipIn .18s ease both}
 @keyframes tooltipIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+:root{--event-accent:#ffcf76}
+#festival-button{position:relative;overflow:hidden}
+#festival-button::after{content:"";position:absolute;inset:auto 8px 5px;height:2px;background:var(--event-accent);border-radius:999px;opacity:.72}
+.festival-card{border-color:color-mix(in srgb,var(--event-accent) 42%,transparent);background:linear-gradient(160deg,rgba(45,39,28,.97),rgba(19,12,9,.97))}
+.festival-card h2{margin-bottom:4px;color:var(--event-accent)}
+.festival-date{margin:0 0 14px;color:rgba(255,242,223,.54);font-size:12px}
+.festival-theme{display:inline-flex;align-items:center;min-height:30px;margin-bottom:12px;padding:5px 12px;color:#26190a;background:var(--event-accent);border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.06em}
+.festival-description{margin:0 0 16px;color:#fff1dc;font-size:14px;line-height:1.75}
+.festival-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.festival-meta>div{padding:10px 12px;background:rgba(255,244,227,.055);border:1px solid rgba(255,214,152,.11);border-radius:13px}
+.festival-meta span{display:block;margin-bottom:3px;color:var(--muted);font-size:10px;letter-spacing:.08em}
+.festival-meta strong{color:#ffe8bc;font-size:13px;font-weight:600}
+.festival-blessing{display:grid;gap:6px;padding:13px 14px;margin-bottom:14px;background:linear-gradient(130deg,color-mix(in srgb,var(--event-accent) 16%,transparent),rgba(255,244,227,.035));border:1px solid color-mix(in srgb,var(--event-accent) 26%,transparent);border-radius:15px}
+.festival-blessing span{color:var(--event-accent);font-size:10px;font-weight:800;letter-spacing:.18em}
+.festival-blessing strong{color:#fff4e2;font-size:14px;font-weight:500;line-height:1.65}
+.festival-light-button,.sutra-close-button,.tea-drink-button{width:100%;min-height:44px;padding:11px 16px;color:#2d1103;font:inherit;font-size:14px;font-weight:800;background:linear-gradient(135deg,var(--event-accent),#e99545);border:0;border-radius:999px;touch-action:manipulation}
+.festival-light-button.lit{background:linear-gradient(135deg,#f6e0a7,#c49645);color:#402408}
+.festival-light-note{margin:9px 0 0;color:var(--muted);font-size:11px;line-height:1.55;text-align:center}
+.sutra-card{border-color:rgba(199,213,238,.25);background:linear-gradient(160deg,rgba(33,38,45,.97),rgba(16,12,10,.97))}
+.sutra-card h2{color:#dfe8ff;text-align:center;margin-bottom:3px}
+.sutra-source{margin:0 0 16px;text-align:center;color:rgba(223,232,255,.5);font-size:11px;letter-spacing:.06em}
+.sutra-text{margin:0 0 15px;padding:20px 16px;color:#f2f5ff;font-family:"Songti SC","STSong",serif;font-size:19px;line-height:1.8;text-align:center;background:rgba(203,218,255,.055);border:1px solid rgba(203,218,255,.12);border-radius:16px}
+.sutra-reading{padding:13px 14px;margin-bottom:15px;background:rgba(255,244,227,.045);border:1px solid rgba(255,214,152,.09);border-radius:14px}
+.sutra-reading span{display:block;margin-bottom:5px;color:#cbd8ff;font-size:10px;font-weight:800;letter-spacing:.18em}
+.sutra-reading p{margin:0;color:#fff1dc;font-size:13px;line-height:1.7}
+.sutra-close-button{background:linear-gradient(135deg,#d8e3ff,#8fa2cf);color:#1d2542}
+.tea-card{border-color:rgba(162,205,158,.25);background:linear-gradient(160deg,rgba(31,47,35,.97),rgba(16,12,9,.97));text-align:center}
+.tea-cup{display:grid;place-items:center;width:92px;height:92px;margin:8px auto 10px;font-size:47px;background:radial-gradient(circle,rgba(202,234,177,.18),rgba(202,234,177,.03) 68%,transparent 70%);border:1px solid rgba(202,234,177,.18);border-radius:50%;animation:breathe 3.2s ease-in-out infinite}
+.tea-card h2{margin-bottom:7px;color:#dff6cf}
+.tea-note{margin:0 0 15px;color:#f4f0dd;font-size:14px;line-height:1.7}
+.tea-season{padding:12px 14px;margin-bottom:15px;color:#cfe7c1;font-size:12px;line-height:1.65;background:rgba(169,211,151,.07);border:1px solid rgba(196,231,174,.13);border-radius:14px}
+.tea-drink-button{background:linear-gradient(135deg,#cfe8b8,#7aa66d);color:#17301a}
+.action-bar #sutra-button{background:linear-gradient(135deg,#d8e3ff,#8fa2cf);color:#1d2542}
+.action-bar #tea-button{background:linear-gradient(135deg,#cfe8b8,#7aa66d);color:#17301a}
+@media(max-width:560px){.time-indicator{display:none}.top-controls{gap:6px}.top-controls button{min-width:38px;min-height:38px;padding:6px 8px}.festival-meta{grid-template-columns:1fr}.festival-card,.sutra-card,.tea-card{padding:24px 18px 18px}}

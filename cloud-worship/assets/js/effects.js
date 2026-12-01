@@ -52,7 +52,7 @@ function createSmokePool(capacity, positions) {
   };
 }
 
-export function createEffects({ renderer, scene, camera, quality, flames, bell, windGroups, koi, groundLevel, interiorGroup, exteriorGroup, notify }) {
+export function createEffects({ renderer, scene, camera, quality, flames, bell, windGroups, koi, groundLevel, interiorGroup, exteriorGroup, notify, petalColor = "#ffd5e4" }) {
   const petalSprite = textureFromCanvas(64, (context, size) => {
     const gradient = context.createRadialGradient(size * .5, size * .5, 2, size * .5, size * .5, size * .5);
     gradient.addColorStop(0, "rgba(255, 214, 230, 1)");
@@ -68,7 +68,7 @@ export function createEffects({ renderer, scene, camera, quality, flames, bell, 
   const petalGeometry = new THREE.BufferGeometry();
   petalGeometry.setAttribute("position", new THREE.BufferAttribute(petalPositions, 3));
   const petalPoints = new THREE.Points(petalGeometry, new THREE.PointsMaterial({
-    map: petalSprite, color: "#ffd5e4", size: .13, transparent: true, opacity: .88,
+    map: petalSprite, color: petalColor, size: .13, transparent: true, opacity: .88,
     alphaTest: .04, depthWrite: false, blending: THREE.NormalBlending, sizeAttenuation: true
   }));
   petalPoints.frustumCulled = false;
@@ -76,7 +76,8 @@ export function createEffects({ renderer, scene, camera, quality, flames, bell, 
   const petalParticles = [];
   const petalSources = [
     [-6.3, 8.2], [6.3, 8.2], [-8.8, 15.8], [8.6, 15.2],
-    [-6.1, 15.9], [6.7, 16.4], [-4.9, 12.6], [4.6, 14.1]
+    [-6.1, 15.9], [6.7, 16.4], [-4.9, 12.6], [4.6, 14.1],
+    [8.35, 19.9], [5.4, 22.8]
   ];
   for (let index = 0; index < petalCount; index++) {
     const sourceIndex = index % petalSources.length, source = petalSources[sourceIndex];

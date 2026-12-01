@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, viewport-fit=cover, user-scalable=no">
   <meta name="theme-color" content="#120a08">
   <title>云拜佛 · 云上禅寺</title>
-  <link rel="stylesheet" href="assets/css/temple.css?v=20261123hallfix">
+  <link rel="stylesheet" href="assets/css/temple.css?v=20261201profile">
   <script>
     // CloudBase 云托管 WebSocket 地址，例如 wss://temple-realtime-xxx.ap-shanghai.app.tcloudbase.com/ws
     window.CLOUD_TEMPLE_WS = "wss://temple-realtime-352396-5-1253854600.sh.run.tcloudbase.com/ws";
@@ -19,15 +19,16 @@
     <canvas id="temple-canvas"></canvas>
     <header class="temple-topbar">
       <a class="back-button" href="../index.html">← 首页</a>
-      <div class="temple-title"><strong>云上禅寺</strong><span>走动 · 跪拜 · 上香 · 换装</span></div>
+      <div class="temple-title"><strong>云上禅寺</strong><span>走动 · 上香 · 阅经 · 品茶</span></div>
       <div class="top-controls">
         <span class="time-indicator" id="time-indicator" aria-label="当前时间">🕯️ --:--</span>
-        <button id="skin-button" type="button" aria-label="切换皮肤">👕</button>
+        <button id="festival-button" type="button" aria-label="查看今日节气与法会">🕯️</button>
+        <button id="skin-button" type="button" aria-label="编辑昵称、头像与外观" title="编辑昵称、头像与外观">👤</button>
         <button id="music-button" type="button">🎵</button>
       </div>
     </header>
     <div class="loading-overlay" id="loading-overlay">
-      <div class="loading-mark">🙏</div><strong>正在进入云上禅寺</strong><span id="loading-text">加载庭院、殿堂与基础材质…</span>
+      <div class="loading-mark">🙏</div><strong>正在进入云上禅寺</strong><span id="loading-text">加载庭院、殿堂、藏经阁与后山竹径…</span>
     </div>
     <div class="toast" id="toast"></div>
     <div class="entrance-hint" id="entrance-hint">🚪 前方入口 · 继续向前进入正殿</div>
@@ -52,12 +53,59 @@
       <button id="release-button" type="button" disabled>放生</button>
       <button id="bell-button" type="button" disabled>敲钟</button>
       <button id="woodfish-button" type="button" disabled>敲木鱼</button>
+      <button id="sutra-button" type="button" disabled>阅经</button>
+      <button id="tea-button" type="button" disabled>品茶</button>
       <button id="pray-button" type="button" disabled>跪拜</button>
     </div>
     <div class="control-tip">
-      <span class="desktop-tip">WASD / 方向键或左下摇杆走动 · 橙毯上跪拜测算运势 · K 上香 · G 个性技能 · 池塘点击放生 · 拖动旋转视角</span>
-      <span class="mobile-tip">拖动左下摇杆走动 · 橙毯上跪拜测算运势 · 右下角个性技能 · 池塘点击放生 · 拖动画面旋转视角</span>
+      <span class="desktop-tip">WASD / 方向键或左下摇杆走动 · 橙毯上跪拜测算运势 · K 上香 · 藏经阁阅经 · 后山品茶 · 拖动旋转视角</span>
+      <span class="mobile-tip">拖动左下摇杆走动 · 橙毯上跪拜测算运势 · 藏经阁阅经 · 后山品茶 · 池塘点击放生 · 拖动画面旋转视角</span>
     </div>
+    <section class="ritual-panel" id="festival-panel" hidden aria-live="polite">
+      <div class="ritual-card festival-card">
+        <button class="fortune-close" id="festival-close" type="button" aria-label="关闭今日法会">×</button>
+        <p class="fortune-label" id="festival-label">今日法会</p>
+        <h2 id="festival-title">—</h2>
+        <p class="festival-date" id="festival-date">—</p>
+        <div class="festival-theme" id="festival-theme">—</div>
+        <p class="festival-description" id="festival-description">—</p>
+        <div class="festival-meta">
+          <div><span>今日茶</span><strong id="festival-tea">—</strong></div>
+          <div><span>下一节气</span><strong id="festival-next-term">—</strong></div>
+        </div>
+        <div class="festival-blessing">
+          <span>今日一愿</span>
+          <strong id="festival-blessing">—</strong>
+        </div>
+        <button class="festival-light-button" id="festival-light-button" type="button">点亮今日心灯</button>
+        <p class="festival-light-note" id="festival-light-note">灯亮之后，可在钟声里静立片刻。</p>
+      </div>
+    </section>
+    <section class="ritual-panel" id="sutra-panel" hidden aria-live="polite">
+      <div class="ritual-card sutra-card">
+        <button class="fortune-close" id="sutra-close" type="button" aria-label="关闭经卷">×</button>
+        <p class="fortune-label">藏经阁 · 今日经卷</p>
+        <h2 id="sutra-title">—</h2>
+        <p class="sutra-source" id="sutra-source">—</p>
+        <blockquote class="sutra-text" id="sutra-text">—</blockquote>
+        <div class="sutra-reading">
+          <span>今日解意</span>
+          <p id="sutra-reading">—</p>
+        </div>
+        <button class="sutra-close-button" id="sutra-done" type="button">合上经卷</button>
+      </div>
+    </section>
+    <section class="ritual-panel" id="tea-panel" hidden aria-live="polite">
+      <div class="ritual-card tea-card">
+        <button class="fortune-close" id="tea-close" type="button" aria-label="关闭茶盏">×</button>
+        <p class="fortune-label">竹里茶寮 · 今日茶</p>
+        <div class="tea-cup">🍵</div>
+        <h2 id="tea-name">—</h2>
+        <p class="tea-note" id="tea-note">—</p>
+        <div class="tea-season" id="tea-season">—</div>
+        <button class="tea-drink-button" id="tea-drink" type="button">饮一盏茶</button>
+      </div>
+    </section>
     <section class="fortune-panel" id="fortune-panel" hidden aria-live="polite">
       <div class="fortune-card">
         <button class="fortune-close" id="fortune-close" type="button" aria-label="关闭今日运势">×</button>
@@ -107,13 +155,23 @@
       </div>
     </section>
     <section class="ritual-panel" id="skin-panel" hidden aria-live="polite">
-      <div class="ritual-card skin-card">
-        <button class="fortune-close" id="skin-close" type="button" aria-label="关闭皮肤选择">×</button>
-        <p class="fortune-label">切换皮肤</p>
+      <form class="ritual-card skin-card" id="profile-form">
+        <button class="fortune-close" id="skin-close" type="button" aria-label="关闭个人形象">×</button>
+        <p class="fortune-label">个人形象</p>
+        <h2>昵称与头像</h2>
+        <label class="profile-field" for="nickname-input">
+          <span>昵称</span>
+          <input class="profile-input" id="nickname-input" maxlength="16" autocomplete="nickname" placeholder="输入你的昵称">
+        </label>
+        <p class="profile-section-label">选择头像</p>
+        <div class="avatar-grid" id="avatar-grid"></div>
+        <p class="profile-section-label">角色外观</p>
         <div class="skin-grid" id="skin-grid"></div>
-      </div>
+        <button class="profile-save" type="submit">保存形象</button>
+        <p class="profile-note">昵称和头像会显示在头顶名牌、聊天与联机房间中。</p>
+      </form>
     </section>
   </div>
-  <script type="module" src="assets/js/temple.js?v=20261123hallfix"></script>
+  <script type="module" src="assets/js/temple.js?v=20261201profile"></script>
 </body>
 </html>

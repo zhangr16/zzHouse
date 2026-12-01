@@ -1,6 +1,41 @@
 import * as THREE from "three";
 
 const MODEL_LIBRARY = {
+  bronzeBell: {
+    url: new URL("../models/bronze-bell.glb?v=20261124bellglb", import.meta.url).href,
+    targetHeight: 1.68,
+    tiers: ["high", "balanced", "mobile"],
+    delay: 180,
+    attachTo: "bell",
+    offset: { x: 0, y: -1.68, z: 0 },
+    hideOnLoad: ["bellFallback"]
+  },
+  mapleTree: {
+    url: new URL("../models/maple-tree.glb?v=20261124trees", import.meta.url).href,
+    targetHeight: 5.6,
+    tiers: ["high", "balanced", "mobile"],
+    delay: 620,
+    placements: [
+      { x: -6.2, z: 21.8, rotation: .62, scale: .85 },
+      { x: 6.2, z: 22.8, rotation: 2.44, scale: .92 }
+    ],
+    hideOnLoad: ["glbMapleTrees"]
+  },
+  pineTree: {
+    url: new URL("../models/pine-tree.glb?v=20261124trees", import.meta.url).href,
+    targetHeight: 6.2,
+    tiers: ["high", "balanced", "mobile"],
+    delay: 780,
+    placements: [
+      { x: -5.5, z: 19.5, rotation: 1.28, scale: .95 },
+      { x: 5.2, z: 20.8, rotation: 3.86, scale: .88 },
+      { x: -4.8, z: 23.5, rotation: 3.14, scale: 1.02 },
+      { x: 4.8, z: 25.2, rotation: .80, scale: .94 },
+      { x: -5.8, z: 25.8, rotation: 5.10, scale: .90 },
+      { x: 5.8, z: 27.2, rotation: 2.00, scale: .96 }
+    ],
+    hideOnLoad: ["glbPineTrees"]
+  },
   lantern: {
     url: new URL("../models/lantern.glb?v=20261123zones", import.meta.url).href,
     targetHeight: 3.25,
@@ -34,7 +69,7 @@ const MODEL_LIBRARY = {
 };
 
 const AREA_MODELS = {
-  outside: ["lantern", "pottedPlant"],
+  outside: ["bronzeBell", "mapleTree", "pineTree", "lantern", "pottedPlant"],
   inside: ["glassVase"]
 };
 
@@ -78,7 +113,7 @@ function prepareClone(source, { quality, maxAnisotropy }) {
   return clone;
 }
 
-export function createModelSystem({ quality, notify, exteriorGroup, interiorGroup, groundLevel, colliders, fallbacks = {} }) {
+export function createModelSystem({ quality, notify, exteriorGroup, interiorGroup, groundLevel, surfaceLevel, colliders, targets = {}, fallbacks = {} }) {
   const loaded = new Set();
   const loading = new Set();
   const warned = new Set();
@@ -86,18 +121,29 @@ export function createModelSystem({ quality, notify, exteriorGroup, interiorGrou
   let loaderPromise = null;
 
   function addPlacements(template, asset) {
-    asset.placements.forEach(placement => {
+    if (asset.attachTo) {
+      const parent = targets[asset.attachTo];
+      if (!parent) return false;
       const model = prepareClone(template, { quality, maxAnisotropy });
-      const anchor = new THREE.Group();
-      anchor.position.set(placement.x, placement.y ?? groundLevel(placement.z), placement.z);
-      anchor.rotation.y = placement.rotation || 0;
-      anchor.add(model);
-      (placement.z < 6.75 ? interiorGroup : exteriorGroup).add(anchor);
-      if (placement.collider) colliders.push({ x: placement.x, z: placement.z, radius: placement.collider });
-    });
+      const offset = asset.offset || {};
+      model.position.set(offset.x || 0, offset.y || 0, offset.z || 0);
+      parent.add(model);
+    } else {
+      (asset.placements || []).forEach(placement => {
+        const model = prepareClone(template, { quality, maxAnisotropy });
+        const anchor = new THREE.Group();
+        anchor.position.set(placement.x, placement.y ?? (surfaceLevel ? surfaceLevel(placement.x, placement.z) : groundLevel(placement.z)), placement.z);
+        anchor.rotation.y = placement.rotation || 0;
+        anchor.scale.setScalar(placement.scale ?? 1);
+        anchor.add(model);
+        (placement.z < 6.75 ? interiorGroup : exteriorGroup).add(anchor);
+        if (placement.collider) colliders.push({ x: placement.x, z: placement.z, radius: placement.collider });
+      });
+    }
     asset.hideOnLoad?.forEach(key => {
       (fallbacks[key] || []).forEach(item => { if (item) item.visible = false; });
     });
+    return true;
   }
 
   async function loadAsset(key) {
@@ -110,8 +156,7 @@ export function createModelSystem({ quality, notify, exteriorGroup, interiorGrou
         new GLTFLoader().load(asset.url, resolve, undefined, reject);
       });
       const template = normalizeModel(gltf.scene, asset.targetHeight);
-      addPlacements(template, asset);
-      loaded.add(key);
+      if (addPlacements(template, asset)) loaded.add(key);
       loading.delete(key);
     } catch {
       loading.delete(key);

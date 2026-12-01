@@ -2,6 +2,24 @@
 
 All bundled GLB files are self-hosted in this directory and are loaded lazily by `assets/js/models.js`.
 
+## bronze-bell.glb
+
+- Source: Generated for Cloud Worship as a self-contained glTF 2.0 asset
+- Contents: Aged bronze bell shell, decorative bands, crown, and hanging loop
+- License: Original project asset
+
+## maple-tree.glb
+
+- Source: Generated for Cloud Worship as a self-contained glTF 2.0 asset
+- Contents: Tapered trunk, root flares, branch structure, and autumn maple foliage
+- License: Original project asset
+
+## pine-tree.glb
+
+- Source: Generated for Cloud Worship as a self-contained glTF 2.0 asset
+- Contents: Tapered trunk, root flares, and layered pine foliage
+- License: Original project asset
+
 ## lantern.glb
 
 - Source: Khronos glTF Sample Assets, `Models/Lantern/glTF-Binary/Lantern.glb`

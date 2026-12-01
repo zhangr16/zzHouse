@@ -21,7 +21,7 @@ export function detectQuality() {
     postProcessing: !mobile && !reducedMotion,
     pbr: !mobile,
     maxAnisotropy: mobile ? 2 : constrained ? 4 : 8,
-    leafCardCount: mobile ? 0 : constrained ? 40 : 68,
+    leafCardCount: mobile ? 36 : constrained ? 84 : 132,
     petalCount: mobile ? 92 : constrained ? 180 : 280,
     dustCount: mobile ? 72 : constrained ? 120 : 180,
     smokeCapacity: mobile ? 140 : constrained ? 240 : 350,

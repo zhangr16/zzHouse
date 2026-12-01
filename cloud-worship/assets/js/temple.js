@@ -1,15 +1,19 @@
 import * as THREE from "three";
-import { createTempleNetwork } from "./net.js?v=20261123hallfix";
-import { detectQuality } from "./quality.js?v=20261123hallfix";
-import { createTempleScene } from "./scene.js?v=20261123hallfix";
-import { createAvatarSystem } from "./avatar.js?v=20261123hallfix";
-import { createEffects } from "./effects.js?v=20261123hallfix";
-import { createAudioSystem } from "./audio.js?v=20261123hallfix";
-import { createUI } from "./ui.js?v=20261123hallfix";
-import { createInteractions } from "./interactions.js?v=20261123hallfix";
-import { createModelSystem } from "./models.js?v=20261123hallfix";
+import { createTempleNetwork } from "./net.js?v=20261201profile";
+import { detectQuality } from "./quality.js?v=20261201profile";
+import { createTempleScene } from "./scene.js?v=20261201profile";
+import { createAvatarSystem } from "./avatar.js?v=20261201profile";
+import { createEffects } from "./effects.js?v=20261201profile";
+import { createAudioSystem } from "./audio.js?v=20261201profile";
+import { createUI } from "./ui.js?v=20261201profile";
+import { createInteractions } from "./interactions.js?v=20261201profile";
+import { createModelSystem } from "./models.js?v=20261201profile";
+import { getTempleCalendar } from "./festivals.js?v=20261201profile";
+import { ensureProfile } from "./profile.js?v=20261201profile";
 
 const quality = detectQuality();
+const templeCalendar = getTempleCalendar();
+const profile = ensureProfile();
 const ui = createUI();
 const sceneApi = createTempleScene({
   canvas: ui.elements.canvas,
@@ -22,7 +26,9 @@ const models = createModelSystem({
   exteriorGroup: sceneApi.exteriorGroup,
   interiorGroup: sceneApi.interiorGroup,
   groundLevel: sceneApi.groundLevel,
+  surfaceLevel: sceneApi.surfaceLevel,
   colliders: sceneApi.colliders,
+  targets: { bell: sceneApi.bell.body },
   fallbacks: sceneApi.glbFallbacks
 });
 let network = null;
@@ -30,7 +36,8 @@ const avatarApi = createAvatarSystem({
   scene: sceneApi.scene,
   groundLevel: sceneApi.groundLevel,
   quality,
-  getPlayerId: () => network?.playerId
+  getPlayerId: () => network?.playerId,
+  initialProfile: profile
 });
 const audio = createAudioSystem({
   musicButton: ui.elements.musicButton,
@@ -48,7 +55,8 @@ const effects = createEffects({
   groundLevel: sceneApi.groundLevel,
   interiorGroup: sceneApi.interiorGroup,
   exteriorGroup: sceneApi.exteriorGroup,
-  notify: ui.showToast
+  notify: ui.showToast,
+  petalColor: templeCalendar.petalColor
 });
 const interactions = createInteractions({
   elements: ui.elements,
@@ -68,13 +76,13 @@ function saveLocalValue(key, value) {
 }
 
 function connectToLobby() {
-  const nickname = `香客${Math.floor(1000 + Math.random() * 9000)}`;
   const roomId = "lobby";
-  saveLocalValue("cloud-worship-nickname", nickname);
   saveLocalValue("cloud-worship-room", roomId);
   if (!network?.configured) return;
   network.connect({
-    nickname,
+    nickname: profile.nickname,
+    avatar: profile.avatar,
+    skin: profile.skin,
     roomId,
     x: interactions.position.x,
     z: interactions.position.z,

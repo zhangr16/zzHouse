@@ -1,29 +1,36 @@
 import * as THREE from "three";
+import { fortuneAvoidItems, fortuneDoItems, fortuneSummaries, oracleGradeWeights, oracleLots, sutraPassages } from "./content.js?v=20261201profile";
+import { getTempleCalendar } from "./festivals.js?v=20261201profile";
+import { avatarPresets, loadProfile, normalizeAvatarKey, normalizeNickname, normalizeSkinKey, saveProfile } from "./profile.js?v=20261201profile";
 
 export function createInteractions({ elements, ui, sceneApi, avatarApi, effects, audio, models, getNetwork }) {
   const {
     avatar, figure, head, leftArm, rightArm, leftLeg, rightLeg, basketball, applySkinToChibi, localChibi
   } = avatarApi;
   const {
-    scene, camera, renderer, sun, fillLight, hemisphereLight, groundLevel, surfaceLevel, colliders, statue, burner,
+    scene, camera, renderer, sun, fillLight, hemisphereLight, moonLight, moonMaterial, groundLevel, surfaceLevel, colliders, statue, burner,
     altarLight, bell, woodenFish, ritualMats, lanternLights, incensePickupPoint,
     incenseCapacity, incenseInsertPositions, incenseTraySticks, releaseFish, pondGroup,
-    setTempleArea, areaConfig, skyUniforms, cloudMaterials
+    setTempleArea, areaConfig, skyUniforms, cloudMaterials, lanternGlowMaterial,
+    sutraSpot, teaSpot, sutraDesk, teaPavilion, pulseFestivalLights
   } = sceneApi;
   const {
     prayButton, bellButton, woodfishButton, oracleButton, releaseButton, pickupButton,
     incenseButton, danceButton, musicButton, fortunePanel, zodiacPanel, weatherPanel,
     fortuneClose, virtualJoystick, joystickBase, joystickKnob, skinButton, skinPanel,
-    skinGrid, timeIndicator, app
+    skinGrid, profileForm, nicknameInput, avatarGrid,
+    timeIndicator, app, festivalButton, sutraButton, teaButton
   } = elements;
   const oraclePanel = document.getElementById("oracle-panel");
+  const festivalPanel = document.getElementById("festival-panel");
+  const sutraPanel = document.getElementById("sutra-panel");
+  const teaPanel = document.getElementById("tea-panel");
   const entranceHint = document.getElementById("entrance-hint");
   const notify = ui.showToast;
-  let currentSkin = "caixukun";
-  try {
-    const savedSkin = localStorage.getItem("cloud-worship-skin");
-    if (savedSkin && avatarApi.skinConfigs[savedSkin]) currentSkin = savedSkin;
-  } catch {}
+  const templeCalendar = getTempleCalendar();
+  const startingProfile = avatarApi.getLocalProfile?.() || loadProfile();
+  let selectedAvatar = normalizeAvatarKey(startingProfile.avatar);
+  let currentSkin = normalizeSkinKey(startingProfile.skin);
   const initialSkinConfig = applySkinToChibi(localChibi, currentSkin);
   danceButton.textContent = `${initialSkinConfig.skillIcon} ${initialSkinConfig.skillLabel}`;
 
@@ -95,6 +102,17 @@ export function createInteractions({ elements, ui, sceneApi, avatarApi, effects,
     entranceHint.classList.toggle("show", shouldShow);
   }
 
+  let namedZone = "";
+  function updateNamedZone() {
+    let nextZone = "";
+    if (state.location === "inside" && avatar.position.x < -4.35 && avatar.position.z > 1.25) nextZone = "藏经阁";
+    else if (state.location === "outside" && avatar.position.z > 18.25) nextZone = "后山 · 竹里茶寮";
+    if (nextZone === namedZone) return;
+    namedZone = nextZone;
+    if (!nextZone) return;
+    notify(nextZone === "藏经阁" ? "已到藏经阁，近前可阅今日经卷。" : "已入后山竹径，向右侧可寻茶寮。");
+  }
+
   function resolvePlayerCollisions(positionX, positionZ) {
     let x = positionX;
     let z = positionZ;
@@ -132,10 +150,12 @@ export function createInteractions({ elements, ui, sceneApi, avatarApi, effects,
   function nearIncenseStand() { return Math.hypot(avatar.position.x - incensePickupPoint.x, avatar.position.z - incensePickupPoint.z) < 1.02; }
   function onRitualMat(kind) { return ritualMats.some(mat => mat.kind === kind && avatar.position.distanceTo(mat.position) < .82); }
   function onFortuneMat() { return onRitualMat("fortune") || onRitualMat("weather"); }
-  function nearBell() { return Math.hypot(avatar.position.x + 3.45, avatar.position.z - 8.05) < 1.28; }
+  function nearBell() { return Math.hypot(avatar.position.x + 3.45, avatar.position.z - 8.05) < 1.76; }
   function nearWoodfish() { return Math.hypot(avatar.position.x - 3, avatar.position.z + 4.1) < 1.22; }
   function nearOracleStand() { return Math.hypot(avatar.position.x - 1.45, avatar.position.z - .35) < 1.15; }
   function nearPond() { return Math.hypot(avatar.position.x + 6.2, avatar.position.z - 20.5) < 3.35; }
+  function nearSutraDesk() { return Math.hypot(avatar.position.x - sutraSpot.x, avatar.position.z - sutraSpot.z) < 1.28; }
+  function nearTeaTable() { return Math.hypot(avatar.position.x - teaSpot.x, avatar.position.z - teaSpot.z) < 1.32; }
 
   function knockBell() {
     if (state.praying || state.incenseRitual || state.dancing || state.woodfishSession) return;
@@ -188,39 +208,35 @@ export function createInteractions({ elements, ui, sceneApi, avatarApi, effects,
     { name: "摩羯座", glyph: "♑" }, { name: "水瓶座", glyph: "♒" }, { name: "双鱼座", glyph: "♓" }
   ];
 
+  function randomFor(key) {
+    let seed = 2166136261;
+    for (const character of String(key)) {
+      seed ^= character.charCodeAt(0);
+      seed = Math.imul(seed, 16777619);
+    }
+    return seededRandom(seed);
+  }
+
   function getDailyFortune(zodiac) {
-    const date = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Shanghai" });
-    const storageKey = `cloud-worship-fortune-v2-${zodiac}`;
+    const date = templeCalendar.dateKey;
+    const storageKey = `cloud-worship-fortune-v3-${zodiac}`;
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
       if (saved?.date === date && Number.isFinite(saved.overall)) return saved;
     } catch { localStorage.removeItem(storageKey); }
 
-    let seed = 2166136261;
-    for (const character of `cloud-temple-${date}-${zodiac}`) {
-      seed ^= character.charCodeAt(0);
-      seed = Math.imul(seed, 16777619);
-    }
-    const random = seededRandom(seed);
+    const random = randomFor(`cloud-temple-v3-${date}-${zodiac}-${templeCalendar.active.key}`);
     const overall = 48 + Math.floor(random() * 51);
     const score = () => THREE.MathUtils.clamp(overall + Math.floor(random() * 25) - 12, 38, 99);
     const grade = overall >= 88 ? "大吉" : overall >= 76 ? "吉" : overall >= 62 ? "小吉" : overall >= 50 ? "平" : "宜静";
-    const summaries = [
-      "今天适合安静收束，少争一时之气。",
-      "小步推进即可，稳定比冒进更有收获。",
-      "机遇正在靠近，主动表达会带来转机。",
-      "贵人缘不错，遇事多听一句建议。",
-      "节奏偏慢，不必着急，先照顾好自己。"
-    ];
-    const doItems = ["静坐", "整理", "早睡", "散步", "读书", "还愿", "记账", "喝水", "复盘", "联系旧友"];
-    const avoidItems = ["争执", "熬夜", "冲动消费", "过度承诺", "临时改计划", "翻旧账", "久坐不动", "贪凉", "空想", "比较"];
     const pick = items => [items[Math.floor(random() * items.length)], items[Math.floor(random() * items.length)]]
       .filter((item, index, list) => list.indexOf(item) === index).slice(0, 2).join("、") || items[0];
     const fortune = {
       zodiac, date, grade, overall,
-      summary: summaries[Math.floor(random() * summaries.length)],
+      summary: fortuneSummaries[Math.floor(random() * fortuneSummaries.length)],
       career: score(), wealth: score(), health: score(), social: score(),
-      do: pick(doItems), avoid: pick(avoidItems)
+      do: pick(fortuneDoItems), avoid: pick(fortuneAvoidItems),
+      event: templeCalendar.active.name
     };
     try { localStorage.setItem(storageKey, JSON.stringify(fortune)); } catch {}
     return fortune;
@@ -230,7 +246,7 @@ export function createInteractions({ elements, ui, sceneApi, avatarApi, effects,
     const zodiac = state.selectedZodiac || "白羊座";
     const fortune = getDailyFortune(zodiac);
     document.getElementById("fortune-date").textContent = `${fortune.date} · ${fortune.grade}`;
-    document.querySelector(".fortune-label").textContent = `${fortune.zodiac} · 今日运势`;
+    fortunePanel.querySelector(".fortune-label").textContent = `${fortune.zodiac} · 今日运势`;
     document.getElementById("fortune-overall").textContent = fortune.overall;
     document.getElementById("fortune-summary").textContent = fortune.summary;
     document.getElementById("fortune-career").textContent = `${fortune.career} 分`;
@@ -242,45 +258,33 @@ export function createInteractions({ elements, ui, sceneApi, avatarApi, effects,
     fortunePanel.hidden = false;
   }
 
-  const oracleSticks = [
-    { grade: "上上签", poem: "春風得意馬蹄疾，一日看盡長安花。", reading: "運勢正旺，所求皆可成。諸事順遂，貴人相助。", do: "行動", avoid: "猶豫" },
-    { grade: "上上签", poem: "花開堪折直須折，莫待無花空折枝。", reading: "時機已至，勇敢向前。心誠則靈，所願必成。", do: "把握", avoid: "遲疑" },
-    { grade: "上签", poem: "山重水複疑無路，柳暗花明又一村。", reading: "看似困難，實則轉機在即。堅持前行，豁然開朗。", do: "堅持", avoid: "放棄" },
-    { grade: "上签", poem: "長風破浪會有時，直掛雲帆濟滄海。", reading: "志向可期，時來運轉。穩中求進，步步高升。", do: "展望", avoid: "急躁" },
-    { grade: "中签", poem: "行到水窮處，坐看雲起時。", reading: "順其自然，不必強求。靜待時機，自有所得。", do: "靜心", avoid: "強求" },
-    { grade: "中签", poem: "不識廬山真面目，只緣身在此山中。", reading: "當局者迷，旁觀者清。多聽建議，撥雲見日。", do: "請教", avoid: "固執" },
-    { grade: "中签", poem: "隨遇而安天地寬，知足常樂歲月長。", reading: "平淡是福，知足者樂。珍惜眼前，感恩所有。", do: "感恩", avoid: "攀比" },
-    { grade: "中签", poem: "千淘萬漉雖辛苦，吹盡狂沙始到金。", reading: "過程雖辛，終有所成。耐心打磨，光芒自現。", do: "耐心", avoid: "氣餒" },
-    { grade: "下签", poem: "近水樓台先得月，向陽花木早逢春。", reading: "宜靜不宜動，暫且守成。養精蓄銳，靜候春來。", do: "守成", avoid: "冒進" },
-    { grade: "下签", poem: "山雨欲來風滿樓，且將新火試新茶。", reading: "前路多變，宜低調行事。照顧身心，遠離紛爭。", do: "休息", avoid: "爭執" }
-  ];
-
   function drawOracleStick() {
-    const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Shanghai" });
-    const storageKey = "cloud-worship-oracle-daily";
+    const today = templeCalendar.dateKey;
+    const storageKey = "cloud-worship-oracle-daily-v3";
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
       if (saved?.date === today) return saved;
     } catch { localStorage.removeItem(storageKey); }
-    let seed = 2166136261;
-    for (const character of `oracle-${today}`) {
-      seed ^= character.charCodeAt(0);
-      seed = Math.imul(seed, 16777619);
+    const random = randomFor(`oracle-v3-${today}-${templeCalendar.active.key}`);
+    const totalWeight = Object.values(oracleGradeWeights).reduce((sum, weight) => sum + weight, 0);
+    let gradeRoll = random() * totalWeight;
+    let grade = Object.keys(oracleGradeWeights)[0];
+    for (const [candidateGrade, weight] of Object.entries(oracleGradeWeights)) {
+      gradeRoll -= weight;
+      if (gradeRoll <= 0) {
+        grade = candidateGrade;
+        break;
+      }
     }
-    const random = seededRandom(seed);
-    const weights = [.08, .10, .16, .16, .18, .14, .10, .04, .02, .02];
-    let roll = random(), index = 0;
-    for (let i = 0; i < weights.length; i++) {
-      roll -= weights[i];
-      if (roll <= 0) { index = i; break; }
-    }
-    const stick = { ...oracleSticks[index], date: today };
+    const pool = oracleLots.filter(stick => stick.grade === grade);
+    const stick = { ...pool[Math.floor(random() * pool.length)], date: today, grade };
     try { localStorage.setItem(storageKey, JSON.stringify(stick)); } catch {}
     return stick;
   }
 
   function showOracleResult() {
     const stick = drawOracleStick();
+    document.querySelector(".oracle-label").textContent = `求签 · 云上禅寺 · 第 ${stick.id} 签`;
     document.getElementById("oracle-grade").textContent = stick.grade;
     document.getElementById("oracle-poem").textContent = stick.poem;
     document.getElementById("oracle-reading").textContent = stick.reading;
@@ -309,6 +313,82 @@ export function createInteractions({ elements, ui, sceneApi, avatarApi, effects,
       });
     }
     zodiacPanel.hidden = false;
+  }
+
+  function festivalLightKey() {
+    return `cloud-worship-festival-light-v1-${templeCalendar.dateKey}`;
+  }
+
+  function isFestivalLightLit() {
+    try { return localStorage.getItem(festivalLightKey()) === "1"; } catch { return false; }
+  }
+
+  function renderFestivalPanel() {
+    const isFestival = Boolean(templeCalendar.festival);
+    document.getElementById("festival-label").textContent = isFestival
+      ? `今日法会 · ${templeCalendar.festival.name}`
+      : `今日节气 · ${templeCalendar.solarTerm.name}`;
+    document.getElementById("festival-title").textContent = templeCalendar.active.name;
+    document.getElementById("festival-date").textContent = `${templeCalendar.dateKey} · ${templeCalendar.weekday} · ${templeCalendar.season.label}季`;
+    document.getElementById("festival-theme").textContent = templeCalendar.active.theme;
+    document.getElementById("festival-description").textContent = templeCalendar.active.description;
+    document.getElementById("festival-tea").textContent = templeCalendar.active.tea;
+    document.getElementById("festival-next-term").textContent = `${templeCalendar.nextSolarTerm.name} · ${templeCalendar.daysUntilNext} 天后`;
+    document.getElementById("festival-blessing").textContent = templeCalendar.active.blessing;
+    const lit = isFestivalLightLit();
+    const lightButton = document.getElementById("festival-light-button");
+    lightButton.textContent = lit ? "今日心灯已点亮" : "点亮今日心灯";
+    lightButton.classList.toggle("lit", lit);
+    document.getElementById("festival-light-note").textContent = lit
+      ? "心灯已亮。再听一声钟，把今天的心愿轻轻放下。"
+      : templeCalendar.active.ritual;
+  }
+
+  function openFestivalPanel() {
+    renderFestivalPanel();
+    festivalPanel.hidden = false;
+  }
+
+  function lightFestival() {
+    const wasLit = isFestivalLightLit();
+    if (!wasLit) {
+      try { localStorage.setItem(festivalLightKey(), "1"); } catch {}
+    }
+    renderFestivalPanel();
+    audio.playBellSound();
+    pulseFestivalLights?.();
+    if (!wasLit) {
+      sendAction("bell");
+      notify(`今日心灯已点亮 · ${templeCalendar.active.name}`);
+    } else {
+      notify("钟声已响，愿今日所念皆安。");
+    }
+  }
+
+  function getDailySutra() {
+    const random = randomFor(`sutra-v1-${templeCalendar.dateKey}-${templeCalendar.active.key}`);
+    return sutraPassages[Math.floor(random() * sutraPassages.length)];
+  }
+
+  function openSutraPanel() {
+    const sutra = getDailySutra();
+    document.getElementById("sutra-title").textContent = sutra.title;
+    document.getElementById("sutra-source").textContent = sutra.source;
+    document.getElementById("sutra-text").textContent = sutra.text;
+    document.getElementById("sutra-reading").textContent = sutra.reading;
+    sutraPanel.hidden = false;
+  }
+
+  function openTeaPanel() {
+    document.getElementById("tea-name").textContent = templeCalendar.active.tea;
+    document.getElementById("tea-note").textContent = templeCalendar.season.teaNote;
+    document.getElementById("tea-season").textContent = `${templeCalendar.season.icon} ${templeCalendar.season.label}季 · ${templeCalendar.solarTerm.name} · ${templeCalendar.active.theme}`;
+    teaPanel.hidden = false;
+  }
+
+  function drinkTea() {
+    teaPanel.hidden = true;
+    notify(`一盏${templeCalendar.active.tea}，愿今日身心安稳。`);
   }
 
   const weatherCodes = {
@@ -548,7 +628,8 @@ export function createInteractions({ elements, ui, sceneApi, avatarApi, effects,
   }
 
   function anyRitualPanelOpen() {
-    return !fortunePanel.hidden || !zodiacPanel.hidden || !weatherPanel.hidden || !oraclePanel.hidden;
+    return !fortunePanel.hidden || !zodiacPanel.hidden || !weatherPanel.hidden || !oraclePanel.hidden
+      || !festivalPanel.hidden || !sutraPanel.hidden || !teaPanel.hidden;
   }
 
   function contextualButton(button, visible) {
@@ -566,11 +647,15 @@ export function createInteractions({ elements, ui, sceneApi, avatarApi, effects,
     const woodfishVisible = !state.praying && !state.incenseRitual && !state.dancing && nearWoodfish();
     const oracleVisible = !busy && oraclePanel.hidden && nearOracleStand();
     const releaseVisible = !busy && nearPond();
+    const sutraVisible = !busy && sutraPanel.hidden && nearSutraDesk();
+    const teaVisible = !busy && teaPanel.hidden && nearTeaTable();
     woodfishButton.textContent = state.woodfishSession ? "停止" : "敲木鱼";
     contextualButton(bellButton, bellVisible);
     contextualButton(woodfishButton, woodfishVisible);
     contextualButton(oracleButton, oracleVisible);
     contextualButton(releaseButton, releaseVisible);
+    contextualButton(sutraButton, sutraVisible);
+    contextualButton(teaButton, teaVisible);
     contextualButton(pickupButton, pickupVisible);
     contextualButton(incenseButton, incenseVisible);
     contextualButton(prayButton, prayVisible);
@@ -984,12 +1069,12 @@ export function createInteractions({ elements, ui, sceneApi, avatarApi, effects,
   }
 
   const dayNightProfiles = {
-    night: { sky: "#10141b", fog: "#11161c", fogNear: 18, fogFar: 78, sunColor: "#4c6a86", sunIntensity: .10, sunX: -5, sunY: 9, sunZ: -6, hemiSky: "#2a3848", hemiGround: "#0a0e14", hemiIntensity: .16, fillIntensity: .035, exposure: .74, lanternBoost: 2.2, altarBoost: 1.5, label: "🌙 夜晚" },
-    dawn: { sky: "#e6b489", fog: "#d0a779", fogNear: 21, fogFar: 108, sunColor: "#ffb066", sunIntensity: .70, sunX: -8, sunY: 4, sunZ: 14, hemiSky: "#f0c088", hemiGround: "#3a2018", hemiIntensity: .30, fillIntensity: .10, exposure: .84, lanternBoost: 1.4, altarBoost: 1.1, label: "🌅 晨曦" },
-    morning: { sky: "#a8c6ca", fog: "#a4bebe", fogNear: 24, fogFar: 125, sunColor: "#fff1d5", sunIntensity: 1.20, sunX: 7, sunY: 14, sunZ: 18, hemiSky: "#ffe0b4", hemiGround: "#1d1713", hemiIntensity: .38, fillIntensity: .20, exposure: .92, lanternBoost: .5, altarBoost: .8, label: "☀️ 上午" },
-    noon: { sky: "#bcd5d8", fog: "#b0c7c5", fogNear: 26, fogFar: 140, sunColor: "#fff8e8", sunIntensity: 1.30, sunX: 3, sunY: 18, sunZ: 10, hemiSky: "#ffe6c2", hemiGround: "#241712", hemiIntensity: .42, fillIntensity: .24, exposure: .95, lanternBoost: .3, altarBoost: .6, label: "🌤️ 正午" },
-    afternoon: { sky: "#aec4c8", fog: "#a5babd", fogNear: 24, fogFar: 130, sunColor: "#ffe8c0", sunIntensity: 1.12, sunX: 9, sunY: 12, sunZ: 14, hemiSky: "#ffd8a8", hemiGround: "#20150f", hemiIntensity: .34, fillIntensity: .19, exposure: .90, lanternBoost: .6, altarBoost: .8, label: "☀️ 午后" },
-    dusk: { sky: "#c87848", fog: "#ae6639", fogNear: 20, fogFar: 105, sunColor: "#ff8848", sunIntensity: .62, sunX: 10, sunY: 3, sunZ: 6, hemiSky: "#e89058", hemiGround: "#281510", hemiIntensity: .28, fillIntensity: .12, exposure: .82, lanternBoost: 1.8, altarBoost: 1.2, label: "🌆 黄昏" }
+    night: { sky: "#10141b", fog: "#11161c", fogNear: 18, fogFar: 78, sunColor: "#4c6a86", sunIntensity: .10, sunX: -5, sunY: 9, sunZ: -6, hemiSky: "#2a3848", hemiGround: "#0a0e14", hemiIntensity: .16, fillIntensity: .035, exposure: .74, lanternBoost: 2.2, altarBoost: 1.5, moonIntensity: .68, label: "🌙 夜晚" },
+    dawn: { sky: "#e6b489", fog: "#d0a779", fogNear: 21, fogFar: 108, sunColor: "#ffb066", sunIntensity: .70, sunX: -8, sunY: 4, sunZ: 14, hemiSky: "#f0c088", hemiGround: "#3a2018", hemiIntensity: .30, fillIntensity: .10, exposure: .84, lanternBoost: 1.4, altarBoost: 1.1, moonIntensity: .16, label: "🌅 晨曦" },
+    morning: { sky: "#a8c6ca", fog: "#a4bebe", fogNear: 24, fogFar: 125, sunColor: "#fff1d5", sunIntensity: 1.20, sunX: 7, sunY: 14, sunZ: 18, hemiSky: "#ffe0b4", hemiGround: "#1d1713", hemiIntensity: .38, fillIntensity: .20, exposure: .92, lanternBoost: .5, altarBoost: .8, moonIntensity: 0, label: "☀️ 上午" },
+    noon: { sky: "#bcd5d8", fog: "#b0c7c5", fogNear: 26, fogFar: 140, sunColor: "#fff8e8", sunIntensity: 1.30, sunX: 3, sunY: 18, sunZ: 10, hemiSky: "#ffe6c2", hemiGround: "#241712", hemiIntensity: .42, fillIntensity: .24, exposure: .95, lanternBoost: .3, altarBoost: .6, moonIntensity: 0, label: "🌤️ 正午" },
+    afternoon: { sky: "#aec4c8", fog: "#a5babd", fogNear: 24, fogFar: 130, sunColor: "#ffe8c0", sunIntensity: 1.12, sunX: 9, sunY: 12, sunZ: 14, hemiSky: "#ffd8a8", hemiGround: "#20150f", hemiIntensity: .34, fillIntensity: .19, exposure: .90, lanternBoost: .6, altarBoost: .8, moonIntensity: 0, label: "☀️ 午后" },
+    dusk: { sky: "#c87848", fog: "#ae6639", fogNear: 20, fogFar: 105, sunColor: "#ff8848", sunIntensity: .62, sunX: 10, sunY: 3, sunZ: 6, hemiSky: "#e89058", hemiGround: "#281510", hemiIntensity: .28, fillIntensity: .12, exposure: .82, lanternBoost: 1.8, altarBoost: 1.2, moonIntensity: .10, label: "🌆 黄昏" }
   };
   let currentDayNightKey = "";
   const shanghaiHourFormatter = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Shanghai", hour: "numeric", hour12: false });
@@ -997,11 +1082,11 @@ export function createInteractions({ elements, ui, sceneApi, avatarApi, effects,
 
   function getTimePeriodKey() {
     const hour = Number(shanghaiHourFormatter.format(new Date()));
-    if (hour >= 5 && hour < 8) return "dawn";
+    if (hour >= 6 && hour < 8) return "dawn";
     if (hour >= 8 && hour < 11) return "morning";
     if (hour >= 11 && hour < 14) return "noon";
     if (hour >= 14 && hour < 17) return "afternoon";
-    if (hour >= 17 && hour < 20) return "dusk";
+    if (hour >= 17 && hour < 18) return "dusk";
     return "night";
   }
 
@@ -1038,6 +1123,7 @@ export function createInteractions({ elements, ui, sceneApi, avatarApi, effects,
       bg: scene.background.clone(), fog: scene.fog.color.clone(),
       sunColor: sun.color.clone(), hemiSky: hemisphereLight.color.clone(), hemiGround: hemisphereLight.groundColor.clone(),
       sunIntensity: sun.intensity, hemiIntensity: hemisphereLight.intensity, fillIntensity: fillLight.intensity, exposure: renderer.toneMappingExposure,
+      moonIntensity: moonLight.intensity, moonOpacity: moonMaterial.opacity, lanternGlow: lanternGlowMaterial.emissiveIntensity,
       fogNear: scene.fog.near, fogFar: scene.fog.far,
       skyTop: skyUniforms.topColor.value.clone(), skyHorizon: skyUniforms.horizonColor.value.clone(),
       skyBottom: skyUniforms.bottomColor.value.clone(), cloud: cloudMaterials[0]?.color.clone() || new THREE.Color("#ffffff")
@@ -1062,14 +1148,17 @@ export function createInteractions({ elements, ui, sceneApi, avatarApi, effects,
       hemisphereLight.groundColor.lerpColors(startValues.hemiGround, targetValues.hemiGround, t);
       hemisphereLight.intensity = THREE.MathUtils.lerp(startValues.hemiIntensity, profile.hemiIntensity, t);
       fillLight.intensity = THREE.MathUtils.lerp(startValues.fillIntensity, profile.fillIntensity, t);
+      moonLight.intensity = THREE.MathUtils.lerp(startValues.moonIntensity, profile.moonIntensity ?? 0, t);
+      moonMaterial.opacity = THREE.MathUtils.lerp(startValues.moonOpacity, THREE.MathUtils.clamp((profile.moonIntensity ?? 0) * 1.25, 0, 1), t);
       renderer.toneMappingExposure = THREE.MathUtils.lerp(startValues.exposure, profile.exposure, t);
       skyUniforms.topColor.value.lerpColors(startValues.skyTop, targetValues.skyTop, t);
       skyUniforms.horizonColor.value.lerpColors(startValues.skyHorizon, targetValues.skyHorizon, t);
       skyUniforms.bottomColor.value.lerpColors(startValues.skyBottom, targetValues.skyBottom, t);
       skyUniforms.sunColor.value.lerpColors(startValues.sunColor, targetValues.sunColor, t);
       cloudMaterials.forEach(material => material.color.lerpColors(startValues.cloud, targetValues.cloud, t));
+      lanternGlowMaterial.emissiveIntensity = THREE.MathUtils.lerp(startValues.lanternGlow, .55 + profile.lanternBoost * 1.55, t);
       altarLight.intensity = 10 * profile.altarBoost;
-      lanternLights.forEach(light => { light.intensity = 2.6 * profile.lanternBoost; });
+      lanternLights.forEach(light => { light.intensity = (light.userData.baseIntensity ?? 2.6) * profile.lanternBoost; });
       if (!instant && transitionProgress < 1) requestAnimationFrame(transition);
     }
     transition();
@@ -1085,7 +1174,9 @@ export function createInteractions({ elements, ui, sceneApi, avatarApi, effects,
     { object: burner, name: "青铜香炉", desc: "古朴厚重的三足香炉。先取香，再走到炉前上香。" },
     { object: bell.frame, name: "铜钟", desc: "声震十方的青铜大钟。走近敲响，钟声可净心。" },
     { object: woodenFish.fish, name: "木鱼", desc: "诵经时敲击的法器。走近可开始敲木鱼静心。" },
-    { object: pondGroup, name: "放生池", desc: "池中锦鲤游弋。走近后点击水面，可放生一尾。", onClick: releaseFish }
+    { object: pondGroup, name: "放生池", desc: "池中锦鲤游弋。走近后点击水面，可放生一尾。", onClick: releaseFish },
+    { object: sutraDesk, name: "藏经阁 · 经案", desc: "案上摊着今日经卷。走近后点击右侧「阅经」，可读一段静心文字。" },
+    { object: teaPavilion, name: "竹里茶寮", desc: "后山竹影里的一间茶寮。走近茶案，可饮一盏应季茶。" }
   ];
   const raycaster = new THREE.Raycaster();
   const pointerNDC = new THREE.Vector2();
@@ -1115,6 +1206,9 @@ export function createInteractions({ elements, ui, sceneApi, avatarApi, effects,
         zodiacPanel.hidden = true;
         weatherPanel.hidden = true;
         oraclePanel.hidden = true;
+        festivalPanel.hidden = true;
+        sutraPanel.hidden = true;
+        teaPanel.hidden = true;
         return;
       }
       if (isTypingTarget(event.target)) return;
@@ -1221,36 +1315,117 @@ export function createInteractions({ elements, ui, sceneApi, avatarApi, effects,
     releaseButton.addEventListener("click", releaseFish);
     bellButton.addEventListener("click", knockBell);
     woodfishButton.addEventListener("click", toggleWoodfish);
+    sutraButton.addEventListener("click", openSutraPanel);
+    teaButton.addEventListener("click", openTeaPanel);
     musicButton.addEventListener("click", audio.toggleMusic);
+    festivalButton.addEventListener("click", openFestivalPanel);
     fortuneClose.addEventListener("click", () => { fortunePanel.hidden = true; });
     document.getElementById("weather-close").addEventListener("click", () => { weatherPanel.hidden = true; });
     document.getElementById("oracle-close").addEventListener("click", () => { oraclePanel.hidden = true; });
     document.getElementById("skin-close").addEventListener("click", () => { skinPanel.hidden = true; });
+    document.getElementById("festival-close").addEventListener("click", () => { festivalPanel.hidden = true; });
+    document.getElementById("festival-light-button").addEventListener("click", lightFestival);
+    document.getElementById("sutra-close").addEventListener("click", () => { sutraPanel.hidden = true; });
+    document.getElementById("sutra-done").addEventListener("click", () => { sutraPanel.hidden = true; });
+    document.getElementById("tea-close").addEventListener("click", () => { teaPanel.hidden = true; });
+    document.getElementById("tea-drink").addEventListener("click", drinkTea);
 
-    Object.entries(avatarApi.skinConfigs).forEach(([key, config]) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.innerHTML = `<span>${config.icon}</span>${config.label}`;
-      if (key === currentSkin) button.classList.add("active");
-      button.addEventListener("click", () => {
-        if (state.dancing) {
-          notify("技能使用中，稍后再换装。");
-          return;
-        }
-        currentSkin = key;
-        const selectedConfig = applySkinToChibi(localChibi, key);
-        state.skillKey = key;
-        danceButton.textContent = `${selectedConfig.skillIcon} ${selectedConfig.skillLabel}`;
-        try { localStorage.setItem("cloud-worship-skin", key); } catch {}
-        skinGrid.querySelectorAll("button").forEach(item => item.classList.remove("active"));
-        button.classList.add("active");
-        notify(`已切换为「${selectedConfig.label}」· 技能：${selectedConfig.skillLabel}`);
+    function updateAvatarSelection() {
+      avatarGrid.querySelectorAll("button").forEach(button => {
+        button.classList.toggle("active", button.dataset.avatar === selectedAvatar);
       });
-      skinGrid.append(button);
+    }
+
+    function renderAvatarChoices() {
+      avatarGrid.replaceChildren();
+      Object.entries(avatarPresets).forEach(([key, preset]) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.dataset.avatar = key;
+        const icon = document.createElement("span");
+        icon.className = "avatar-icon";
+        icon.textContent = preset.icon;
+        icon.style.setProperty("--avatar-color", preset.color);
+        button.append(icon, document.createTextNode(preset.label));
+        button.addEventListener("click", () => {
+          selectedAvatar = key;
+          updateAvatarSelection();
+        });
+        avatarGrid.append(button);
+      });
+      updateAvatarSelection();
+    }
+
+    function updateSkinSelection() {
+      skinGrid.querySelectorAll("button").forEach(button => {
+        button.classList.toggle("active", button.dataset.skin === currentSkin);
+      });
+    }
+
+    function renderSkinChoices() {
+      skinGrid.replaceChildren();
+      Object.entries(avatarApi.skinConfigs).forEach(([key, config]) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.dataset.skin = key;
+        button.innerHTML = `<span>${config.icon}</span>${config.label}`;
+        button.addEventListener("click", () => {
+          if (state.dancing) {
+            notify("技能使用中，稍后再换装。");
+            return;
+          }
+          currentSkin = key;
+          const selectedConfig = applySkinToChibi(localChibi, key);
+          state.skillKey = key;
+          danceButton.textContent = `${selectedConfig.skillIcon} ${selectedConfig.skillLabel}`;
+          updateSkinSelection();
+        });
+        skinGrid.append(button);
+      });
+      updateSkinSelection();
+    }
+
+    nicknameInput.value = normalizeNickname(startingProfile.nickname, "香客");
+    renderAvatarChoices();
+    renderSkinChoices();
+    profileForm.addEventListener("submit", event => {
+      event.preventDefault();
+      if (state.dancing) {
+        notify("技能使用中，稍后再保存形象。");
+        return;
+      }
+      const nickname = normalizeNickname(nicknameInput.value, "");
+      if (!nickname) {
+        notify("请输入 1–16 个字符的昵称。");
+        nicknameInput.focus();
+        return;
+      }
+      const profile = saveProfile({ nickname, avatar: selectedAvatar, skin: currentSkin });
+      currentSkin = profile.skin;
+      selectedAvatar = profile.avatar;
+      nicknameInput.value = profile.nickname;
+      const selectedConfig = applySkinToChibi(localChibi, currentSkin);
+      state.skillKey = currentSkin;
+      danceButton.textContent = `${selectedConfig.skillIcon} ${selectedConfig.skillLabel}`;
+      avatarApi.setLocalProfile(profile);
+      updateAvatarSelection();
+      updateSkinSelection();
+      getNetwork()?.updateProfile?.(profile);
+      skinPanel.hidden = true;
+      notify(`个人形象已保存 · ${profile.nickname}`);
     });
     skinButton.addEventListener("click", () => { skinPanel.hidden = !skinPanel.hidden; });
   }
 
+  document.documentElement.style.setProperty("--event-accent", templeCalendar.accent);
+  if (festivalButton) {
+    festivalButton.textContent = templeCalendar.icon;
+    festivalButton.title = `${templeCalendar.active.name} · ${templeCalendar.active.theme}`;
+    festivalButton.setAttribute("aria-label", `查看${templeCalendar.active.name}法会`);
+  }
+  app.dataset.season = templeCalendar.seasonKey;
+  app.dataset.festival = templeCalendar.festival?.key || `term-${templeCalendar.solarTerm.name}`;
+  renderFestivalPanel();
   applyDayNight(getTimePeriodKey(), true);
   updateTimeIndicator();
   setInterval(() => {
@@ -1270,6 +1445,7 @@ export function createInteractions({ elements, ui, sceneApi, avatarApi, effects,
       if (state.bellTimer > 0) state.bellTimer = Math.max(0, state.bellTimer - delta);
       updateAvatar(delta);
       updateEntranceHint();
+      updateNamedZone();
       updateCamera(delta);
       updateIncenseControls();
     },

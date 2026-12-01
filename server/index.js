@@ -19,6 +19,8 @@ const ACTION_DURATIONS = {
   woodfish: 2200,
   incense: 6400
 };
+const AVATAR_KEYS = new Set(["basketball", "zen", "lotus", "panda", "fox", "blossom"]);
+const SKIN_KEYS = new Set(["caixukun", "monk", "layperson"]);
 const BOUNDS = { minX: -12, maxX: 12, minZ: -3.3, maxZ: 15.3 };
 const rooms = new Map();
 
@@ -45,6 +47,16 @@ function sanitizeChatText(value) {
   return sanitizeText(value, 80).replace(/\s+/g, " ");
 }
 
+function normalizeAvatar(value) {
+  const key = String(value ?? "").trim().toLowerCase();
+  return AVATAR_KEYS.has(key) ? key : "basketball";
+}
+
+function normalizeSkin(value) {
+  const key = String(value ?? "").trim().toLowerCase();
+  return SKIN_KEYS.has(key) ? key : "caixukun";
+}
+
 function send(socket, payload) {
   if (socket.readyState === WebSocket.OPEN) {
     socket.send(JSON.stringify(payload));
@@ -65,6 +77,8 @@ function publicPlayer(player) {
   return {
     id: player.id,
     nickname: player.nickname,
+    avatar: player.avatar,
+    skin: player.skin,
     x: Math.round(player.x * 1000) / 1000,
     z: Math.round(player.z * 1000) / 1000,
     heading: Math.round(player.heading * 1000) / 1000,
@@ -97,6 +111,8 @@ function handleJoin(socket, message) {
   if (socket.playerId) return;
   const roomId = normalizeRoomId(message.roomId);
   const nickname = sanitizeText(message.nickname, 16) || "香客";
+  const avatar = normalizeAvatar(message.avatar);
+  const skin = normalizeSkin(message.skin);
   const room = getRoom(roomId);
 
   if (room.players.size >= MAX_PLAYERS) {
@@ -115,6 +131,8 @@ function handleJoin(socket, message) {
     roomId,
     socket,
     nickname,
+    avatar,
+    skin,
     x: hasSpawn ? clamp(spawnX, BOUNDS.minX, BOUNDS.maxX) : 0,
     z: hasSpawn ? clamp(spawnZ, BOUNDS.minZ, BOUNDS.maxZ) : 3,
     heading: hasSpawn ? normalizeAngle(spawnHeading) : Math.PI,
@@ -176,6 +194,8 @@ function handleChat(player, message) {
     type: "chat",
     playerId: player.id,
     nickname: player.nickname,
+    avatar: player.avatar,
+    skin: player.skin,
     text,
     at: now
   };
@@ -184,6 +204,16 @@ function handleChat(player, message) {
   room.messages.push(chat);
   if (room.messages.length > CHAT_HISTORY_LIMIT) room.messages.shift();
   broadcast(room, chat);
+}
+
+function handleProfile(player, message) {
+  const room = rooms.get(player.roomId);
+  if (!room) return;
+  player.nickname = sanitizeText(message.nickname, 16) || player.nickname;
+  player.avatar = normalizeAvatar(message.avatar ?? player.avatar);
+  player.skin = normalizeSkin(message.skin ?? player.skin);
+  player.lastSeen = Date.now();
+  broadcast(room, { type: "player_join", player: publicPlayer(player) }, player.id);
 }
 
 function handleAction(player, message) {
@@ -243,6 +273,7 @@ wss.on("connection", socket => {
     else if (message.type === "move" && player) handleMove(player, message);
     else if (message.type === "action" && player) handleAction(player, message);
     else if (message.type === "chat" && player) handleChat(player, message);
+    else if (message.type === "profile" && player) handleProfile(player, message);
     else if (message.type === "ping" && player) {
       player.lastSeen = Date.now();
       send(socket, { type: "pong", serverTime: Date.now() });

@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { getAvatarPreset, normalizeAvatarKey, normalizeNickname, normalizeSkinKey } from "./profile.js?v=20261201profile";
 
 const avatarShadowCanvas = document.createElement("canvas");
 avatarShadowCanvas.width = avatarShadowCanvas.height = 96;
@@ -291,12 +292,14 @@ function applySkinToChibi(chibi, skinKey) {
   return config;
 }
 
-function createNameSprite(name) {
+function createNameSprite(name, avatarKey) {
+  const avatar = getAvatarPreset(avatarKey);
+  const displayName = `${avatar.icon} ${normalizeNickname(name, "香客")}`;
   const canvasElement = document.createElement("canvas");
   const context = canvasElement.getContext("2d");
   const fontSize = 38;
   context.font = `600 ${fontSize}px "PingFang SC", "Microsoft YaHei", sans-serif`;
-  const textWidth = Math.ceil(context.measureText(name).width);
+  const textWidth = Math.ceil(context.measureText(displayName).width);
   canvasElement.width = Math.min(320, Math.max(96, textWidth + 34));
   canvasElement.height = 56;
   context.font = `600 ${fontSize}px "PingFang SC", "Microsoft YaHei", sans-serif`;
@@ -308,7 +311,7 @@ function createNameSprite(name) {
   context.lineWidth = 2;
   context.strokeRect(1, 1, canvasElement.width - 2, canvasElement.height - 2);
   context.fillStyle = "#fff3df";
-  context.fillText(name, canvasElement.width / 2, canvasElement.height / 2 + 1, canvasElement.width - 24);
+  context.fillText(displayName, canvasElement.width / 2, canvasElement.height / 2 + 1, canvasElement.width - 24);
   const texture = new THREE.CanvasTexture(canvasElement);
   texture.colorSpace = THREE.SRGBColorSpace;
   const material = new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false });
@@ -319,11 +322,25 @@ function createNameSprite(name) {
   return sprite;
 }
 
-export function createAvatarSystem({ scene, groundLevel, getPlayerId }) {
-  const localChibi = createChibiAvatar();
+function disposeNameSprite(sprite) {
+  if (!sprite) return;
+  sprite.parent?.remove(sprite);
+  sprite.material?.map?.dispose();
+  sprite.material?.dispose();
+}
+
+export function createAvatarSystem({ scene, groundLevel, getPlayerId, initialProfile = {} }) {
+  const localProfile = {
+    nickname: normalizeNickname(initialProfile.nickname, "香客"),
+    avatar: normalizeAvatarKey(initialProfile.avatar),
+    skin: normalizeSkinKey(initialProfile.skin)
+  };
+  const localChibi = createChibiAvatar(localProfile.skin);
   const { avatar, figure, head, leftArm, rightArm, leftLeg, rightLeg, basketball } = localChibi;
   avatar.position.set(0, groundLevel(25.9), 25.9);
   avatar.rotation.y = Math.PI;
+  let localNameSprite = createNameSprite(localProfile.nickname, localProfile.avatar);
+  avatar.add(localNameSprite);
   scene.add(avatar);
 
   const remotePlayers = new Map();
@@ -332,17 +349,21 @@ export function createAvatarSystem({ scene, groundLevel, getPlayerId }) {
   }
 
   function createRemotePlayer(player) {
-    const chibi = createChibiAvatar();
+    const skin = normalizeSkinKey(player.skin);
+    const avatars = normalizeAvatarKey(player.avatar);
+    const chibi = createChibiAvatar(skin);
     chibi.basketball.visible = false;
     chibi.avatar.position.set(player.x, groundLevel(player.z), player.z);
     chibi.avatar.rotation.y = player.heading;
     chibi.avatar.visible = isRemoteVisible(player.z);
-    const nameSprite = createNameSprite(player.nickname || "香客");
+    const nameSprite = createNameSprite(player.nickname, avatars);
     chibi.avatar.add(nameSprite);
     scene.add(chibi.avatar);
     const remote = {
       id: player.id,
       nickname: player.nickname || "香客",
+      avatar: avatars,
+      skin,
       chibi,
       nameSprite,
       targetX: player.x,
@@ -371,7 +392,20 @@ export function createAvatarSystem({ scene, groundLevel, getPlayerId }) {
   function applyRemoteState(player) {
     if (!player?.id || player.id === getPlayerId?.()) return;
     const remote = remotePlayers.get(player.id) || createRemotePlayer(player);
-    remote.nickname = player.nickname || remote.nickname;
+    const nextNickname = normalizeNickname(player.nickname, remote.nickname);
+    const nextAvatar = normalizeAvatarKey(player.avatar);
+    const nextSkin = normalizeSkinKey(player.skin);
+    if (nextNickname !== remote.nickname || nextAvatar !== remote.avatar) {
+      remote.nickname = nextNickname;
+      remote.avatar = nextAvatar;
+      disposeNameSprite(remote.nameSprite);
+      remote.nameSprite = createNameSprite(remote.nickname, remote.avatar);
+      remote.chibi.avatar.add(remote.nameSprite);
+    }
+    if (nextSkin !== remote.skin) {
+      remote.skin = nextSkin;
+      applySkinToChibi(remote.chibi, remote.skin);
+    }
     remote.targetX = Number(player.x) || 0;
     remote.targetZ = Number(player.z) || 0;
     remote.targetHeading = Number(player.heading) || 0;
@@ -396,6 +430,21 @@ export function createAvatarSystem({ scene, groundLevel, getPlayerId }) {
     if (!remote) return;
     remote.animation = message.animation || "idle";
     remote.actionUntil = performance.now() + Math.max(0, Number(message.duration) || 0);
+  }
+
+  function setLocalProfile(nextProfile = {}) {
+    localProfile.nickname = normalizeNickname(nextProfile.nickname, localProfile.nickname);
+    localProfile.avatar = normalizeAvatarKey(nextProfile.avatar);
+    localProfile.skin = normalizeSkinKey(nextProfile.skin);
+    applySkinToChibi(localChibi, localProfile.skin);
+    disposeNameSprite(localNameSprite);
+    localNameSprite = createNameSprite(localProfile.nickname, localProfile.avatar);
+    avatar.add(localNameSprite);
+    return { ...localProfile };
+  }
+
+  function getLocalProfile() {
+    return { ...localProfile };
   }
 
   function updateRemotePlayers(delta) {
@@ -480,6 +529,8 @@ export function createAvatarSystem({ scene, groundLevel, getPlayerId }) {
     basketball,
     remotePlayers,
     applySkinToChibi,
+    setLocalProfile,
+    getLocalProfile,
     applyRemoteState,
     syncRemotePlayers,
     setRemoteAction,

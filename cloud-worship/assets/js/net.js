@@ -1,3 +1,5 @@
+import { normalizeAvatarKey, normalizeNickname, normalizeSkinKey } from "./profile.js?v=20261201profile";
+
 const HEARTBEAT_INTERVAL = 15000;
 const HEARTBEAT_TIMEOUT = 42000;
 
@@ -20,6 +22,8 @@ export function createTempleNetwork(handlers = {}) {
   let playerId = null;
   let roomId = "lobby";
   let nickname = "香客";
+  let avatar = "basketball";
+  let skin = "caixukun";
   let reconnectTimer = 0;
   let heartbeatTimer = 0;
   let reconnectAttempts = 0;
@@ -164,6 +168,8 @@ export function createTempleNetwork(handlers = {}) {
         type: "join",
         roomId,
         nickname,
+        avatar,
+        skin,
         x: lastPosition?.x,
         z: lastPosition?.z,
         heading: lastPosition?.heading
@@ -194,7 +200,9 @@ export function createTempleNetwork(handlers = {}) {
 
   function connect(options = {}) {
     roomId = String(options.roomId || roomId || "lobby").trim() || "lobby";
-    nickname = String(options.nickname || nickname || "香客").trim().slice(0, 16) || "香客";
+    nickname = normalizeNickname(options.nickname, nickname || "香客");
+    avatar = normalizeAvatarKey(options.avatar ?? avatar);
+    skin = normalizeSkinKey(options.skin ?? skin);
     if ([options.x, options.z, options.heading].every(Number.isFinite)) {
       lastPosition = { x: Number(options.x), z: Number(options.z), heading: Number(options.heading) };
     }
@@ -253,6 +261,13 @@ export function createTempleNetwork(handlers = {}) {
     return send({ type: "chat", text: message });
   }
 
+  function updateProfile(profile = {}) {
+    nickname = normalizeNickname(profile.nickname, nickname);
+    avatar = normalizeAvatarKey(profile.avatar ?? avatar);
+    skin = normalizeSkinKey(profile.skin ?? skin);
+    return send({ type: "profile", nickname, avatar, skin });
+  }
+
   notify(endpoint ? "idle" : "offline", endpoint ? "可加入多人房间" : "单机模式 · 配置实时服务后可多人");
 
   return {
@@ -264,6 +279,7 @@ export function createTempleNetwork(handlers = {}) {
     disconnect,
     sendMove,
     sendAction,
-    sendChat
+    sendChat,
+    updateProfile
   };
 }
