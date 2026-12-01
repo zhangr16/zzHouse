@@ -5,7 +5,8 @@
   "description": "CloudBase Run WebSocket service for the cloud temple multiplayer MVP",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "crawl:eastmoney": "node scripts/crawl-eastmoney.js"
   },
   "dependencies": {
     "ws": "^8.18.0"

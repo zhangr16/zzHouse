@@ -1,6 +1,10 @@
 const http = require("node:http");
 const crypto = require("node:crypto");
 const { WebSocketServer, WebSocket } = require("ws");
+const { createSentimentService } = require("./sentiment/service");
+const { createFallbackProvider } = require("./sentiment/fallback-provider");
+const eastmoneyProvider = require("./sentiment/eastmoney-provider");
+const mockSentimentProvider = require("./sentiment/mock-provider");
 
 const requestedPort = Number(process.env.PORT || 3000);
 const PORT = Number.isFinite(requestedPort) ? requestedPort : 3000;
@@ -23,6 +27,11 @@ const AVATAR_KEYS = new Set(["basketball", "zen", "lotus", "panda", "fox", "blos
 const SKIN_KEYS = new Set(["caixukun", "monk", "layperson"]);
 const BOUNDS = { minX: -12, maxX: 12, minZ: -3.3, maxZ: 15.3 };
 const rooms = new Map();
+const sentimentProvider = createFallbackProvider({
+  primary: eastmoneyProvider,
+  fallback: mockSentimentProvider
+});
+const sentimentService = createSentimentService({ provider: sentimentProvider });
 
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
@@ -235,8 +244,38 @@ function handleAction(player, message) {
   }, player.id);
 }
 
-const server = http.createServer((request, response) => {
-  if (request.url === "/healthz") {
+const server = http.createServer(async (request, response) => {
+  const requestUrl = new URL(request.url, "http://localhost");
+  if (requestUrl.pathname === "/api/not-a-leek/sentiment") {
+    response.setHeader("Access-Control-Allow-Origin", "*");
+    response.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+    response.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    if (request.method === "OPTIONS") {
+      response.writeHead(204);
+      response.end();
+      return;
+    }
+    if (request.method !== "GET") {
+      response.writeHead(405, { "content-type": "application/json; charset=utf-8" });
+      response.end(JSON.stringify({ error: "method_not_allowed" }));
+      return;
+    }
+    const requestedRange = Number(requestUrl.searchParams.get("range") || 30);
+    const range = Number.isFinite(requestedRange) ? Math.max(7, Math.min(90, Math.floor(requestedRange))) : 30;
+    try {
+      const data = await sentimentService.getDaily({ range });
+      response.writeHead(200, {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "public, max-age=60"
+      });
+      response.end(JSON.stringify(data));
+    } catch {
+      response.writeHead(500, { "content-type": "application/json; charset=utf-8" });
+      response.end(JSON.stringify({ error: "sentiment_unavailable" }));
+    }
+    return;
+  }
+  if (requestUrl.pathname === "/healthz") {
     response.writeHead(200, { "content-type": "text/plain; charset=utf-8" });
     response.end("ok");
     return;
@@ -246,6 +285,22 @@ const server = http.createServer((request, response) => {
 });
 
 const wss = new WebSocketServer({ server, path: "/ws", maxPayload: 16 * 1024 });
+
+function handleServerError(error) {
+  if (error?.code === "EADDRINUSE") {
+    console.error([
+      `端口 ${PORT} 已被占用，服务未启动。`,
+      `查看占用：lsof -nP -iTCP:${PORT} -sTCP:LISTEN`,
+      "结束旧进程后重新执行 npm start，或使用 PORT=3001 npm start 换端口。"
+    ].join("\n"));
+    process.exit(1);
+  }
+  console.error(`server error: ${error?.message || error}`);
+  process.exit(1);
+}
+
+server.on("error", handleServerError);
+wss.on("error", handleServerError);
 wss.on("connection", socket => {
   socket.isAlive = true;
   socket.on("pong", () => {

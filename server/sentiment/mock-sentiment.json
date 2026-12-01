@@ -1,0 +1,1148 @@
+{
+  "tradeDate": "2026-12-01",
+  "generatedAt": "2026-12-01T15:36:00+08:00",
+  "mode": "mock",
+  "summary": {
+    "sentimentScore": 78.4,
+    "temperature": "偏热",
+    "percentile": 91,
+    "change": 6.2,
+    "bullish": 0.62,
+    "neutral": 0.21,
+    "bearish": 0.17,
+    "mentionCount": 48210,
+    "mentionChange": 0.38,
+    "crowding": 81,
+    "zScore": 2.18,
+    "signal": {
+      "level": "caution",
+      "label": "偏热 · 反向谨慎",
+      "action": "不追高，降低杠杆与拥挤题材暴露",
+      "confidence": 0.74,
+      "description": "情绪与讨论量同步升至高位，短线一致性偏强。更适合等待情绪回落和分歧出现，而不是继续追涨。"
+    }
+  },
+  "market": {
+    "indexName": "上证指数",
+    "indexChange": 0.62,
+    "turnover": "1.12 万亿",
+    "limitUp": 67,
+    "limitDown": 8,
+    "advance": 3180,
+    "decline": 1730,
+    "breadth": 64.8,
+    "kline": [
+      {
+        "date": "2026-09-09",
+        "open": 3465.14,
+        "close": 3461.16,
+        "high": 3476.23,
+        "low": 3450.08,
+        "volume": 32965600000,
+        "amount": 412070000000,
+        "amplitude": 0.75,
+        "changePercent": -0.25,
+        "changeAmount": -8.84,
+        "turnover": 0.6
+      },
+      {
+        "date": "2026-09-10",
+        "open": 3462.37,
+        "close": 3473.45,
+        "high": 3496.03,
+        "low": 3445.58,
+        "volume": 46461047229,
+        "amount": 580763090361,
+        "amplitude": 1.46,
+        "changePercent": 0.36,
+        "changeAmount": 12.3,
+        "turnover": 0.78
+      },
+      {
+        "date": "2026-09-11",
+        "open": 3469.81,
+        "close": 3494.34,
+        "high": 3515.13,
+        "low": 3447.25,
+        "volume": 43498098132,
+        "amount": 543726226648,
+        "amplitude": 1.95,
+        "changePercent": 0.6,
+        "changeAmount": 20.88,
+        "turnover": 0.95
+      },
+      {
+        "date": "2026-09-14",
+        "open": 3496.78,
+        "close": 3514.72,
+        "high": 3533.7,
+        "low": 3481.75,
+        "volume": 39698498076,
+        "amount": 496231225945,
+        "amplitude": 1.49,
+        "changePercent": 0.58,
+        "changeAmount": 20.38,
+        "turnover": 0.63
+      },
+      {
+        "date": "2026-09-15",
+        "open": 3512.26,
+        "close": 3537.16,
+        "high": 3554.31,
+        "low": 3491.36,
+        "volume": 36460819614,
+        "amount": 455760245178,
+        "amplitude": 1.79,
+        "changePercent": 0.64,
+        "changeAmount": 22.44,
+        "turnover": 0.8
+      },
+      {
+        "date": "2026-09-16",
+        "open": 3540.87,
+        "close": 3569.35,
+        "high": 3584.7,
+        "low": 3527.59,
+        "volume": 49798216400,
+        "amount": 622477705004,
+        "amplitude": 1.61,
+        "changePercent": 0.91,
+        "changeAmount": 32.19,
+        "turnover": 0.97
+      },
+      {
+        "date": "2026-09-17",
+        "open": 3568.1,
+        "close": 3579.87,
+        "high": 3593.3,
+        "low": 3548.83,
+        "volume": 45595155293,
+        "amount": 569939441163,
+        "amplitude": 1.25,
+        "changePercent": 0.29,
+        "changeAmount": 10.52,
+        "turnover": 0.65
+      },
+      {
+        "date": "2026-09-18",
+        "open": 3584.89,
+        "close": 3596.27,
+        "high": 3607.77,
+        "low": 3573.41,
+        "volume": 42057112916,
+        "amount": 525713911444,
+        "amplitude": 0.96,
+        "changePercent": 0.46,
+        "changeAmount": 16.39,
+        "turnover": 0.82
+      },
+      {
+        "date": "2026-09-21",
+        "open": 3596.27,
+        "close": 3607.75,
+        "high": 3631.2,
+        "low": 3578.82,
+        "volume": 38540011823,
+        "amount": 481750147786,
+        "amplitude": 1.46,
+        "changePercent": 0.32,
+        "changeAmount": 11.49,
+        "turnover": 1
+      },
+      {
+        "date": "2026-09-22",
+        "open": 3602.7,
+        "close": 3598.52,
+        "high": 3624.14,
+        "low": 3575.13,
+        "volume": 34727086291,
+        "amount": 434088578641,
+        "amplitude": 1.36,
+        "changePercent": -0.26,
+        "changeAmount": -9.23,
+        "turnover": 0.68
+      },
+      {
+        "date": "2026-09-23",
+        "open": 3599.78,
+        "close": 3600.84,
+        "high": 3620.29,
+        "low": 3584.3,
+        "volume": 47802324585,
+        "amount": 597529057313,
+        "amplitude": 1,
+        "changePercent": 0.06,
+        "changeAmount": 2.32,
+        "turnover": 0.85
+      },
+      {
+        "date": "2026-09-24",
+        "open": 3597.06,
+        "close": 3588.9,
+        "high": 3614.51,
+        "low": 3567.55,
+        "volume": 44566699221,
+        "amount": 557083740264,
+        "amplitude": 1.3,
+        "changePercent": -0.33,
+        "changeAmount": -11.94,
+        "turnover": 1.02
+      },
+      {
+        "date": "2026-09-25",
+        "open": 3591.41,
+        "close": 3594.64,
+        "high": 3610.1,
+        "low": 3577.94,
+        "volume": 40849457692,
+        "amount": 510618221148,
+        "amplitude": 0.9,
+        "changePercent": 0.16,
+        "changeAmount": 5.74,
+        "turnover": 0.7
+      },
+      {
+        "date": "2026-09-28",
+        "open": 3592.12,
+        "close": 3608.3,
+        "high": 3621.83,
+        "low": 3572.73,
+        "volume": 37848421272,
+        "amount": 473105265904,
+        "amplitude": 1.37,
+        "changePercent": 0.38,
+        "changeAmount": 13.66,
+        "turnover": 0.88
+      },
+      {
+        "date": "2026-09-29",
+        "open": 3612.09,
+        "close": 3623.41,
+        "high": 3635.01,
+        "low": 3600.53,
+        "volume": 34131578131,
+        "amount": 426644726634,
+        "amplitude": 0.96,
+        "changePercent": 0.42,
+        "changeAmount": 15.12,
+        "turnover": 1.05
+      },
+      {
+        "date": "2026-09-30",
+        "open": 3622.15,
+        "close": 3644.72,
+        "high": 3668.41,
+        "low": 3604.58,
+        "volume": 47777554851,
+        "amount": 597219435633,
+        "amplitude": 1.76,
+        "changePercent": 0.59,
+        "changeAmount": 21.31,
+        "turnover": 0.72
+      },
+      {
+        "date": "2026-10-01",
+        "open": 3649.83,
+        "close": 3680.77,
+        "high": 3702.67,
+        "low": 3626.1,
+        "volume": 44580812514,
+        "amount": 557260156421,
+        "amplitude": 2.1,
+        "changePercent": 0.99,
+        "changeAmount": 36.05,
+        "turnover": 0.9
+      },
+      {
+        "date": "2026-10-02",
+        "open": 3680.77,
+        "close": 3698.21,
+        "high": 3718.18,
+        "low": 3664.94,
+        "volume": 40522269685,
+        "amount": 506528371067,
+        "amplitude": 1.45,
+        "changePercent": 0.47,
+        "changeAmount": 17.44,
+        "turnover": 1.07
+      },
+      {
+        "date": "2026-10-05",
+        "open": 3693.03,
+        "close": 3711.34,
+        "high": 3729.34,
+        "low": 3671.06,
+        "volume": 37033982594,
+        "amount": 462924782420,
+        "amplitude": 1.58,
+        "changePercent": 0.36,
+        "changeAmount": 13.13,
+        "turnover": 0.75
+      },
+      {
+        "date": "2026-10-06",
+        "open": 3712.64,
+        "close": 3729.17,
+        "high": 3745.21,
+        "low": 3698.72,
+        "volume": 33441253305,
+        "amount": 418015666319,
+        "amplitude": 1.25,
+        "changePercent": 0.48,
+        "changeAmount": 17.83,
+        "turnover": 0.93
+      },
+      {
+        "date": "2026-10-07",
+        "open": 3725.26,
+        "close": 3720.42,
+        "high": 3739.23,
+        "low": 3700.33,
+        "volume": 46187197927,
+        "amount": 577339974082,
+        "amplitude": 1.04,
+        "changePercent": -0.23,
+        "changeAmount": -8.76,
+        "turnover": 0.6
+      },
+      {
+        "date": "2026-10-08",
+        "open": 3723.02,
+        "close": 3715.93,
+        "high": 3734.93,
+        "low": 3704.04,
+        "volume": 42754347680,
+        "amount": 534429345998,
+        "amplitude": 0.83,
+        "changePercent": -0.12,
+        "changeAmount": -4.49,
+        "turnover": 0.78
+      },
+      {
+        "date": "2026-10-09",
+        "open": 3713.33,
+        "close": 3688.05,
+        "high": 3737.46,
+        "low": 3670.16,
+        "volume": 39940228428,
+        "amount": 499252855356,
+        "amplitude": 1.81,
+        "changePercent": -0.75,
+        "changeAmount": -27.88,
+        "turnover": 0.95
+      },
+      {
+        "date": "2026-10-12",
+        "open": 3691.92,
+        "close": 3670.54,
+        "high": 3713.89,
+        "low": 3646.68,
+        "volume": 36273981005,
+        "amount": 453424762562,
+        "amplitude": 1.82,
+        "changePercent": -0.47,
+        "changeAmount": -17.51,
+        "turnover": 0.63
+      },
+      {
+        "date": "2026-10-13",
+        "open": 3669.25,
+        "close": 3655.66,
+        "high": 3689.07,
+        "low": 3639.94,
+        "volume": 49173344619,
+        "amount": 614666807731,
+        "amplitude": 1.34,
+        "changePercent": -0.41,
+        "changeAmount": -14.87,
+        "turnover": 0.8
+      },
+      {
+        "date": "2026-10-14",
+        "open": 3660.78,
+        "close": 3640.21,
+        "high": 3678.54,
+        "low": 3618.55,
+        "volume": 45929358960,
+        "amount": 574116987001,
+        "amplitude": 1.64,
+        "changePercent": -0.42,
+        "changeAmount": -15.46,
+        "turnover": 0.97
+      },
+      {
+        "date": "2026-10-15",
+        "open": 3640.21,
+        "close": 3633.04,
+        "high": 3655.86,
+        "low": 3619.41,
+        "volume": 41883585987,
+        "amount": 523544824833,
+        "amplitude": 1,
+        "changePercent": -0.2,
+        "changeAmount": -7.17,
+        "turnover": 0.65
+      },
+      {
+        "date": "2026-10-16",
+        "open": 3627.95,
+        "close": 3634.65,
+        "high": 3648.28,
+        "low": 3608.36,
+        "volume": 38345951717,
+        "amount": 479324396462,
+        "amplitude": 1.1,
+        "changePercent": 0.04,
+        "changeAmount": 1.61,
+        "turnover": 0.82
+      },
+      {
+        "date": "2026-10-19",
+        "open": 3635.92,
+        "close": 3637.39,
+        "high": 3649.03,
+        "low": 3624.29,
+        "volume": 34618055318,
+        "amount": 432725691479,
+        "amplitude": 0.68,
+        "changePercent": 0.08,
+        "changeAmount": 2.74,
+        "turnover": 1
+      },
+      {
+        "date": "2026-10-20",
+        "open": 3633.57,
+        "close": 3645.24,
+        "high": 3668.93,
+        "low": 3615.95,
+        "volume": 48222288704,
+        "amount": 602778608803,
+        "amplitude": 1.46,
+        "changePercent": 0.22,
+        "changeAmount": 7.85,
+        "turnover": 0.68
+      },
+      {
+        "date": "2026-10-21",
+        "open": 3647.79,
+        "close": 3666.4,
+        "high": 3688.22,
+        "low": 3624.08,
+        "volume": 44974857759,
+        "amount": 562185721991,
+        "amplitude": 1.76,
+        "changePercent": 0.58,
+        "changeAmount": 21.17,
+        "turnover": 0.85
+      },
+      {
+        "date": "2026-10-22",
+        "open": 3663.84,
+        "close": 3668.01,
+        "high": 3687.81,
+        "low": 3648.08,
+        "volume": 40883963891,
+        "amount": 511049548638,
+        "amplitude": 1.08,
+        "changePercent": 0.04,
+        "changeAmount": 1.61,
+        "turnover": 1.02
+      },
+      {
+        "date": "2026-10-23",
+        "open": 3671.86,
+        "close": 3677.16,
+        "high": 3694.99,
+        "low": 3650.01,
+        "volume": 37407861718,
+        "amount": 467598271480,
+        "amplitude": 1.23,
+        "changePercent": 0.25,
+        "changeAmount": 9.15,
+        "turnover": 0.7
+      },
+      {
+        "date": "2026-10-26",
+        "open": 3675.87,
+        "close": 3663.05,
+        "high": 3691.68,
+        "low": 3649.31,
+        "volume": 34182298368,
+        "amount": 427278729596,
+        "amplitude": 1.15,
+        "changePercent": -0.38,
+        "changeAmount": -14.11,
+        "turnover": 0.88
+      },
+      {
+        "date": "2026-10-27",
+        "open": 3668.18,
+        "close": 3656.13,
+        "high": 3681.93,
+        "low": 3636.38,
+        "volume": 47353129605,
+        "amount": 591914120058,
+        "amplitude": 1.24,
+        "changePercent": -0.19,
+        "changeAmount": -6.92,
+        "turnover": 1.05
+      },
+      {
+        "date": "2026-10-28",
+        "open": 3656.13,
+        "close": 3647.13,
+        "high": 3667.83,
+        "low": 3635.46,
+        "volume": 43714211939,
+        "amount": 546427649239,
+        "amplitude": 0.89,
+        "changePercent": -0.25,
+        "changeAmount": -8.99,
+        "turnover": 0.72
+      },
+      {
+        "date": "2026-10-29",
+        "open": 3642.03,
+        "close": 3621.43,
+        "high": 3665.7,
+        "low": 3603.87,
+        "volume": 40654304186,
+        "amount": 508178802325,
+        "amplitude": 1.7,
+        "changePercent": -0.7,
+        "changeAmount": -25.7,
+        "turnover": 0.9
+      },
+      {
+        "date": "2026-10-30",
+        "open": 3622.7,
+        "close": 3612.3,
+        "high": 3644.25,
+        "low": 3588.82,
+        "volume": 36733253435,
+        "amount": 459165667937,
+        "amplitude": 1.53,
+        "changePercent": -0.25,
+        "changeAmount": -9.13,
+        "turnover": 1.07
+      },
+      {
+        "date": "2026-11-02",
+        "open": 3608.51,
+        "close": 3611.46,
+        "high": 3630.96,
+        "low": 3592.99,
+        "volume": 32917538581,
+        "amount": 411469232257,
+        "amplitude": 1.05,
+        "changePercent": -0.02,
+        "changeAmount": -0.85,
+        "turnover": 0.75
+      },
+      {
+        "date": "2026-11-03",
+        "open": 3613.98,
+        "close": 3614.42,
+        "high": 3631.95,
+        "low": 3592.48,
+        "volume": 46017331664,
+        "amount": 575216645798,
+        "amplitude": 1.09,
+        "changePercent": 0.08,
+        "changeAmount": 2.96,
+        "turnover": 0.93
+      },
+      {
+        "date": "2026-11-04",
+        "open": 3611.89,
+        "close": 3628.06,
+        "high": 3643.66,
+        "low": 3598.34,
+        "volume": 43124894577,
+        "amount": 539061182213,
+        "amplitude": 1.25,
+        "changePercent": 0.38,
+        "changeAmount": 13.65,
+        "turnover": 0.6
+      },
+      {
+        "date": "2026-11-05",
+        "open": 3631.87,
+        "close": 3662.55,
+        "high": 3676.29,
+        "low": 3612.26,
+        "volume": 40176433654,
+        "amount": 502205420669,
+        "amplitude": 1.76,
+        "changePercent": 0.95,
+        "changeAmount": 34.49,
+        "turnover": 0.78
+      },
+      {
+        "date": "2026-11-06",
+        "open": 3661.27,
+        "close": 3685.67,
+        "high": 3697.47,
+        "low": 3649.56,
+        "volume": 36399684623,
+        "amount": 454996057793,
+        "amplitude": 1.31,
+        "changePercent": 0.63,
+        "changeAmount": 23.12,
+        "turnover": 0.95
+      },
+      {
+        "date": "2026-11-09",
+        "open": 3690.83,
+        "close": 3723.27,
+        "high": 3747.47,
+        "low": 3672.93,
+        "volume": 49905431330,
+        "amount": 623817891629,
+        "amplitude": 2.02,
+        "changePercent": 1.02,
+        "changeAmount": 37.59,
+        "turnover": 0.63
+      },
+      {
+        "date": "2026-11-10",
+        "open": 3723.27,
+        "close": 3741.51,
+        "high": 3763.77,
+        "low": 3699.06,
+        "volume": 45825495626,
+        "amount": 572818695322,
+        "amplitude": 1.74,
+        "changePercent": 0.49,
+        "changeAmount": 18.24,
+        "turnover": 0.8
+      },
+      {
+        "date": "2026-11-11",
+        "open": 3736.27,
+        "close": 3755.35,
+        "high": 3775.63,
+        "low": 3720.2,
+        "volume": 42335491089,
+        "amount": 529193638607,
+        "amplitude": 1.48,
+        "changePercent": 0.37,
+        "changeAmount": 13.85,
+        "turnover": 0.97
+      },
+      {
+        "date": "2026-11-12",
+        "open": 3756.67,
+        "close": 3774.88,
+        "high": 3793.19,
+        "low": 3734.31,
+        "volume": 38778267227,
+        "amount": 484728340341,
+        "amplitude": 1.57,
+        "changePercent": 0.52,
+        "changeAmount": 19.53,
+        "turnover": 0.65
+      },
+      {
+        "date": "2026-11-13",
+        "open": 3770.92,
+        "close": 3769.6,
+        "high": 3787.13,
+        "low": 3755.46,
+        "volume": 34610378784,
+        "amount": 432629734796,
+        "amplitude": 0.84,
+        "changePercent": -0.14,
+        "changeAmount": -5.28,
+        "turnover": 0.82
+      },
+      {
+        "date": "2026-11-16",
+        "open": 3772.24,
+        "close": 3771.74,
+        "high": 3786.38,
+        "low": 3751.38,
+        "volume": 47778851959,
+        "amount": 597235649488,
+        "amplitude": 0.93,
+        "changePercent": 0.06,
+        "changeAmount": 2.14,
+        "turnover": 1
+      },
+      {
+        "date": "2026-11-17",
+        "open": 3769.1,
+        "close": 3772.47,
+        "high": 3784.54,
+        "low": 3757.04,
+        "volume": 44368544808,
+        "amount": 554606810097,
+        "amplitude": 0.73,
+        "changePercent": 0.02,
+        "changeAmount": 0.72,
+        "turnover": 0.68
+      },
+      {
+        "date": "2026-11-18",
+        "open": 3776.43,
+        "close": 3768.54,
+        "high": 3800.98,
+        "low": 3750.26,
+        "volume": 41020864775,
+        "amount": 512760809685,
+        "amplitude": 1.34,
+        "changePercent": -0.1,
+        "changeAmount": -3.93,
+        "turnover": 0.85
+      },
+      {
+        "date": "2026-11-19",
+        "open": 3767.22,
+        "close": 3769.99,
+        "high": 3792.42,
+        "low": 3742.73,
+        "volume": 37305869773,
+        "amount": 466323372159,
+        "amplitude": 1.32,
+        "changePercent": 0.04,
+        "changeAmount": 1.45,
+        "turnover": 1.02
+      },
+      {
+        "date": "2026-11-20",
+        "open": 3775.27,
+        "close": 3790.83,
+        "high": 3811.3,
+        "low": 3759.04,
+        "volume": 34273591688,
+        "amount": 428419896101,
+        "amplitude": 1.39,
+        "changePercent": 0.55,
+        "changeAmount": 20.84,
+        "turnover": 0.7
+      },
+      {
+        "date": "2026-11-23",
+        "open": 3790.83,
+        "close": 3801.03,
+        "high": 3819.46,
+        "low": 3768.28,
+        "volume": 47267269859,
+        "amount": 590840873241,
+        "amplitude": 1.35,
+        "changePercent": 0.27,
+        "changeAmount": 10.19,
+        "turnover": 0.88
+      },
+      {
+        "date": "2026-11-24",
+        "open": 3795.7,
+        "close": 3817.97,
+        "high": 3834.39,
+        "low": 3781.47,
+        "volume": 44204768796,
+        "amount": 552559609948,
+        "amplitude": 1.39,
+        "changePercent": 0.45,
+        "changeAmount": 16.95,
+        "turnover": 1.05
+      },
+      {
+        "date": "2026-11-25",
+        "open": 3819.31,
+        "close": 3832.12,
+        "high": 3846.49,
+        "low": 3798.68,
+        "volume": 40322899124,
+        "amount": 504036239049,
+        "amplitude": 1.25,
+        "changePercent": 0.37,
+        "changeAmount": 14.14,
+        "turnover": 0.72
+      },
+      {
+        "date": "2026-11-26",
+        "open": 3828.09,
+        "close": 3846.52,
+        "high": 3858.83,
+        "low": 3815.84,
+        "volume": 37013201587,
+        "amount": 462665019836,
+        "amplitude": 1.12,
+        "changePercent": 0.38,
+        "changeAmount": 14.4,
+        "turnover": 0.9
+      },
+      {
+        "date": "2026-11-27",
+        "open": 3849.21,
+        "close": 3869.54,
+        "high": 3894.69,
+        "low": 3830.54,
+        "volume": 33560429014,
+        "amount": 419505362680,
+        "amplitude": 1.67,
+        "changePercent": 0.6,
+        "changeAmount": 23.02,
+        "turnover": 1.07
+      },
+      {
+        "date": "2026-11-30",
+        "open": 3866.83,
+        "close": 3866.88,
+        "high": 3889.89,
+        "low": 3841.7,
+        "volume": 46001888576,
+        "amount": 575023607200,
+        "amplitude": 1.25,
+        "changePercent": -0.07,
+        "changeAmount": -2.66,
+        "turnover": 0.75
+      },
+      {
+        "date": "2026-12-01",
+        "open": 3870.94,
+        "close": 3868.24,
+        "high": 3891.85,
+        "low": 3851.6,
+        "volume": 42580579859,
+        "amount": 532257248241,
+        "amplitude": 1.04,
+        "changePercent": 0.04,
+        "changeAmount": 1.36,
+        "turnover": 0.93
+      }
+    ]
+  },
+  "sources": [
+    {
+      "key": "guba",
+      "name": "东方财富股吧",
+      "weight": 0.65,
+      "score": 81,
+      "volume": 12800,
+      "change": 0.29,
+      "stance": {
+        "bullish": 0.64,
+        "neutral": 0.22,
+        "bearish": 0.14
+      }
+    },
+    {
+      "key": "popularity",
+      "name": "东方财富人气",
+      "weight": 0.25,
+      "score": 76,
+      "volume": 48210,
+      "change": 0.41,
+      "stance": {
+        "bullish": 0.6,
+        "neutral": 0.23,
+        "bearish": 0.17
+      }
+    },
+    {
+      "key": "market",
+      "name": "东方财富行情",
+      "weight": 0.1,
+      "score": 70,
+      "volume": 5300,
+      "change": 0.06,
+      "stance": {
+        "bullish": 0.52,
+        "neutral": 0.31,
+        "bearish": 0.17
+      }
+    }
+  ],
+  "signals": [
+    {
+      "key": "sentiment-z",
+      "label": "情绪 Z-Score",
+      "value": "+2.18",
+      "threshold": "≥ +2.00",
+      "passed": true,
+      "detail": "情绪温度显著高于近 30 个交易日均值"
+    },
+    {
+      "key": "volume-z",
+      "label": "讨论量 Z-Score",
+      "value": "+1.72",
+      "threshold": "≥ +1.50",
+      "passed": true,
+      "detail": "视频、帖子和评论的讨论量同步放大"
+    },
+    {
+      "key": "crowding",
+      "label": "交易拥挤度",
+      "value": "81 / 100",
+      "threshold": "≥ 75",
+      "passed": true,
+      "detail": "热门题材拥挤，涨停家数和成交额处于高位"
+    },
+    {
+      "key": "persistence",
+      "label": "极端情绪持续",
+      "value": "连续 2 天",
+      "threshold": "≥ 2 天",
+      "passed": true,
+      "detail": "情绪连续处于偏热区间，短线一致性较强"
+    }
+  ],
+  "trend": [
+    {
+      "date": "2026-10-21",
+      "score": 44,
+      "volume": 23800
+    },
+    {
+      "date": "2026-10-22",
+      "score": 47,
+      "volume": 25100
+    },
+    {
+      "date": "2026-10-23",
+      "score": 52,
+      "volume": 27600
+    },
+    {
+      "date": "2026-10-26",
+      "score": 49,
+      "volume": 22900
+    },
+    {
+      "date": "2026-10-27",
+      "score": 55,
+      "volume": 26400
+    },
+    {
+      "date": "2026-10-28",
+      "score": 58,
+      "volume": 28700
+    },
+    {
+      "date": "2026-10-29",
+      "score": 54,
+      "volume": 26800
+    },
+    {
+      "date": "2026-10-30",
+      "score": 48,
+      "volume": 24200
+    },
+    {
+      "date": "2026-11-02",
+      "score": 46,
+      "volume": 21900
+    },
+    {
+      "date": "2026-11-03",
+      "score": 51,
+      "volume": 23600
+    },
+    {
+      "date": "2026-11-04",
+      "score": 57,
+      "volume": 25800
+    },
+    {
+      "date": "2026-11-05",
+      "score": 60,
+      "volume": 27900
+    },
+    {
+      "date": "2026-11-06",
+      "score": 62,
+      "volume": 29400
+    },
+    {
+      "date": "2026-11-09",
+      "score": 58,
+      "volume": 27000
+    },
+    {
+      "date": "2026-11-10",
+      "score": 55,
+      "volume": 25100
+    },
+    {
+      "date": "2026-11-11",
+      "score": 61,
+      "volume": 28500
+    },
+    {
+      "date": "2026-11-12",
+      "score": 64,
+      "volume": 30200
+    },
+    {
+      "date": "2026-11-13",
+      "score": 68,
+      "volume": 32600
+    },
+    {
+      "date": "2026-11-16",
+      "score": 66,
+      "volume": 31100
+    },
+    {
+      "date": "2026-11-17",
+      "score": 63,
+      "volume": 28900
+    },
+    {
+      "date": "2026-11-18",
+      "score": 69,
+      "volume": 33400
+    },
+    {
+      "date": "2026-11-19",
+      "score": 72,
+      "volume": 35700
+    },
+    {
+      "date": "2026-11-20",
+      "score": 70,
+      "volume": 34100
+    },
+    {
+      "date": "2026-11-23",
+      "score": 74,
+      "volume": 38600
+    },
+    {
+      "date": "2026-11-24",
+      "score": 71,
+      "volume": 36500
+    },
+    {
+      "date": "2026-11-25",
+      "score": 73,
+      "volume": 39200
+    },
+    {
+      "date": "2026-11-26",
+      "score": 77,
+      "volume": 42800
+    },
+    {
+      "date": "2026-11-27",
+      "score": 75,
+      "volume": 41400
+    },
+    {
+      "date": "2026-11-30",
+      "score": 69,
+      "volume": 37100
+    },
+    {
+      "date": "2026-12-01",
+      "score": 78.4,
+      "volume": 48210
+    }
+  ],
+  "topics": [
+    {
+      "name": "AI 应用",
+      "heat": 94,
+      "change": 0.42,
+      "stance": "bullish"
+    },
+    {
+      "name": "半导体",
+      "heat": 88,
+      "change": 0.28,
+      "stance": "bullish"
+    },
+    {
+      "name": "低空经济",
+      "heat": 83,
+      "change": 0.19,
+      "stance": "bullish"
+    },
+    {
+      "name": "机器人",
+      "heat": 79,
+      "change": 0.15,
+      "stance": "bullish"
+    },
+    {
+      "name": "券商",
+      "heat": 74,
+      "change": 0.11,
+      "stance": "neutral"
+    },
+    {
+      "name": "白酒",
+      "heat": 41,
+      "change": -0.08,
+      "stance": "bearish"
+    }
+  ],
+  "items": [
+    {
+      "source": "股吧",
+      "author": "财经阿K",
+      "title": "这波牛市别下车，回调就是机会",
+      "metrics": "点赞 12.4 万 · 评论 8620",
+      "time": "14:32",
+      "stance": "bullish",
+      "heat": 98
+    },
+    {
+      "source": "股吧",
+      "author": "韭菜观察局",
+      "title": "散户开始跑步进场了？看看今天营业部的人流",
+      "metrics": "点赞 8.7 万 · 评论 5400",
+      "time": "13:48",
+      "stance": "neutral",
+      "heat": 91
+    },
+    {
+      "source": "股吧",
+      "author": "东方财富热帖",
+      "title": "今天量能彻底起来了，明天继续冲",
+      "metrics": "阅读 3.2 万 · 回复 1260",
+      "time": "15:02",
+      "stance": "bullish",
+      "heat": 88
+    },
+    {
+      "source": "股吧",
+      "author": "慢慢变富",
+      "title": "情绪太热，我先减一半仓位",
+      "metrics": "点赞 1.1 万 · 评论 680",
+      "time": "14:55",
+      "stance": "bearish",
+      "heat": 76
+    },
+    {
+      "source": "股吧",
+      "author": "A股风向标",
+      "title": "AI 板块又涨停潮，踏空的人开始焦虑了",
+      "metrics": "转发 5600 · 评论 2100",
+      "time": "14:10",
+      "stance": "bullish",
+      "heat": 84
+    },
+    {
+      "source": "股吧",
+      "author": "老张说市",
+      "title": "别追高，等一次真正的分歧",
+      "metrics": "点赞 4.2 万 · 评论 1200",
+      "time": "12:58",
+      "stance": "bearish",
+      "heat": 72
+    }
+  ],
+  "meta": {
+    "provider": "mock",
+    "stocksCovered": 50,
+    "postCount": 1280,
+    "spamCount": 64,
+    "duplicateCount": 91,
+    "historyDays": 29
+  },
+  "narrative": "今日东方财富股吧情绪继续升温，帖子与评论讨论量明显放大，热门内容集中在 AI 应用、半导体和高弹性题材。看多表达占主导，但“跑步进场”“踏空焦虑”等拥挤信号同步出现。当前更适合把它当作风险温度计：情绪越一致，越要留意回撤和分歧。",
+  "disclaimer": "本页面为市场情绪研究演示，数据为东方财富口径的 mock 示例，不构成任何投资建议。反向信号需要结合仓位、风险承受能力和市场确认条件使用。"
+}

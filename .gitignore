@@ -13,3 +13,7 @@ pnpm-debug.log*
 
 dist/
 **/dist/
+server/data/eastmoney/raw/
+server/data/eastmoney/daily/
+server/data/eastmoney/latest.json
+server/data/eastmoney/*.tmp

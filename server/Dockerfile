@@ -4,6 +4,8 @@ WORKDIR /app
 COPY package.json ./
 RUN npm install --omit=dev
 COPY index.js ./
+COPY sentiment ./sentiment
+COPY data ./data
 
 ENV PORT=3000
 EXPOSE 3000
