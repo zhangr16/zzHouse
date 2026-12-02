@@ -32,12 +32,13 @@ function createEastmoneyClient(options = {}) {
     nextRequestAt = Date.now() + rateLimitMs + Math.floor(Math.random() * 120);
   }
 
-  async function requestText(url, { referer = "https://guba.eastmoney.com/", retries = 2, accept = "application/json, text/plain, */*" } = {}) {
+  async function requestText(url, { referer = "https://guba.eastmoney.com/", retries = 2, accept = "application/json, text/plain, */*", requestTimeoutMs } = {}) {
     let lastError;
+    const effectiveTimeout = Math.max(1000, Number(requestTimeoutMs || timeoutMs));
     for (let attempt = 0; attempt <= retries; attempt += 1) {
       await waitForSlot();
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      const timer = setTimeout(() => controller.abort(), effectiveTimeout);
       try {
         const response = await fetch(url, {
           headers: {
@@ -168,7 +169,7 @@ function createEastmoneyClient(options = {}) {
     return requestJson(url, { referer: "https://quote.eastmoney.com/", retries: 0 });
   }
 
-  async function fetchKline(secid, limit = 90) {
+  async function fetchKline(secid, limit = 90, options = {}) {
     const url = buildUrl(config.endpoints.indexKline, {
       secid,
       ut: config.ut,
@@ -179,7 +180,11 @@ function createEastmoneyClient(options = {}) {
       end: "20500101",
       lmt: Math.max(30, Math.min(240, Number(limit) || 90))
     });
-    return requestJson(url, { referer: "https://quote.eastmoney.com/", retries: 1 });
+    return requestJson(url, {
+      referer: "https://quote.eastmoney.com/",
+      retries: options.retries ?? 1,
+      requestTimeoutMs: options.timeoutMs
+    });
   }
 
   async function fetchIndexKline(limit = 90) {

@@ -1075,6 +1075,7 @@ async function describeDataProblem(apiError) {
   try {
     const diagnostics = await requestJsonWithTimeout(DIAGNOSTICS_API, {}, 6000);
     const latest = diagnostics.latest || {};
+    const seed = diagnostics.seed || {};
     const refreshState = diagnostics.refresh || {};
     if (latest.exists && latest.error) {
       return `云端快照读取失败：${latest.error}。请点“立即采集”重新生成快照。`;
@@ -1083,6 +1084,12 @@ async function describeDataProblem(apiError) {
       return `云端快照已过期（${formatHours(latest.ageHours)}前更新），请点“立即采集”抓取最新数据。`;
     }
     if (!latest.exists) {
+      if (seed.exists && seed.stale) {
+        return `云端种子快照已过期（${formatHours(seed.ageHours)}前更新），请点“立即采集”抓取最新数据。`;
+      }
+      if (seed.exists) {
+        return `云端种子快照可用（${seed.tradeDate || "未知日期"}），但情绪接口返回了演示数据，请点“立即采集”重试。`;
+      }
       const reason = refreshState.ok === false
         ? `最近一次采集失败：${refreshState.error || "未知原因"}`
         : "服务启动后还没有完成过采集";
@@ -1168,8 +1175,13 @@ async function refresh(manual = false) {
   try {
     const { data, source, error } = await adapter.load(range);
     render(data, source, error);
-    if (data.mode === "mock") setDataAlert(await describeDataProblem(error));
-    else setDataAlert("");
+    if (data.mode === "mock") {
+      setDataAlert(await describeDataProblem(error));
+    } else if (data.meta?.snapshotFile === "seed.json") {
+      setDataAlert(`当前展示种子快照（${data.tradeDate || "未知日期"}），点“立即采集”抓取最新数据。`);
+    } else {
+      setDataAlert("");
+    }
     if (manual) {
       showToast(error
         ? `接口未连接，已加载本地演示数据（${error.message || "未知错误"}）`

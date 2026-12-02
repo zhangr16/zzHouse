@@ -8,7 +8,7 @@ const mockSentimentProvider = require("./sentiment/mock-provider");
 const { createCrawlScheduler } = require("./sentiment/eastmoney/scheduler");
 const { createStockService } = require("./sentiment/eastmoney/stock-service");
 const { createRefreshService } = require("./sentiment/eastmoney/refresh-service");
-const { createNasdaqService } = require("./sentiment/eastmoney/nasdaq-service");
+const { createNasdaqService, DEFAULT_CACHE_FILE } = require("./sentiment/eastmoney/nasdaq-service");
 
 const requestedPort = Number(process.env.PORT || 3000);
 const PORT = Number.isFinite(requestedPort) ? requestedPort : 3000;
@@ -38,7 +38,9 @@ const sentimentProvider = createFallbackProvider({
 const sentimentService = createSentimentService({ provider: sentimentProvider });
 const stockService = createStockService();
 const refreshService = createRefreshService({ logger: console });
-const nasdaqService = createNasdaqService();
+const nasdaqService = createNasdaqService({
+  cacheFile: process.env.NASDAQ_CACHE_FILE || DEFAULT_CACHE_FILE
+});
 const crawlScheduler = process.env.EASTMONEY_AUTO_CRAWL === "1"
   ? createCrawlScheduler({ logger: console })
   : null;
@@ -485,11 +487,12 @@ const server = http.createServer(async (request, response) => {
         eastmoneyProvider.inspectLatest(),
         eastmoneyProvider.inspectSeed()
       ]);
+      const nasdaq = await nasdaqService.diagnostics();
       response.writeHead(200, {
         "content-type": "application/json; charset=utf-8",
         "cache-control": "no-store"
       });
-      response.end(JSON.stringify({ latest, seed, refresh: refreshService.status() }));
+      response.end(JSON.stringify({ latest, seed, refresh: refreshService.status(), nasdaq }));
     } catch (error) {
       response.writeHead(500, { "content-type": "application/json; charset=utf-8" });
       response.end(JSON.stringify({ error: error?.message || "diagnostics_unavailable" }));

@@ -94,7 +94,14 @@ async function fetchJson(path, { params, signal, timeout = 10000 } = {}) {
   signal?.addEventListener?.("abort", abort, { once: true });
   try {
     const response = await fetch(apiUrl(path, params), { cache: "no-store", signal: controller.signal });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    if (!response.ok) {
+      let detail = "";
+      try {
+        const body = await response.json();
+        if (body?.error) detail = `：${body.error}`;
+      } catch {}
+      throw new Error(`HTTP ${response.status}${detail}`);
+    }
     return await response.json();
   } finally {
     clearTimeout(timer);
@@ -299,7 +306,18 @@ async function loadIndex(showToastOnError = true) {
     const data = await fetchJson("/index", { params: { range: 90 }, timeout: 12000 });
     indexKline = Array.isArray(data.kline) ? data.kline : [];
     renderIndexChart();
-    elements.dataSource.textContent = `东方财富 · ${data.name || "纳斯达克"}`;
+    if (data.cached) {
+      const age = Number(data.cacheAgeHours);
+      const ageText = Number.isFinite(age)
+        ? age < 1 ? "不到 1 小时前" : `${age.toFixed(1)} 小时前`
+        : "缓存时间未知";
+      elements.dataSource.textContent = `东方财富 · ${data.name || "纳斯达克"}（缓存）`;
+      elements.dataSource.title = `实时行情暂不可用，展示 ${ageText} 的缓存`;
+      if (data.stale) showToast(`实时行情暂不可用，展示 ${ageText} 的缓存数据`);
+    } else {
+      elements.dataSource.textContent = `东方财富 · ${data.name || "纳斯达克"}`;
+      elements.dataSource.title = "";
+    }
     return true;
   } catch (error) {
     elements.klineChart.innerHTML = '<div class="chart-loading">纳斯达克指数读取失败，请确认后端服务已更新</div>';
