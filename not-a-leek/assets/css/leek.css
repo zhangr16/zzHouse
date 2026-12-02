@@ -179,6 +179,43 @@ button { font: inherit; }
   gap: 18px;
 }
 
+.data-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
+  color: #ffd98a;
+  font-size: 13px;
+  line-height: 1.55;
+  background: rgba(255, 200, 90, 0.08);
+  border: 1px solid rgba(255, 200, 90, 0.24);
+  border-radius: 14px;
+}
+
+.data-alert[hidden] { display: none; }
+
+.data-alert-action {
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 0 13px;
+  color: #2a1c00;
+  font-size: 12px;
+  font-weight: 800;
+  background: #ffc85a;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.data-alert-action:hover { filter: brightness(1.06); }
+
+.data-alert-action:disabled { opacity: 0.55; cursor: wait; }
+
+@media (max-width: 640px) {
+  .data-alert { align-items: flex-start; flex-direction: column; }
+}
+
 .hero-grid {
   display: grid;
   grid-template-columns: 1.08fr 0.92fr;

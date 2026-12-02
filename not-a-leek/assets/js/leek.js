@@ -10,6 +10,7 @@ const STOCK_API_BASE = window.NOT_A_LEEK_STOCK_API
 const SENTIMENT_API_BASE = window.NOT_A_LEEK_SENTIMENT_API
   ?? `${API_ORIGIN}/api/not-a-leek/sentiment`;
 const REFRESH_API = siblingApiUrl(SENTIMENT_API_BASE, "refresh");
+const DIAGNOSTICS_API = siblingApiUrl(SENTIMENT_API_BASE, "diagnostics");
 const STOCK_FAVORITES_KEY = "not-a-leek-favorites-v1";
 let currentData = null;
 let range = 30;
@@ -26,6 +27,9 @@ let toastTimer = 0;
 
 const elements = {
   dataSource: document.getElementById("data-source"),
+  dataAlert: document.getElementById("data-alert"),
+  dataAlertText: document.getElementById("data-alert-text"),
+  dataAlertAction: document.getElementById("data-alert-action"),
   refreshButton: document.getElementById("refresh-button"),
   stockJumpButton: document.getElementById("stock-jump-button"),
   tradeDate: document.getElementById("trade-date"),
@@ -1025,10 +1029,13 @@ function render(data, source, apiError = null) {
   currentData = data;
   document.body.dataset.loading = "false";
   const isMock = data.mode === "mock";
+  const usingSeed = data.meta?.snapshotFile === "seed.json";
   elements.dataSource.textContent = isMock
     ? (source === "api" ? "API · 演示数据" : apiError ? "演示数据 · 未连后端" : "本地演示数据")
-    : "东方财富数据";
-  elements.dataSource.title = apiError ? `接口请求失败：${apiError.message || "未知错误"}` : "";
+    : usingSeed ? "东方财富数据 · 种子快照" : "东方财富数据";
+  elements.dataSource.title = apiError
+    ? `接口请求失败：${apiError.message || "未知错误"}`
+    : usingSeed ? `当前展示种子快照（${data.tradeDate || "未知日期"}），点“刷新数据”抓取最新数据` : "";
   elements.dataSource.className = `data-chip ${isMock ? "mock" : "live"}`;
   renderGauge(data);
   renderSignal(data);
@@ -1045,6 +1052,49 @@ function render(data, source, apiError = null) {
 
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function formatHours(value) {
+  const hours = Number(value);
+  if (!Number.isFinite(hours)) return "未知时间";
+  if (hours < 1) return "不到 1 小时";
+  if (hours < 48) return `${hours.toFixed(1)} 小时`;
+  return `${(hours / 24).toFixed(1)} 天`;
+}
+
+function setDataAlert(message = "") {
+  if (!elements.dataAlert) return;
+  elements.dataAlert.hidden = !message;
+  if (message) elements.dataAlertText.textContent = message;
+}
+
+async function describeDataProblem(apiError) {
+  if (apiError) {
+    return `情绪接口请求失败：${apiError.message || "未知错误"}。接口地址：${SENTIMENT_API_BASE}`;
+  }
+  try {
+    const diagnostics = await requestJsonWithTimeout(DIAGNOSTICS_API, {}, 6000);
+    const latest = diagnostics.latest || {};
+    const refreshState = diagnostics.refresh || {};
+    if (latest.exists && latest.error) {
+      return `云端快照读取失败：${latest.error}。请点“立即采集”重新生成快照。`;
+    }
+    if (latest.exists && latest.stale) {
+      return `云端快照已过期（${formatHours(latest.ageHours)}前更新），请点“立即采集”抓取最新数据。`;
+    }
+    if (!latest.exists) {
+      const reason = refreshState.ok === false
+        ? `最近一次采集失败：${refreshState.error || "未知原因"}`
+        : "服务启动后还没有完成过采集";
+      return `云端还没有真实快照，${reason}。点“立即采集”会抓取东方财富股吧数据，通常需要 30-60 秒。`;
+    }
+    return `当前使用 ${latest.mode || "未知模式"} 快照（${latest.tradeDate || "未知日期"}，${latest.posts ?? "?"} 条帖子，${formatHours(latest.ageHours)}前更新）。如果仍显示演示数据，请点“立即采集”。`;
+  } catch (error) {
+    if (/HTTP 404/.test(String(error?.message || ""))) {
+      return "诊断接口 404：云端运行的后端还是旧版本，请重新部署 server 后再试。";
+    }
+    return `情绪接口已连通但返回演示数据；诊断接口读取失败：${error.message || "未知错误"}`;
+  }
 }
 
 async function requestJsonWithTimeout(url, options = {}, timeout = 6000) {
@@ -1118,6 +1168,8 @@ async function refresh(manual = false) {
   try {
     const { data, source, error } = await adapter.load(range);
     render(data, source, error);
+    if (data.mode === "mock") setDataAlert(await describeDataProblem(error));
+    else setDataAlert("");
     if (manual) {
       showToast(error
         ? `接口未连接，已加载本地演示数据（${error.message || "未知错误"}）`
@@ -1267,4 +1319,5 @@ elements.stockQuick.addEventListener("click", event => {
   performStockSearch(query, { selectFirst: true });
 });
 elements.refreshButton.addEventListener("click", triggerDataRefresh);
+elements.dataAlertAction?.addEventListener("click", triggerDataRefresh);
 refresh(false);

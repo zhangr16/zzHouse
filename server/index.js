@@ -468,6 +468,34 @@ const server = http.createServer(async (request, response) => {
     response.end("ok");
     return;
   }
+  if (requestUrl.pathname === "/api/not-a-leek/diagnostics") {
+    setApiCors(response);
+    if (request.method === "OPTIONS") {
+      response.writeHead(204);
+      response.end();
+      return;
+    }
+    if (request.method !== "GET") {
+      response.writeHead(405, { "content-type": "application/json; charset=utf-8" });
+      response.end(JSON.stringify({ error: "method_not_allowed" }));
+      return;
+    }
+    try {
+      const [latest, seed] = await Promise.all([
+        eastmoneyProvider.inspectLatest(),
+        eastmoneyProvider.inspectSeed()
+      ]);
+      response.writeHead(200, {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store"
+      });
+      response.end(JSON.stringify({ latest, seed, refresh: refreshService.status() }));
+    } catch (error) {
+      response.writeHead(500, { "content-type": "application/json; charset=utf-8" });
+      response.end(JSON.stringify({ error: error?.message || "diagnostics_unavailable" }));
+    }
+    return;
+  }
   response.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
   response.end("not found");
 });
@@ -571,7 +599,7 @@ process.on("SIGINT", shutdown);
 
 server.listen(PORT, () => {
   console.log(`temple-realtime listening on ${PORT}, max players per room: ${MAX_PLAYERS}`);
-  console.log("not-a-leek api: /sentiment, /stocks/*, /nasdaq/*, /refresh");
+  console.log("not-a-leek api: /sentiment, /stocks/*, /nasdaq/*, /refresh, /diagnostics");
   if (crawlScheduler) {
     crawlScheduler.start().catch(error => {
       console.warn(`[scheduler] start failed: ${error?.message || error}`);

@@ -151,7 +151,7 @@ https://<环境名>.webapps.tcloudbase.com/api/not-a-leek/nasdaq/index?range=90
 
 处理方式：
 
-1. 把本目录 `server/` 重新部署到 CloudBase 云托管，确认启动日志出现 `not-a-leek api: /sentiment, /stocks/*, /nasdaq/*, /refresh`。
+1. 把本目录 `server/` 重新部署到 CloudBase 云托管，确认启动日志出现 `not-a-leek api: /sentiment, /stocks/*, /nasdaq/*, /refresh, /diagnostics`。
 2. 确认云托管地址的 `/healthz` 返回 `ok`。
 3. 静态页面会按下面的顺序选择 API 地址：
    - URL 参数 `?api=https://你的云托管域名`（会记住到 localStorage，传 `?api=reset` 清除）
@@ -161,6 +161,34 @@ https://<环境名>.webapps.tcloudbase.com/api/not-a-leek/nasdaq/index?range=90
    - 传 `?api=same` 可强制使用同源 `/api`（适合已经配好反向代理的域名）
 
 如果换了新的云托管服务，只需要在 `not-a-leek/assets/js/api-config.js` 里改 `DEFAULT_REMOTE_ORIGIN`，或者打开页面时加一次 `?api=https://新域名`。
+
+### A 股页仍显示演示数据
+
+纳指接口是实时请求东方财富 K 线，不依赖本地快照；A 股情绪接口读取的是 `server/data/eastmoney/latest.json`。云托管每次重建容器都会清空 `/app/data`，如果没有挂载持久卷，`latest.json` 就会消失，接口只能回退 mock。
+
+服务端现在按下面的顺序取快照：
+
+1. `latest.json`：采集任务写入的最新快照。
+2. `seed.json`：随镜像发布的种子快照，保证新容器第一次打开页面就有真实数据。
+3. mock：前两者都不存在或都超过 `EASTMONEY_MAX_AGE_HOURS`（默认 120 小时）时，才回退演示数据。
+
+页面在演示数据状态下会显示一条提示，说明是“快照不存在”“快照过期”还是“最近采集失败”，并带一个“立即采集”按钮。也可以直接查看：
+
+```text
+GET /api/not-a-leek/diagnostics
+```
+
+返回 `latest`、`seed` 和 `refresh` 三部分：
+
+- `latest` / `seed`：是否存在、快照年龄、交易日、帖子数、股票数、是否过期。
+- `refresh`：最近一次手动采集的运行状态、成功与否和错误信息。
+
+长期使用建议把 CloudBase CFS/持久卷挂载到 `/app/data`，否则每次重新部署后都要等采集任务重新跑一遍。种子快照可以用最近一次成功采集覆盖：
+
+```bash
+cd server
+cp data/eastmoney/latest.json data/eastmoney/seed.json
+```
 
 ### 逆向仓位策略框架
 
