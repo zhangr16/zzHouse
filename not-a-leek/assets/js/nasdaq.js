@@ -1,3 +1,5 @@
+import { fetchEastmoneyKline } from "./eastmoney-jsonp.js?v=20261202b";
+
 const numberFormat = new Intl.NumberFormat("zh-CN");
 const IS_LOCAL_PAGE = location.protocol === "file:" || ["localhost", "127.0.0.1", ""].includes(location.hostname);
 const API_BASE = window.NOT_A_LEEK_NASDAQ_API
@@ -300,29 +302,53 @@ function renderIndexChart() {
   elements.klineChart.innerHTML = view.html;
 }
 
+function applyIndexData(data) {
+  indexKline = Array.isArray(data.kline) ? data.kline : [];
+  if (!indexKline.length) throw new Error("空 K 线");
+  renderIndexChart();
+  if (data.cached) {
+    const age = Number(data.cacheAgeHours);
+    const ageText = Number.isFinite(age)
+      ? age < 1 ? "不到 1 小时前" : `${age.toFixed(1)} 小时前`
+      : "缓存时间未知";
+    elements.dataSource.textContent = `东方财富 · ${data.name || "纳斯达克"}（缓存）`;
+    elements.dataSource.title = `实时行情暂不可用，展示 ${ageText} 的缓存`;
+    if (data.stale) showToast(`实时行情暂不可用，展示 ${ageText} 的缓存数据`);
+  } else {
+    const suffix = data.source === "jsonp" ? "（直连）" : "";
+    elements.dataSource.textContent = `东方财富 · ${data.name || "纳斯达克"}${suffix}`;
+    elements.dataSource.title = "";
+  }
+}
+
+async function fetchEastmoneyIndex() {
+  try {
+    return await fetchEastmoneyKline({ secid: "100.IXIC", range: 90, timeout: 8000 });
+  } catch {
+    const fallback = await fetchEastmoneyKline({ secid: "100.NDX", range: 90, timeout: 8000 });
+    if (!/100/.test(fallback.name)) fallback.name = "纳斯达克100";
+    return fallback;
+  }
+}
+
 async function loadIndex(showToastOnError = true) {
   elements.klineChart.innerHTML = '<div class="chart-loading">正在读取纳斯达克指数走势…</div>';
   try {
     const data = await fetchJson("/index", { params: { range: 90 }, timeout: 12000 });
-    indexKline = Array.isArray(data.kline) ? data.kline : [];
-    renderIndexChart();
-    if (data.cached) {
-      const age = Number(data.cacheAgeHours);
-      const ageText = Number.isFinite(age)
-        ? age < 1 ? "不到 1 小时前" : `${age.toFixed(1)} 小时前`
-        : "缓存时间未知";
-      elements.dataSource.textContent = `东方财富 · ${data.name || "纳斯达克"}（缓存）`;
-      elements.dataSource.title = `实时行情暂不可用，展示 ${ageText} 的缓存`;
-      if (data.stale) showToast(`实时行情暂不可用，展示 ${ageText} 的缓存数据`);
-    } else {
-      elements.dataSource.textContent = `东方财富 · ${data.name || "纳斯达克"}`;
-      elements.dataSource.title = "";
-    }
+    applyIndexData(data);
     return true;
   } catch (error) {
-    elements.klineChart.innerHTML = '<div class="chart-loading">纳斯达克指数读取失败，请确认后端服务已更新</div>';
-    if (showToastOnError) showToast(`纳指读取失败：${friendlyApiError(error)}`);
-    return false;
+    try {
+      const fallback = await fetchEastmoneyIndex();
+      applyIndexData({ ...fallback, source: "jsonp" });
+      return true;
+    } catch (fallbackError) {
+      elements.klineChart.innerHTML = '<div class="chart-loading">纳斯达克指数读取失败：云端接口和浏览器直连都不可用</div>';
+      if (showToastOnError) {
+        showToast(`纳指读取失败：${friendlyApiError(error)}；直连失败：${fallbackError.message || "未知错误"}`);
+      }
+      return false;
+    }
   }
 }
 
@@ -451,6 +477,7 @@ async function loadStockKline(stock, force = false) {
     const data = await fetchJson("/kline", { params: { secid: stock.secid, range: 90 }, timeout: 12000 });
     if (token !== stockLoadToken) return;
     activeStockKline = Array.isArray(data.kline) ? data.kline : [];
+    if (!activeStockKline.length) throw new Error("云端返回空 K 线");
     if (data.name) {
       activeStock.name = data.name;
       elements.stockName.textContent = data.name;
@@ -460,9 +487,23 @@ async function loadStockKline(stock, force = false) {
     setStockStatus(`已加载 ${activeStock.name} · ${activeStockKline.length} 个交易日`);
   } catch (error) {
     if (token !== stockLoadToken) return;
-    resetStockMetrics();
-    elements.stockChart.innerHTML = '<div class="chart-loading">个股行情读取失败，请确认后端服务已更新</div>';
-    setStockStatus(`行情读取失败：${friendlyApiError(error)}`, true);
+    try {
+      const fallback = await fetchEastmoneyKline({ secid: stock.secid, range: 90, timeout: 8000 });
+      if (token !== stockLoadToken) return;
+      activeStockKline = fallback.kline;
+      if (fallback.name) {
+        activeStock.name = fallback.name;
+        elements.stockName.textContent = fallback.name;
+      }
+      stockKlineCache.set(stock.secid, { at: Date.now(), kline: activeStockKline });
+      renderStockChart();
+      setStockStatus(`已加载 ${activeStock.name} · ${activeStockKline.length} 个交易日（浏览器直连东方财富）`);
+    } catch (fallbackError) {
+      if (token !== stockLoadToken) return;
+      resetStockMetrics();
+      elements.stockChart.innerHTML = '<div class="chart-loading">个股行情读取失败：云端接口和浏览器直连都不可用</div>';
+      setStockStatus(`行情读取失败：${friendlyApiError(error)}；直连失败：${fallbackError.message || "未知错误"}`, true);
+    }
   }
 }
 
