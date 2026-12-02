@@ -1,6 +1,8 @@
-const DEFAULT_API = location.protocol === "file:" || ["localhost", "127.0.0.1", ""].includes(location.hostname)
-  ? "http://127.0.0.1:3000/api/not-a-leek/sentiment"
-  : "/api/not-a-leek/sentiment";
+const IS_LOCAL_PAGE = location.protocol === "file:" || ["localhost", "127.0.0.1", ""].includes(location.hostname);
+const DEFAULT_API = window.NOT_A_LEEK_SENTIMENT_API
+  ?? (IS_LOCAL_PAGE
+    ? "http://127.0.0.1:3000/api/not-a-leek/sentiment"
+    : `${window.NOT_A_LEEK_API_ORIGIN || location.origin}/api/not-a-leek/sentiment`);
 const MOCK_URL = new URL("../../data/mock-sentiment.json", import.meta.url);
 
 async function fetchJson(url, timeout = 4500) {
@@ -26,14 +28,17 @@ export function createSentimentAdapter(options = {}) {
   const mockUrl = options.mockUrl ?? MOCK_URL;
 
   async function load(range = 30) {
+    let apiError = null;
     if (apiUrl) {
       try {
         const data = await fetchJson(appendRange(apiUrl, range));
         return { data, source: "api" };
-      } catch {}
+      } catch (error) {
+        apiError = error;
+      }
     }
     const data = await fetchJson(mockUrl);
-    return { data, source: "mock" };
+    return { data, source: "mock", error: apiError };
   }
 
   return { load };

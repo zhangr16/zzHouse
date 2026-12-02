@@ -1,7 +1,7 @@
 const numberFormat = new Intl.NumberFormat("zh-CN");
 const IS_LOCAL_PAGE = location.protocol === "file:" || ["localhost", "127.0.0.1", ""].includes(location.hostname);
 const API_BASE = window.NOT_A_LEEK_NASDAQ_API
-  ?? (IS_LOCAL_PAGE ? "http://127.0.0.1:3000/api/not-a-leek/nasdaq" : "/api/not-a-leek/nasdaq");
+  ?? `${window.NOT_A_LEEK_API_ORIGIN || (IS_LOCAL_PAGE ? "http://127.0.0.1:3000" : location.origin)}/api/not-a-leek/nasdaq`;
 const FAVORITES_KEY = "not-a-leek-nasdaq-favorites-v1";
 
 let indexRange = 60;
@@ -104,7 +104,7 @@ async function fetchJson(path, { params, signal, timeout = 10000 } = {}) {
 
 function friendlyApiError(error) {
   return /HTTP 404/.test(String(error?.message || ""))
-    ? "接口 404，请重启后端 server 后再试"
+    ? `接口 404：后端服务未连接（${API_BASE}），请先部署 server`
     : error?.message || "请稍后重试";
 }
 

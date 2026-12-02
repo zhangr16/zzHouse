@@ -139,6 +139,29 @@ GET /api/not-a-leek/nasdaq/kline?secid=105.AAPL&range=90
 
 A 股版的散户情绪与逆向仓位模块依赖东方财富股吧口径，暂不套用到纳斯达克。
 
+### 正式环境为什么会出现 404
+
+CloudBase「Web 应用托管」默认只发布 `npm run build` 生成的 `dist` 静态文件，不会同时启动 Node 服务，所以正式域名下的 `/api/not-a-leek/*` 会直接 404：
+
+```text
+https://<环境名>.webapps.tcloudbase.com/api/not-a-leek/nasdaq/index?range=90
+```
+
+这时 A 股页会自动回退到 `data/mock-sentiment.json`，右上角显示“本地演示数据”；纳指页没有 mock 兜底，会直接报接口 404。
+
+处理方式：
+
+1. 把本目录 `server/` 重新部署到 CloudBase 云托管，确认启动日志出现 `not-a-leek api: /sentiment, /stocks/*, /nasdaq/*, /refresh`。
+2. 确认云托管地址的 `/healthz` 返回 `ok`。
+3. 静态页面会按下面的顺序选择 API 地址：
+   - URL 参数 `?api=https://你的云托管域名`（会记住到 localStorage，传 `?api=reset` 清除）
+   - `window.NOT_A_LEEK_API_ORIGIN`
+   - 本地页面：`http://127.0.0.1:3000`
+   - 非本地页面：默认使用现有云托管服务 `https://temple-realtime-352396-5-1253854600.sh.run.tcloudbase.com`
+   - 传 `?api=same` 可强制使用同源 `/api`（适合已经配好反向代理的域名）
+
+如果换了新的云托管服务，只需要在 `not-a-leek/assets/js/api-config.js` 里改 `DEFAULT_REMOTE_ORIGIN`，或者打开页面时加一次 `?api=https://新域名`。
+
 ### 逆向仓位策略框架
 
 情绪看板只回答“大家现在偏乐观还是偏悲观”，策略层再把它翻译成个人仓位纪律：

@@ -1,16 +1,14 @@
-import { createSentimentAdapter } from "./sentiment-data.js";
+import { createSentimentAdapter } from "./sentiment-data.js?v=20261202h";
 
 const adapter = createSentimentAdapter();
 const numberFormat = new Intl.NumberFormat("zh-CN");
 const stanceLabels = { bullish: "看多", neutral: "中性", bearish: "看空" };
 const IS_LOCAL_PAGE = location.protocol === "file:" || ["localhost", "127.0.0.1", ""].includes(location.hostname);
-const LOCAL_SENTIMENT_API = "http://127.0.0.1:3000/api/not-a-leek/sentiment";
+const API_ORIGIN = window.NOT_A_LEEK_API_ORIGIN || (IS_LOCAL_PAGE ? "http://127.0.0.1:3000" : location.origin);
 const STOCK_API_BASE = window.NOT_A_LEEK_STOCK_API
-  ?? (IS_LOCAL_PAGE
-    ? "http://127.0.0.1:3000/api/not-a-leek/stocks"
-    : "/api/not-a-leek/stocks");
+  ?? `${API_ORIGIN}/api/not-a-leek/stocks`;
 const SENTIMENT_API_BASE = window.NOT_A_LEEK_SENTIMENT_API
-  ?? (IS_LOCAL_PAGE ? LOCAL_SENTIMENT_API : "/api/not-a-leek/sentiment");
+  ?? `${API_ORIGIN}/api/not-a-leek/sentiment`;
 const REFRESH_API = siblingApiUrl(SENTIMENT_API_BASE, "refresh");
 const STOCK_FAVORITES_KEY = "not-a-leek-favorites-v1";
 let currentData = null;
@@ -1023,13 +1021,14 @@ function closeFeedDetail() {
   document.body.classList?.remove("modal-open");
 }
 
-function render(data, source) {
+function render(data, source, apiError = null) {
   currentData = data;
   document.body.dataset.loading = "false";
   const isMock = data.mode === "mock";
   elements.dataSource.textContent = isMock
-    ? (source === "api" ? "API · 演示数据" : "本地演示数据")
+    ? (source === "api" ? "API · 演示数据" : apiError ? "演示数据 · 未连后端" : "本地演示数据")
     : "东方财富数据";
+  elements.dataSource.title = apiError ? `接口请求失败：${apiError.message || "未知错误"}` : "";
   elements.dataSource.className = `data-chip ${isMock ? "mock" : "live"}`;
   renderGauge(data);
   renderSignal(data);
@@ -1117,9 +1116,13 @@ async function refresh(manual = false) {
   elements.refreshButton.classList.add("busy");
   elements.dataSource.textContent = "正在读取…";
   try {
-    const { data, source } = await adapter.load(range);
-    render(data, source);
-    if (manual) showToast(source === "api" ? "情绪数据已刷新" : "已加载本地演示数据");
+    const { data, source, error } = await adapter.load(range);
+    render(data, source, error);
+    if (manual) {
+      showToast(error
+        ? `接口未连接，已加载本地演示数据（${error.message || "未知错误"}）`
+        : source === "api" ? "情绪数据已刷新" : "已加载本地演示数据");
+    }
     return true;
   } catch (error) {
     elements.dataSource.textContent = "读取失败";
