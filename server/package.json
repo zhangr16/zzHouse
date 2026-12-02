@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node index.js",
     "crawl:eastmoney": "node scripts/crawl-eastmoney.js",
-    "seed:nasdaq": "node scripts/seed-nasdaq.js",
+    "refresh:seed": "sh scripts/refresh-seed.sh",
     "test:strategy": "node --test sentiment/eastmoney/strategy.test.js",
     "test:stock": "node --test sentiment/eastmoney/stock-service.test.js",
     "test:refresh": "node --test sentiment/eastmoney/refresh-service.test.js",

@@ -1,8 +1,5 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const fs = require("node:fs/promises");
-const os = require("node:os");
-const path = require("node:path");
 const { createNasdaqService } = require("./nasdaq-service");
 
 function payload(code, name) {
@@ -84,53 +81,25 @@ test("纳指个股 K 线可以解析并缓存", async () => {
   assert.equal(calls, 1);
 });
 
-test("纳指指数请求失败时回退磁盘缓存", async () => {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "nasdaq-cache-"));
-  const cacheFile = path.join(directory, "nasdaq-index.json");
-  await fs.writeFile(cacheFile, JSON.stringify({
-    at: new Date(Date.now() - 3600000).toISOString(),
-    value: {
-      secid: "100.IXIC",
-      code: "IXIC",
-      name: "纳斯达克综合指数",
-      market: "纳斯达克",
-      kline: [
-        { date: "2026-11-28", open: 100, close: 101, high: 102, low: 99, volume: 1000, amount: 1000000 },
-        { date: "2026-12-01", open: 101, close: 104, high: 105, low: 100, volume: 1200, amount: 1200000 }
-      ]
-    }
-  }));
+test("纳指指数请求失败时不回退缓存，直接返回 502", async () => {
   const service = createNasdaqService({
-    cacheFile,
     client: { async fetchKline() { throw new Error("offline"); } }
   });
 
-  const result = await service.getIndexKline(90);
-  assert.equal(result.cached, true);
-  assert.equal(result.secid, "100.IXIC");
-  assert.equal(result.kline.length, 2);
+  await assert.rejects(
+    () => service.getIndexKline(90),
+    error => error.statusCode === 502 && /offline/.test(error.message)
+  );
   const diagnostics = await service.diagnostics();
-  assert.equal(diagnostics.cache.exists, true);
   assert.match(diagnostics.lastError.message, /offline/);
-  await fs.rm(directory, { recursive: true, force: true });
 });
 
-test("纳指指数成功时写入磁盘缓存", async () => {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "nasdaq-cache-"));
-  const cacheFile = path.join(directory, "nasdaq-index.json");
+test("纳指个股请求失败时不回退缓存，直接返回 502", async () => {
   const service = createNasdaqService({
-    cacheFile,
-    client: {
-      async fetchKline(secid) {
-        return payload(secid === "100.IXIC" ? "IXIC" : "NDX", "纳斯达克综合指数");
-      }
-    }
+    client: { async fetchKline() { throw new Error("offline"); } }
   });
-
-  const result = await service.getIndexKline(90);
-  assert.equal(result.cached, false);
-  const saved = JSON.parse(await fs.readFile(cacheFile, "utf8"));
-  assert.equal(saved.value.secid, "100.IXIC");
-  assert.equal(saved.value.kline.length, 2);
-  await fs.rm(directory, { recursive: true, force: true });
+  await assert.rejects(
+    () => service.getKline("105.NVDA", 90),
+    error => error.statusCode === 502 && /offline/.test(error.message)
+  );
 });

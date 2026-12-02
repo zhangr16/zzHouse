@@ -1178,8 +1178,14 @@ async function triggerDataRefresh() {
     const score = Number(summary.sentimentScore);
     showToast(Number.isFinite(score) ? `数据已更新 · 情绪 ${score.toFixed(1)}` : "数据已更新");
   } catch (error) {
-    elements.dataSource.textContent = "更新失败";
-    showToast(`更新失败：${friendlyApiError(error)}`);
+    const reason = friendlyApiError(error);
+    elements.dataSource.textContent = "采集失败";
+    setDataAlert(`采集失败：${reason}。${
+      /HTTP 404/.test(String(error?.message || ""))
+        ? "请先重新部署 server，再点“立即采集”。"
+        : "云端暂时访问不了东方财富，已保留当前快照。可在本机运行 npm run refresh:seed 更新快照后重新部署。"
+    }`);
+    showToast(`更新失败：${reason}`);
   } finally {
     button.textContent = "刷新数据";
     button.classList.remove("busy");

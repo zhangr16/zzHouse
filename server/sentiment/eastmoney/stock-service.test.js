@@ -84,3 +84,13 @@ test("非法 secid 会被拒绝", async () => {
   const service = createStockService({ client: {} });
   await assert.rejects(() => service.getKline("https://example.com", 90), /invalid_secid/);
 });
+
+test("个股 K 线请求失败时不回退缓存，直接返回 502", async () => {
+  const service = createStockService({
+    client: { async fetchKline() { throw new Error("offline"); } }
+  });
+  await assert.rejects(
+    () => service.getKline("0.300059", 90),
+    error => error.statusCode === 502 && /offline/.test(error.message)
+  );
+});

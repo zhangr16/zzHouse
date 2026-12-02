@@ -1,6 +1,9 @@
 const http = require("node:http");
 const crypto = require("node:crypto");
+const dns = require("node:dns");
 const { WebSocketServer, WebSocket } = require("ws");
+
+dns.setDefaultResultOrder("ipv4first");
 const { createSentimentService } = require("./sentiment/service");
 const { createFallbackProvider } = require("./sentiment/fallback-provider");
 const eastmoneyProvider = require("./sentiment/eastmoney-provider");
@@ -8,7 +11,7 @@ const mockSentimentProvider = require("./sentiment/mock-provider");
 const { createCrawlScheduler } = require("./sentiment/eastmoney/scheduler");
 const { createStockService } = require("./sentiment/eastmoney/stock-service");
 const { createRefreshService } = require("./sentiment/eastmoney/refresh-service");
-const { createNasdaqService, DEFAULT_CACHE_FILE } = require("./sentiment/eastmoney/nasdaq-service");
+const { createNasdaqService } = require("./sentiment/eastmoney/nasdaq-service");
 
 const requestedPort = Number(process.env.PORT || 3000);
 const PORT = Number.isFinite(requestedPort) ? requestedPort : 3000;
@@ -38,9 +41,7 @@ const sentimentProvider = createFallbackProvider({
 const sentimentService = createSentimentService({ provider: sentimentProvider });
 const stockService = createStockService();
 const refreshService = createRefreshService({ logger: console });
-const nasdaqService = createNasdaqService({
-  cacheFile: process.env.NASDAQ_CACHE_FILE || DEFAULT_CACHE_FILE
-});
+const nasdaqService = createNasdaqService();
 const crawlScheduler = process.env.EASTMONEY_AUTO_CRAWL === "1"
   ? createCrawlScheduler({ logger: console })
   : null;

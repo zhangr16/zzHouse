@@ -1,15 +1,10 @@
-const fs = require("node:fs/promises");
-const path = require("node:path");
 const { createEastmoneyClient } = require("./client");
 const { parseIndexKline, stripHtml } = require("./parser");
 
 const INDEX_SECIDS = ["100.IXIC", "100.NDX"];
 const SEARCH_CACHE_TTL = 5 * 60 * 1000;
 const KLINE_CACHE_TTL = 60 * 1000;
-const DEFAULT_CACHE_FILE = path.join(__dirname, "../../data/eastmoney/nasdaq-index.json");
 const DEFAULT_INDEX_TIMEOUT_MS = 6000;
-const DEFAULT_INDEX_DEADLINE_MS = 3000;
-const DEFAULT_CACHE_MAX_AGE_HOURS = 72;
 const LOCAL_STOCKS = [
   { code: "AAPL", name: "苹果", secid: "105.AAPL" },
   { code: "MSFT", name: "微软", secid: "105.MSFT" },
@@ -87,8 +82,9 @@ function localMatches(query) {
   ));
 }
 
-function roundHours(value) {
-  return Math.round(value * 10) / 10;
+function describeError(error) {
+  const cause = error?.cause;
+  return [error?.message || String(error), cause?.code, cause?.message].filter(Boolean).join(" / ");
 }
 
 function indexDisplayName(secid, rawName) {
@@ -98,69 +94,14 @@ function indexDisplayName(secid, rawName) {
   return name || "纳斯达克";
 }
 
-function withDeadline(promise, ms, message = "index fetch deadline exceeded") {
-  let timer = null;
-  const deadline = new Promise((_, reject) => {
-    timer = setTimeout(() => reject(new Error(message)), ms);
-  });
-  return Promise.race([promise, deadline]).finally(() => clearTimeout(timer));
-}
-
 function createNasdaqService(options = {}) {
   const indexTimeoutMs = Math.max(2000, Number(options.indexTimeoutMs || process.env.NASDAQ_INDEX_TIMEOUT_MS || DEFAULT_INDEX_TIMEOUT_MS));
-  const indexDeadlineMs = Math.max(indexTimeoutMs, Number(options.indexDeadlineMs || process.env.NASDAQ_INDEX_DEADLINE_MS || DEFAULT_INDEX_DEADLINE_MS));
-  const cacheMaxAgeHours = Math.max(1, Number(options.cacheMaxAgeHours || process.env.NASDAQ_CACHE_MAX_AGE_HOURS || DEFAULT_CACHE_MAX_AGE_HOURS));
-  const cacheFile = options.cacheFile === undefined
-    ? (process.env.NASDAQ_CACHE_FILE || null)
-    : options.cacheFile;
   const client = options.client || createEastmoneyClient({ timeoutMs: indexTimeoutMs });
   const searchCache = new Map();
   const klineCache = new Map();
   let indexCache = null;
-  let persistedCache = null;
-  let persistedLoaded = false;
   let lastIndexError = null;
   let lastIndexErrorAt = null;
-
-  async function loadPersistedCache() {
-    if (!cacheFile) return null;
-    if (persistedLoaded) return persistedCache;
-    persistedLoaded = true;
-    try {
-      const parsed = JSON.parse(await fs.readFile(cacheFile, "utf8"));
-      const at = Date.parse(parsed?.at || "");
-      if (Number.isFinite(at) && Array.isArray(parsed?.value?.kline) && parsed.value.kline.length) {
-        persistedCache = { at: parsed.at, value: parsed.value };
-      }
-    } catch {}
-    return persistedCache;
-  }
-
-  async function savePersistedCache(value) {
-    if (!cacheFile) return;
-    const payload = { at: new Date().toISOString(), value };
-    persistedCache = payload;
-    persistedLoaded = true;
-    try {
-      await fs.mkdir(path.dirname(cacheFile), { recursive: true });
-      const temporary = `${cacheFile}.tmp`;
-      await fs.writeFile(temporary, `${JSON.stringify(payload)}\n`, "utf8");
-      await fs.rename(temporary, cacheFile);
-    } catch {}
-  }
-
-  function cachedResult(cache, range) {
-    const ageHours = Math.max(0, (Date.now() - Date.parse(cache.at)) / 3600000);
-    return {
-      ...cache.value,
-      name: indexDisplayName(cache.value.secid, cache.value.name),
-      range,
-      cached: true,
-      cachedAt: cache.at,
-      cacheAgeHours: roundHours(ageHours),
-      stale: ageHours > cacheMaxAgeHours
-    };
-  }
 
   async function fetchIndexLive(range) {
     const attempts = await Promise.allSettled(INDEX_SECIDS.map(async secid => {
@@ -178,7 +119,7 @@ function createNasdaqService(options = {}) {
     const success = attempts.find(result => result.status === "fulfilled");
     if (success) return success.value;
     const failure = attempts.find(result => result.status === "rejected");
-    throw failure?.reason || new Error("index_kline_unavailable");
+    throw new Error(describeError(failure?.reason || new Error("index_kline_unavailable")));
   }
 
   async function lookupSymbol(query) {
@@ -230,7 +171,14 @@ function createNasdaqService(options = {}) {
     const cached = klineCache.get(secid);
     if (cached && Date.now() - cached.at < KLINE_CACHE_TTL) return { ...cached.value, range };
 
-    const payload = await client.fetchKline(secid, range, { retries: 0, timeoutMs: indexTimeoutMs });
+    let payload;
+    try {
+      payload = await client.fetchKline(secid, range, { retries: 0, timeoutMs: indexTimeoutMs });
+    } catch (error) {
+      const wrapped = new Error(describeError(error));
+      wrapped.statusCode = 502;
+      throw wrapped;
+    }
     const data = payload?.data;
     const kline = parseIndexKline(payload);
     if (!kline.length) {
@@ -252,29 +200,13 @@ function createNasdaqService(options = {}) {
   async function getIndexKline(rawRange = 90) {
     const range = Math.max(30, Math.min(240, Math.floor(Number(rawRange) || 90)));
     if (indexCache && Date.now() - indexCache.at < KLINE_CACHE_TTL) {
-      return { ...indexCache.value, range, cached: false };
-    }
-
-    const persisted = await loadPersistedCache();
-    const fallback = persisted ? cachedResult(persisted, range) : null;
-    const live = fetchIndexLive(range).then(async value => {
-      indexCache = { at: Date.now(), value };
-      await savePersistedCache(value).catch(() => {});
-      return { ...value, range, cached: false };
-    });
-
-    if (fallback) {
-      try {
-        return await withDeadline(live, indexDeadlineMs);
-      } catch (error) {
-        lastIndexError = error;
-        lastIndexErrorAt = new Date().toISOString();
-        return fallback;
-      }
+      return { ...indexCache.value, range };
     }
 
     try {
-      return await live;
+      const value = await fetchIndexLive(range);
+      indexCache = { at: Date.now(), value };
+      return { ...value, range };
     } catch (error) {
       lastIndexError = error;
       lastIndexErrorAt = new Date().toISOString();
@@ -284,19 +216,7 @@ function createNasdaqService(options = {}) {
   }
 
   async function diagnostics() {
-    const persisted = await loadPersistedCache();
-    const ageHours = persisted ? Math.max(0, (Date.now() - Date.parse(persisted.at)) / 3600000) : null;
     return {
-      cacheFile: cacheFile || null,
-      cache: persisted ? {
-        exists: true,
-        cachedAt: persisted.at,
-        ageHours: roundHours(ageHours),
-        stale: ageHours > cacheMaxAgeHours,
-        secid: persisted.value.secid || null,
-        name: persisted.value.name || null,
-        points: Array.isArray(persisted.value.kline) ? persisted.value.kline.length : 0
-      } : { exists: false, path: cacheFile || null },
       lastError: lastIndexError ? {
         message: lastIndexError.message || String(lastIndexError),
         at: lastIndexErrorAt
@@ -310,6 +230,5 @@ function createNasdaqService(options = {}) {
 module.exports = {
   createNasdaqService,
   INDEX_SECIDS,
-  LOCAL_STOCKS,
-  DEFAULT_CACHE_FILE
+  LOCAL_STOCKS
 };

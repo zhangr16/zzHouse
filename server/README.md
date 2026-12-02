@@ -139,39 +139,24 @@ GET /api/not-a-leek/nasdaq/kline?secid=105.AAPL&range=90
 
 A 股版的散户情绪与逆向仓位模块依赖东方财富股吧口径，暂不套用到纳斯达克。
 
-纳指指数请求现在有短超时、并行回退和落盘缓存：
-
-- `100.IXIC` 和 `100.NDX` 并行请求，单次超时默认 6 秒，失败不再串行等 24 秒；有缓存时最多等 3 秒就返回缓存。
-- 请求成功后会写入 `server/data/eastmoney/nasdaq-index.json`。
-- 云端再次请求失败时优先返回最近一次成功快照，响应里带 `cached: true`、`cachedAt`、`cacheAgeHours` 和 `stale`。
-- 页面右上角会显示“东方财富 · 纳斯达克（缓存）”，缓存过期时会额外提示。
-
-第一次部署或云端完全访问不了东方财富时，可以在本地先生成一份种子缓存：
-
-```bash
-cd server
-npm run seed:nasdaq
-```
-
-成功后会把 `data/eastmoney/nasdaq-index.json` 写入本地；如果用 Git 部署，把这个文件一起提交，容器冷启动时就有兜底数据。相关环境变量：
+纳指指数请求会并行尝试东方财富 `100.IXIC`（纳斯达克综合指数）和 `100.NDX`（纳斯达克 100），单次超时默认 6 秒；两者都失败时直接返回 502，不再用旧快照兜底。
 
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `NASDAQ_INDEX_TIMEOUT_MS` | `6000` | 单个纳指 K 线请求超时 |
-| `NASDAQ_INDEX_DEADLINE_MS` | `3000` | 有缓存时等待实时行情的上限，超过就返回缓存 |
-| `NASDAQ_CACHE_MAX_AGE_HOURS` | `72` | 超过该时长标记为 `stale`，但仍会返回缓存而不是 502 |
-| `NASDAQ_CACHE_FILE` | `server/data/eastmoney/nasdaq-index.json` | 纳指缓存文件路径 |
+| `NASDAQ_INDEX_TIMEOUT_MS` | `6000` | 单个纳指指数 K 线请求超时 |
+| `STOCK_KLINE_TIMEOUT_MS` | `8000` | 单只个股 K 线请求超时 |
 
-### 云端访问不了东方财富时的行情兜底
+### 云端访问不了东方财富时
 
-部分云托管出口访问 `push2his.eastmoney.com` 会超时或失败，表现为个股 K 线 HTTP 502。页面现在会在服务端接口失败后，用浏览器 JSONP 直连东方财富 K 线接口再试一次：
+部分云托管出口访问 `push2his.eastmoney.com` 会超时或失败，表现为 K 线接口 HTTP 502。服务端不会用历史缓存冒充实时行情：实时请求失败就直接返回 502，错误信息会带上底层原因，例如 `ENOTFOUND`、`ETIMEDOUT`、`ECONNRESET`。
 
-- A 股个股、纳斯达克个股都会走这个兜底。
-- 纳指指数优先用服务端缓存；没有缓存时也会尝试浏览器直连。
-- 数据仍然只来自东方财富，不引入第三方行情源。
-- 成功时状态栏会显示“浏览器直连东方财富”或右上角显示“（直连）”。
+页面会在服务端接口失败后，用浏览器 JSONP 直连东方财富 K 线接口再试一次：
 
-这个兜底要求打开页面的浏览器本身能访问东方财富；如果浏览器所在网络也不通，才会显示最终失败提示。
+- A 股个股、纳斯达克个股和纳指指数都会走这个兜底。
+- 数据仍然只来自东方财富，不引入第三方行情源；直连成功时状态栏会显示“浏览器直连东方财富”或右上角显示“（直连）”。
+- 这个兜底要求打开页面的浏览器本身能访问东方财富；如果浏览器所在网络也不通，页面会明确显示读取失败。
+
+服务端启动时会设置 `dns.setDefaultResultOrder("ipv4first")`，避免部分云环境 IPv6 出口不通导致 `fetch failed`。
 
 ### 正式环境为什么会出现 404
 
@@ -221,8 +206,10 @@ GET /api/not-a-leek/diagnostics
 
 ```bash
 cd server
-cp data/eastmoney/latest.json data/eastmoney/seed.json
+npm run refresh:seed -- --limit=50 --page-size=30 --pages=1
 ```
+
+`refresh:seed` 会先执行东方财富采集，校验 `latest.json` 是有效的 `live` 快照，再覆盖 `seed.json`。如果云端日志或 `/api/not-a-leek/refresh/status` 一直显示 `fetch failed`，说明云托管出口访问不了东方财富，就在本机执行上面的命令，提交 `seed.json` 后重新部署 server。
 
 ### 逆向仓位策略框架
 

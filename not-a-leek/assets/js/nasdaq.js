@@ -306,19 +306,9 @@ function applyIndexData(data) {
   indexKline = Array.isArray(data.kline) ? data.kline : [];
   if (!indexKline.length) throw new Error("空 K 线");
   renderIndexChart();
-  if (data.cached) {
-    const age = Number(data.cacheAgeHours);
-    const ageText = Number.isFinite(age)
-      ? age < 1 ? "不到 1 小时前" : `${age.toFixed(1)} 小时前`
-      : "缓存时间未知";
-    elements.dataSource.textContent = `东方财富 · ${data.name || "纳斯达克"}（缓存）`;
-    elements.dataSource.title = `实时行情暂不可用，展示 ${ageText} 的缓存`;
-    if (data.stale) showToast(`实时行情暂不可用，展示 ${ageText} 的缓存数据`);
-  } else {
-    const suffix = data.source === "jsonp" ? "（直连）" : "";
-    elements.dataSource.textContent = `东方财富 · ${data.name || "纳斯达克"}${suffix}`;
-    elements.dataSource.title = "";
-  }
+  const suffix = data.source === "jsonp" ? "（直连）" : "";
+  elements.dataSource.textContent = `东方财富 · ${data.name || "纳斯达克"}${suffix}`;
+  elements.dataSource.title = "";
 }
 
 async function fetchEastmoneyIndex() {

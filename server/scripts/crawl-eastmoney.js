@@ -1,4 +1,7 @@
+const dns = require("node:dns");
 const { collectEastmoney } = require("../sentiment/eastmoney/collector");
+
+dns.setDefaultResultOrder("ipv4first");
 
 const args = new Map(
   process.argv.slice(2)
