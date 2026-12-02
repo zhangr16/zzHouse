@@ -105,7 +105,7 @@ async function fetchStockPosts(client, stock, { pages, pageSize, now, logger, sk
   return { posts: [], source: "empty", apiEmpty };
 }
 
-async function collectEastmoney(options = {}) {
+async function collectEastmoneyOnce(options = {}) {
   const logger = options.logger || console;
   const generatedAt = options.generatedAt || new Date();
   const tradeDate = options.tradeDate || tradeDateNow(generatedAt);
@@ -259,4 +259,24 @@ async function collectEastmoney(options = {}) {
   return snapshot;
 }
 
-module.exports = { collectEastmoney };
+let activeCollection = null;
+
+async function collectEastmoney(options = {}) {
+  if (activeCollection) {
+    const error = new Error("eastmoney collection already running");
+    error.code = "COLLECTION_IN_PROGRESS";
+    throw error;
+  }
+  activeCollection = collectEastmoneyOnce(options);
+  try {
+    return await activeCollection;
+  } finally {
+    activeCollection = null;
+  }
+}
+
+function isCollectionRunning() {
+  return Boolean(activeCollection);
+}
+
+module.exports = { collectEastmoney, isCollectionRunning };

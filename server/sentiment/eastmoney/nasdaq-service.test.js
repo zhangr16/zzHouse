@@ -1,0 +1,82 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { createNasdaqService } = require("./nasdaq-service");
+
+function payload(code, name) {
+  return {
+    data: {
+      code,
+      name,
+      klines: [
+        "2026-11-28,100,101,102,99,1000,1000000,3,1,1,0.1",
+        "2026-12-01,101,104,105,100,1200,1200000,4,2.97,3,0.1"
+      ]
+    }
+  };
+}
+
+test("纳指搜索只保留纳斯达克市场股票", async () => {
+  const service = createNasdaqService({
+    client: {
+      async searchStocks() {
+        return {
+          QuotationCodeTable: {
+            Data: [
+              { Code: "AAPL", Name: "苹果", QuoteID: "105.AAPL", Classify: "USStock" },
+              { Code: "BABA", Name: "阿里巴巴", QuoteID: "106.BABA", Classify: "USStock" }
+            ]
+          }
+        };
+      }
+    }
+  });
+  const result = await service.searchStocks("苹果");
+  assert.equal(result.source, "eastmoney");
+  assert.equal(result.results.length, 1);
+  assert.equal(result.results[0].secid, "105.AAPL");
+});
+
+test("纳指搜索失败时回退本地常用股票", async () => {
+  const service = createNasdaqService({
+    client: { async searchStocks() { throw new Error("offline"); } }
+  });
+  const result = await service.searchStocks("英伟达");
+  assert.equal(result.source, "local");
+  assert.equal(result.results[0].secid, "105.NVDA");
+});
+
+test("纳指指数优先使用 IXIC，失败后回退 NDX", async () => {
+  const calls = [];
+  const service = createNasdaqService({
+    client: {
+      async fetchKline(secid) {
+        calls.push(secid);
+        if (secid === "100.IXIC") throw new Error("unavailable");
+        return payload("NDX", "纳斯达克100");
+      }
+    }
+  });
+  const result = await service.getIndexKline(90);
+  assert.deepEqual(calls, ["100.IXIC", "100.NDX"]);
+  assert.equal(result.secid, "100.NDX");
+  assert.equal(result.kline.length, 2);
+});
+
+test("纳指个股 K 线可以解析并缓存", async () => {
+  let calls = 0;
+  const service = createNasdaqService({
+    client: {
+      async fetchKline(secid) {
+        calls += 1;
+        assert.equal(secid, "105.AAPL");
+        return payload("AAPL", "苹果");
+      }
+    }
+  });
+  const first = await service.getKline("105.AAPL", 90);
+  const second = await service.getKline("105.AAPL", 90);
+  assert.equal(first.name, "苹果");
+  assert.equal(first.kline[1].close, 104);
+  assert.equal(second.code, "AAPL");
+  assert.equal(calls, 1);
+});

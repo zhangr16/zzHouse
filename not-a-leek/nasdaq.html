@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d17">
+  <title>纳斯达克 · 走势与自选</title>
+  <link rel="stylesheet" href="assets/css/leek.css?v=20261202g">
+</head>
+<body data-loading="true">
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <a class="back-link" href="../index.html">← 首页</a>
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🌐</span>
+        <div>
+          <span class="kicker">NASDAQ · TREND &amp; WATCHLIST</span>
+          <h1>纳斯达克</h1>
+          <p>指数走势 · 个股搜索 · 自选收藏</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="stock-jump-button" href="index.html">A股版</a>
+        <button class="stock-jump-button" id="stock-jump-button" type="button">搜个股</button>
+        <span class="data-chip live" id="data-source">东方财富美股行情</span>
+        <button class="refresh-button" id="refresh-button" type="button">刷新行情</button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="card index-card">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">NASDAQ TREND</span>
+            <h2>纳斯达克走势</h2>
+          </div>
+          <div class="segmented" id="kline-tabs" aria-label="纳斯达克走势范围">
+            <button type="button" data-kline-range="30">30 日</button>
+            <button class="active" type="button" data-kline-range="60">60 日</button>
+            <button type="button" data-kline-range="90">90 日</button>
+          </div>
+        </div>
+        <div class="kline-summary">
+          <div><span>纳斯达克<small>指数现在多少点</small></span><strong id="kline-last">—</strong></div>
+          <div><span>区间位置<small>现在偏近期低位还是高位</small></span><strong id="kline-position">—</strong></div>
+          <div><span>MA20 偏离<small>比近 20 日均线高/低多少</small></span><strong id="kline-ma20">—</strong></div>
+          <div><span>量能比<small>成交额是近期均量的几倍</small></span><strong id="kline-volume-ratio">—</strong></div>
+        </div>
+        <div class="chart-wrap kline-wrap" id="kline-chart">
+          <div class="chart-loading">正在读取纳斯达克指数走势…</div>
+        </div>
+        <div class="chart-legend">
+          <span><i class="legend-candle-up"></i>收涨</span>
+          <span><i class="legend-candle-down"></i>收跌</span>
+          <span><i class="legend-ma5"></i>MA5</span>
+          <span><i class="legend-ma20"></i>MA20</span>
+          <span><i class="legend-volume"></i>成交额</span>
+        </div>
+      </section>
+
+      <section class="card watchlist-card" id="watchlist-card">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">NASDAQ WATCHLIST</span>
+            <h2>我的自选</h2>
+          </div>
+          <span class="watchlist-count" id="watchlist-count">0 只</span>
+        </div>
+        <p class="watchlist-note">收藏的纳斯达克股票集中在这里，点击任意一只即可查看下方个股走势。</p>
+        <div class="watchlist-grid" id="stock-favorites"></div>
+      </section>
+
+      <section class="card stock-card" id="stock-card">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">NASDAQ STOCK</span>
+            <h2>纳斯达克个股</h2>
+          </div>
+          <div class="segmented" id="stock-tabs" aria-label="个股走势范围">
+            <button type="button" data-stock-range="30">30 日</button>
+            <button class="active" type="button" data-stock-range="60">60 日</button>
+            <button type="button" data-stock-range="90">90 日</button>
+          </div>
+        </div>
+
+        <form class="stock-search" id="stock-search-form" role="search">
+          <div class="stock-search-field">
+            <span class="stock-search-icon" aria-hidden="true">⌕</span>
+            <input id="stock-search-input" type="search" placeholder="输入代码或名称，如 AAPL、英伟达" autocomplete="off" spellcheck="false" aria-label="搜索纳斯达克股票代码或名称">
+            <button class="stock-search-button" type="submit">搜索</button>
+          </div>
+          <div class="stock-search-results" id="stock-search-results" hidden></div>
+        </form>
+        <p class="stock-search-status" id="stock-search-status">搜索纳斯达克股票，查看走势并收藏到自选。</p>
+        <div class="stock-quick" id="stock-quick" aria-label="热门纳斯达克股票快捷搜索">
+          <span>热门</span>
+          <button type="button" data-stock-query="AAPL">苹果</button>
+          <button type="button" data-stock-query="NVDA">英伟达</button>
+          <button type="button" data-stock-query="TSLA">特斯拉</button>
+          <button type="button" data-stock-query="MSFT">微软</button>
+          <button type="button" data-stock-query="AMZN">亚马逊</button>
+        </div>
+
+        <div class="stock-empty" id="stock-empty">
+          <strong>还没有选择股票</strong>
+          <p>在上方输入代码或名称，选择结果后会显示日 K、区间位置和均线偏离。</p>
+        </div>
+
+        <div class="stock-detail" id="stock-detail" hidden>
+          <div class="stock-title-row">
+            <div class="stock-title">
+              <h3 id="stock-name">—</h3>
+              <span id="stock-code">—</span>
+            </div>
+            <button class="stock-star-button" id="stock-favorite-toggle" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+          <div class="kline-summary stock-summary">
+            <div><span>最新价<small>最近一个交易日收盘</small></span><strong id="stock-last">—</strong></div>
+            <div><span>今日涨跌<small>比前一个交易日涨跌多少</small></span><strong id="stock-change">—</strong></div>
+            <div><span>区间位置<small>现在偏近期低位还是高位</small></span><strong id="stock-position">—</strong></div>
+            <div><span>MA20 偏离<small>比近 20 日均线高/低多少</small></span><strong id="stock-ma20">—</strong></div>
+          </div>
+          <div class="chart-wrap kline-wrap" id="stock-chart">
+            <div class="chart-loading">正在读取个股走势…</div>
+          </div>
+          <div class="chart-legend">
+            <span><i class="legend-candle-up"></i>收涨</span>
+            <span><i class="legend-candle-down"></i>收跌</span>
+            <span><i class="legend-ma5"></i>MA5</span>
+            <span><i class="legend-ma20"></i>MA20</span>
+            <span><i class="legend-volume"></i>成交额</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card narrative-card">
+        <div class="narrative-head">
+          <span class="eyebrow">DATA NOTE</span>
+          <h2>纳斯达克版说明</h2>
+        </div>
+        <p>本页复用 A 股版的指数走势、区间位置、MA20 偏离、量能比、个股搜索和自选收藏，行情数据全部来自东方财富美股接口。A 股版的散户情绪和逆向仓位模块基于东方财富股吧，暂不直接套用到纳斯达克。</p>
+        <p class="disclaimer">仅作行情研究，不构成投资建议。</p>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>数据来源：东方财富美股行情</p>
+      <p>仅作行情研究，不构成投资建议。</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" hidden aria-live="polite"></div>
+  <script type="module" src="assets/js/nasdaq.js?v=20261202i"></script>
+</body>
+</html>

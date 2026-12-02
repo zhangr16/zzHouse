@@ -45,6 +45,25 @@ http://localhost:8000/cloud-worship/?ws=ws://127.0.0.1:3000/ws&room=demo
 
 如果使用 CloudBase 默认域名，也需要把完整 `wss://` 地址填进去。
 
+### 服务器上的数据更新
+
+服务器上没有 macOS launchd，Docker 镜像默认使用服务内置调度器：
+
+- `EASTMONEY_AUTO_CRAWL=1`
+- `EASTMONEY_AUTO_CRAWL_TIMES=11:45,15:10`（北京时间）
+- 工作日每天 11:45、15:10 各执行一次全量采集
+- 服务启动时如果 `latest.json` 缺失或已超过 120 小时，会自动补跑一次
+
+容器必须把持久化存储挂到 `/app/data`，否则容器重建后 `latest.json` 会丢失。CloudBase 云托管中建议挂载 CFS/持久卷到 `/app/data`，并保持最小、最大实例数都为 `1`，避免多个实例重复采集。
+
+如果不想使用内置调度器，可以设置 `EASTMONEY_AUTO_CRAWL=0`，改用外部 cron、CloudBase 定时任务或 `docker exec` 执行：
+
+```bash
+docker exec <容器名> node scripts/crawl-eastmoney.js --limit=50 --page-size=30 --pages=1
+```
+
+采集结果仍会写入容器内的 `/app/data/eastmoney`，所以同样需要持久化目录。
+
 ## 环境变量
 
 | 变量 | 默认值 | 说明 |
@@ -59,6 +78,9 @@ http://localhost:8000/cloud-worship/?ws=ws://127.0.0.1:3000/ws&room=demo
 | `EASTMONEY_PAGES` | `1` | 每只股票抓取页数 |
 | `EASTMONEY_RATE_LIMIT_MS` | `450` | 请求间隔毫秒数，最低 200 |
 | `EASTMONEY_MAX_AGE_HOURS` | `120` | 快照超过该时长后回退 mock |
+| `EASTMONEY_AUTO_CRAWL` | `0`（Docker 镜像默认 `1`） | 是否在服务进程内定时采集 |
+| `EASTMONEY_AUTO_CRAWL_TIMES` | `11:45,15:10` | 定时采集时间，北京时间，逗号分隔多个时间；旧的单值变量 `EASTMONEY_AUTO_CRAWL_TIME` 仍兼容 |
+| `EASTMONEY_AUTO_CRAWL_STARTUP` | `1` | 启动时快照缺失或过期是否补跑一次 |
 | `EASTMONEY_GUBA_API` | 东方财富股吧接口 | 可覆盖的股吧接口地址 |
 | `EASTMONEY_GUBA_HTML` | 东方财富股吧列表页 | 接口返回空时使用的 HTML 兜底地址，`{code}` 会替换为股票代码 |
 | `EASTMONEY_QUOTE_API` | 东方财富行情接口 | 可覆盖的指数行情接口地址 |
@@ -74,6 +96,98 @@ GET /api/not-a-leek/sentiment?range=30
 ```
 
 返回“我不是韭菜”情绪看板使用的数据。服务端优先读取 `server/data/eastmoney/latest.json`，没有可用快照时自动回退到东方财富口径的 mock 数据。
+
+接口可选传入当前权益仓位，服务端会顺便返回分批调仓计划：
+
+```text
+GET /api/not-a-leek/sentiment?range=30&position=60
+```
+
+`position` 可以传 `0-1` 的小数或 `0-100` 的百分数，例如 `60` 表示当前六成仓。
+
+看板页面本身只展示整体情绪和参考仓位，不要求输入个人仓位；`position` 参数仅用于外部调用或后续扩展。
+
+### 手动刷新采集
+
+```text
+POST /api/not-a-leek/refresh
+GET  /api/not-a-leek/refresh/status
+```
+
+页面右上角“刷新数据”会先启动一次东方财富采集，再轮询状态，采集成功后自动重新加载看板。采集任务异步执行，接口会立即返回，不会阻塞页面。同一时间只允许一个采集任务运行；如果定时任务正在跑，刷新接口会返回 `crawl_running`。
+
+### 个股搜索与走势
+
+```text
+GET /api/not-a-leek/stocks/search?q=茅台
+GET /api/not-a-leek/stocks/kline?secid=1.600519&range=90
+```
+
+搜索接口使用东方财富股票搜索，只返回 A 股，并过滤指数、基金、债券等结果；网络不可用时会回退到 `server/sentiment/eastmoney/stocks.json` 里的常用股票。K 线接口按东方财富 `secid` 返回日 K，前端会用同一套区间位置、MA20 偏离和量能比逻辑绘制个股走势。
+
+页面的“我的自选”保存在浏览器 `localStorage`，不会上传到服务端。收藏数量上限为 30 只。
+
+### 纳斯达克行情
+
+```text
+GET /api/not-a-leek/nasdaq/index?range=90
+GET /api/not-a-leek/nasdaq/search?q=AAPL
+GET /api/not-a-leek/nasdaq/kline?secid=105.AAPL&range=90
+```
+
+纳指版页面是 `not-a-leek/nasdaq.html`，复用指数走势、区间位置、MA20 偏离、量能比、个股搜索和自选收藏。指数优先使用东方财富 `100.IXIC`（纳斯达克综合指数），不可用时回退 `100.NDX`（纳斯达克 100）。个股搜索只保留 `105.` 市场的纳斯达克股票，自选使用独立的 `localStorage` 键。
+
+A 股版的散户情绪与逆向仓位模块依赖东方财富股吧口径，暂不套用到纳斯达克。
+
+### 逆向仓位策略框架
+
+情绪看板只回答“大家现在偏乐观还是偏悲观”，策略层再把它翻译成个人仓位纪律：
+
+> 大家情绪高涨时降低权益仓位，大家情绪低落时提高权益仓位；只做仓位增减，不做空、不加杠杆。
+
+默认把情绪温度映射为参考权益仓位：
+
+| 情绪温度 | 状态 | 参考权益仓位 |
+| --- | --- | --- |
+| `0-20` | 极度悲观 | `80-90%` |
+| `20-40` | 偏悲观 | `65-75%` |
+| `40-60` | 中性 | `40-60%` |
+| `60-75` | 偏乐观 | `25-35%` |
+| `75-100` | 极度乐观 | `10-20%` |
+
+在基础映射上还会做三类微调：
+
+- 历史分位 `≥90%` 或 `≤10%` 时，参考仓位下调或上调 5 个百分点。
+- 交易拥挤度 `≥80` 或 `≤20` 时，参考仓位下调或上调 5 个百分点。
+- 指数涨跌、市场宽度与情绪同向时，确认减仓或加仓信号；情绪偏冷但指数仍在加速下跌时，执行计划提示等待止跌确认。
+
+历史样本少于 20 个交易日时自动进入“观察模式”：置信度上限 40%，分批计划只演练前 20 个百分点，不把策略结果当成强交易信号。
+
+接口返回的 `strategy` 字段包含：
+
+- `regime` / `regimeLabel`：情绪区间
+- `targetPosition` / `targetPositionPct`：参考权益仓位
+- `actionLabel`：系统动作
+- `batchSize`：建议单批调整幅度
+- `confidence`：信号置信度
+- `observationMode`：是否处于观察模式
+- `reasons`：触发原因
+- `triggers`：情绪、历史分位、拥挤度、持续性和价格确认
+- `executionPlan`：外部调用传入 `position` 时生成的分批调仓计划
+- `riskControls`：风险纪律
+
+策略只做仓位管理，不预测短期涨跌，也不保证收益，不构成投资建议。
+
+情绪输入来自东方财富股吧的散户表达、讨论热度和行情横截面，不代表机构资金真实流向；策略输出的是个人权益仓位框架，不是单只股票的买卖指令。
+
+如果要按自己的风险偏好调整仓位区间，修改 `server/sentiment/eastmoney/strategy.js` 里的 `DEFAULT_PARAMS.bands`、`crowdingHigh`、`crowdingLow` 和 `minHistoryDays` 即可。
+
+运行策略单元测试：
+
+```bash
+cd server
+npm run test:strategy
+```
 
 ### 东方财富采集
 
@@ -121,7 +235,7 @@ npm run crawl:eastmoney -- --limit=20 --pages=1 --page-size=30
 
 ### 每日自动采集（macOS launchd）
 
-项目提供工作日 `15:10` 自动采集脚本，默认抓取 50 只股票：
+项目提供工作日 `11:45`、`15:10` 自动采集脚本，默认抓取 50 只股票：
 
 ```bash
 cd /Users/zhangrunze/泽泽小屋/server/scripts

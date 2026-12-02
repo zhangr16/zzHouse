@@ -103,13 +103,28 @@ function createEastmoneyClient(options = {}) {
     });
   }
 
-  async function fetchIndexQuote(secid = "1.000001") {
+  async function fetchQuote(secid = "1.000001") {
     const url = buildUrl(config.endpoints.quote, {
       ut: config.ut,
       secid,
       fltt: 2,
       invt: 2,
       fields: "f43,f47,f48,f57,f58,f170,f104,f105,f106,f107,f108"
+    });
+    return requestJson(url, { referer: "https://quote.eastmoney.com/", retries: 0 });
+  }
+
+  async function fetchIndexQuote(secid = "1.000001") {
+    return fetchQuote(secid);
+  }
+
+  async function searchStocks(keyword) {
+    const url = buildUrl(config.endpoints.stockSearch, {
+      input: keyword,
+      type: 14,
+      count: 12,
+      token: "D43BF722C8E33BDC906FB84D85E326E8",
+      _: Date.now()
     });
     return requestJson(url, { referer: "https://quote.eastmoney.com/", retries: 0 });
   }
@@ -153,9 +168,9 @@ function createEastmoneyClient(options = {}) {
     return requestJson(url, { referer: "https://quote.eastmoney.com/", retries: 0 });
   }
 
-  async function fetchIndexKline(limit = 90) {
+  async function fetchKline(secid, limit = 90) {
     const url = buildUrl(config.endpoints.indexKline, {
-      secid: "1.000001",
+      secid,
       ut: config.ut,
       fields1: "f1,f2,f3,f4,f5,f6",
       fields2: "f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61",
@@ -165,6 +180,10 @@ function createEastmoneyClient(options = {}) {
       lmt: Math.max(30, Math.min(240, Number(limit) || 90))
     });
     return requestJson(url, { referer: "https://quote.eastmoney.com/", retries: 1 });
+  }
+
+  async function fetchIndexKline(limit = 90) {
+    return fetchKline("1.000001", limit);
   }
 
   async function fetchMarketList() {
@@ -187,8 +206,11 @@ function createEastmoneyClient(options = {}) {
     fetchGubaPage,
     fetchGubaHtml,
     fetchIndexQuote,
+    fetchQuote,
+    searchStocks,
     fetchMarketOverview,
     fetchIndexKline,
+    fetchKline,
     fetchMarketList
   };
 }

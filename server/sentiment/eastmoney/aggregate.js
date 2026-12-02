@@ -165,7 +165,7 @@ function buildSnapshot({ posts, market, previousSnapshots = [], generatedAt = ne
     {
       key: "sentiment-z",
       label: "情绪 Z-Score",
-      value: `${sentimentZ >= 0 ? "+" : ""}${sentimentZ.toFixed(2)}`,
+      value: previousScores.length < 5 ? "样本不足" : `${sentimentZ >= 0 ? "+" : ""}${sentimentZ.toFixed(2)}`,
       threshold: "≥ +2.00",
       passed: sentimentZ >= 2,
       detail: previousScores.length < 5 ? "历史样本少于 5 天，暂不构成有效信号" : "情绪温度显著高于近期均值"
@@ -173,7 +173,7 @@ function buildSnapshot({ posts, market, previousSnapshots = [], generatedAt = ne
     {
       key: "volume-z",
       label: "讨论量 Z-Score",
-      value: `${volumeZ >= 0 ? "+" : ""}${volumeZ.toFixed(2)}`,
+      value: previousVolumes.length < 5 ? "样本不足" : `${volumeZ >= 0 ? "+" : ""}${volumeZ.toFixed(2)}`,
       threshold: "≥ +1.50",
       passed: volumeZ >= 1.5,
       detail: previousVolumes.length < 5 ? "历史讨论量样本不足" : "股吧讨论量相对近期均值明显放大"
@@ -274,6 +274,13 @@ function buildSnapshot({ posts, market, previousSnapshots = [], generatedAt = ne
       source: "股吧",
       author: post.author,
       title: post.title || post.content.slice(0, 48) || "无标题帖子",
+      content: String(post.content || "").slice(0, 400),
+      url: post.sourceUrl || "",
+      stockCode: post.stockCode,
+      stockName: post.stockName,
+      readCount: Math.round(post.readCount),
+      commentCount: Math.round(post.commentCount),
+      publishedAt: post.publishedAt,
       metrics: `阅读 ${Math.round(post.readCount).toLocaleString("zh-CN")} · 评论 ${Math.round(post.commentCount).toLocaleString("zh-CN")}`,
       time: formatTime(post.publishedAt),
       stance: post.stance,

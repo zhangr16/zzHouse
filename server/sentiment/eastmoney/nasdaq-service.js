@@ -1,0 +1,188 @@
+const { createEastmoneyClient } = require("./client");
+const { parseIndexKline, stripHtml } = require("./parser");
+
+const INDEX_SECIDS = ["100.IXIC", "100.NDX"];
+const SEARCH_CACHE_TTL = 5 * 60 * 1000;
+const KLINE_CACHE_TTL = 60 * 1000;
+const LOCAL_STOCKS = [
+  { code: "AAPL", name: "苹果", secid: "105.AAPL" },
+  { code: "MSFT", name: "微软", secid: "105.MSFT" },
+  { code: "NVDA", name: "英伟达", secid: "105.NVDA" },
+  { code: "AMZN", name: "亚马逊", secid: "105.AMZN" },
+  { code: "GOOGL", name: "谷歌A", secid: "105.GOOGL" },
+  { code: "META", name: "Meta", secid: "105.META" },
+  { code: "TSLA", name: "特斯拉", secid: "105.TSLA" },
+  { code: "AVGO", name: "博通", secid: "105.AVGO" },
+  { code: "NFLX", name: "奈飞", secid: "105.NFLX" },
+  { code: "AMD", name: "超威半导体", secid: "105.AMD" },
+  { code: "INTC", name: "英特尔", secid: "105.INTC" },
+  { code: "QCOM", name: "高通", secid: "105.QCOM" },
+  { code: "COST", name: "好市多", secid: "105.COST" },
+  { code: "CSCO", name: "思科", secid: "105.CSCO" },
+  { code: "ADBE", name: "Adobe", secid: "105.ADBE" },
+  { code: "PEP", name: "百事", secid: "105.PEP" },
+  { code: "TMUS", name: "T-Mobile", secid: "105.TMUS" },
+  { code: "TXN", name: "德州仪器", secid: "105.TXN" },
+  { code: "AMGN", name: "安进", secid: "105.AMGN" },
+  { code: "PDD", name: "拼多多", secid: "105.PDD" },
+  { code: "JD", name: "京东", secid: "105.JD" },
+  { code: "BIDU", name: "百度", secid: "105.BIDU" }
+];
+
+function pick(source, keys, fallback = "") {
+  for (const key of keys) {
+    const value = source?.[key];
+    if (value !== undefined && value !== null && value !== "") return value;
+  }
+  return fallback;
+}
+
+function normalizeQuery(value) {
+  return String(value || "")
+    .replace(/[\u0000-\u001f\u007f]/g, "")
+    .trim()
+    .slice(0, 30);
+}
+
+function normalizeSearchRow(row) {
+  const code = String(pick(row, ["Code", "code", "SecurityCode"], "")).trim().toUpperCase();
+  const name = stripHtml(pick(row, ["Name", "name", "SecurityName"], ""));
+  const secid = String(pick(row, ["QuoteID", "quoteId", "QuoteId", "secid"], "")).trim();
+  if (!code || !name || !/^105\.[A-Za-z0-9.\-]{1,12}$/.test(secid)) return null;
+  return {
+    code,
+    name,
+    secid,
+    market: "纳斯达克"
+  };
+}
+
+function extractSearchRows(payload) {
+  const table = payload?.QuotationCodeTable || payload?.quotationCodeTable || payload?.data?.QuotationCodeTable;
+  const rows = table?.Data ?? table?.data ?? payload?.data?.Data ?? payload?.data;
+  if (Array.isArray(rows)) return rows;
+  if (rows && typeof rows === "object") return Object.values(rows);
+  return [];
+}
+
+function dedupeStocks(stocks) {
+  const seen = new Set();
+  return stocks.filter(stock => {
+    if (!stock?.secid || seen.has(stock.secid)) return false;
+    seen.add(stock.secid);
+    return true;
+  });
+}
+
+function localMatches(query) {
+  const lower = query.toLowerCase();
+  return LOCAL_STOCKS.filter(stock => (
+    stock.code.toLowerCase().includes(lower) || stock.name.toLowerCase().includes(lower)
+  ));
+}
+
+function createNasdaqService(options = {}) {
+  const client = options.client || createEastmoneyClient();
+  const searchCache = new Map();
+  const klineCache = new Map();
+  let indexCache = null;
+
+  async function lookupSymbol(query) {
+    if (!/^[A-Za-z.]{1,8}$/.test(query)) return null;
+    const code = query.toUpperCase();
+    const secid = `105.${code}`;
+    try {
+      const payload = await client.fetchKline(secid, 5);
+      const name = stripHtml(payload?.data?.name || "");
+      return name ? [{ code, name, secid, market: "纳斯达克" }] : null;
+    } catch {
+      return null;
+    }
+  }
+
+  async function searchStocks(rawQuery) {
+    const query = normalizeQuery(rawQuery);
+    if (!query) return { results: [], source: "empty" };
+    const cached = searchCache.get(query.toLowerCase());
+    if (cached && Date.now() - cached.at < SEARCH_CACHE_TTL) return cached.value;
+
+    const local = localMatches(query);
+    let remote = [];
+    try {
+      const payload = await client.searchStocks(query);
+      remote = extractSearchRows(payload).map(normalizeSearchRow).filter(Boolean);
+    } catch {}
+
+    if (!remote.length) {
+      remote = (await lookupSymbol(query)) || [];
+    }
+
+    const value = {
+      results: dedupeStocks([...remote, ...local]).slice(0, 12),
+      source: remote.length ? "eastmoney" : local.length ? "local" : "none"
+    };
+    searchCache.set(query.toLowerCase(), { at: Date.now(), value });
+    return value;
+  }
+
+  async function getKline(rawSecid, rawRange = 90) {
+    const secid = String(rawSecid || "").trim();
+    if (!/^\d{1,3}\.[A-Za-z0-9.\-]{1,12}$/.test(secid)) {
+      const error = new Error("invalid_secid");
+      error.statusCode = 400;
+      throw error;
+    }
+    const range = Math.max(30, Math.min(240, Math.floor(Number(rawRange) || 90)));
+    const cached = klineCache.get(secid);
+    if (cached && Date.now() - cached.at < KLINE_CACHE_TTL) return { ...cached.value, range };
+
+    const payload = await client.fetchKline(secid, range);
+    const data = payload?.data;
+    const kline = parseIndexKline(payload);
+    if (!kline.length) {
+      const error = new Error("kline_unavailable");
+      error.statusCode = 502;
+      throw error;
+    }
+    const value = {
+      secid,
+      code: String(data?.code || secid.split(".")[1] || ""),
+      name: stripHtml(data?.name || ""),
+      market: secid.startsWith("105.") ? "纳斯达克" : "美股",
+      kline
+    };
+    klineCache.set(secid, { at: Date.now(), value });
+    return { ...value, range };
+  }
+
+  async function getIndexKline(rawRange = 90) {
+    const range = Math.max(30, Math.min(240, Math.floor(Number(rawRange) || 90)));
+    if (indexCache && Date.now() - indexCache.at < KLINE_CACHE_TTL) return { ...indexCache.value, range };
+    let lastError = null;
+    for (const secid of INDEX_SECIDS) {
+      try {
+        const payload = await client.fetchKline(secid, range);
+        const kline = parseIndexKline(payload);
+        if (!kline.length) continue;
+        const value = {
+          secid,
+          code: String(payload?.data?.code || secid.split(".")[1] || ""),
+          name: stripHtml(payload?.data?.name || "纳斯达克综合指数"),
+          market: "纳斯达克",
+          kline
+        };
+        indexCache = { at: Date.now(), value };
+        return { ...value, range };
+      } catch (error) {
+        lastError = error;
+      }
+    }
+    lastError = lastError || new Error("index_kline_unavailable");
+    lastError.statusCode = 502;
+    throw lastError;
+  }
+
+  return { searchStocks, getKline, getIndexKline };
+}
+
+module.exports = { createNasdaqService, INDEX_SECIDS, LOCAL_STOCKS };

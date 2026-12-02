@@ -5,6 +5,10 @@ const { createSentimentService } = require("./sentiment/service");
 const { createFallbackProvider } = require("./sentiment/fallback-provider");
 const eastmoneyProvider = require("./sentiment/eastmoney-provider");
 const mockSentimentProvider = require("./sentiment/mock-provider");
+const { createCrawlScheduler } = require("./sentiment/eastmoney/scheduler");
+const { createStockService } = require("./sentiment/eastmoney/stock-service");
+const { createRefreshService } = require("./sentiment/eastmoney/refresh-service");
+const { createNasdaqService } = require("./sentiment/eastmoney/nasdaq-service");
 
 const requestedPort = Number(process.env.PORT || 3000);
 const PORT = Number.isFinite(requestedPort) ? requestedPort : 3000;
@@ -32,6 +36,12 @@ const sentimentProvider = createFallbackProvider({
   fallback: mockSentimentProvider
 });
 const sentimentService = createSentimentService({ provider: sentimentProvider });
+const stockService = createStockService();
+const refreshService = createRefreshService({ logger: console });
+const nasdaqService = createNasdaqService();
+const crawlScheduler = process.env.EASTMONEY_AUTO_CRAWL === "1"
+  ? createCrawlScheduler({ logger: console })
+  : null;
 
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
@@ -244,12 +254,16 @@ function handleAction(player, message) {
   }, player.id);
 }
 
+function setApiCors(response) {
+  response.setHeader("Access-Control-Allow-Origin", "*");
+  response.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  response.setHeader("Access-Control-Allow-Headers", "Content-Type");
+}
+
 const server = http.createServer(async (request, response) => {
   const requestUrl = new URL(request.url, "http://localhost");
   if (requestUrl.pathname === "/api/not-a-leek/sentiment") {
-    response.setHeader("Access-Control-Allow-Origin", "*");
-    response.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
-    response.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    setApiCors(response);
     if (request.method === "OPTIONS") {
       response.writeHead(204);
       response.end();
@@ -262,8 +276,10 @@ const server = http.createServer(async (request, response) => {
     }
     const requestedRange = Number(requestUrl.searchParams.get("range") || 30);
     const range = Number.isFinite(requestedRange) ? Math.max(7, Math.min(90, Math.floor(requestedRange))) : 30;
+    const positionParam = requestUrl.searchParams.get("position");
+    const currentPosition = positionParam === null || positionParam === "" ? null : Number(positionParam);
     try {
-      const data = await sentimentService.getDaily({ range });
+      const data = await sentimentService.getDaily({ range, currentPosition });
       response.writeHead(200, {
         "content-type": "application/json; charset=utf-8",
         "cache-control": "public, max-age=60"
@@ -272,6 +288,178 @@ const server = http.createServer(async (request, response) => {
     } catch {
       response.writeHead(500, { "content-type": "application/json; charset=utf-8" });
       response.end(JSON.stringify({ error: "sentiment_unavailable" }));
+    }
+    return;
+  }
+  if (requestUrl.pathname === "/api/not-a-leek/refresh") {
+    setApiCors(response);
+    if (request.method === "OPTIONS") {
+      response.writeHead(204);
+      response.end();
+      return;
+    }
+    if (request.method !== "POST") {
+      response.writeHead(405, { "content-type": "application/json; charset=utf-8" });
+      response.end(JSON.stringify({ error: "method_not_allowed" }));
+      return;
+    }
+    const result = refreshService.start();
+    response.writeHead(result.accepted ? 202 : 200, {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store"
+    });
+    response.end(JSON.stringify(result));
+    return;
+  }
+  if (requestUrl.pathname === "/api/not-a-leek/refresh/status") {
+    setApiCors(response);
+    if (request.method === "OPTIONS") {
+      response.writeHead(204);
+      response.end();
+      return;
+    }
+    if (request.method !== "GET") {
+      response.writeHead(405, { "content-type": "application/json; charset=utf-8" });
+      response.end(JSON.stringify({ error: "method_not_allowed" }));
+      return;
+    }
+    response.writeHead(200, {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store"
+    });
+    response.end(JSON.stringify(refreshService.status()));
+    return;
+  }
+  if (requestUrl.pathname === "/api/not-a-leek/stocks/search") {
+    setApiCors(response);
+    if (request.method === "OPTIONS") {
+      response.writeHead(204);
+      response.end();
+      return;
+    }
+    if (request.method !== "GET") {
+      response.writeHead(405, { "content-type": "application/json; charset=utf-8" });
+      response.end(JSON.stringify({ error: "method_not_allowed" }));
+      return;
+    }
+    const query = requestUrl.searchParams.get("q") || "";
+    try {
+      const data = await stockService.searchStocks(query);
+      response.writeHead(200, {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "public, max-age=120"
+      });
+      response.end(JSON.stringify(data));
+    } catch {
+      response.writeHead(502, { "content-type": "application/json; charset=utf-8" });
+      response.end(JSON.stringify({ error: "stock_search_unavailable" }));
+    }
+    return;
+  }
+  if (requestUrl.pathname === "/api/not-a-leek/stocks/kline") {
+    setApiCors(response);
+    if (request.method === "OPTIONS") {
+      response.writeHead(204);
+      response.end();
+      return;
+    }
+    if (request.method !== "GET") {
+      response.writeHead(405, { "content-type": "application/json; charset=utf-8" });
+      response.end(JSON.stringify({ error: "method_not_allowed" }));
+      return;
+    }
+    try {
+      const data = await stockService.getKline(
+        requestUrl.searchParams.get("secid"),
+        requestUrl.searchParams.get("range")
+      );
+      response.writeHead(200, {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "public, max-age=30"
+      });
+      response.end(JSON.stringify(data));
+    } catch (error) {
+      const status = Number(error?.statusCode) || 502;
+      response.writeHead(status, { "content-type": "application/json; charset=utf-8" });
+      response.end(JSON.stringify({ error: error?.message || "stock_kline_unavailable" }));
+    }
+    return;
+  }
+  if (requestUrl.pathname === "/api/not-a-leek/nasdaq/index") {
+    setApiCors(response);
+    if (request.method === "OPTIONS") {
+      response.writeHead(204);
+      response.end();
+      return;
+    }
+    if (request.method !== "GET") {
+      response.writeHead(405, { "content-type": "application/json; charset=utf-8" });
+      response.end(JSON.stringify({ error: "method_not_allowed" }));
+      return;
+    }
+    try {
+      const data = await nasdaqService.getIndexKline(requestUrl.searchParams.get("range"));
+      response.writeHead(200, {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "public, max-age=30"
+      });
+      response.end(JSON.stringify(data));
+    } catch (error) {
+      response.writeHead(Number(error?.statusCode) || 502, { "content-type": "application/json; charset=utf-8" });
+      response.end(JSON.stringify({ error: error?.message || "nasdaq_index_unavailable" }));
+    }
+    return;
+  }
+  if (requestUrl.pathname === "/api/not-a-leek/nasdaq/search") {
+    setApiCors(response);
+    if (request.method === "OPTIONS") {
+      response.writeHead(204);
+      response.end();
+      return;
+    }
+    if (request.method !== "GET") {
+      response.writeHead(405, { "content-type": "application/json; charset=utf-8" });
+      response.end(JSON.stringify({ error: "method_not_allowed" }));
+      return;
+    }
+    try {
+      const data = await nasdaqService.searchStocks(requestUrl.searchParams.get("q"));
+      response.writeHead(200, {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "public, max-age=120"
+      });
+      response.end(JSON.stringify(data));
+    } catch {
+      response.writeHead(502, { "content-type": "application/json; charset=utf-8" });
+      response.end(JSON.stringify({ error: "nasdaq_search_unavailable" }));
+    }
+    return;
+  }
+  if (requestUrl.pathname === "/api/not-a-leek/nasdaq/kline") {
+    setApiCors(response);
+    if (request.method === "OPTIONS") {
+      response.writeHead(204);
+      response.end();
+      return;
+    }
+    if (request.method !== "GET") {
+      response.writeHead(405, { "content-type": "application/json; charset=utf-8" });
+      response.end(JSON.stringify({ error: "method_not_allowed" }));
+      return;
+    }
+    try {
+      const data = await nasdaqService.getKline(
+        requestUrl.searchParams.get("secid"),
+        requestUrl.searchParams.get("range")
+      );
+      response.writeHead(200, {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "public, max-age=30"
+      });
+      response.end(JSON.stringify(data));
+    } catch (error) {
+      response.writeHead(Number(error?.statusCode) || 502, { "content-type": "application/json; charset=utf-8" });
+      response.end(JSON.stringify({ error: error?.message || "nasdaq_kline_unavailable" }));
     }
     return;
   }
@@ -369,6 +557,7 @@ const heartbeatTimer = setInterval(() => {
 }, 15000);
 
 function shutdown() {
+  crawlScheduler?.stop();
   clearInterval(snapshotTimer);
   clearInterval(heartbeatTimer);
   for (const room of rooms.values()) {
@@ -382,4 +571,10 @@ process.on("SIGINT", shutdown);
 
 server.listen(PORT, () => {
   console.log(`temple-realtime listening on ${PORT}, max players per room: ${MAX_PLAYERS}`);
+  console.log("not-a-leek api: /sentiment, /stocks/*, /nasdaq/*, /refresh");
+  if (crawlScheduler) {
+    crawlScheduler.start().catch(error => {
+      console.warn(`[scheduler] start failed: ${error?.message || error}`);
+    });
+  }
 });

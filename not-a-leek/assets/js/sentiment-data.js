@@ -1,4 +1,4 @@
-const DEFAULT_API = ["localhost", "127.0.0.1"].includes(location.hostname)
+const DEFAULT_API = location.protocol === "file:" || ["localhost", "127.0.0.1", ""].includes(location.hostname)
   ? "http://127.0.0.1:3000/api/not-a-leek/sentiment"
   : "/api/not-a-leek/sentiment";
 const MOCK_URL = new URL("../../data/mock-sentiment.json", import.meta.url);
@@ -26,7 +26,7 @@ export function createSentimentAdapter(options = {}) {
   const mockUrl = options.mockUrl ?? MOCK_URL;
 
   async function load(range = 30) {
-    if (apiUrl && location.protocol !== "file:") {
+    if (apiUrl) {
       try {
         const data = await fetchJson(appendRange(apiUrl, range));
         return { data, source: "api" };

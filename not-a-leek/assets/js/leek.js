@@ -3,15 +3,33 @@ import { createSentimentAdapter } from "./sentiment-data.js";
 const adapter = createSentimentAdapter();
 const numberFormat = new Intl.NumberFormat("zh-CN");
 const stanceLabels = { bullish: "看多", neutral: "中性", bearish: "看空" };
-const sourceColors = ["#67d9ff", "#45e0a2", "#ffc85a", "#b38bff", "#ff6f86"];
+const IS_LOCAL_PAGE = location.protocol === "file:" || ["localhost", "127.0.0.1", ""].includes(location.hostname);
+const LOCAL_SENTIMENT_API = "http://127.0.0.1:3000/api/not-a-leek/sentiment";
+const STOCK_API_BASE = window.NOT_A_LEEK_STOCK_API
+  ?? (IS_LOCAL_PAGE
+    ? "http://127.0.0.1:3000/api/not-a-leek/stocks"
+    : "/api/not-a-leek/stocks");
+const SENTIMENT_API_BASE = window.NOT_A_LEEK_SENTIMENT_API
+  ?? (IS_LOCAL_PAGE ? LOCAL_SENTIMENT_API : "/api/not-a-leek/sentiment");
+const REFRESH_API = siblingApiUrl(SENTIMENT_API_BASE, "refresh");
+const STOCK_FAVORITES_KEY = "not-a-leek-favorites-v1";
 let currentData = null;
 let range = 30;
 let klineRange = 60;
+let stockRange = 60;
+let stockSearchResults = [];
+let stockSearchTimer = 0;
+let stockSearchController = null;
+let activeStock = null;
+let activeStockKline = [];
+let stockLoadToken = 0;
+let stockFavorites = [];
 let toastTimer = 0;
 
 const elements = {
   dataSource: document.getElementById("data-source"),
   refreshButton: document.getElementById("refresh-button"),
+  stockJumpButton: document.getElementById("stock-jump-button"),
   tradeDate: document.getElementById("trade-date"),
   gaugeCard: document.getElementById("gauge-card"),
   gaugeRing: document.getElementById("gauge-ring"),
@@ -28,6 +46,21 @@ const elements = {
   confidenceBar: document.getElementById("confidence-bar"),
   confidenceValue: document.getElementById("confidence-value"),
   signalList: document.getElementById("signal-list"),
+  strategyRegime: document.getElementById("strategy-regime"),
+  strategyObserve: document.getElementById("strategy-observe"),
+  strategySummary: document.getElementById("strategy-summary"),
+  strategyTarget: document.getElementById("strategy-target"),
+  strategyCash: document.getElementById("strategy-cash"),
+  strategyAction: document.getElementById("strategy-action"),
+  strategyUrgency: document.getElementById("strategy-urgency"),
+  strategySample: document.getElementById("strategy-sample"),
+  strategySampleNote: document.getElementById("strategy-sample-note"),
+  strategyConfidence: document.getElementById("strategy-confidence"),
+  strategyConfidenceBar: document.getElementById("strategy-confidence-bar"),
+  strategyTriggers: document.getElementById("strategy-triggers"),
+  strategyReasons: document.getElementById("strategy-reasons"),
+  strategyRisks: document.getElementById("strategy-risks"),
+  strategyDisclaimer: document.getElementById("strategy-disclaimer"),
   bullishValue: document.getElementById("bullish-value"),
   bullStack: document.getElementById("bull-stack"),
   neutralStack: document.getElementById("neutral-stack"),
@@ -46,25 +79,54 @@ const elements = {
   klineChart: document.getElementById("kline-chart"),
   klineTabs: document.getElementById("kline-tabs"),
   klineLast: document.getElementById("kline-last"),
-  klineChange: document.getElementById("kline-change"),
-  klineAmplitude: document.getElementById("kline-amplitude"),
-  klineAmount: document.getElementById("kline-amount"),
-  sourceList: document.getElementById("source-list"),
-  marketIndexName: document.getElementById("market-index-name"),
-  indexChange: document.getElementById("index-change"),
-  turnover: document.getElementById("turnover"),
-  limitUp: document.getElementById("limit-up"),
-  limitDown: document.getElementById("limit-down"),
-  marketBarAdvance: document.getElementById("market-bar-advance"),
-  marketNote: document.getElementById("market-note"),
+  klinePosition: document.getElementById("kline-position"),
+  klineMa20: document.getElementById("kline-ma20"),
+  klineVolumeRatio: document.getElementById("kline-volume-ratio"),
+  stockTabs: document.getElementById("stock-tabs"),
+  stockCard: document.getElementById("stock-card"),
+  stockSearchForm: document.getElementById("stock-search-form"),
+  stockSearchInput: document.getElementById("stock-search-input"),
+  stockSearchResults: document.getElementById("stock-search-results"),
+  stockSearchStatus: document.getElementById("stock-search-status"),
+  stockQuick: document.getElementById("stock-quick"),
+  watchlistCount: document.getElementById("watchlist-count"),
+  stockFavorites: document.getElementById("stock-favorites"),
+  stockEmpty: document.getElementById("stock-empty"),
+  stockDetail: document.getElementById("stock-detail"),
+  stockName: document.getElementById("stock-name"),
+  stockCode: document.getElementById("stock-code"),
+  stockFavoriteToggle: document.getElementById("stock-favorite-toggle"),
+  stockLast: document.getElementById("stock-last"),
+  stockChange: document.getElementById("stock-change"),
+  stockPosition: document.getElementById("stock-position"),
+  stockMa20: document.getElementById("stock-ma20"),
+  stockChart: document.getElementById("stock-chart"),
   topicList: document.getElementById("topic-list"),
   feedNote: document.getElementById("feed-note"),
   feedList: document.getElementById("feed-list"),
+  feedModal: document.getElementById("feed-modal"),
+  feedModalClose: document.getElementById("feed-modal-close"),
+  feedModalMeta: document.getElementById("feed-modal-meta"),
+  feedModalTitle: document.getElementById("feed-modal-title"),
+  feedModalContent: document.getElementById("feed-modal-content"),
+  feedModalStats: document.getElementById("feed-modal-stats"),
+  feedModalLink: document.getElementById("feed-modal-link"),
   narrative: document.getElementById("narrative"),
   disclaimer: document.getElementById("disclaimer"),
   generatedTime: document.getElementById("generated-time"),
   toast: document.getElementById("toast")
 };
+
+function siblingApiUrl(apiUrl, endpoint) {
+  try {
+    const url = new URL(apiUrl, location.href);
+    url.pathname = url.pathname.replace(/\/sentiment\/?$/, `/${endpoint}`);
+    url.search = "";
+    return url.href;
+  } catch {
+    return "";
+  }
+}
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, character => ({
@@ -76,8 +138,21 @@ function escapeHtml(value) {
   })[character]);
 }
 
+function safeExternalUrl(value) {
+  try {
+    const url = new URL(String(value));
+    return ["http:", "https:"].includes(url.protocol) ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
 function percent(value, digits = 0) {
   return `${(Number(value || 0) * 100).toFixed(digits)}%`;
+}
+
+function clamp(value, min, max) {
+  return Math.min(max, Math.max(min, value));
 }
 
 function signedPercent(value, digits = 2) {
@@ -90,13 +165,6 @@ function formatAmount(value) {
   if (number >= 1e12) return `${(number / 1e12).toFixed(2)} 万亿`;
   if (number >= 1e8) return `${(number / 1e8).toFixed(0)} 亿`;
   if (number >= 1e4) return `${(number / 1e4).toFixed(0)} 万`;
-  return numberFormat.format(number);
-}
-
-function compactNumber(value) {
-  const number = Number(value || 0);
-  if (number >= 100000000) return `${(number / 100000000).toFixed(1)}亿`;
-  if (number >= 10000) return `${(number / 10000).toFixed(1)}万`;
   return numberFormat.format(number);
 }
 
@@ -178,11 +246,29 @@ function renderSignal(data) {
     <div class="signal-item ${item.passed ? "" : "failed"}" title="${escapeHtml(item.detail || "")}">
       <span class="signal-icon">${item.passed ? "✓" : "×"}</span>
       <span class="signal-item-copy">
-        <span>${escapeHtml(item.label)} · ${escapeHtml(item.value)}</span>
-        <small>阈值 ${escapeHtml(item.threshold)}</small>
+        <span>${escapeHtml(item.label)} · ${escapeHtml(signalDisplayValue(item))}</span>
+        <small class="signal-threshold">阈值 ${escapeHtml(item.threshold)} · ${item.passed ? "已触发" : "未触发"}</small>
+        <small class="signal-explain">${escapeHtml(signalExplanation(item))}</small>
       </span>
     </div>
   `).join("");
+}
+
+function signalDisplayValue(item) {
+  if (/Z-Score/i.test(item.label || "") && /样本不足|少于 5 天/.test(item.detail || "")) return "样本不足";
+  return item.value;
+}
+
+function signalExplanation(item) {
+  const explanations = {
+    "sentiment-z": "情绪比近期平均高多少个标准差；+2 表示明显偏热。",
+    "volume-z": "讨论量比近期平均高多少个标准差；+1.5 表示讨论突然放大。",
+    "crowding": "市场拥挤程度；75 以上算拥挤。",
+    "persistence": "情绪连续偏热的天数；连续 2 天以上才算持续过热。"
+  };
+  const base = explanations[item.key] || "这是一个辅助确认条件。";
+  const detail = String(item.detail || "").trim();
+  return detail && !base.includes(detail) ? `${base}${detail}` : base;
 }
 
 function renderMetrics(data) {
@@ -208,6 +294,104 @@ function renderMetrics(data) {
   elements.advanceCount.textContent = numberFormat.format(market.advance || 0);
   elements.declineCount.textContent = numberFormat.format(market.decline || 0);
   elements.marketIndexNote.textContent = `${market.indexName || "指数"} ${signedPercent(market.indexChange || 0)} · 成交额 ${market.turnover || "—"}`;
+}
+
+function numberValue(value, fallback) {
+  const number = Number(value);
+  return Number.isFinite(number) ? number : fallback;
+}
+
+function fallbackStrategy(data) {
+  const score = clamp(numberValue(data?.summary?.sentimentScore, 50), 0, 100);
+  const historyDays = Math.max(0, numberValue(data?.meta?.historyDays, 0));
+  const observationMode = historyDays < 20;
+  const band = score <= 20
+    ? { regime: "extreme-low", label: "极度悲观", target: 0.85, side: "buy", action: "分批加仓" }
+    : score <= 40
+      ? { regime: "low", label: "偏悲观", target: 0.7, side: "buy", action: "逢低加仓" }
+      : score <= 60
+        ? { regime: "neutral", label: "中性", target: 0.5, side: "hold", action: "维持基准仓位" }
+        : score <= 75
+          ? { regime: "high", label: "偏乐观", target: 0.3, side: "sell", action: "分批减仓" }
+          : { regime: "extreme-high", label: "极度乐观", target: 0.15, side: "sell", action: "显著减仓" };
+  const targetPositionPct = Math.round(band.target * 100);
+  return {
+    regime: band.regime,
+    regimeLabel: band.label,
+    side: band.side,
+    actionLabel: band.action,
+    mechanicalAction: band.action,
+    targetPosition: band.target,
+    targetPositionPct,
+    cashPositionPct: 100 - targetPositionPct,
+    batchSize: 0.15,
+    batchSizePct: 15,
+    maxSingleAdjustment: 0.2,
+    confidence: 0.3,
+    observationMode,
+    historyDays,
+    urgency: band.side === "hold" ? "low" : "medium",
+    summary: `情绪 ${score.toFixed(1)}，按逆向框架参考权益仓位 ${targetPositionPct}%。${observationMode ? "历史样本不足，当前只作观察参考。" : ""}`,
+    reasons: [
+      `情绪温度 ${score.toFixed(1)}，落在${band.label}区间。`,
+      observationMode ? `仅有 ${historyDays} 个历史交易日样本，当前只作观察参考。` : "历史样本已可用于区间判断。",
+      "系统只调整权益仓位参考，不做空、不加杠杆。"
+    ],
+    triggers: [
+      {
+        label: "情绪温度",
+        value: `${score.toFixed(1)} / 100`,
+        active: true,
+        detail: `当前落在${band.label}区间`
+      },
+      {
+        label: "历史样本",
+        value: `${historyDays} 天`,
+        active: !observationMode,
+        detail: observationMode ? "样本不足 20 天，进入观察模式" : "样本已积累，可用于历史分位"
+      }
+    ],
+    riskControls: ["单次调仓不超过 20 个百分点。", "不使用杠杆、不做空。"],
+    disclaimer: "前端兜底策略仅作仓位管理研究，不构成投资建议。"
+  };
+}
+
+function renderStrategy(data) {
+  const strategy = data.strategy || fallbackStrategy(data);
+  const side = ["buy", "sell", "hold"].includes(strategy.side) ? strategy.side : "hold";
+  const tone = side === "buy" ? "safe" : side === "sell" ? "risk" : "neutral";
+  const targetPct = Number(strategy.targetPositionPct) || Math.round((Number(strategy.targetPosition) || 0) * 100);
+  const cashPct = numberValue(strategy.cashPositionPct, 100 - targetPct);
+  const confidence = Math.round(clamp(Number(strategy.confidence) || 0, 0, 1) * 100);
+  const historyDays = Math.max(0, numberValue(strategy.historyDays, numberValue(data?.meta?.historyDays, 0)));
+  const observationMode = Boolean(strategy.observationMode);
+
+  elements.strategyRegime.className = `strategy-regime ${tone}`;
+  elements.strategyRegime.textContent = `情绪区间 · ${strategy.regimeLabel || "—"}`;
+  elements.strategyObserve.hidden = !observationMode;
+  elements.strategySummary.textContent = strategy.summary || "—";
+  elements.strategyTarget.textContent = `${targetPct}%`;
+  elements.strategyTarget.className = `strategy-target-value ${side}`;
+  elements.strategyCash.textContent = `现金 ${cashPct}%`;
+  elements.strategyAction.textContent = strategy.mechanicalAction || strategy.actionLabel || "—";
+  elements.strategyAction.className = `strategy-action-value ${side}`;
+  elements.strategyUrgency.textContent = "不涉及个人实际仓位";
+  elements.strategySample.textContent = `${historyDays} 天`;
+  elements.strategySampleNote.textContent = observationMode ? "样本不足，当前进入观察模式" : "样本已积累，可参考历史分位";
+  elements.strategyConfidence.textContent = `${confidence}%`;
+  elements.strategyConfidenceBar.style.width = `${confidence}%`;
+  elements.strategyDisclaimer.textContent = strategy.disclaimer || "仅作仓位管理研究，不构成投资建议。";
+  elements.strategyTriggers.innerHTML = (strategy.triggers || []).map(trigger => `
+    <div class="strategy-trigger ${trigger.active ? "active" : ""}" title="${escapeHtml(trigger.detail || "")}">
+      <i class="strategy-trigger-dot"></i>
+      <span class="strategy-trigger-copy">
+        <span>${escapeHtml(trigger.label)} · ${escapeHtml(trigger.value)}</span>
+        <small>${escapeHtml(trigger.detail || `阈值 ${trigger.threshold}`)}</small>
+      </span>
+    </div>
+  `).join("");
+  elements.strategyReasons.innerHTML = (strategy.reasons || []).map(reason => `<li>${escapeHtml(reason)}</li>`).join("");
+  elements.strategyRisks.innerHTML = (strategy.riskControls || []).map(control => `<li>${escapeHtml(control)}</li>`).join("");
 }
 
 function smoothPath(points) {
@@ -338,27 +522,33 @@ function svgLinePath(values, xFor, yFor) {
   return path.trim();
 }
 
-function renderKlineChart(kline, rangeValue) {
-  const rows = (Array.isArray(kline) ? kline : [])
-    .map(row => ({
-      date: String(row.date || ""),
-      open: Number(row.open),
-      close: Number(row.close),
-      high: Number(row.high),
-      low: Number(row.low),
-      amount: Number(row.amount) || 0,
-      changePercent: Number(row.changePercent) || 0
-    }))
+function normalizeKlineRows(kline) {
+  return (Array.isArray(kline) ? kline : [])
+    .map(row => {
+      const rawChange = row.changePercent;
+      const changePercent = rawChange === null || rawChange === undefined || rawChange === ""
+        ? null
+        : Number(rawChange);
+      return {
+        date: String(row.date || ""),
+        open: Number(row.open),
+        close: Number(row.close),
+        high: Number(row.high),
+        low: Number(row.low),
+        amount: Number(row.amount) || 0,
+        changePercent: Number.isFinite(changePercent) ? changePercent : null
+      };
+    })
     .filter(row => row.date && [row.open, row.close, row.high, row.low].every(Number.isFinite));
+}
 
-  if (!rows.length) {
-    elements.klineChart.innerHTML = '<div class="chart-loading">暂无指数走势数据，请先运行一次东方财富采集</div>';
-    elements.klineLast.textContent = "—";
-    elements.klineChange.textContent = "—";
-    elements.klineAmplitude.textContent = "—";
-    elements.klineAmount.textContent = "—";
-    return;
-  }
+function axisPrice(value) {
+  return value >= 1000 ? Math.round(value).toString() : value.toFixed(2);
+}
+
+function buildKlineView(kline, rangeValue, { gradientId = "kline-glow", ariaLabel = "日K走势" } = {}) {
+  const rows = normalizeKlineRows(kline);
+  if (!rows.length) return null;
 
   const visibleCount = Math.max(20, Number(rangeValue) || 60);
   const start = Math.max(0, rows.length - visibleCount);
@@ -395,7 +585,7 @@ function renderKlineChart(kline, rangeValue) {
   const grid = Array.from({ length: 5 }, (_, index) => {
     const value = minPrice + (priceRange / 4) * index;
     const y = yFor(value);
-    return `<g><line x1="${left}" y1="${y.toFixed(2)}" x2="${width - right}" y2="${y.toFixed(2)}" stroke="rgba(255,255,255,.055)" stroke-dasharray="3 6"/><text x="${width - right + 8}" y="${(y + 3).toFixed(2)}" fill="rgba(218,228,246,.34)" font-size="10">${Math.round(value)}</text></g>`;
+    return `<g><line x1="${left}" y1="${y.toFixed(2)}" x2="${width - right}" y2="${y.toFixed(2)}" stroke="rgba(255,255,255,.055)" stroke-dasharray="3 6"/><text x="${width - right + 8}" y="${(y + 3).toFixed(2)}" fill="rgba(218,228,246,.34)" font-size="10">${axisPrice(value)}</text></g>`;
   }).join("");
 
   const labelStep = Math.max(1, Math.ceil(data.length / 7));
@@ -413,7 +603,7 @@ function renderKlineChart(kline, rangeValue) {
     const bodyHeight = Math.max(1.4, bodyBottom - bodyTop);
     const volumeBarHeight = Math.max(1, (row.amount / maxAmount) * volumeHeight);
     return `<g>
-      <title>${escapeHtml(row.date)} · 开 ${row.open.toFixed(2)} · 收 ${row.close.toFixed(2)} · 高 ${row.high.toFixed(2)} · 低 ${row.low.toFixed(2)} · 涨跌 ${signedPercent(row.changePercent)} · 成交额 ${formatAmount(row.amount)}</title>
+      <title>${escapeHtml(row.date)} · 开 ${row.open.toFixed(2)} · 收 ${row.close.toFixed(2)} · 高 ${row.high.toFixed(2)} · 低 ${row.low.toFixed(2)} · 涨跌 ${signedPercent(row.changePercent ?? 0)} · 成交额 ${formatAmount(row.amount)}</title>
       <line x1="${x.toFixed(2)}" y1="${yFor(row.high).toFixed(2)}" x2="${x.toFixed(2)}" y2="${yFor(row.low).toFixed(2)}" stroke="${color}" stroke-width="1.2"/>
       <rect x="${(x - bodyWidth / 2).toFixed(2)}" y="${bodyTop.toFixed(2)}" width="${bodyWidth.toFixed(2)}" height="${bodyHeight.toFixed(2)}" rx="${Math.min(2, bodyWidth / 2).toFixed(2)}" fill="${color}"/>
       <rect x="${(x - bodyWidth / 2).toFixed(2)}" y="${(volumeBottom - volumeBarHeight).toFixed(2)}" width="${bodyWidth.toFixed(2)}" height="${volumeBarHeight.toFixed(2)}" rx="1" fill="${color}" opacity="${up ? "0.3" : "0.24"}"/>
@@ -421,28 +611,36 @@ function renderKlineChart(kline, rangeValue) {
   }).join("");
 
   const last = data[data.length - 1];
-  const first = data[0];
   const lastColor = last.close >= last.open ? "#ff6f86" : "#45e0a2";
   const lastY = yFor(last.close);
-  const rangeChange = first.close ? ((last.close - first.close) / first.close) * 100 : 0;
-  const amplitude = rawMin ? ((rawMax - rawMin) / rawMin) * 100 : 0;
+  const positionPct = rawMax === rawMin
+    ? 50
+    : ((last.close - rawMin) / (rawMax - rawMin)) * 100;
+  const ma20ForLast = ma20[ma20.length - 1];
+  const ma20Deviation = Number.isFinite(ma20ForLast) && ma20ForLast
+    ? ((last.close / ma20ForLast) - 1) * 100
+    : null;
+  const recentAmounts = data.slice(-20).map(row => row.amount).filter(value => value > 0);
+  const averageAmount = recentAmounts.reduce((sum, value) => sum + value, 0)
+    / Math.max(1, recentAmounts.length);
+  const volumeRatio = averageAmount > 0 && last.amount > 0 ? last.amount / averageAmount : null;
 
-  elements.klineLast.textContent = last.close.toFixed(2);
-  elements.klineLast.style.color = lastColor;
-  elements.klineChange.textContent = signedPercent(rangeChange);
-  elements.klineChange.style.color = rangeChange >= 0 ? "#ff6f86" : "#45e0a2";
-  elements.klineAmplitude.textContent = `${amplitude.toFixed(2)}%`;
-  elements.klineAmount.textContent = formatAmount(last.amount);
+  const previous = data[data.length - 2];
+  const changePercent = last.changePercent !== null
+    ? last.changePercent
+    : previous?.close
+      ? ((last.close / previous.close) - 1) * 100
+      : 0;
 
-  elements.klineChart.innerHTML = `
-    <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="上证指数日K走势">
+  const html = `
+    <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(ariaLabel)}">
       <defs>
-        <linearGradient id="kline-glow" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id="${gradientId}" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#67d9ff" stop-opacity=".08"/>
           <stop offset="1" stop-color="#67d9ff" stop-opacity="0"/>
         </linearGradient>
       </defs>
-      <rect x="${left}" y="${top}" width="${plotWidth}" height="${plotHeight}" fill="url(#kline-glow)" rx="6"/>
+      <rect x="${left}" y="${top}" width="${plotWidth}" height="${plotHeight}" fill="url(#${gradientId})" rx="6"/>
       ${grid}
       <line x1="${left}" y1="${lastY.toFixed(2)}" x2="${width - right}" y2="${lastY.toFixed(2)}" stroke="${lastColor}" stroke-opacity=".4" stroke-dasharray="4 5"/>
       ${candles}
@@ -455,38 +653,307 @@ function renderKlineChart(kline, rangeValue) {
       ${xLabels}
     </svg>
   `;
+
+  return { html, last, lastColor, positionPct, ma20Deviation, volumeRatio, changePercent };
 }
 
-function renderSources(data) {
-  elements.sourceList.innerHTML = (data.sources || []).map((source, index) => {
-    const score = Math.max(0, Math.min(100, Number(source.score) || 0));
-    const weight = Math.round((Number(source.weight) || 0) * 100);
-    const color = sourceColors[index % sourceColors.length];
-    return `
-      <div class="source-item">
-        <div class="source-line">
-          <span class="source-name"><i class="source-dot" style="background:${color};box-shadow:0 0 10px ${color}"></i>${escapeHtml(source.name)}</span>
-          <span class="source-meta"><b>${score.toFixed(0)}</b> · 权重 ${weight}%</span>
-        </div>
-        <div class="source-track"><i style="width:${score}%;background:linear-gradient(90deg,${color},rgba(255,255,255,.55))"></i></div>
+function renderKlineChart(kline, rangeValue) {
+  const view = buildKlineView(kline, rangeValue, {
+    gradientId: "kline-glow-index",
+    ariaLabel: "上证指数日K走势"
+  });
+  if (!view) {
+    elements.klineChart.innerHTML = '<div class="chart-loading">暂无指数走势数据，请先运行一次东方财富采集</div>';
+    elements.klineLast.textContent = "—";
+    elements.klinePosition.textContent = "—";
+    elements.klineMa20.textContent = "—";
+    elements.klineVolumeRatio.textContent = "—";
+    return;
+  }
+
+  elements.klineLast.textContent = view.last.close.toFixed(2);
+  elements.klineLast.style.color = view.lastColor;
+  elements.klinePosition.textContent = `${Math.round(view.positionPct)}%`;
+  elements.klinePosition.style.color = positionColor(view.positionPct);
+  elements.klineMa20.textContent = view.ma20Deviation === null ? "—" : signedPercent(view.ma20Deviation);
+  elements.klineMa20.style.color = deviationColor(view.ma20Deviation);
+  elements.klineVolumeRatio.textContent = view.volumeRatio === null ? "—" : `${view.volumeRatio.toFixed(2)}x`;
+  elements.klineVolumeRatio.style.color = view.volumeRatio === null
+    ? "rgba(244,247,253,.95)"
+    : view.volumeRatio >= 1.2
+      ? "#ffc85a"
+      : view.volumeRatio < 0.8
+        ? "#45e0a2"
+        : "rgba(244,247,253,.95)";
+
+  elements.klineChart.innerHTML = view.html;
+}
+
+function stockApiUrl(path, params = {}) {
+  const url = new URL(`${STOCK_API_BASE.replace(/\/$/, "")}${path}`, location.href);
+  Object.entries(params).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && value !== "") url.searchParams.set(key, String(value));
+  });
+  return url.href;
+}
+
+async function fetchStockJson(path, { params, signal, timeout = 10000 } = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeout);
+  const abort = () => controller.abort();
+  signal?.addEventListener?.("abort", abort, { once: true });
+  try {
+    const response = await fetch(stockApiUrl(path, params), {
+      cache: "no-store",
+      signal: controller.signal
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return await response.json();
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener?.("abort", abort);
+  }
+}
+
+function loadStockFavorites() {
+  try {
+    const raw = window.localStorage?.getItem(STOCK_FAVORITES_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(stock => (
+      /^\d{6}$/.test(String(stock?.code || ""))
+      && /^[0-2]\.\d{5,6}$/.test(String(stock?.secid || ""))
+      && String(stock?.name || "").trim()
+    )).slice(0, 30);
+  } catch {
+    return [];
+  }
+}
+
+function saveStockFavorites() {
+  try {
+    window.localStorage?.setItem(STOCK_FAVORITES_KEY, JSON.stringify(stockFavorites));
+  } catch {}
+}
+
+function isFavoriteStock(stock) {
+  return Boolean(stock?.secid) && stockFavorites.some(item => item.secid === stock.secid);
+}
+
+function updateStockFavoriteButton() {
+  if (!elements.stockFavoriteToggle) return;
+  const active = isFavoriteStock(activeStock);
+  elements.stockFavoriteToggle.textContent = active ? "★ 已收藏" : "☆ 收藏";
+  elements.stockFavoriteToggle.classList.toggle("active", active);
+  elements.stockFavoriteToggle.setAttribute?.("aria-pressed", String(active));
+}
+
+function renderStockFavorites() {
+  if (!elements.stockFavorites) return;
+  if (elements.watchlistCount) elements.watchlistCount.textContent = `${stockFavorites.length} 只`;
+  if (!stockFavorites.length) {
+    elements.stockFavorites.innerHTML = `
+      <div class="watchlist-empty">
+        <strong>还没有自选</strong>
+        <span>搜索个股后点“收藏”，股票就会集中显示在这个模块里。</span>
       </div>
     `;
-  }).join("");
+    return;
+  }
+  elements.stockFavorites.innerHTML = stockFavorites.map(stock => `
+    <div class="watchlist-item ${activeStock?.secid === stock.secid ? "active" : ""}">
+      <button class="watchlist-select" type="button" data-fav-select="${escapeHtml(stock.secid)}" title="查看 ${escapeHtml(stock.name)} 走势">
+        <span class="watchlist-name">${escapeHtml(stock.name)}</span>
+        <span class="watchlist-meta">${escapeHtml(stock.code)} · ${escapeHtml(stock.market || "A股")}</span>
+      </button>
+      <button class="watchlist-remove" type="button" data-fav-remove="${escapeHtml(stock.secid)}" aria-label="从自选移除 ${escapeHtml(stock.name)}">×</button>
+    </div>
+  `).join("");
 }
 
-function renderMarket(data) {
-  const market = data.market || {};
-  elements.marketIndexName.textContent = market.indexName || "—";
-  elements.indexChange.textContent = signedPercent(market.indexChange || 0);
-  elements.indexChange.style.color = Number(market.indexChange) >= 0 ? "var(--red)" : "var(--green)";
-  elements.turnover.textContent = market.turnover || "—";
-  elements.limitUp.textContent = numberFormat.format(market.limitUp || 0);
-  elements.limitDown.textContent = numberFormat.format(market.limitDown || 0);
-  const advance = Number(market.advance) || 0;
-  const decline = Number(market.decline) || 0;
-  const total = Math.max(1, advance + decline);
-  elements.marketBarAdvance.style.width = `${(advance / total) * 100}%`;
-  elements.marketNote.textContent = `上涨 ${numberFormat.format(advance)} 家 · 下跌 ${numberFormat.format(decline)} 家 · 市场宽度 ${Number(market.breadth || 0).toFixed(1)}%`;
+function setStockStatus(message, isError = false) {
+  if (!elements.stockSearchStatus) return;
+  elements.stockSearchStatus.textContent = message;
+  elements.stockSearchStatus.classList.toggle("error", isError);
+}
+
+function hideStockSearchResults() {
+  stockSearchResults = [];
+  if (!elements.stockSearchResults) return;
+  elements.stockSearchResults.hidden = true;
+  elements.stockSearchResults.innerHTML = "";
+}
+
+function renderStockSearchResults(results) {
+  stockSearchResults = Array.isArray(results) ? results : [];
+  if (!stockSearchResults.length) {
+    hideStockSearchResults();
+    return;
+  }
+  elements.stockSearchResults.innerHTML = stockSearchResults.map((stock, index) => `
+    <button class="stock-result" type="button" data-stock-index="${index}">
+      <span class="stock-result-name">${escapeHtml(stock.name)}</span>
+      <span class="stock-result-code">${escapeHtml(stock.code)}</span>
+      <span class="stock-result-market">${escapeHtml(stock.market || "A股")}</span>
+    </button>
+  `).join("");
+  elements.stockSearchResults.hidden = false;
+}
+
+function positionColor(value) {
+  return value >= 80 ? "#ff6f86" : value <= 20 ? "#45e0a2" : "#67d9ff";
+}
+
+function deviationColor(value) {
+  if (value === null) return "rgba(244,247,253,.95)";
+  return value > 0.05 ? "#ff6f86" : value < -0.05 ? "#45e0a2" : "#67d9ff";
+}
+
+function resetStockMetrics() {
+  [elements.stockLast, elements.stockChange, elements.stockPosition, elements.stockMa20].forEach(element => {
+    if (!element) return;
+    element.textContent = "—";
+    element.style.color = "rgba(244,247,253,.95)";
+  });
+}
+
+function renderStockChart(kline, rangeValue) {
+  const view = buildKlineView(kline, rangeValue, {
+    gradientId: "kline-glow-stock",
+    ariaLabel: `${activeStock?.name || "个股"}日K走势`
+  });
+  if (!view) {
+    resetStockMetrics();
+    elements.stockChart.innerHTML = '<div class="chart-loading">暂无个股走势数据</div>';
+    return;
+  }
+
+  elements.stockLast.textContent = view.last.close.toFixed(2);
+  elements.stockLast.style.color = view.lastColor;
+  elements.stockChange.textContent = signedPercent(view.changePercent);
+  elements.stockChange.style.color = view.changePercent > 0.005
+    ? "#ff6f86"
+    : view.changePercent < -0.005
+      ? "#45e0a2"
+      : "rgba(244,247,253,.7)";
+  elements.stockPosition.textContent = `${Math.round(view.positionPct)}%`;
+  elements.stockPosition.style.color = positionColor(view.positionPct);
+  elements.stockMa20.textContent = view.ma20Deviation === null ? "—" : signedPercent(view.ma20Deviation);
+  elements.stockMa20.style.color = deviationColor(view.ma20Deviation);
+  elements.stockChart.innerHTML = view.html;
+}
+
+const stockKlineCache = new Map();
+
+async function loadStockKline(stock) {
+  if (!stock?.secid) return;
+  const token = ++stockLoadToken;
+  const cached = stockKlineCache.get(stock.secid);
+  if (cached && Date.now() - cached.at < 60 * 1000) {
+    activeStockKline = cached.kline;
+    if (cached.name) {
+      activeStock.name = cached.name;
+      elements.stockName.textContent = cached.name;
+    }
+    renderStockChart(activeStockKline, stockRange);
+    setStockStatus(`已加载 ${activeStock.name} · ${activeStockKline.length} 个交易日`);
+    return;
+  }
+
+  resetStockMetrics();
+  elements.stockChart.innerHTML = '<div class="chart-loading">正在读取个股走势…</div>';
+  setStockStatus(`正在读取 ${stock.name || stock.code} 的行情…`);
+  try {
+    const data = await fetchStockJson("/kline", {
+      params: { secid: stock.secid, range: 90 },
+      timeout: 12000
+    });
+    if (token !== stockLoadToken) return;
+    activeStockKline = Array.isArray(data.kline) ? data.kline : [];
+    if (data.name) {
+      activeStock.name = data.name;
+      elements.stockName.textContent = data.name;
+    }
+    if (data.code) elements.stockCode.textContent = `${data.code} · ${activeStock.market || data.market || "A股"}`;
+    stockKlineCache.set(stock.secid, { at: Date.now(), kline: activeStockKline, name: activeStock.name });
+    renderStockChart(activeStockKline, stockRange);
+    setStockStatus(`已加载 ${activeStock.name} · ${activeStockKline.length} 个交易日`);
+  } catch (error) {
+    if (token !== stockLoadToken) return;
+    resetStockMetrics();
+    elements.stockChart.innerHTML = '<div class="chart-loading">个股行情读取失败，请确认本地服务已启动后重试</div>';
+    setStockStatus(`行情读取失败：${friendlyApiError(error)}`, true);
+  }
+}
+
+function selectStock(stock) {
+  if (!stock?.secid) return;
+  activeStock = {
+    code: String(stock.code || ""),
+    name: String(stock.name || stock.code || "个股"),
+    secid: stock.secid,
+    market: stock.market || "A股"
+  };
+  hideStockSearchResults();
+  elements.stockSearchInput.value = activeStock.name;
+  elements.stockEmpty.hidden = true;
+  elements.stockDetail.hidden = false;
+  elements.stockName.textContent = activeStock.name;
+  elements.stockCode.textContent = `${activeStock.code} · ${activeStock.market}`;
+  updateStockFavoriteButton();
+  renderStockFavorites();
+  loadStockKline(activeStock);
+}
+
+async function performStockSearch(query, { selectFirst = false } = {}) {
+  const value = String(query || "").trim();
+  if (!value) {
+    hideStockSearchResults();
+    setStockStatus("搜索任意 A 股，查看具体走势并收藏到自选。");
+    return;
+  }
+  stockSearchController?.abort();
+  const controller = new AbortController();
+  stockSearchController = controller;
+  setStockStatus("正在搜索…");
+  try {
+    const data = await fetchStockJson("/search", {
+      params: { q: value },
+      signal: controller.signal,
+      timeout: 8000
+    });
+    if (controller !== stockSearchController) return;
+    const results = Array.isArray(data.results) ? data.results : [];
+    if (!results.length) {
+      hideStockSearchResults();
+      setStockStatus("没有找到匹配的 A 股，请试试完整代码或名称。", true);
+      return;
+    }
+    renderStockSearchResults(results);
+    if (selectFirst) {
+      selectStock(results[0]);
+      return;
+    }
+    setStockStatus(data.source === "local"
+      ? "东方财富搜索暂不可用，先显示本地常用股票。"
+      : `找到 ${results.length} 个结果，点击选择。`);
+  } catch (error) {
+    if (controller !== stockSearchController) return;
+    hideStockSearchResults();
+    setStockStatus(error.name === "AbortError" ? "搜索超时，请稍后重试。" : `搜索失败：${friendlyApiError(error)}`, true);
+  }
+}
+
+function toggleActiveStockFavorite() {
+  if (!activeStock) return;
+  const existed = isFavoriteStock(activeStock);
+  stockFavorites = existed
+    ? stockFavorites.filter(stock => stock.secid !== activeStock.secid)
+    : [...stockFavorites, activeStock].slice(-30);
+  saveStockFavorites();
+  renderStockFavorites();
+  updateStockFavoriteButton();
+  showToast(existed ? `已取消收藏 ${activeStock.name}` : `已收藏 ${activeStock.name}`);
 }
 
 function renderTopics(data) {
@@ -505,11 +972,11 @@ function renderTopics(data) {
 
 function renderFeed(data) {
   const items = data.items || [];
-  elements.feedNote.textContent = `${items.length} 条样本 · 按互动热度排序`;
-  elements.feedList.innerHTML = items.map(item => {
+  elements.feedNote.textContent = `${items.length} 条样本 · 点击查看详情`;
+  elements.feedList.innerHTML = items.map((item, index) => {
     const stance = ["bullish", "neutral", "bearish"].includes(item.stance) ? item.stance : "neutral";
     return `
-      <article class="feed-item">
+      <article class="feed-item" data-feed-index="${index}" tabindex="0" role="button" aria-label="查看 ${escapeHtml(item.title)} 详情">
         <div class="feed-top">
           <span class="feed-source">${escapeHtml(item.source)} · ${escapeHtml(item.author)}</span>
           <span class="feed-stance ${stance}">${stanceLabels[stance] || "中性"}</span>
@@ -517,11 +984,43 @@ function renderFeed(data) {
         <strong class="feed-title">${escapeHtml(item.title)}</strong>
         <div class="feed-bottom">
           <span>${escapeHtml(item.metrics)}</span>
-          <span>${escapeHtml(item.time)}</span>
+          <span>${escapeHtml(item.time)} · 详情 →</span>
         </div>
       </article>
     `;
   }).join("");
+}
+
+function openFeedDetail(index) {
+  const item = currentData?.items?.[index];
+  if (!item || !elements.feedModal) return;
+  const stance = ["bullish", "neutral", "bearish"].includes(item.stance) ? item.stance : "neutral";
+  const stock = item.stockName ? `${item.stockName}${item.stockCode ? ` ${item.stockCode}` : ""}` : "";
+  elements.feedModalMeta.innerHTML = `
+    <span class="feed-stance ${stance}">${stanceLabels[stance] || "中性"}</span>
+    <span>${escapeHtml(item.source || "股吧")} · ${escapeHtml(item.author || "匿名用户")}</span>
+  `;
+  elements.feedModalTitle.textContent = item.title || "无标题";
+  elements.feedModalContent.textContent = String(item.content || "").trim()
+    || "当前数据源只提供标题和互动数据，暂无正文摘要。";
+  elements.feedModalStats.textContent = [stock, item.metrics, item.time].filter(Boolean).join(" · ") || "—";
+  const url = safeExternalUrl(item.url);
+  if (url) {
+    elements.feedModalLink.href = url;
+    elements.feedModalLink.hidden = false;
+  } else {
+    elements.feedModalLink.hidden = true;
+    elements.feedModalLink.removeAttribute("href");
+  }
+  elements.feedModal.hidden = false;
+  document.body.classList?.add("modal-open");
+  elements.feedModalClose?.focus?.();
+}
+
+function closeFeedDetail() {
+  if (!elements.feedModal) return;
+  elements.feedModal.hidden = true;
+  document.body.classList?.remove("modal-open");
 }
 
 function render(data, source) {
@@ -535,15 +1034,83 @@ function render(data, source) {
   renderGauge(data);
   renderSignal(data);
   renderMetrics(data);
+  renderStrategy(data);
   renderChart(data.trend || [], range);
   renderKlineChart(data.market?.kline || [], klineRange);
-  renderSources(data);
-  renderMarket(data);
   renderTopics(data);
   renderFeed(data);
   elements.narrative.textContent = data.narrative || "—";
   elements.disclaimer.textContent = data.disclaimer || "本页面仅作市场情绪研究，不构成投资建议。";
   elements.generatedTime.textContent = formatDateTime(data.generatedAt);
+}
+
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function requestJsonWithTimeout(url, options = {}, timeout = 6000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeout);
+  try {
+    const response = await fetch(url, {
+      ...options,
+      cache: "no-store",
+      signal: controller.signal
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return await response.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function friendlyApiError(error) {
+  return /HTTP 404/.test(String(error?.message || ""))
+    ? "接口 404，请重启后端 server 后再试"
+    : error.message || "请稍后重试";
+}
+
+async function triggerDataRefresh() {
+  const button = elements.refreshButton;
+  if (button.classList.contains("busy")) return;
+  button.classList.add("busy");
+  button.textContent = "更新中…";
+  elements.dataSource.textContent = "正在采集东方财富…";
+  const startedAt = Date.now();
+  try {
+    const result = await requestJsonWithTimeout(REFRESH_API, { method: "POST" }, 8000);
+    if (!result.accepted && result.reason === "crawl_running") {
+      showToast("已有采集任务在运行，正在等待最新数据");
+      await sleep(3500);
+      await refresh(false);
+      return;
+    }
+    if (!result.accepted && result.reason !== "already_running") {
+      throw new Error("更新任务没有启动");
+    }
+
+    let status = result.status || {};
+    while (status.running) {
+      const seconds = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
+      button.textContent = `更新中 ${seconds}s`;
+      if (Date.now() - startedAt > 180000) throw new Error("更新超时，请稍后重试");
+      await sleep(1500);
+      status = await requestJsonWithTimeout(`${REFRESH_API}/status`, {}, 6000);
+    }
+    if (status.ok === false) throw new Error(status.error || "采集失败");
+
+    const loaded = await refresh(false);
+    if (!loaded) throw new Error("采集完成，但看板数据读取失败");
+    const summary = status.summary || {};
+    const score = Number(summary.sentimentScore);
+    showToast(Number.isFinite(score) ? `数据已更新 · 情绪 ${score.toFixed(1)}` : "数据已更新");
+  } catch (error) {
+    elements.dataSource.textContent = "更新失败";
+    showToast(`更新失败：${friendlyApiError(error)}`);
+  } finally {
+    button.textContent = "刷新数据";
+    button.classList.remove("busy");
+  }
 }
 
 async function refresh(manual = false) {
@@ -553,11 +1120,13 @@ async function refresh(manual = false) {
     const { data, source } = await adapter.load(range);
     render(data, source);
     if (manual) showToast(source === "api" ? "情绪数据已刷新" : "已加载本地演示数据");
+    return true;
   } catch (error) {
     elements.dataSource.textContent = "读取失败";
     elements.trendChart.innerHTML = '<div class="chart-loading">数据读取失败，请稍后刷新</div>';
     elements.klineChart.innerHTML = '<div class="chart-loading">数据读取失败，请稍后刷新</div>';
     showToast(`情绪数据读取失败：${error.message || "未知错误"}`);
+    return false;
   } finally {
     elements.refreshButton.classList.remove("busy");
   }
@@ -583,5 +1152,116 @@ elements.klineTabs.addEventListener("click", event => {
   if (currentData) renderKlineChart(currentData.market?.kline || [], klineRange);
 });
 
-elements.refreshButton.addEventListener("click", () => refresh(true));
+elements.stockTabs.addEventListener("click", event => {
+  const button = event.target.closest("button[data-stock-range]");
+  if (!button) return;
+  const nextRange = Number(button.dataset.stockRange) || 60;
+  if (nextRange === stockRange) return;
+  stockRange = nextRange;
+  elements.stockTabs.querySelectorAll("button").forEach(item => item.classList.toggle("active", item === button));
+  if (activeStockKline.length) renderStockChart(activeStockKline, stockRange);
+});
+
+elements.stockSearchForm.addEventListener("submit", event => {
+  event.preventDefault();
+  clearTimeout(stockSearchTimer);
+  performStockSearch(elements.stockSearchInput.value, { selectFirst: true });
+});
+
+elements.stockSearchInput.addEventListener("input", () => {
+  clearTimeout(stockSearchTimer);
+  const query = elements.stockSearchInput.value.trim();
+  if (!query) {
+    hideStockSearchResults();
+    setStockStatus("搜索任意 A 股，查看具体走势并收藏到自选。");
+    return;
+  }
+  stockSearchTimer = setTimeout(() => performStockSearch(query), 280);
+});
+
+elements.stockSearchInput.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    hideStockSearchResults();
+    return;
+  }
+  if (event.key === "ArrowDown") {
+    const first = elements.stockSearchResults.querySelector?.("button");
+    if (first) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+elements.stockSearchResults.addEventListener("click", event => {
+  const button = event.target.closest("[data-stock-index]");
+  if (!button) return;
+  const stock = stockSearchResults[Number(button.dataset.stockIndex)];
+  if (stock) selectStock(stock);
+});
+
+elements.stockFavorites.addEventListener("click", event => {
+  const removeButton = event.target.closest("[data-fav-remove]");
+  if (removeButton) {
+    const secid = removeButton.dataset.favRemove;
+    stockFavorites = stockFavorites.filter(stock => stock.secid !== secid);
+    saveStockFavorites();
+    renderStockFavorites();
+    updateStockFavoriteButton();
+    return;
+  }
+  const selectButton = event.target.closest("[data-fav-select]");
+  if (!selectButton) return;
+  const stock = stockFavorites.find(item => item.secid === selectButton.dataset.favSelect);
+  if (stock) {
+    selectStock(stock);
+    elements.stockCard.scrollIntoView?.({ behavior: "smooth", block: "start" });
+  }
+});
+
+elements.stockFavoriteToggle.addEventListener("click", toggleActiveStockFavorite);
+
+document.addEventListener?.("click", event => {
+  if (!elements.stockSearchForm.contains?.(event.target)) hideStockSearchResults();
+});
+
+elements.feedList.addEventListener("click", event => {
+  const card = event.target.closest("[data-feed-index]");
+  if (!card) return;
+  openFeedDetail(Number(card.dataset.feedIndex));
+});
+
+elements.feedList.addEventListener("keydown", event => {
+  if (event.key !== "Enter" && event.key !== " ") return;
+  const card = event.target.closest("[data-feed-index]");
+  if (!card) return;
+  event.preventDefault();
+  openFeedDetail(Number(card.dataset.feedIndex));
+});
+
+elements.feedModalClose.addEventListener("click", closeFeedDetail);
+elements.feedModal.addEventListener("click", event => {
+  if (event.target === elements.feedModal) closeFeedDetail();
+});
+document.addEventListener?.("keydown", event => {
+  if (event.key === "Escape") {
+    closeFeedDetail();
+    hideStockSearchResults();
+  }
+});
+
+stockFavorites = loadStockFavorites();
+renderStockFavorites();
+elements.stockJumpButton.addEventListener("click", () => {
+  elements.stockCard.scrollIntoView?.({ behavior: "smooth", block: "start" });
+  setTimeout(() => elements.stockSearchInput.focus?.(), 350);
+});
+elements.stockQuick.addEventListener("click", event => {
+  const button = event.target.closest("[data-stock-query]");
+  if (!button) return;
+  const query = button.dataset.stockQuery;
+  elements.stockSearchInput.value = query;
+  performStockSearch(query, { selectFirst: true });
+});
+elements.refreshButton.addEventListener("click", triggerDataRefresh);
 refresh(false);
