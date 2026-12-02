@@ -3,7 +3,6 @@ const { parseIndexKline, stripHtml } = require("./parser");
 const localStocks = require("./stocks.json");
 
 const SEARCH_CACHE_TTL = 5 * 60 * 1000;
-const KLINE_CACHE_TTL = 60 * 1000;
 
 function describeError(error) {
   const cause = error?.cause;
@@ -93,7 +92,6 @@ function createStockService(options = {}) {
   const stockTimeoutMs = Math.max(2000, Number(options.timeoutMs || process.env.STOCK_KLINE_TIMEOUT_MS || 8000));
   const client = options.client || createEastmoneyClient({ timeoutMs: stockTimeoutMs });
   const searchCache = new Map();
-  const klineCache = new Map();
 
   async function lookupByCode(query) {
     const secid = inferSecid(query);
@@ -142,10 +140,6 @@ function createStockService(options = {}) {
       throw error;
     }
     const range = Math.max(30, Math.min(240, Math.floor(Number(rawRange) || 90)));
-    const cached = klineCache.get(secid);
-    if (cached && Date.now() - cached.at < KLINE_CACHE_TTL) {
-      return { ...cached.value, range };
-    }
 
     let payload;
     try {
@@ -170,7 +164,6 @@ function createStockService(options = {}) {
       market: marketLabel({}, secid),
       kline
     };
-    klineCache.set(secid, { at: Date.now(), value });
     return { ...value, range };
   }
 

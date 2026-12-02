@@ -59,7 +59,7 @@ test("远程搜索失败时回退本地常用股票", async () => {
   assert.equal(result.results[0].secid, "1.600519");
 });
 
-test("个股 K 线按 secid 获取并解析", async () => {
+test("个股 K 线按 secid 获取并解析，且每次都请求最新数据", async () => {
   let calls = 0;
   const service = createStockService({
     client: {
@@ -77,7 +77,7 @@ test("个股 K 线按 secid 获取并解析", async () => {
   assert.equal(first.kline.length, 2);
   assert.equal(first.kline[1].close, 1560);
   assert.equal(second.code, "600519");
-  assert.equal(calls, 1);
+  assert.equal(calls, 2);
 });
 
 test("非法 secid 会被拒绝", async () => {

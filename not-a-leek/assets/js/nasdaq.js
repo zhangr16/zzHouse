@@ -1,4 +1,4 @@
-import { fetchEastmoneyKline } from "./eastmoney-jsonp.js?v=20261202b";
+import { fetchEastmoneyKline } from "./eastmoney-jsonp.js?v=20261202c";
 
 const numberFormat = new Intl.NumberFormat("zh-CN");
 const IS_LOCAL_PAGE = location.protocol === "file:" || ["localhost", "127.0.0.1", ""].includes(location.hostname);
@@ -17,7 +17,6 @@ let stockSearchTimer = 0;
 let stockSearchController = null;
 let stockLoadToken = 0;
 let toastTimer = 0;
-const stockKlineCache = new Map();
 
 const elements = {
   dataSource: document.getElementById("data-source"),
@@ -313,9 +312,9 @@ function applyIndexData(data) {
 
 async function fetchEastmoneyIndex() {
   try {
-    return await fetchEastmoneyKline({ secid: "100.IXIC", range: 90, timeout: 8000 });
+    return await fetchEastmoneyKline({ secid: "100.IXIC", range: 90, timeout: 6000 });
   } catch {
-    const fallback = await fetchEastmoneyKline({ secid: "100.NDX", range: 90, timeout: 8000 });
+    const fallback = await fetchEastmoneyKline({ secid: "100.NDX", range: 90, timeout: 6000 });
     if (!/100/.test(fallback.name)) fallback.name = "纳斯达克100";
     return fallback;
   }
@@ -324,18 +323,18 @@ async function fetchEastmoneyIndex() {
 async function loadIndex(showToastOnError = true) {
   elements.klineChart.innerHTML = '<div class="chart-loading">正在读取纳斯达克指数走势…</div>';
   try {
-    const data = await fetchJson("/index", { params: { range: 90 }, timeout: 12000 });
-    applyIndexData(data);
+    const direct = await fetchEastmoneyIndex();
+    applyIndexData({ ...direct, source: "jsonp" });
     return true;
-  } catch (error) {
+  } catch (directError) {
     try {
-      const fallback = await fetchEastmoneyIndex();
-      applyIndexData({ ...fallback, source: "jsonp" });
+      const data = await fetchJson("/index", { params: { range: 90 }, timeout: 8000 });
+      applyIndexData(data);
       return true;
-    } catch (fallbackError) {
-      elements.klineChart.innerHTML = '<div class="chart-loading">纳斯达克指数读取失败：云端接口和浏览器直连都不可用</div>';
+    } catch (error) {
+      elements.klineChart.innerHTML = '<div class="chart-loading">纳斯达克指数读取失败：直连和云端接口都不可用</div>';
       if (showToastOnError) {
-        showToast(`纳指读取失败：${friendlyApiError(error)}；直连失败：${fallbackError.message || "未知错误"}`);
+        showToast(`纳指读取失败：直连失败：${directError.message || "未知错误"}；云端接口：${friendlyApiError(error)}`);
       }
       return false;
     }
@@ -451,48 +450,43 @@ function toggleFavorite() {
   showToast(existed ? `已取消收藏 ${activeStock.name}` : `已收藏 ${activeStock.name}`);
 }
 
-async function loadStockKline(stock, force = false) {
+async function loadStockKline(stock) {
   const token = ++stockLoadToken;
-  const cached = !force && stockKlineCache.get(stock.secid);
-  if (cached && Date.now() - cached.at < 60 * 1000) {
-    activeStockKline = cached.kline;
-    renderStockChart();
-    setStockStatus(`已加载 ${stock.name} · ${activeStockKline.length} 个交易日`);
-    return;
-  }
   resetStockMetrics();
   elements.stockChart.innerHTML = '<div class="chart-loading">正在读取个股走势…</div>';
   setStockStatus(`正在读取 ${stock.name || stock.code} 的行情…`);
   try {
-    const data = await fetchJson("/kline", { params: { secid: stock.secid, range: 90 }, timeout: 12000 });
-    if (token !== stockLoadToken) return;
-    activeStockKline = Array.isArray(data.kline) ? data.kline : [];
-    if (!activeStockKline.length) throw new Error("云端返回空 K 线");
-    if (data.name) {
-      activeStock.name = data.name;
-      elements.stockName.textContent = data.name;
+    const direct = await fetchEastmoneyKline({ secid: stock.secid, range: 90, timeout: 6000 });
+    if (token !== stockLoadToken) return false;
+    activeStockKline = Array.isArray(direct.kline) ? direct.kline : [];
+    if (!activeStockKline.length) throw new Error("东方财富返回空 K 线");
+    if (direct.name) {
+      activeStock.name = direct.name;
+      elements.stockName.textContent = direct.name;
     }
-    stockKlineCache.set(stock.secid, { at: Date.now(), kline: activeStockKline });
     renderStockChart();
-    setStockStatus(`已加载 ${activeStock.name} · ${activeStockKline.length} 个交易日`);
-  } catch (error) {
-    if (token !== stockLoadToken) return;
+    setStockStatus(`已加载 ${activeStock.name} · ${activeStockKline.length} 个交易日（浏览器直连东方财富）`);
+    return true;
+  } catch (directError) {
+    if (token !== stockLoadToken) return false;
     try {
-      const fallback = await fetchEastmoneyKline({ secid: stock.secid, range: 90, timeout: 8000 });
-      if (token !== stockLoadToken) return;
-      activeStockKline = fallback.kline;
-      if (fallback.name) {
-        activeStock.name = fallback.name;
-        elements.stockName.textContent = fallback.name;
+      const data = await fetchJson("/kline", { params: { secid: stock.secid, range: 90 }, timeout: 8000 });
+      if (token !== stockLoadToken) return false;
+      activeStockKline = Array.isArray(data.kline) ? data.kline : [];
+      if (!activeStockKline.length) throw new Error("云端返回空 K 线");
+      if (data.name) {
+        activeStock.name = data.name;
+        elements.stockName.textContent = data.name;
       }
-      stockKlineCache.set(stock.secid, { at: Date.now(), kline: activeStockKline });
       renderStockChart();
-      setStockStatus(`已加载 ${activeStock.name} · ${activeStockKline.length} 个交易日（浏览器直连东方财富）`);
-    } catch (fallbackError) {
-      if (token !== stockLoadToken) return;
+      setStockStatus(`已加载 ${activeStock.name} · ${activeStockKline.length} 个交易日（云端接口）`);
+      return true;
+    } catch (error) {
+      if (token !== stockLoadToken) return false;
       resetStockMetrics();
-      elements.stockChart.innerHTML = '<div class="chart-loading">个股行情读取失败：云端接口和浏览器直连都不可用</div>';
-      setStockStatus(`行情读取失败：${friendlyApiError(error)}；直连失败：${fallbackError.message || "未知错误"}`, true);
+      elements.stockChart.innerHTML = '<div class="chart-loading">个股行情读取失败：直连和云端接口都不可用</div>';
+      setStockStatus(`行情读取失败：直连失败：${directError.message || "未知错误"}；云端接口：${friendlyApiError(error)}`, true);
+      return false;
     }
   }
 }
@@ -544,11 +538,12 @@ async function performSearch(query, { selectFirst = false } = {}) {
 async function refreshAll() {
   elements.refreshButton.classList.add("busy");
   elements.refreshButton.textContent = "刷新中…";
-  stockKlineCache.clear();
   try {
     const indexOk = await loadIndex(false);
-    if (activeStock) await loadStockKline(activeStock, true);
-    showToast(indexOk ? "纳斯达克行情已刷新" : "纳指刷新失败，请确认后端服务已更新");
+    const stockOk = activeStock ? await loadStockKline(activeStock) : true;
+    if (indexOk && stockOk) showToast("纳斯达克行情已刷新");
+    else if (!indexOk && !stockOk) showToast("行情刷新失败：直连和云端接口都不可用");
+    else showToast(!indexOk ? "纳指刷新失败，个股已更新" : "个股刷新失败，纳指已更新");
   } finally {
     elements.refreshButton.textContent = "刷新行情";
     elements.refreshButton.classList.remove("busy");

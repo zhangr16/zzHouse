@@ -27,16 +27,27 @@ function parseKline(payload) {
   }).filter(Boolean);
 }
 
-export function fetchEastmoneyKline({ secid, range = 90, timeout = 8000 } = {}) {
+function fetchOnce({ secid, range = 90, timeout = 8000, signal } = {}) {
   return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(new DOMException("Aborted", "AbortError"));
+      return;
+    }
     const callback = `jQuery${Date.now()}_${callbackSequence++}`;
     const script = document.createElement("script");
     let timer = null;
-    const cleanup = () => {
+    function cleanup() {
       if (timer) clearTimeout(timer);
       delete window[callback];
       script.remove();
-    };
+      script.src = "";
+      signal?.removeEventListener?.("abort", onAbort);
+    }
+
+    function onAbort() {
+      cleanup();
+      reject(new DOMException("Aborted", "AbortError"));
+    }
 
     window[callback] = payload => {
       cleanup();
@@ -60,6 +71,7 @@ export function fetchEastmoneyKline({ secid, range = 90, timeout = 8000 } = {}) 
       cleanup();
       reject(new Error("东方财富 JSONP 超时"));
     }, timeout);
+    signal?.addEventListener?.("abort", onAbort, { once: true });
 
     const params = new URLSearchParams({
       secid,
@@ -73,7 +85,41 @@ export function fetchEastmoneyKline({ secid, range = 90, timeout = 8000 } = {}) 
       cb: callback
     });
     params.set("callback", callback);
+    params.set("_", String(Date.now()));
     script.src = `${KLINE_ENDPOINT}?${params.toString()}`;
     document.head.appendChild(script);
   });
+}
+
+function wait(ms, signal) {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(new DOMException("Aborted", "AbortError"));
+      return;
+    }
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(new DOMException("Aborted", "AbortError"));
+    };
+    const timer = setTimeout(() => {
+      signal?.removeEventListener?.("abort", onAbort);
+      resolve();
+    }, ms);
+    signal?.addEventListener?.("abort", onAbort, { once: true });
+  });
+}
+
+export async function fetchEastmoneyKline({ secid, range = 90, timeout = 6000, attempts = 2, signal } = {}) {
+  let lastError = null;
+  for (let attempt = 0; attempt < Math.max(1, attempts); attempt += 1) {
+    try {
+      return await fetchOnce({ secid, range, timeout, signal });
+    } catch (error) {
+      lastError = error;
+      const timedOut = /超时/.test(String(error?.message || ""));
+      if (error?.name === "AbortError" || timedOut || attempt >= attempts - 1) break;
+      await wait(300, signal);
+    }
+  }
+  throw lastError || new Error("东方财富 JSONP 请求失败");
 }

@@ -1,5 +1,5 @@
 import { createSentimentAdapter } from "./sentiment-data.js?v=20261202h";
-import { fetchEastmoneyKline } from "./eastmoney-jsonp.js?v=20261202b";
+import { fetchEastmoneyKline } from "./eastmoney-jsonp.js?v=20261202c";
 
 const adapter = createSentimentAdapter();
 const numberFormat = new Intl.NumberFormat("zh-CN");
@@ -846,61 +846,47 @@ function renderStockChart(kline, rangeValue) {
   elements.stockChart.innerHTML = view.html;
 }
 
-const stockKlineCache = new Map();
-
 async function loadStockKline(stock) {
   if (!stock?.secid) return;
   const token = ++stockLoadToken;
-  const cached = stockKlineCache.get(stock.secid);
-  if (cached && Date.now() - cached.at < 60 * 1000) {
-    activeStockKline = cached.kline;
-    if (cached.name) {
-      activeStock.name = cached.name;
-      elements.stockName.textContent = cached.name;
-    }
-    renderStockChart(activeStockKline, stockRange);
-    setStockStatus(`已加载 ${activeStock.name} · ${activeStockKline.length} 个交易日`);
-    return;
-  }
 
   resetStockMetrics();
   elements.stockChart.innerHTML = '<div class="chart-loading">正在读取个股走势…</div>';
   setStockStatus(`正在读取 ${stock.name || stock.code} 的行情…`);
   try {
-    const data = await fetchStockJson("/kline", {
-      params: { secid: stock.secid, range: 90 },
-      timeout: 12000
-    });
+    const direct = await fetchEastmoneyKline({ secid: stock.secid, range: 90, timeout: 6000 });
     if (token !== stockLoadToken) return;
-    activeStockKline = Array.isArray(data.kline) ? data.kline : [];
-    if (!activeStockKline.length) throw new Error("云端返回空 K 线");
-    if (data.name) {
-      activeStock.name = data.name;
-      elements.stockName.textContent = data.name;
+    activeStockKline = Array.isArray(direct.kline) ? direct.kline : [];
+    if (!activeStockKline.length) throw new Error("东方财富返回空 K 线");
+    if (direct.name) {
+      activeStock.name = direct.name;
+      elements.stockName.textContent = direct.name;
     }
-    if (data.code) elements.stockCode.textContent = `${data.code} · ${activeStock.market || data.market || "A股"}`;
-    stockKlineCache.set(stock.secid, { at: Date.now(), kline: activeStockKline, name: activeStock.name });
+    if (direct.code) elements.stockCode.textContent = `${direct.code} · ${activeStock.market || "A股"}`;
     renderStockChart(activeStockKline, stockRange);
-    setStockStatus(`已加载 ${activeStock.name} · ${activeStockKline.length} 个交易日`);
-  } catch (error) {
+    setStockStatus(`已加载 ${activeStock.name} · ${activeStockKline.length} 个交易日（浏览器直连东方财富）`);
+  } catch (directError) {
     if (token !== stockLoadToken) return;
     try {
-      const fallback = await fetchEastmoneyKline({ secid: stock.secid, range: 90, timeout: 8000 });
+      const data = await fetchStockJson("/kline", {
+        params: { secid: stock.secid, range: 90 },
+        timeout: 8000
+      });
       if (token !== stockLoadToken) return;
-      activeStockKline = fallback.kline;
-      if (fallback.name) {
-        activeStock.name = fallback.name;
-        elements.stockName.textContent = fallback.name;
+      activeStockKline = Array.isArray(data.kline) ? data.kline : [];
+      if (!activeStockKline.length) throw new Error("云端返回空 K 线");
+      if (data.name) {
+        activeStock.name = data.name;
+        elements.stockName.textContent = data.name;
       }
-      if (fallback.code) elements.stockCode.textContent = `${fallback.code} · ${activeStock.market || "A股"}`;
-      stockKlineCache.set(stock.secid, { at: Date.now(), kline: activeStockKline, name: activeStock.name });
+      if (data.code) elements.stockCode.textContent = `${data.code} · ${activeStock.market || data.market || "A股"}`;
       renderStockChart(activeStockKline, stockRange);
-      setStockStatus(`已加载 ${activeStock.name} · ${activeStockKline.length} 个交易日（浏览器直连东方财富）`);
-    } catch (fallbackError) {
+      setStockStatus(`已加载 ${activeStock.name} · ${activeStockKline.length} 个交易日（云端接口）`);
+    } catch (error) {
       if (token !== stockLoadToken) return;
       resetStockMetrics();
-      elements.stockChart.innerHTML = '<div class="chart-loading">个股行情读取失败：云端接口和浏览器直连都不可用</div>';
-      setStockStatus(`行情读取失败：${friendlyApiError(error)}；直连失败：${fallbackError.message || "未知错误"}`, true);
+      elements.stockChart.innerHTML = '<div class="chart-loading">个股行情读取失败：直连和云端接口都不可用</div>';
+      setStockStatus(`行情读取失败：直连失败：${directError.message || "未知错误"}；云端接口：${friendlyApiError(error)}`, true);
     }
   }
 }

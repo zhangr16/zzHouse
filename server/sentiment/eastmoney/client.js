@@ -1,6 +1,6 @@
 const config = require("./config");
 
-const USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/124 Safari/537.36 ZezeSentiment/0.1";
+const USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
@@ -40,6 +40,11 @@ function createEastmoneyClient(options = {}) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), effectiveTimeout);
       try {
+        let origin = "";
+        try {
+          origin = new URL(referer).origin;
+        } catch {}
+        const jsonRequest = String(accept).includes("json");
         const response = await fetch(url, {
           headers: {
             "accept": accept,
@@ -47,7 +52,16 @@ function createEastmoneyClient(options = {}) {
             "cache-control": "no-cache",
             "pragma": "no-cache",
             "referer": referer,
-            "user-agent": USER_AGENT
+            "user-agent": USER_AGENT,
+            ...(origin ? { origin } : {}),
+            ...(jsonRequest ? {
+              "sec-ch-ua": '"Google Chrome";v="131", "Chromium";v="131", "Not_A Brand";v="24"',
+              "sec-ch-ua-mobile": "?0",
+              "sec-ch-ua-platform": '"macOS"',
+              "sec-fetch-dest": "empty",
+              "sec-fetch-mode": "cors",
+              "sec-fetch-site": "same-site"
+            } : {})
           },
           signal: controller.signal
         });

@@ -3,7 +3,6 @@ const { parseIndexKline, stripHtml } = require("./parser");
 
 const INDEX_SECIDS = ["100.IXIC", "100.NDX"];
 const SEARCH_CACHE_TTL = 5 * 60 * 1000;
-const KLINE_CACHE_TTL = 60 * 1000;
 const DEFAULT_INDEX_TIMEOUT_MS = 6000;
 const LOCAL_STOCKS = [
   { code: "AAPL", name: "苹果", secid: "105.AAPL" },
@@ -98,8 +97,6 @@ function createNasdaqService(options = {}) {
   const indexTimeoutMs = Math.max(2000, Number(options.indexTimeoutMs || process.env.NASDAQ_INDEX_TIMEOUT_MS || DEFAULT_INDEX_TIMEOUT_MS));
   const client = options.client || createEastmoneyClient({ timeoutMs: indexTimeoutMs });
   const searchCache = new Map();
-  const klineCache = new Map();
-  let indexCache = null;
   let lastIndexError = null;
   let lastIndexErrorAt = null;
 
@@ -168,8 +165,6 @@ function createNasdaqService(options = {}) {
       throw error;
     }
     const range = Math.max(30, Math.min(240, Math.floor(Number(rawRange) || 90)));
-    const cached = klineCache.get(secid);
-    if (cached && Date.now() - cached.at < KLINE_CACHE_TTL) return { ...cached.value, range };
 
     let payload;
     try {
@@ -193,19 +188,13 @@ function createNasdaqService(options = {}) {
       market: secid.startsWith("105.") ? "纳斯达克" : "美股",
       kline
     };
-    klineCache.set(secid, { at: Date.now(), value });
     return { ...value, range };
   }
 
   async function getIndexKline(rawRange = 90) {
     const range = Math.max(30, Math.min(240, Math.floor(Number(rawRange) || 90)));
-    if (indexCache && Date.now() - indexCache.at < KLINE_CACHE_TTL) {
-      return { ...indexCache.value, range };
-    }
-
     try {
       const value = await fetchIndexLive(range);
-      indexCache = { at: Date.now(), value };
       return { ...value, range };
     } catch (error) {
       lastIndexError = error;

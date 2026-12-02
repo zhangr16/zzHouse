@@ -62,7 +62,7 @@ test("纳指指数优先使用 IXIC，失败后回退 NDX", async () => {
   assert.equal(result.kline.length, 2);
 });
 
-test("纳指个股 K 线可以解析并缓存", async () => {
+test("纳指个股 K 线可以解析，且每次都请求最新数据", async () => {
   let calls = 0;
   const service = createNasdaqService({
     client: {
@@ -78,7 +78,7 @@ test("纳指个股 K 线可以解析并缓存", async () => {
   assert.equal(first.name, "苹果");
   assert.equal(first.kline[1].close, 104);
   assert.equal(second.code, "AAPL");
-  assert.equal(calls, 1);
+  assert.equal(calls, 2);
 });
 
 test("纳指指数请求失败时不回退缓存，直接返回 502", async () => {
