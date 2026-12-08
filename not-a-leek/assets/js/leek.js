@@ -1,11 +1,25 @@
-import { createSentimentAdapter } from "./sentiment-data.js?v=20261202h";
+import { createSentimentAdapter } from "./sentiment-data.js?v=20261202i";
 import { fetchEastmoneyKline } from "./eastmoney-jsonp.js?v=20261202c";
+import { createQuantTrend } from "./quant-trend.js?v=20261207g";
 
 const adapter = createSentimentAdapter();
+let quantShowIndex = false;
+const quantTrend = createQuantTrend({
+  market: "a",
+  onIndex: () => {
+    quantShowIndex = true;
+    quantTrend.load(quantIndexTarget());
+  },
+  onEvent: event => {
+    if (event.target?.kind !== "index") return;
+    if (event.loading) resetTomorrowForecast("计算中");
+    else if (event.error) resetTomorrowForecast("暂不可用");
+    else if (event.data) renderTomorrowForecast(event.data);
+  }
+});
 const numberFormat = new Intl.NumberFormat("zh-CN");
 const stanceLabels = { bullish: "看多", neutral: "中性", bearish: "看空" };
-const IS_LOCAL_PAGE = location.protocol === "file:" || ["localhost", "127.0.0.1", ""].includes(location.hostname);
-const API_ORIGIN = window.NOT_A_LEEK_API_ORIGIN || (IS_LOCAL_PAGE ? "http://127.0.0.1:3000" : location.origin);
+const API_ORIGIN = window.NOT_A_LEEK_API_ORIGIN || "http://127.0.0.1:3000";
 const STOCK_API_BASE = window.NOT_A_LEEK_STOCK_API
   ?? `${API_ORIGIN}/api/not-a-leek/stocks`;
 const SENTIMENT_API_BASE = window.NOT_A_LEEK_SENTIMENT_API
@@ -85,6 +99,12 @@ const elements = {
   klinePosition: document.getElementById("kline-position"),
   klineMa20: document.getElementById("kline-ma20"),
   klineVolumeRatio: document.getElementById("kline-volume-ratio"),
+  forecastConfidence: document.getElementById("forecast-confidence"),
+  forecastNote: document.getElementById("forecast-note"),
+  tomorrowCard: document.getElementById("tomorrow-card"),
+  tomorrowClose: document.getElementById("tomorrow-close"),
+  tomorrowChange: document.getElementById("tomorrow-change"),
+  tomorrowRange: document.getElementById("tomorrow-range"),
   stockTabs: document.getElementById("stock-tabs"),
   stockCard: document.getElementById("stock-card"),
   stockSearchForm: document.getElementById("stock-search-form"),
@@ -549,7 +569,7 @@ function axisPrice(value) {
   return value >= 1000 ? Math.round(value).toString() : value.toFixed(2);
 }
 
-function buildKlineView(kline, rangeValue, { gradientId = "kline-glow", ariaLabel = "日K走势" } = {}) {
+function buildKlineView(kline, rangeValue, { gradientId = "kline-glow", ariaLabel = "日K走势", latestPrice = null } = {}) {
   const rows = normalizeKlineRows(kline);
   if (!rows.length) return null;
 
@@ -614,14 +634,17 @@ function buildKlineView(kline, rangeValue, { gradientId = "kline-glow", ariaLabe
   }).join("");
 
   const last = data[data.length - 1];
-  const lastColor = last.close >= last.open ? "#ff6f86" : "#45e0a2";
-  const lastY = yFor(last.close);
+  const displayPrice = Number.isFinite(Number(latestPrice)) && Number(latestPrice) > 0
+    ? Number(latestPrice)
+    : last.close;
+  const lastColor = displayPrice >= last.open ? "#ff6f86" : "#45e0a2";
+  const lastY = yFor(Math.max(minPrice, Math.min(maxPrice, displayPrice)));
   const positionPct = rawMax === rawMin
     ? 50
-    : ((last.close - rawMin) / (rawMax - rawMin)) * 100;
+    : ((displayPrice - rawMin) / (rawMax - rawMin)) * 100;
   const ma20ForLast = ma20[ma20.length - 1];
   const ma20Deviation = Number.isFinite(ma20ForLast) && ma20ForLast
-    ? ((last.close / ma20ForLast) - 1) * 100
+    ? ((displayPrice / ma20ForLast) - 1) * 100
     : null;
   const recentAmounts = data.slice(-20).map(row => row.amount).filter(value => value > 0);
   const averageAmount = recentAmounts.reduce((sum, value) => sum + value, 0)
@@ -652,18 +675,19 @@ function buildKlineView(kline, rangeValue, { gradientId = "kline-glow", ariaLabe
       <text x="${left}" y="${volumeTop - 9}" fill="rgba(218,228,246,.32)" font-size="9">成交额</text>
       <text x="${left}" y="${top - 5}" fill="rgba(218,228,246,.32)" font-size="9">价格</text>
       <rect x="${width - right + 6}" y="${(lastY - 10).toFixed(2)}" width="62" height="20" rx="5" fill="${lastColor}" opacity=".16"/>
-      <text x="${width - right + 37}" y="${(lastY + 4).toFixed(2)}" text-anchor="middle" fill="${lastColor}" font-size="10" font-weight="700">${last.close.toFixed(2)}</text>
+      <text x="${width - right + 37}" y="${(lastY + 4).toFixed(2)}" text-anchor="middle" fill="${lastColor}" font-size="10" font-weight="700">${displayPrice.toFixed(2)}</text>
       ${xLabels}
     </svg>
   `;
 
-  return { html, last, lastColor, positionPct, ma20Deviation, volumeRatio, changePercent };
+  return { html, last, lastColor, displayPrice, positionPct, ma20Deviation, volumeRatio, changePercent };
 }
 
-function renderKlineChart(kline, rangeValue) {
+function renderKlineChart(kline, rangeValue, latestPrice = null) {
   const view = buildKlineView(kline, rangeValue, {
     gradientId: "kline-glow-index",
-    ariaLabel: "上证指数日K走势"
+    ariaLabel: "上证指数日K走势",
+    latestPrice
   });
   if (!view) {
     elements.klineChart.innerHTML = '<div class="chart-loading">暂无指数走势数据，请先运行一次东方财富采集</div>';
@@ -674,7 +698,7 @@ function renderKlineChart(kline, rangeValue) {
     return;
   }
 
-  elements.klineLast.textContent = view.last.close.toFixed(2);
+  elements.klineLast.textContent = view.displayPrice.toFixed(2);
   elements.klineLast.style.color = view.lastColor;
   elements.klinePosition.textContent = `${Math.round(view.positionPct)}%`;
   elements.klinePosition.style.color = positionColor(view.positionPct);
@@ -854,39 +878,39 @@ async function loadStockKline(stock) {
   elements.stockChart.innerHTML = '<div class="chart-loading">正在读取个股走势…</div>';
   setStockStatus(`正在读取 ${stock.name || stock.code} 的行情…`);
   try {
-    const direct = await fetchEastmoneyKline({ secid: stock.secid, range: 90, timeout: 6000 });
+    const data = await fetchStockJson("/kline", {
+      params: { secid: stock.secid, range: 90 },
+      timeout: 8000
+    });
     if (token !== stockLoadToken) return;
-    activeStockKline = Array.isArray(direct.kline) ? direct.kline : [];
-    if (!activeStockKline.length) throw new Error("东方财富返回空 K 线");
-    if (direct.name) {
-      activeStock.name = direct.name;
-      elements.stockName.textContent = direct.name;
+    activeStockKline = Array.isArray(data.kline) ? data.kline : [];
+    if (!activeStockKline.length) throw new Error("本地接口返回空 K 线");
+    if (data.name) {
+      activeStock.name = data.name;
+      elements.stockName.textContent = data.name;
     }
-    if (direct.code) elements.stockCode.textContent = `${direct.code} · ${activeStock.market || "A股"}`;
+    if (data.code) elements.stockCode.textContent = `${data.code} · ${activeStock.market || data.market || "A股"}`;
     renderStockChart(activeStockKline, stockRange);
-    setStockStatus(`已加载 ${activeStock.name} · ${activeStockKline.length} 个交易日（浏览器直连东方财富）`);
-  } catch (directError) {
+    setStockStatus(`已加载 ${activeStock.name} · ${activeStockKline.length} 个交易日（本地接口）`);
+  } catch (localError) {
     if (token !== stockLoadToken) return;
     try {
-      const data = await fetchStockJson("/kline", {
-        params: { secid: stock.secid, range: 90 },
-        timeout: 8000
-      });
+      const direct = await fetchEastmoneyKline({ secid: stock.secid, range: 90, timeout: 6000 });
       if (token !== stockLoadToken) return;
-      activeStockKline = Array.isArray(data.kline) ? data.kline : [];
-      if (!activeStockKline.length) throw new Error("云端返回空 K 线");
-      if (data.name) {
-        activeStock.name = data.name;
-        elements.stockName.textContent = data.name;
+      activeStockKline = Array.isArray(direct.kline) ? direct.kline : [];
+      if (!activeStockKline.length) throw new Error("东方财富返回空 K 线");
+      if (direct.name) {
+        activeStock.name = direct.name;
+        elements.stockName.textContent = direct.name;
       }
-      if (data.code) elements.stockCode.textContent = `${data.code} · ${activeStock.market || data.market || "A股"}`;
+      if (direct.code) elements.stockCode.textContent = `${direct.code} · ${activeStock.market || "A股"}`;
       renderStockChart(activeStockKline, stockRange);
-      setStockStatus(`已加载 ${activeStock.name} · ${activeStockKline.length} 个交易日（云端接口）`);
-    } catch (error) {
+      setStockStatus(`已加载 ${activeStock.name} · ${activeStockKline.length} 个交易日（浏览器直连东方财富）`);
+    } catch (directError) {
       if (token !== stockLoadToken) return;
       resetStockMetrics();
-      elements.stockChart.innerHTML = '<div class="chart-loading">个股行情读取失败：直连和云端接口都不可用</div>';
-      setStockStatus(`行情读取失败：直连失败：${directError.message || "未知错误"}；云端接口：${friendlyApiError(error)}`, true);
+      elements.stockChart.innerHTML = '<div class="chart-loading">个股行情读取失败：本地接口和浏览器直连都不可用</div>';
+      setStockStatus(`行情读取失败：本地接口：${friendlyApiError(localError)}；直连失败：${directError.message || "未知错误"}`, true);
     }
   }
 }
@@ -907,7 +931,104 @@ function selectStock(stock) {
   elements.stockCode.textContent = `${activeStock.code} · ${activeStock.market}`;
   updateStockFavoriteButton();
   renderStockFavorites();
+  quantShowIndex = false;
   loadStockKline(activeStock);
+  quantTrend.load(quantTarget());
+}
+
+function quantTarget(data = currentData) {
+  if (activeStock?.secid && !quantShowIndex) {
+    return {
+      secid: activeStock.secid,
+      name: activeStock.name,
+      code: activeStock.code,
+      kind: "stock"
+    };
+  }
+  return quantIndexTarget(data);
+}
+
+function quantIndexTarget(data = currentData) {
+  return {
+    secid: "1.000001",
+    name: data?.market?.indexName || "上证指数",
+    code: "000001",
+    kind: "index"
+  };
+}
+
+function buildTomorrowForecast(data) {
+  const close = Number(data.metrics?.close);
+  if (!Number.isFinite(close) || close <= 0) return null;
+  const ma5 = Number(data.metrics?.ma5);
+  const ma20 = Number(data.metrics?.ma20);
+  const slope20 = data.metrics?.maSlope20 === null || data.metrics?.maSlope20 === undefined
+    ? null
+    : Number(data.metrics.maSlope20);
+  const return5 = data.metrics?.return5 === null || data.metrics?.return5 === undefined
+    ? null
+    : Number(data.metrics.return5);
+  const rsi = data.metrics?.rsi === null || data.metrics?.rsi === undefined
+    ? null
+    : Number(data.metrics.rsi);
+  const volatility20 = data.metrics?.volatility20 === null || data.metrics?.volatility20 === undefined
+    ? null
+    : Number(data.metrics.volatility20);
+
+  const distance5 = Number.isFinite(ma5) && ma5 > 0 ? (close / ma5 - 1) * 100 : 0;
+  const spread = Number.isFinite(ma5) && Number.isFinite(ma20) && ma20 > 0 ? (ma5 / ma20 - 1) * 100 : 0;
+  const trend = distance5 * 0.3
+    + spread * 0.35
+    + (Number.isFinite(slope20) ? slope20 * 0.2 : 0);
+  const momentum = Number.isFinite(return5) ? return5 * 0.08 : 0;
+  const meanReversion = Number.isFinite(rsi) ? (50 - rsi) * 0.012 : 0;
+  const forward5 = data.forward?.[5] || data.forward?.["5"] || {};
+  const historicalReturn = forward5.avgReturn === null || forward5.avgReturn === undefined
+    ? null
+    : Number(forward5.avgReturn);
+  const historical = Number.isFinite(historicalReturn) ? (historicalReturn / 5) * 0.25 : 0;
+  const expectedPct = clamp(trend + momentum + meanReversion + historical, -1.2, 1.2);
+  const predictedClose = close * (1 + expectedPct / 100);
+  const dailyVolatility = Number.isFinite(volatility20) && volatility20 > 0
+    ? volatility20 / Math.sqrt(252)
+    : 0.8;
+  const band = Math.max(0.25, dailyVolatility * 0.9);
+  return {
+    close,
+    predictedClose,
+    changePoints: predictedClose - close,
+    changePct: expectedPct,
+    low: predictedClose * (1 - band / 100),
+    high: predictedClose * (1 + band / 100),
+    tone: expectedPct > 0 ? "positive" : expectedPct < 0 ? "negative" : "neutral"
+  };
+}
+
+function renderTomorrowForecast(data) {
+  const forecast = buildTomorrowForecast(data);
+  if (!forecast || !elements.tomorrowClose) {
+    resetTomorrowForecast("暂不可用");
+    return;
+  }
+  const sign = forecast.changePoints >= 0 ? "+" : "";
+  elements.tomorrowCard.className = `tomorrow-card ${forecast.tone}`;
+  elements.tomorrowClose.textContent = forecast.predictedClose.toFixed(2);
+  elements.tomorrowChange.textContent = `预计 ${sign}${forecast.changePoints.toFixed(2)} 点（${signedPercent(forecast.changePct, 2)}）`;
+  elements.tomorrowChange.className = forecast.tone;
+  elements.tomorrowRange.textContent = `预测区间 ${forecast.low.toFixed(2)} ~ ${forecast.high.toFixed(2)} · 昨收 ${forecast.close.toFixed(2)}`;
+  elements.forecastConfidence.textContent = "规则模型估算";
+  elements.forecastNote.textContent = "基于均线结构、5 日动量、RSI 与历史同分区表现的规则估算，不保证准确，不构成投资建议。";
+}
+
+function resetTomorrowForecast(message = "计算中") {
+  if (!elements.tomorrowClose) return;
+  const unavailable = message === "暂不可用";
+  elements.tomorrowCard.className = "tomorrow-card neutral";
+  elements.tomorrowClose.textContent = "—";
+  elements.tomorrowChange.textContent = unavailable ? "量化接口失败，明日预测暂不生成" : "等待趋势数据…";
+  elements.tomorrowChange.className = "";
+  elements.tomorrowRange.textContent = "预测区间 —";
+  elements.forecastConfidence.textContent = unavailable ? "预测暂不可用" : "等待量化数据";
 }
 
 async function performStockSearch(query, { selectFirst = false } = {}) {
@@ -1033,19 +1154,22 @@ function render(data, source, apiError = null) {
   document.body.dataset.loading = "false";
   const isMock = data.mode === "mock";
   const usingSeed = data.meta?.snapshotFile === "seed.json";
+  const marketOnly = Boolean(data.meta?.marketOnly);
   elements.dataSource.textContent = isMock
     ? (source === "api" ? "API · 演示数据" : apiError ? "演示数据 · 未连后端" : "本地演示数据")
-    : usingSeed ? "东方财富数据 · 种子快照" : "东方财富数据";
+    : marketOnly ? "东方财富数据 · 行情已更新" : usingSeed ? "东方财富数据 · 种子快照（本地）" : "东方财富数据 · 本地服务";
   elements.dataSource.title = apiError
     ? `接口请求失败：${apiError.message || "未知错误"}`
-    : usingSeed ? `当前展示种子快照（${data.tradeDate || "未知日期"}），点“刷新数据”抓取最新数据` : "";
+    : marketOnly
+      ? `行情已更新至 ${data.meta?.marketTradeDate || "最新交易日"}；股吧情绪仍为 ${data.meta?.sentimentTradeDate || data.tradeDate || "上一交易日"}`
+      : usingSeed ? `当前展示种子快照（${data.tradeDate || "未知日期"}），点“刷新数据”抓取最新数据` : "";
   elements.dataSource.className = `data-chip ${isMock ? "mock" : "live"}`;
   renderGauge(data);
   renderSignal(data);
   renderMetrics(data);
   renderStrategy(data);
   renderChart(data.trend || [], range);
-  renderKlineChart(data.market?.kline || [], klineRange);
+  renderKlineChart(data.market?.kline || [], klineRange, data.market?.indexPrice);
   renderTopics(data);
   renderFeed(data);
   elements.narrative.textContent = data.narrative || "—";
@@ -1081,27 +1205,27 @@ async function describeDataProblem(apiError) {
     const seed = diagnostics.seed || {};
     const refreshState = diagnostics.refresh || {};
     if (latest.exists && latest.error) {
-      return `云端快照读取失败：${latest.error}。请点“立即采集”重新生成快照。`;
+      return `本地快照读取失败：${latest.error}。请点“立即采集”重新生成快照。`;
     }
     if (latest.exists && latest.stale) {
-      return `云端快照已过期（${formatHours(latest.ageHours)}前更新），请点“立即采集”抓取最新数据。`;
+      return `本地快照已过期（${formatHours(latest.ageHours)}前更新），请点“立即采集”抓取最新数据。`;
     }
     if (!latest.exists) {
       if (seed.exists && seed.stale) {
-        return `云端种子快照已过期（${formatHours(seed.ageHours)}前更新），请点“立即采集”抓取最新数据。`;
+        return `本地种子快照已过期（${formatHours(seed.ageHours)}前更新），请点“立即采集”抓取最新数据。`;
       }
       if (seed.exists) {
-        return `云端种子快照可用（${seed.tradeDate || "未知日期"}），但情绪接口返回了演示数据，请点“立即采集”重试。`;
+        return `本地种子快照可用（${seed.tradeDate || "未知日期"}），但情绪接口返回了演示数据，请点“立即采集”重试。`;
       }
       const reason = refreshState.ok === false
         ? `最近一次采集失败：${refreshState.error || "未知原因"}`
         : "服务启动后还没有完成过采集";
-      return `云端还没有真实快照，${reason}。点“立即采集”会抓取东方财富股吧数据，通常需要 30-60 秒。`;
+      return `本地还没有真实快照，${reason}。点“立即采集”会抓取东方财富股吧数据，通常需要 30-60 秒。`;
     }
     return `当前使用 ${latest.mode || "未知模式"} 快照（${latest.tradeDate || "未知日期"}，${latest.posts ?? "?"} 条帖子，${formatHours(latest.ageHours)}前更新）。如果仍显示演示数据，请点“立即采集”。`;
   } catch (error) {
     if (/HTTP 404/.test(String(error?.message || ""))) {
-      return "诊断接口 404：云端运行的后端还是旧版本，请重新部署 server 后再试。";
+      return "诊断接口 404：本地 server 未启动或版本过旧，请重启 npm start 后再试。";
     }
     return `情绪接口已连通但返回演示数据；诊断接口读取失败：${error.message || "未知错误"}`;
   }
@@ -1124,9 +1248,47 @@ async function requestJsonWithTimeout(url, options = {}, timeout = 6000) {
 }
 
 function friendlyApiError(error) {
-  return /HTTP 404/.test(String(error?.message || ""))
-    ? "接口 404，请重启后端 server 后再试"
-    : error.message || "请稍后重试";
+  const message = String(error?.message || "");
+  if (/HTTP 404/.test(message)) {
+    return `接口 404：本地 server 未连接（${API_ORIGIN}），请先运行 npm start`;
+  }
+  if (window.NOT_A_LEEK_LOCAL_API && /Failed to fetch|NetworkError|Load failed|fetch failed/i.test(message)) {
+    return `本地接口未连接（${API_ORIGIN}），请先在 server 目录运行 npm start`;
+  }
+  return message || "请稍后重试";
+}
+
+function isEastmoneyEmptyMessage(message) {
+  return /returned no posts|no posts|empty|repeated failures|request aborted/i.test(String(message || ""));
+}
+
+async function describeCurrentSnapshot() {
+  try {
+    const diagnostics = await requestJsonWithTimeout(DIAGNOSTICS_API, {}, 6000);
+    const latest = diagnostics.latest || {};
+    if (latest.exists) {
+      return `，看板仍展示 ${latest.tradeDate || "未知日期"} 的快照（${formatHours(latest.ageHours)}前更新）`;
+    }
+  } catch {}
+  if (currentData?.tradeDate) {
+    return `，看板仍展示 ${currentData.tradeDate} 的快照`;
+  }
+  return "，看板仍展示上一次的快照";
+}
+
+async function describeRefreshFailure(error, reason) {
+  const raw = String(error?.message || "");
+  if (/HTTP 404/.test(raw)) {
+    return "采集失败：接口 404，请先启动本地 server，再点“立即采集”。";
+  }
+  if (/Failed to fetch|NetworkError|Load failed|fetch failed/i.test(raw) && window.NOT_A_LEEK_LOCAL_API) {
+    return `采集失败：本地接口未连接（${API_ORIGIN}），请先在 server 目录运行 npm start。`;
+  }
+  const snapshotLabel = await describeCurrentSnapshot();
+  if (isEastmoneyEmptyMessage(raw) || isEastmoneyEmptyMessage(reason)) {
+    return `采集失败：东方财富本次没有返回帖子（可能限流或页面为空），没有写入新数据${snapshotLabel}。网络恢复后直接点“立即采集”即可；按钮与 npm run refresh:seed 是同一套采集逻辑。`;
+  }
+  return `采集失败：${reason}，没有写入新数据${snapshotLabel}。请检查网络后重试；按钮与 npm run refresh:seed 是同一套采集逻辑。`;
 }
 
 async function triggerDataRefresh() {
@@ -1162,15 +1324,21 @@ async function triggerDataRefresh() {
     if (!loaded) throw new Error("采集完成，但看板数据读取失败");
     const summary = status.summary || {};
     const score = Number(summary.sentimentScore);
-    showToast(Number.isFinite(score) ? `数据已更新 · 情绪 ${score.toFixed(1)}` : "数据已更新");
+    if (summary.marketOnly) {
+      setDataAlert(`行情已更新至 ${summary.marketTradeDate || "最新交易日"}，但股吧情绪仍为 ${summary.sentimentTradeDate || "上一交易日"}（本次帖子采集失败）。`);
+      showToast(`行情已更新 · 情绪仍为 ${summary.sentimentTradeDate || "上一交易日"}`);
+    } else if (summary.partial) {
+      const covered = summary.coveredStocks ?? summary.stocks ?? "?";
+      const requested = summary.requestedStocks ?? "?";
+      setDataAlert(`本次只采集到 ${covered}/${requested} 只股票，已保留部分数据。稍后可再点“立即采集”补齐。`);
+      showToast(`部分数据已更新 · ${covered}/${requested} 只股票`);
+    } else {
+      showToast(Number.isFinite(score) ? `数据已更新 · 情绪 ${score.toFixed(1)}` : "数据已更新");
+    }
   } catch (error) {
     const reason = friendlyApiError(error);
     elements.dataSource.textContent = "采集失败";
-    setDataAlert(`采集失败：${reason}。${
-      /HTTP 404/.test(String(error?.message || ""))
-        ? "请先重新部署 server，再点“立即采集”。"
-        : "云端暂时访问不了东方财富，已保留当前快照。可在本机运行 npm run refresh:seed 更新快照后重新部署。"
-    }`);
+    setDataAlert(await describeRefreshFailure(error, reason));
     showToast(`更新失败：${reason}`);
   } finally {
     button.textContent = "刷新数据";
@@ -1184,8 +1352,13 @@ async function refresh(manual = false) {
   try {
     const { data, source, error } = await adapter.load(range);
     render(data, source, error);
-    if (data.mode === "mock") {
+    quantTrend.load(quantTarget(data), { silent: true });
+    if (window.NOT_A_LEEK_LOCAL_API_BLOCKED) {
+      setDataAlert("当前页面是 HTTPS，浏览器会拦截本地 HTTP 接口。请用 http://127.0.0.1:8000/not-a-leek/ 打开本地页面，并先启动 server。");
+    } else if (data.mode === "mock") {
       setDataAlert(await describeDataProblem(error));
+    } else if (data.meta?.marketOnly) {
+      setDataAlert(`行情已更新至 ${data.meta?.marketTradeDate || "最新交易日"}，但股吧情绪仍为 ${data.meta?.sentimentTradeDate || data.tradeDate || "上一交易日"}（本次帖子采集失败）。`);
     } else if (data.meta?.snapshotFile === "seed.json") {
       setDataAlert(`当前展示种子快照（${data.tradeDate || "未知日期"}），点“立即采集”抓取最新数据。`);
     } else {
@@ -1225,7 +1398,7 @@ elements.klineTabs.addEventListener("click", event => {
   if (nextRange === klineRange) return;
   klineRange = nextRange;
   elements.klineTabs.querySelectorAll("button").forEach(item => item.classList.toggle("active", item === button));
-  if (currentData) renderKlineChart(currentData.market?.kline || [], klineRange);
+  if (currentData) renderKlineChart(currentData.market?.kline || [], klineRange, currentData.market?.indexPrice);
 });
 
 elements.stockTabs.addEventListener("click", event => {

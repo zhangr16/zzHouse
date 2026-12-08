@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080d17">
   <title>我不是韭菜 · 散户情绪温度计</title>
-  <link rel="stylesheet" href="assets/css/leek.css?v=20261202h">
+  <link rel="stylesheet" href="assets/css/leek.css?v=20261207g">
 </head>
 <body data-loading="true">
   <div class="ambient ambient-a" aria-hidden="true"></div>
@@ -19,7 +19,7 @@
         <div>
           <span class="kicker">NOT A LEEK · RETAIL SENTIMENT</span>
           <h1>我不是韭菜</h1>
-          <p>散户情绪温度计 · 反向信号研究</p>
+          <p>散户情绪温度计 · 反向信号 · 量化走势</p>
         </div>
       </div>
       <div class="top-actions">
@@ -63,6 +63,62 @@
           <span><i class="legend-ma20"></i>MA20</span>
           <span><i class="legend-volume"></i>成交额</span>
         </div>
+        <div class="forecast-block" id="tomorrow-forecast">
+          <div class="forecast-head">
+            <div>
+              <span class="eyebrow">NEXT SESSION</span>
+              <h3>明日预测</h3>
+            </div>
+            <span class="forecast-confidence" id="forecast-confidence">等待量化数据</span>
+          </div>
+          <div class="tomorrow-card neutral" id="tomorrow-card">
+            <span class="tomorrow-label">预测明日收盘</span>
+            <strong id="tomorrow-close">—</strong>
+            <small id="tomorrow-change">等待趋势数据…</small>
+            <div class="tomorrow-range" id="tomorrow-range">预测区间 —</div>
+          </div>
+          <p class="forecast-note" id="forecast-note">基于均线结构、5 日动量、RSI 与历史同分区表现的规则估算，不保证准确，不构成投资建议。</p>
+        </div>
+      </section>
+
+      <section class="card quant-card" id="quant-card" aria-labelledby="quant-title" aria-busy="true">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">QUANT TREND</span>
+            <h2 id="quant-title">量化走势</h2>
+            <p class="quant-target" id="quant-target">上证指数</p>
+          </div>
+          <div class="quant-head-actions">
+            <button class="quant-index-button" id="quant-index-button" type="button" hidden>看指数</button>
+            <span class="quant-badge neutral" id="quant-badge">计算中</span>
+          </div>
+        </div>
+        <p class="quant-summary" id="quant-summary">正在读取历史行情，计算趋势评分与滚动回测…</p>
+        <div class="quant-grid">
+          <article class="quant-stat quant-score-card">
+            <span>趋势评分</span>
+            <strong id="quant-score">—</strong>
+            <small id="quant-label">正在计算</small>
+            <div class="quant-meter"><i id="quant-meter"></i></div>
+          </article>
+          <article class="quant-stat" title="历史上评分落在同一区间时，未来 5 个交易日上涨的样本比例">
+            <span>同分区 5 日上涨率</span>
+            <strong id="quant-5d">—</strong>
+            <small id="quant-5d-detail">—</small>
+          </article>
+          <article class="quant-stat" title="历史上评分落在同一区间时，未来 20 个交易日上涨的样本比例">
+            <span>同分区 20 日上涨率</span>
+            <strong id="quant-20d">—</strong>
+            <small id="quant-20d-detail">—</small>
+          </article>
+          <article class="quant-stat" title="逐个交易日只用当时可见数据评分，再检查下一交易日方向是否判断正确">
+            <span>次日方向命中率</span>
+            <strong id="quant-backtest">—</strong>
+            <small id="quant-backtest-detail">—</small>
+          </article>
+        </div>
+        <div class="quant-signals" id="quant-signals"></div>
+        <p class="quant-note" id="quant-note">评分与回测仅使用历史行情，方向预测为概率估计，不预测具体点位。</p>
       </section>
 
       <section class="card watchlist-card" id="watchlist-card">
@@ -351,7 +407,8 @@
       </div>
     </div>
   </div>
-  <script src="assets/js/api-config.js?v=20261202a"></script>
-  <script type="module" src="assets/js/leek.js?v=20261202u"></script>
+  <script>window.NOT_A_LEEK_LOCAL_API = true;</script>
+  <script src="assets/js/api-config.js?v=20261202c"></script>
+  <script type="module" src="assets/js/leek.js?v=20261207g"></script>
 </body>
 </html>

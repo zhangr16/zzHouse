@@ -48,6 +48,68 @@ test("已有采集任务运行时拒绝重复启动", () => {
   assert.equal(result.reason, "crawl_running");
 });
 
+test("部分成功时记录覆盖股票数", async () => {
+  let resolveCollect;
+  const collected = new Promise(resolve => { resolveCollect = resolve; });
+  const service = createRefreshService({
+    collect: () => collected,
+    isCollectionRunning: () => false,
+    logger
+  });
+
+  assert.equal(service.start().accepted, true);
+  resolveCollect({
+    tradeDate: "2026-12-02",
+    summary: { sentimentScore: 55, signal: { label: "中性" } },
+    meta: {
+      postCount: 120,
+      stocksCovered: 8,
+      partial: true,
+      requestedStocks: 50,
+      coveredStocks: 8
+    }
+  });
+  await collected;
+  await new Promise(resolve => setTimeout(resolve, 0));
+
+  const status = service.status();
+  assert.equal(status.ok, true);
+  assert.equal(status.summary.partial, true);
+  assert.equal(status.summary.coveredStocks, 8);
+  assert.equal(status.summary.requestedStocks, 50);
+});
+
+test("仅更新行情时记录行情日期和情绪日期", async () => {
+  let resolveCollect;
+  const collected = new Promise(resolve => { resolveCollect = resolve; });
+  const service = createRefreshService({
+    collect: () => collected,
+    isCollectionRunning: () => false,
+    logger
+  });
+
+  assert.equal(service.start().accepted, true);
+  resolveCollect({
+    tradeDate: "2026-12-01",
+    summary: { sentimentScore: 61.9, signal: { label: "中性" } },
+    meta: {
+      postCount: 1415,
+      stocksCovered: 50,
+      marketOnly: true,
+      marketTradeDate: "2026-12-02",
+      sentimentTradeDate: "2026-12-01"
+    }
+  });
+  await collected;
+  await new Promise(resolve => setTimeout(resolve, 0));
+
+  const status = service.status();
+  assert.equal(status.ok, true);
+  assert.equal(status.summary.marketOnly, true);
+  assert.equal(status.summary.marketTradeDate, "2026-12-02");
+  assert.equal(status.summary.sentimentTradeDate, "2026-12-01");
+});
+
 test("采集失败时记录错误", async () => {
   const service = createRefreshService({
     collect: async () => { throw new Error("network unavailable"); },

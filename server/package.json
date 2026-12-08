@@ -7,11 +7,25 @@
   "scripts": {
     "start": "node index.js",
     "crawl:eastmoney": "node scripts/crawl-eastmoney.js",
+    "backfill:eastmoney": "node scripts/backfill-eastmoney.js",
+    "probe:nasdaq-guba": "node scripts/probe-nasdaq-guba.js",
+    "probe:us-sentiment": "node scripts/probe-us-sentiment.js",
+    "probe:cnn-fng": "node scripts/probe-cnn-fng.js",
+    "probe:alt-sentiment": "node scripts/probe-alt-sentiment.js",
+    "probe:cboe": "node scripts/probe-cboe.js",
+    "probe:us-composite": "node scripts/probe-us-composite.js",
     "refresh:seed": "sh scripts/refresh-seed.sh",
+    "sync:seed": "node scripts/sync-seed.js",
     "test:strategy": "node --test sentiment/eastmoney/strategy.test.js",
     "test:stock": "node --test sentiment/eastmoney/stock-service.test.js",
     "test:refresh": "node --test sentiment/eastmoney/refresh-service.test.js",
-    "test:nasdaq": "node --test sentiment/eastmoney/nasdaq-service.test.js"
+    "test:collector": "node --test sentiment/eastmoney/collector.test.js",
+    "test:nasdaq": "node --test sentiment/eastmoney/nasdaq-service.test.js",
+    "test:fund": "node --test sentiment/eastmoney/fund-service.test.js",
+    "test:us-sentiment": "node --test sentiment/us/apewisdom-service.test.js",
+    "test:us-sentiment-composite": "node --test sentiment/us/us-sentiment-service.test.js",
+    "test:quant": "node --test sentiment/quant/trend.test.js sentiment/quant/service.test.js",
+    "test:seed-sync": "node --test sentiment/eastmoney/seed-sync.test.js"
   },
   "dependencies": {
     "ws": "^8.18.0"

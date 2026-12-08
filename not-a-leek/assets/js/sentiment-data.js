@@ -1,8 +1,5 @@
-const IS_LOCAL_PAGE = location.protocol === "file:" || ["localhost", "127.0.0.1", ""].includes(location.hostname);
 const DEFAULT_API = window.NOT_A_LEEK_SENTIMENT_API
-  ?? (IS_LOCAL_PAGE
-    ? "http://127.0.0.1:3000/api/not-a-leek/sentiment"
-    : `${window.NOT_A_LEEK_API_ORIGIN || location.origin}/api/not-a-leek/sentiment`);
+  ?? `${window.NOT_A_LEEK_API_ORIGIN || "http://127.0.0.1:3000"}/api/not-a-leek/sentiment`;
 const MOCK_URL = new URL("../../data/mock-sentiment.json", import.meta.url);
 
 async function fetchJson(url, timeout = 4500) {

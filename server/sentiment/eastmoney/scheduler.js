@@ -17,7 +17,7 @@ function parseTime(value, fallback = "15:10") {
   };
 }
 
-function parseTimes(value, fallback = "11:45,15:10") {
+function parseTimes(value, fallback = "12:30,15:10") {
   const seen = new Set();
   const times = [];
   for (const item of String(value || "").split(/[,;\s]+/).filter(Boolean)) {
@@ -85,8 +85,8 @@ function createCrawlScheduler(options = {}) {
     ?? options.time
     ?? process.env.EASTMONEY_AUTO_CRAWL_TIMES
     ?? process.env.EASTMONEY_AUTO_CRAWL_TIME
-    ?? "11:45,15:10";
-  const times = parseTimes(configuredTimes, "11:45,15:10");
+    ?? "12:30,15:10";
+  const times = parseTimes(configuredTimes, "12:30,15:10");
   const intervalMs = Math.max(10000, Number(options.intervalMs) || 30000);
   const runOnStartup = options.runOnStartup
     ?? process.env.EASTMONEY_AUTO_CRAWL_STARTUP !== "0";

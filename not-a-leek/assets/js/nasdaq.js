@@ -1,13 +1,18 @@
 import { fetchEastmoneyKline } from "./eastmoney-jsonp.js?v=20261202c";
+import { buildLongTermPlan } from "./longterm-plan.js?v=20261207c";
+import { loadEastmoneyFundDirect } from "./fund-source.js?v=20261202b";
 
 const numberFormat = new Intl.NumberFormat("zh-CN");
-const IS_LOCAL_PAGE = location.protocol === "file:" || ["localhost", "127.0.0.1", ""].includes(location.hostname);
 const API_BASE = window.NOT_A_LEEK_NASDAQ_API
-  ?? `${window.NOT_A_LEEK_API_ORIGIN || (IS_LOCAL_PAGE ? "http://127.0.0.1:3000" : location.origin)}/api/not-a-leek/nasdaq`;
+  ?? `${window.NOT_A_LEEK_API_ORIGIN || "http://127.0.0.1:3000"}/api/not-a-leek/nasdaq`;
+const FUND_API = window.NOT_A_LEEK_FUND_API
+  ?? `${window.NOT_A_LEEK_API_ORIGIN || "http://127.0.0.1:3000"}/api/not-a-leek/fund`;
 const FAVORITES_KEY = "not-a-leek-nasdaq-favorites-v1";
 
-let indexRange = 60;
+let fundRange = 60;
 let stockRange = 60;
+let indexRange = 90;
+let fundKline = [];
 let indexKline = [];
 let activeStock = null;
 let activeStockKline = [];
@@ -17,6 +22,9 @@ let stockSearchTimer = 0;
 let stockSearchController = null;
 let stockLoadToken = 0;
 let toastTimer = 0;
+let dataLoadingCount = 0;
+let dataLoadingTimer = 0;
+let lastRetailSentiment = null;
 
 const elements = {
   dataSource: document.getElementById("data-source"),
@@ -25,9 +33,49 @@ const elements = {
   klineTabs: document.getElementById("kline-tabs"),
   klineChart: document.getElementById("kline-chart"),
   klineLast: document.getElementById("kline-last"),
+  klineChange: document.getElementById("kline-change"),
   klinePosition: document.getElementById("kline-position"),
   klineMa20: document.getElementById("kline-ma20"),
-  klineVolumeRatio: document.getElementById("kline-volume-ratio"),
+  retailCard: document.getElementById("retail-card"),
+  retailBadge: document.getElementById("retail-badge"),
+  retailSummary: document.getElementById("retail-summary"),
+  retailScore: document.getElementById("retail-score"),
+  retailLabel: document.getElementById("retail-label"),
+  retailMeter: document.getElementById("retail-meter"),
+  retailVxn: document.getElementById("retail-vxn"),
+  retailVxnDetail: document.getElementById("retail-vxn-detail"),
+  retailPutCall: document.getElementById("retail-putcall"),
+  retailPutCallDetail: document.getElementById("retail-putcall-detail"),
+  retailChange: document.getElementById("retail-change"),
+  retailChangeDetail: document.getElementById("retail-change-detail"),
+  retailReturn5: document.getElementById("retail-return5"),
+  retailCrowding: document.getElementById("retail-crowding"),
+  retailTop: document.getElementById("retail-top"),
+  retailHint: document.getElementById("retail-hint"),
+  indexTabs: document.getElementById("index-tabs"),
+  indexEyebrow: document.getElementById("index-eyebrow"),
+  indexTitle: document.getElementById("index-title"),
+  indexChart: document.getElementById("index-chart"),
+  indexLast: document.getElementById("index-last"),
+  indexChange: document.getElementById("index-change"),
+  indexPosition: document.getElementById("index-position"),
+  indexMa20: document.getElementById("index-ma20"),
+  longtermCard: document.getElementById("longterm-card"),
+  longtermRegime: document.getElementById("longterm-regime"),
+  longtermSummary: document.getElementById("longterm-summary"),
+  longtermAction: document.getElementById("longterm-action"),
+  longtermActionNote: document.getElementById("longterm-action-note"),
+  longtermPace: document.getElementById("longterm-pace"),
+  longtermPaceDetail: document.getElementById("longterm-pace-detail"),
+  longtermMarket: document.getElementById("longterm-market"),
+  longtermMarketDetail: document.getElementById("longterm-market-detail"),
+  longtermTrend: document.getElementById("longterm-trend"),
+  longtermTrendDetail: document.getElementById("longterm-trend-detail"),
+  longtermTriggers: document.getElementById("longterm-triggers"),
+  longtermReasons: document.getElementById("longterm-reasons"),
+  longtermRisks: document.getElementById("longterm-risks"),
+  longtermAdvice: document.getElementById("longterm-advice"),
+  longtermDisclaimer: document.getElementById("longterm-disclaimer"),
   stockCard: document.getElementById("stock-card"),
   stockTabs: document.getElementById("stock-tabs"),
   stockSearchForm: document.getElementById("stock-search-form"),
@@ -47,7 +95,9 @@ const elements = {
   stockPosition: document.getElementById("stock-position"),
   stockMa20: document.getElementById("stock-ma20"),
   stockChart: document.getElementById("stock-chart"),
-  toast: document.getElementById("toast")
+  toast: document.getElementById("toast"),
+  dataLoading: document.getElementById("data-loading"),
+  dataLoadingText: document.getElementById("data-loading-text")
 };
 
 function escapeHtml(value) {
@@ -65,6 +115,15 @@ function signedPercent(value, digits = 2) {
   return `${number > 0 ? "+" : ""}${number.toFixed(digits)}%`;
 }
 
+function clamp(value, min = 0, max = 100) {
+  return Math.min(max, Math.max(min, value));
+}
+
+function round(value, digits = 1) {
+  const factor = 10 ** digits;
+  return Math.round(value * factor) / factor;
+}
+
 function formatAmount(value) {
   const number = Number(value) || 0;
   if (number >= 1e12) return `${(number / 1e12).toFixed(2)} 万亿`;
@@ -80,6 +139,25 @@ function showToast(message) {
   toastTimer = setTimeout(() => { elements.toast.hidden = true; }, 2800);
 }
 
+function startDataLoading(message = "正在加载纳斯达克指数、情绪与基金净值…") {
+  dataLoadingCount += 1;
+  clearTimeout(dataLoadingTimer);
+  elements.dataLoading?.classList.remove("done");
+  document.body.dataset.loading = "true";
+  if (elements.dataLoadingText) elements.dataLoadingText.textContent = message;
+}
+
+function finishDataLoading(message = "数据加载完成") {
+  dataLoadingCount = Math.max(0, dataLoadingCount - 1);
+  if (dataLoadingCount > 0) return;
+  if (elements.dataLoadingText) elements.dataLoadingText.textContent = message;
+  elements.dataLoading?.classList.add("done");
+  clearTimeout(dataLoadingTimer);
+  dataLoadingTimer = setTimeout(() => {
+    if (dataLoadingCount === 0) document.body.dataset.loading = "false";
+  }, 650);
+}
+
 function apiUrl(path, params = {}) {
   const url = new URL(`${API_BASE.replace(/\/$/, "")}${path}`, location.href);
   Object.entries(params).forEach(([key, value]) => {
@@ -89,12 +167,16 @@ function apiUrl(path, params = {}) {
 }
 
 async function fetchJson(path, { params, signal, timeout = 10000 } = {}) {
+  return fetchJsonUrl(apiUrl(path, params), { signal, timeout });
+}
+
+async function fetchJsonUrl(url, { signal, timeout = 10000 } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeout);
   const abort = () => controller.abort();
   signal?.addEventListener?.("abort", abort, { once: true });
   try {
-    const response = await fetch(apiUrl(path, params), { cache: "no-store", signal: controller.signal });
+    const response = await fetch(url, { cache: "no-store", signal: controller.signal });
     if (!response.ok) {
       let detail = "";
       try {
@@ -110,9 +192,9 @@ async function fetchJson(path, { params, signal, timeout = 10000 } = {}) {
   }
 }
 
-function friendlyApiError(error) {
+function friendlyApiError(error, endpoint = API_BASE) {
   return /HTTP 404/.test(String(error?.message || ""))
-    ? `接口 404：后端服务未连接（${API_BASE}），请先部署 server`
+    ? `接口 404：本地 server 未启动或仍是旧进程（${endpoint}），请重启 server`
     : error?.message || "请稍后重试";
 }
 
@@ -262,6 +344,110 @@ function buildKlineView(kline, rangeValue, { gradientId = "nasdaq-kline-glow", a
   return { html, last, lastColor, positionPct, ma20Deviation, volumeRatio, changePercent };
 }
 
+function normalizeFundRows(kline) {
+  return (Array.isArray(kline) ? kline : [])
+    .map(row => {
+      const nav = Number(row.nav ?? row.close);
+      const rawChange = row.changePercent;
+      const changePercent = rawChange === null || rawChange === undefined || rawChange === ""
+        ? null
+        : Number(rawChange);
+      return {
+        date: String(row.date || ""),
+        nav,
+        close: nav,
+        changePercent: Number.isFinite(changePercent) ? changePercent : null
+      };
+    })
+    .filter(row => row.date && Number.isFinite(row.nav))
+    .sort((left, right) => left.date.localeCompare(right.date));
+}
+
+function axisNav(value) {
+  return Number(value).toFixed(value >= 100 ? 1 : value >= 10 ? 2 : 4);
+}
+
+function buildFundNavView(kline, rangeValue, {
+  gradientId = "fund-nav-glow",
+  ariaLabel = "基金净值走势",
+  seriesLabel = "单位净值",
+  valueDigits = 4
+} = {}) {
+  const rows = normalizeFundRows(kline);
+  if (!rows.length) return null;
+  const visibleCount = Math.max(20, Number(rangeValue) || 60);
+  const start = Math.max(0, rows.length - visibleCount);
+  const data = rows.slice(start);
+  const ma5 = movingAverage(rows, 5).slice(start);
+  const ma20 = movingAverage(rows, 20).slice(start);
+  const width = 960;
+  const height = 360;
+  const left = 16;
+  const right = 78;
+  const top = 18;
+  const bottom = 330;
+  const plotWidth = width - left - right;
+  const plotHeight = bottom - top;
+  const rawMax = Math.max(...data.map(row => row.nav));
+  const rawMin = Math.min(...data.map(row => row.nav));
+  const padding = Math.max((rawMax - rawMin) * 0.08, rawMax * 0.002);
+  const maxNav = rawMax + padding;
+  const minNav = rawMin - padding;
+  const navRange = Math.max(maxNav - minNav, 0.0001);
+  const step = plotWidth / data.length;
+  const xFor = index => left + step * index + step / 2;
+  const yFor = value => top + ((maxNav - value) / navRange) * plotHeight;
+  const grid = Array.from({ length: 5 }, (_, index) => {
+    const value = minNav + (navRange / 4) * index;
+    const y = yFor(value);
+    return `<g><line x1="${left}" y1="${y.toFixed(2)}" x2="${width - right}" y2="${y.toFixed(2)}" stroke="rgba(255,255,255,.055)" stroke-dasharray="3 6"/><text x="${width - right + 8}" y="${(y + 3).toFixed(2)}" fill="rgba(218,228,246,.34)" font-size="10">${axisNav(value)}</text></g>`;
+  }).join("");
+  const labelStep = Math.max(1, Math.ceil(data.length / 7));
+  const xLabels = data.map((row, index) => {
+    if (index % labelStep !== 0 && index !== data.length - 1) return "";
+    return `<text x="${xFor(index).toFixed(2)}" y="${height - 10}" text-anchor="middle" fill="rgba(218,228,246,.32)" font-size="10">${escapeHtml(row.date.slice(5).replace("-", "/"))}</text>`;
+  }).join("");
+  const navValues = data.map(row => row.nav);
+  const linePath = svgLinePath(navValues, xFor, yFor);
+  const firstX = xFor(0);
+  const lastIndex = data.length - 1;
+  const lastX = xFor(lastIndex);
+  const areaPath = linePath ? `${linePath} L ${lastX.toFixed(2)} ${bottom} L ${firstX.toFixed(2)} ${bottom} Z` : "";
+  const last = data[lastIndex];
+  const previous = lastIndex > 0 ? data[lastIndex - 1] : null;
+  const changePercent = last.changePercent !== null
+    ? last.changePercent
+    : previous?.nav ? ((last.nav / previous.nav) - 1) * 100 : 0;
+  const lastColor = changePercent >= 0 ? "#ff6f86" : "#45e0a2";
+  const lastY = yFor(last.nav);
+  const positionPct = rawMax === rawMin ? 50 : ((last.nav - rawMin) / (rawMax - rawMin)) * 100;
+  const ma20ForLast = ma20[ma20.length - 1];
+  const ma20Deviation = Number.isFinite(ma20ForLast) && ma20ForLast ? ((last.nav / ma20ForLast) - 1) * 100 : null;
+  const html = `
+    <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(ariaLabel)}">
+      <defs>
+        <linearGradient id="${gradientId}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#67d9ff" stop-opacity=".2"/>
+          <stop offset="1" stop-color="#67d9ff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      ${grid}
+      <path d="${areaPath}" fill="url(#${gradientId})"/>
+      <path d="${linePath}" fill="none" stroke="#67d9ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${svgLinePath(ma5, xFor, yFor)}" fill="none" stroke="#ffc85a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+      <path d="${svgLinePath(ma20, xFor, yFor)}" fill="none" stroke="#45e0a2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".82"/>
+      <line x1="${left}" y1="${lastY.toFixed(2)}" x2="${width - right}" y2="${lastY.toFixed(2)}" stroke="${lastColor}" stroke-opacity=".4" stroke-dasharray="4 5"/>
+      <circle cx="${lastX.toFixed(2)}" cy="${lastY.toFixed(2)}" r="4" fill="${lastColor}">
+        <title>${escapeHtml(last.date)} · ${escapeHtml(seriesLabel)} ${last.nav.toFixed(valueDigits)} · ${signedPercent(changePercent)}</title>
+      </circle>
+      <rect x="${width - right + 5}" y="${(lastY - 10).toFixed(2)}" width="70" height="20" rx="5" fill="${lastColor}" opacity=".16"/>
+      <text x="${width - right + 40}" y="${(lastY + 4).toFixed(2)}" text-anchor="middle" fill="${lastColor}" font-size="10" font-weight="700">${last.nav.toFixed(valueDigits)}</text>
+      ${xLabels}
+    </svg>
+  `;
+  return { html, last, lastColor, positionPct, ma20Deviation, changePercent };
+}
+
 function positionColor(value) {
   return value >= 80 ? "#ff6f86" : value <= 20 ? "#45e0a2" : "#67d9ff";
 }
@@ -280,64 +466,328 @@ function applySummary(view, refs) {
   refs.ma20.style.color = deviationColor(view.ma20Deviation);
 }
 
-function renderIndexChart() {
-  const view = buildKlineView(indexKline, indexRange, {
-    gradientId: "nasdaq-index-glow",
-    ariaLabel: "纳斯达克指数日K走势"
+function renderFundChart() {
+  const view = buildFundNavView(fundKline, fundRange, {
+    gradientId: "fund-nav-glow-main",
+    ariaLabel: "021277 基金单位净值走势"
   });
   if (!view) {
-    elements.klineChart.innerHTML = '<div class="chart-loading">暂无纳斯达克指数走势数据</div>';
+    elements.klineChart.innerHTML = '<div class="chart-loading">暂无基金净值走势数据</div>';
     return;
   }
-  applySummary(view, { last: elements.klineLast, position: elements.klinePosition, ma20: elements.klineMa20 });
-  elements.klineVolumeRatio.textContent = view.volumeRatio === null ? "—" : `${view.volumeRatio.toFixed(2)}x`;
-  elements.klineVolumeRatio.style.color = view.volumeRatio === null
-    ? "rgba(244,247,253,.95)"
-    : view.volumeRatio >= 1.2
-      ? "#ffc85a"
-      : view.volumeRatio < 0.8
-        ? "#45e0a2"
-        : "rgba(244,247,253,.95)";
+  elements.klineLast.textContent = view.last.nav.toFixed(4);
+  elements.klineLast.style.color = view.lastColor;
+  elements.klineChange.textContent = signedPercent(view.changePercent, 2);
+  elements.klineChange.style.color = view.changePercent > 0.005 ? "#ff6f86" : view.changePercent < -0.005 ? "#45e0a2" : "rgba(244,247,253,.7)";
+  elements.klinePosition.textContent = `${Math.round(view.positionPct)}%`;
+  elements.klinePosition.style.color = positionColor(view.positionPct);
+  elements.klineMa20.textContent = view.ma20Deviation === null ? "—" : signedPercent(view.ma20Deviation);
+  elements.klineMa20.style.color = deviationColor(view.ma20Deviation);
   elements.klineChart.innerHTML = view.html;
+}
+
+function applyFundData(data) {
+  fundKline = Array.isArray(data.kline) ? data.kline : [];
+  if (!fundKline.length) throw new Error("基金净值返回为空");
+  renderFundChart();
+  const latestDate = String(data.latest?.date || "");
+  const directSuffix = /direct/.test(String(data.source || "")) ? " · 直连" : "";
+  elements.dataSource.textContent = `基金净值 · ${data.code || "021277"}${latestDate ? ` · ${latestDate.slice(5)}` : ""}${directSuffix}`;
+  elements.dataSource.title = `${data.name || "基金"} · 单位净值 ${Number(data.latest?.nav || 0).toFixed(4)}`;
+  renderLongTermPlan();
+}
+
+async function fetchFundData(range = 240) {
+  const url = new URL(FUND_API, location.href);
+  url.searchParams.set("code", "021277");
+  url.searchParams.set("range", String(range));
+  return fetchJsonUrl(url.href, { timeout: 12000 });
+}
+
+async function loadFund(showToastOnError = true) {
+  elements.klineChart.innerHTML = '<div class="chart-loading">正在读取 021277 基金净值…</div>';
+  try {
+    const data = await fetchFundData(240);
+    applyFundData(data);
+    return true;
+  } catch (localError) {
+    try {
+      const direct = await loadEastmoneyFundDirect({ code: "021277", range: 240, timeout: 12000 });
+      applyFundData(direct);
+      showToast("本地接口未更新，已切换东方财富基金直连");
+      return true;
+    } catch (directError) {
+      fundKline = [];
+      elements.klineChart.innerHTML = '<div class="chart-loading">基金净值读取失败：本地接口不可用，东方财富直连也失败</div>';
+      if (showToastOnError) {
+        showToast(`基金净值读取失败：${friendlyApiError(localError, FUND_API)}；直连：${directError.message || "未知错误"}`);
+      }
+      renderLongTermPlan();
+      return false;
+    }
+  }
+}
+
+function renderIndexChart() {
+  const view = buildFundNavView(indexKline, indexRange, {
+    gradientId: "nasdaq-index-glow",
+    ariaLabel: "纳斯达克综合指数走势",
+    seriesLabel: "指数点位",
+    valueDigits: 2
+  });
+  if (!view) {
+    elements.indexChart.innerHTML = '<div class="chart-loading">暂无纳斯达克综合指数走势</div>';
+    return;
+  }
+  elements.indexLast.textContent = view.last.nav.toFixed(2);
+  elements.indexLast.style.color = view.lastColor;
+  elements.indexChange.textContent = signedPercent(view.changePercent, 2);
+  elements.indexChange.style.color = view.changePercent > 0.005 ? "#ff6f86" : view.changePercent < -0.005 ? "#45e0a2" : "rgba(244,247,253,.7)";
+  elements.indexPosition.textContent = `${Math.round(view.positionPct)}%`;
+  elements.indexPosition.style.color = positionColor(view.positionPct);
+  elements.indexMa20.textContent = view.ma20Deviation === null ? "—" : signedPercent(view.ma20Deviation);
+  elements.indexMa20.style.color = deviationColor(view.ma20Deviation);
+  elements.indexChart.innerHTML = view.html;
 }
 
 function applyIndexData(data) {
   indexKline = Array.isArray(data.kline) ? data.kline : [];
-  if (!indexKline.length) throw new Error("空 K 线");
-  renderIndexChart();
-  const suffix = data.source === "jsonp" ? "（直连）" : "";
-  elements.dataSource.textContent = `东方财富 · ${data.name || "纳斯达克"}${suffix}`;
-  elements.dataSource.title = "";
-}
-
-async function fetchEastmoneyIndex() {
-  try {
-    return await fetchEastmoneyKline({ secid: "100.IXIC", range: 90, timeout: 6000 });
-  } catch {
-    const fallback = await fetchEastmoneyKline({ secid: "100.NDX", range: 90, timeout: 6000 });
-    if (!/100/.test(fallback.name)) fallback.name = "纳斯达克100";
-    return fallback;
+  if (!indexKline.length) throw new Error("纳指综合指数返回为空");
+  if (elements.indexEyebrow) {
+    elements.indexEyebrow.textContent = data.secid === "100.IXIC"
+      ? "NASDAQ COMPOSITE · IXIC"
+      : data.secid === "100.NDX"
+        ? "NASDAQ 100 · NDX"
+        : "NASDAQ INDEX · TREND";
   }
+  if (elements.indexTitle) elements.indexTitle.textContent = data.name || "纳斯达克综合指数";
+  renderIndexChart();
 }
 
 async function loadIndex(showToastOnError = true) {
-  elements.klineChart.innerHTML = '<div class="chart-loading">正在读取纳斯达克指数走势…</div>';
+  elements.indexChart.innerHTML = '<div class="chart-loading">正在读取纳斯达克综合指数…</div>';
   try {
-    const direct = await fetchEastmoneyIndex();
-    applyIndexData({ ...direct, source: "jsonp" });
+    const data = await fetchJson("/index", { params: { range: 240 }, timeout: 12000 });
+    applyIndexData(data);
     return true;
-  } catch (directError) {
-    try {
-      const data = await fetchJson("/index", { params: { range: 90 }, timeout: 8000 });
-      applyIndexData(data);
-      return true;
-    } catch (error) {
-      elements.klineChart.innerHTML = '<div class="chart-loading">纳斯达克指数读取失败：直连和云端接口都不可用</div>';
-      if (showToastOnError) {
-        showToast(`纳指读取失败：直连失败：${directError.message || "未知错误"}；云端接口：${friendlyApiError(error)}`);
-      }
-      return false;
+  } catch (localError) {
+    for (const secid of ["100.IXIC", "100.NDX"]) {
+      try {
+        const direct = await fetchEastmoneyKline({ secid, range: 240, timeout: 6000, attempts: 1 });
+        applyIndexData(direct);
+        showToast("纳指指数本地接口不可用，已切换东方财富直连");
+        return true;
+      } catch {}
     }
+    indexKline = [];
+    elements.indexChart.innerHTML = '<div class="chart-loading">纳指综合指数读取失败</div>';
+    if (showToastOnError) showToast(`纳指综合指数读取失败：${friendlyApiError(localError, `${API_BASE}/index`)}`);
+    return false;
+  }
+}
+
+function buildRetailSignal(sentiment) {
+  const rows = (Array.isArray(fundKline) ? fundKline : [])
+    .filter(row => Number.isFinite(Number(row.close)));
+  const last = rows.length ? rows[rows.length - 1] : null;
+  const previous5 = rows.length >= 6 ? rows[rows.length - 6] : null;
+  const previous20 = rows.length >= 21 ? rows[rows.length - 21] : null;
+  const return5 = last && previous5
+    ? ((Number(last.close) / Number(previous5.close)) - 1) * 100
+    : null;
+  const return20 = last && previous20
+    ? ((Number(last.close) / Number(previous20.close)) - 1) * 100
+    : null;
+  const momentumScore = return20 === null ? 50 : clamp(50 + return20 * 4);
+  const directionScore = Number.isFinite(Number(sentiment.directionScore)) ? Number(sentiment.directionScore) : null;
+  const attentionScore = Number.isFinite(Number(sentiment.attentionScore)) ? Number(sentiment.attentionScore) : null;
+  const parts = [{ score: momentumScore, weight: 0.2 }];
+  if (directionScore !== null) parts.push({ score: directionScore, weight: 0.4 });
+  if (attentionScore !== null) parts.push({ score: attentionScore, weight: 0.4 });
+  const totalWeight = parts.reduce((total, part) => total + part.weight, 0);
+  const crowdingScore = round(parts.reduce((total, part) => total + part.score * part.weight, 0) / totalWeight);
+  let hint = "关注度与价格动量都较平稳，保持观察。";
+  if (directionScore !== null && directionScore >= 70 && return5 !== null && return5 >= 3) {
+    hint = "情绪偏贪婪且短期涨幅偏大，逆向提示：谨防追高。";
+  } else if (directionScore !== null && directionScore <= 30 && return5 !== null && return5 <= -3) {
+    hint = "情绪偏恐惧且短期跌幅偏大，逆向提示：关注超跌反弹。";
+  } else if (attentionScore !== null && attentionScore >= 65 && return5 !== null && return5 >= 3) {
+    hint = "关注度升温且短期涨幅偏大，逆向提示：谨防追高。";
+  } else if (attentionScore !== null && attentionScore >= 65 && return5 !== null && return5 <= -3) {
+    hint = "恐慌讨论升温，逆向提示：关注超跌反弹。";
+  }
+  return { return5, return20, momentumScore, crowdingScore, hint };
+}
+
+function retailTone(score) {
+  return score >= 65 ? "strong" : score <= 40 ? "weak" : "neutral";
+}
+
+function buildRetailSummary(sentiment) {
+  const parts = [];
+  const cnn = sentiment.sources?.cnn;
+  if (cnn?.ok) {
+    parts.push(`CNN Fear & Greed ${Number(cnn.score).toFixed(1)}（${cnn.label || cnn.rating || "—"}）`);
+  }
+  const vxn = sentiment.sources?.vxn;
+  const vxnPercentile = Number(vxn?.percentile);
+  if (vxn?.ok) {
+    parts.push(`VXN ${Number(vxn.value).toFixed(2)}${Number.isFinite(vxnPercentile) ? `（分位 ${vxnPercentile.toFixed(1)}%）` : ""}`);
+  }
+  const putCall = sentiment.sources?.putCall;
+  const putCallPercentile = Number(putCall?.percentile);
+  if (putCall?.ok) {
+    const putCallValue = putCall.unit === "score"
+      ? `${Math.round(Number(putCall.value))} 分`
+      : Number(putCall.value).toFixed(2);
+    const rawValue = Number(putCall.rawValue);
+    const rawPercentile = Number(putCall.rawPercentile);
+    const fallback = putCall.fallback ? " · CNN 分量" : "";
+    const rawDetail = Number.isFinite(rawValue)
+      ? `原始比例 ${rawValue.toFixed(2)}${Number.isFinite(rawPercentile) ? ` / 分位 ${rawPercentile.toFixed(1)}%` : ""}`
+      : "";
+    parts.push(`Put/Call ${putCallValue}${rawDetail ? `（${rawDetail}）` : Number.isFinite(putCallPercentile) ? `（分位 ${putCallPercentile.toFixed(1)}%）` : ""}${fallback}`);
+  }
+  const vix = sentiment.sources?.vix;
+  if (vix?.ok) parts.push(`VIX ${Number(vix.value).toFixed(2)}`);
+  const apewisdom = sentiment.sources?.apewisdom;
+  if (apewisdom?.ok) {
+    parts.push(`Reddit 提及 ${numberFormat.format(apewisdom.totalMentions || 0)} 次 / ${apewisdom.matchedSymbols || 0} 只`);
+  }
+  return parts.length ? parts.join(" · ") : "情绪方向数据暂不可用";
+}
+
+function renderMarketSourceMetric(valueElement, detailElement, source, digits = 2) {
+  const value = Number(source?.value);
+  if (!valueElement || !source?.ok || !Number.isFinite(value)) {
+    if (valueElement) valueElement.textContent = "—";
+    if (detailElement) detailElement.textContent = "暂不可用";
+    return;
+  }
+  valueElement.textContent = value.toFixed(digits);
+  const percentile = Number(source.percentile);
+  const rawValue = Number(source.rawValue);
+  const rawPercentile = Number(source.rawPercentile);
+  const date = source.date ? ` · ${source.date}` : "";
+  const fallback = source.fallback ? " · CNN 分量" : "";
+  if (detailElement) {
+    if (source.unit === "score" && Number.isFinite(rawValue)) {
+      detailElement.textContent = `原始比例 ${rawValue.toFixed(2)}${Number.isFinite(rawPercentile) ? ` · 分位 ${rawPercentile.toFixed(1)}%` : ""}${date}${fallback}`;
+    } else {
+      detailElement.textContent = Number.isFinite(percentile)
+        ? `历史分位 ${percentile.toFixed(1)}%${date}${fallback}`
+        : `历史分位暂不可用${date}${fallback}`;
+    }
+  }
+  const score = Number(source.sentimentScore);
+  valueElement.style.color = Number.isFinite(score)
+    ? score >= 65 ? "var(--red)" : score <= 40 ? "var(--green)" : ""
+    : "";
+}
+
+function renderRetail(sentiment) {
+  lastRetailSentiment = sentiment;
+  const direction = Number(sentiment.directionScore);
+  const attention = Number(sentiment.attentionScore);
+  const hasDirection = Number.isFinite(direction);
+  const hasAttention = Number.isFinite(attention);
+  const score = hasDirection ? Math.round(direction) : null;
+  const signal = buildRetailSignal(sentiment);
+  const tone = score === null ? "neutral" : retailTone(score);
+  elements.retailCard?.setAttribute("aria-busy", "false");
+  elements.retailBadge.textContent = sentiment.directionLabel || "方向未知";
+  elements.retailBadge.className = `quant-badge ${tone}`;
+  elements.retailSummary.textContent = buildRetailSummary(sentiment);
+  elements.retailScore.textContent = score === null ? "—" : String(score);
+  elements.retailLabel.textContent = sentiment.directionLabel || "方向未知";
+  elements.retailMeter.style.width = `${score === null ? 0 : score}%`;
+  elements.retailMeter.className = tone;
+  renderMarketSourceMetric(elements.retailVxn, elements.retailVxnDetail, sentiment.sources?.vxn, 2);
+  const putCallSource = sentiment.sources?.putCall;
+  renderMarketSourceMetric(
+    elements.retailPutCall,
+    elements.retailPutCallDetail,
+    putCallSource,
+    putCallSource?.unit === "score" ? 0 : 2
+  );
+  elements.retailChange.textContent = hasAttention ? `${Math.round(attention)} / 100` : "—";
+  elements.retailChange.style.color = hasAttention
+    ? attention >= 65 ? "var(--red)" : attention <= 40 ? "var(--green)" : ""
+    : "";
+  const mentionChange = Number(sentiment.mentionChangePct);
+  elements.retailChangeDetail.textContent = Number.isFinite(mentionChange)
+    ? `提及量 ${mentionChange >= 0 ? "+" : ""}${mentionChange.toFixed(1)}%`
+    : "关注度数据";
+  elements.retailReturn5.textContent = signal.return5 === null ? "—" : signedPercent(signal.return5, 1);
+  elements.retailReturn5.style.color = signal.return5 === null ? "" : signal.return5 > 0 ? "var(--red)" : "var(--green)";
+  elements.retailCrowding.textContent = `${signal.crowdingScore} / 100`;
+  elements.retailCrowding.style.color = signal.crowdingScore >= 65 ? "var(--red)" : signal.crowdingScore <= 40 ? "var(--green)" : "";
+  elements.retailTop.innerHTML = (sentiment.top || []).map(item => {
+    const itemChange = item.mentionChangePct;
+    const positive = itemChange === null || itemChange >= 0;
+    return `<div class="quant-signal ${positive ? "positive" : "negative"}">
+      <span>${escapeHtml(item.ticker)}</span>
+      <strong>${numberFormat.format(item.mentions || 0)}</strong>
+      <small>${itemChange === null ? "24h 前无数据" : `24h ${itemChange >= 0 ? "+" : ""}${itemChange.toFixed(1)}%`} · 排名 ${item.rank ?? "—"}</small>
+    </div>`;
+  }).join("");
+  elements.retailHint.textContent = sentiment.hint || signal.hint;
+  renderLongTermPlan();
+}
+
+function renderLongTermPlan() {
+  if (!elements.longtermRegime) return;
+  const plan = buildLongTermPlan({ sentiment: lastRetailSentiment, kline: fundKline });
+  elements.longtermCard?.setAttribute("aria-busy", "false");
+  elements.longtermRegime.className = `strategy-regime ${plan.tone}`;
+  elements.longtermRegime.textContent = plan.action;
+  elements.longtermSummary.textContent = plan.summary;
+  elements.longtermAction.textContent = plan.action;
+  elements.longtermAction.className = `strategy-action-value ${plan.side}`;
+  elements.longtermActionNote.textContent = `执行节奏：${plan.actionNote}`;
+  elements.longtermActionNote.title = plan.paceDetail;
+  elements.longtermPace.textContent = plan.paceShort;
+  elements.longtermPaceDetail.textContent = plan.paceDetail;
+  elements.longtermMarket.textContent = plan.marketShort;
+  elements.longtermMarketDetail.textContent = plan.marketDetail;
+  elements.longtermTrend.textContent = plan.trendShort;
+  elements.longtermTrendDetail.textContent = plan.trendDetail;
+  elements.longtermTriggers.innerHTML = plan.triggers.map(item => `
+    <div class="strategy-trigger ${item.active ? "active" : ""} ${item.state}" title="${escapeHtml(item.detail)}">
+      <i class="strategy-trigger-dot"></i>
+      <span class="strategy-trigger-copy">
+        <span>${escapeHtml(item.label)} · ${escapeHtml(item.value)}</span>
+        <small>${escapeHtml(item.detail)}</small>
+      </span>
+    </div>
+  `).join("");
+  if (elements.longtermAdvice) {
+    elements.longtermAdvice.innerHTML = plan.advice.map(item => `
+      <div class="strategy-advice-item ${item.tone}">
+        <strong>${escapeHtml(item.label)}</strong>
+        <span>${escapeHtml(item.text)}</span>
+      </div>
+    `).join("");
+  }
+  elements.longtermReasons.innerHTML = plan.reasons.map(reason => `<li>${escapeHtml(reason)}</li>`).join("");
+  elements.longtermRisks.innerHTML = plan.riskControls.map(control => `<li>${escapeHtml(control)}</li>`).join("");
+  elements.longtermDisclaimer.textContent = plan.disclaimer;
+}
+
+async function loadRetailSentiment() {
+  try {
+    const data = await fetchJson("/sentiment", { timeout: 12000 });
+    renderRetail(data);
+    return true;
+  } catch (error) {
+    lastRetailSentiment = null;
+    elements.retailCard?.setAttribute("aria-busy", "false");
+    elements.retailBadge.textContent = "不可用";
+    elements.retailBadge.className = "quant-badge neutral";
+    elements.retailSummary.textContent = `散户关注度读取失败：${friendlyApiError(error)}`;
+    elements.retailHint.textContent = "纳指情绪数据暂时不可用；行情走势不受影响。";
+    renderLongTermPlan();
+    return false;
   }
 }
 
@@ -456,36 +906,36 @@ async function loadStockKline(stock) {
   elements.stockChart.innerHTML = '<div class="chart-loading">正在读取个股走势…</div>';
   setStockStatus(`正在读取 ${stock.name || stock.code} 的行情…`);
   try {
-    const direct = await fetchEastmoneyKline({ secid: stock.secid, range: 90, timeout: 6000 });
+    const data = await fetchJson("/kline", { params: { secid: stock.secid, range: 90 }, timeout: 8000 });
     if (token !== stockLoadToken) return false;
-    activeStockKline = Array.isArray(direct.kline) ? direct.kline : [];
-    if (!activeStockKline.length) throw new Error("东方财富返回空 K 线");
-    if (direct.name) {
-      activeStock.name = direct.name;
-      elements.stockName.textContent = direct.name;
+    activeStockKline = Array.isArray(data.kline) ? data.kline : [];
+    if (!activeStockKline.length) throw new Error("本地接口返回空 K 线");
+    if (data.name) {
+      activeStock.name = data.name;
+      elements.stockName.textContent = data.name;
     }
     renderStockChart();
-    setStockStatus(`已加载 ${activeStock.name} · ${activeStockKline.length} 个交易日（浏览器直连东方财富）`);
+    setStockStatus(`已加载 ${activeStock.name} · ${activeStockKline.length} 个交易日（本地接口）`);
     return true;
-  } catch (directError) {
+  } catch (localError) {
     if (token !== stockLoadToken) return false;
     try {
-      const data = await fetchJson("/kline", { params: { secid: stock.secid, range: 90 }, timeout: 8000 });
+      const direct = await fetchEastmoneyKline({ secid: stock.secid, range: 90, timeout: 6000 });
       if (token !== stockLoadToken) return false;
-      activeStockKline = Array.isArray(data.kline) ? data.kline : [];
-      if (!activeStockKline.length) throw new Error("云端返回空 K 线");
-      if (data.name) {
-        activeStock.name = data.name;
-        elements.stockName.textContent = data.name;
+      activeStockKline = Array.isArray(direct.kline) ? direct.kline : [];
+      if (!activeStockKline.length) throw new Error("东方财富返回空 K 线");
+      if (direct.name) {
+        activeStock.name = direct.name;
+        elements.stockName.textContent = direct.name;
       }
       renderStockChart();
-      setStockStatus(`已加载 ${activeStock.name} · ${activeStockKline.length} 个交易日（云端接口）`);
+      setStockStatus(`已加载 ${activeStock.name} · ${activeStockKline.length} 个交易日（浏览器直连东方财富）`);
       return true;
-    } catch (error) {
+    } catch (directError) {
       if (token !== stockLoadToken) return false;
       resetStockMetrics();
-      elements.stockChart.innerHTML = '<div class="chart-loading">个股行情读取失败：直连和云端接口都不可用</div>';
-      setStockStatus(`行情读取失败：直连失败：${directError.message || "未知错误"}；云端接口：${friendlyApiError(error)}`, true);
+      elements.stockChart.innerHTML = '<div class="chart-loading">个股行情读取失败：本地接口和浏览器直连都不可用</div>';
+      setStockStatus(`行情读取失败：本地接口：${friendlyApiError(localError)}；直连失败：${directError.message || "未知错误"}`, true);
       return false;
     }
   }
@@ -538,14 +988,18 @@ async function performSearch(query, { selectFirst = false } = {}) {
 async function refreshAll() {
   elements.refreshButton.classList.add("busy");
   elements.refreshButton.textContent = "刷新中…";
+  startDataLoading("正在刷新纳斯达克指数、情绪与基金净值…");
   try {
+    const fundOk = await loadFund(false);
     const indexOk = await loadIndex(false);
     const stockOk = activeStock ? await loadStockKline(activeStock) : true;
-    if (indexOk && stockOk) showToast("纳斯达克行情已刷新");
-    else if (!indexOk && !stockOk) showToast("行情刷新失败：直连和云端接口都不可用");
-    else showToast(!indexOk ? "纳指刷新失败，个股已更新" : "个股刷新失败，纳指已更新");
+    await loadRetailSentiment();
+    if (fundOk && stockOk && indexOk) showToast("基金净值、纳指指数与情绪数据已刷新");
+    else if (!fundOk && !stockOk && !indexOk) showToast("基金净值、纳指指数和个股行情都刷新失败");
+    else showToast("部分数据刷新失败，请查看对应模块状态");
   } finally {
-    elements.refreshButton.textContent = "刷新行情";
+    finishDataLoading("数据已刷新");
+    elements.refreshButton.textContent = "刷新数据";
     elements.refreshButton.classList.remove("busy");
   }
 }
@@ -553,8 +1007,16 @@ async function refreshAll() {
 elements.klineTabs.addEventListener("click", event => {
   const button = event.target.closest("button[data-kline-range]");
   if (!button) return;
-  indexRange = Number(button.dataset.klineRange) || 60;
+  fundRange = Number(button.dataset.klineRange) || 60;
   elements.klineTabs.querySelectorAll("button").forEach(item => item.classList.toggle("active", item === button));
+  renderFundChart();
+});
+
+elements.indexTabs.addEventListener("click", event => {
+  const button = event.target.closest("button[data-index-range]");
+  if (!button) return;
+  indexRange = Number(button.dataset.indexRange) || 90;
+  elements.indexTabs.querySelectorAll("button").forEach(item => item.classList.toggle("active", item === button));
   renderIndexChart();
 });
 
@@ -633,4 +1095,9 @@ document.addEventListener?.("keydown", event => {
 
 stockFavorites = loadFavorites();
 renderFavorites();
-loadIndex();
+startDataLoading();
+Promise.allSettled([loadRetailSentiment(), loadFund(), loadIndex()]).finally(() => {
+  if (lastRetailSentiment) renderRetail(lastRetailSentiment);
+  else renderLongTermPlan();
+  finishDataLoading();
+});

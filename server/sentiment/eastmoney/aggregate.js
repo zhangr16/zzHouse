@@ -345,6 +345,7 @@ function buildSnapshot({ posts, market, previousSnapshots = [], generatedAt = ne
     },
     market: {
       indexName: market?.indexName || "上证指数",
+      indexPrice: Number(market?.indexPrice) || null,
       indexChange: round(indexChange, 2),
       turnover: formatAmount(totalAmount),
       limitUp,
@@ -372,4 +373,4 @@ function buildSnapshot({ posts, market, previousSnapshots = [], generatedAt = ne
   };
 }
 
-module.exports = { buildSnapshot, tradeDateNow };
+module.exports = { buildSnapshot, tradeDateNow, formatAmount };

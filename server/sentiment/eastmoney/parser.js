@@ -303,8 +303,10 @@ function parseIndexQuote(payload) {
   const data = payload?.data || {};
   const change = toNumber(data.f170);
   const amount = toNumber(data.f48);
+  const price = toNumber(data.f43);
   const quote = {
     indexName: stripHtml(data.f58 || data.f14 || "上证指数"),
+    indexPrice: price,
     indexChange: change ?? toNumber(data.f3) ?? 0,
     totalAmount: amount ?? toNumber(data.f6) ?? 0
   };
@@ -329,6 +331,7 @@ function parseMarketOverview(payload) {
   const shenzhen = parseIndexQuote(payload.shenzhen);
   const overview = {
     indexName: shanghai.indexName || "上证指数",
+    indexPrice: shanghai.indexPrice ?? null,
     indexChange: shanghai.indexChange || 0,
     totalAmount: (shanghai.totalAmount || 0) + (shenzhen.totalAmount || 0)
   };

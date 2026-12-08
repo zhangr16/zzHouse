@@ -95,26 +95,41 @@ function createEastmoneyClient(options = {}) {
     return url.href;
   }
 
-  async function fetchGubaPage(stock, { page = 1, pageSize = config.pageSize } = {}) {
+  async function fetchGubaPage(stock, { page = 1, pageSize = config.pageSize, sorttype = 1, retries = 2 } = {}) {
     const callbackName = `jQuery${Date.now()}`;
     const url = buildUrl(config.endpoints.guba, {
       code: stock.code,
       type: 0,
       page,
       ps: pageSize,
-      sorttype: 1,
+      sorttype,
       cb: callbackName,
       callback: callbackName,
       _: Date.now()
     });
-    return requestJson(url, { referer: `https://guba.eastmoney.com/list,${stock.code}.html` });
+    return requestJson(url, {
+      referer: `https://guba.eastmoney.com/list,${stock.code}.html`,
+      retries
+    });
   }
 
-  async function fetchGubaHtml(stock) {
-    const endpoint = config.endpoints.gubaHtml.replace("{code}", encodeURIComponent(stock.code));
+  function buildGubaHtmlUrl(stock, { page = 1, variant = "default" } = {}) {
+    const code = encodeURIComponent(stock.code);
+    const base = config.endpoints.gubaHtml.replace("{code}", code);
+    if (page <= 1) return base;
+    const pageText = String(page);
+    if (variant === "legacy") return base.replace(/\.html(?=\?|$)/, `_${pageText}.html`);
+    return config.endpoints.gubaHtmlPage
+      .replace("{code}", code)
+      .replace("{page}", pageText);
+  }
+
+  async function fetchGubaHtml(stock, { page = 1, variant = "default", retries = 2 } = {}) {
+    const endpoint = buildGubaHtmlUrl(stock, { page, variant });
     return requestText(endpoint, {
       referer: `https://guba.eastmoney.com/list,${stock.code}.html`,
-      accept: "text/html,application/xhtml+xml"
+      accept: "text/html,application/xhtml+xml",
+      retries
     });
   }
 

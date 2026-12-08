@@ -3,7 +3,7 @@ const path = require("node:path");
 const config = require("./config");
 const { createEastmoneyClient } = require("./client");
 const { parseGubaPage, parseGubaHtml, parseMarketOverview, parseIndexKline, parseMarketList } = require("./parser");
-const { buildSnapshot, tradeDateNow } = require("./aggregate");
+const { buildSnapshot, tradeDateNow, formatAmount } = require("./aggregate");
 
 async function readStocks(file) {
   const raw = await fs.readFile(file, "utf8");
@@ -20,6 +20,49 @@ async function writeJson(file, data) {
   await fs.mkdir(path.dirname(file), { recursive: true });
   await fs.writeFile(temporary, `${JSON.stringify(data, null, 2)}\n`, "utf8");
   await fs.rename(temporary, file);
+}
+
+async function readJsonFile(file) {
+  try {
+    return JSON.parse(await fs.readFile(file, "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+function buildMarketOnlySnapshot(previous, market, generatedAt, details = {}) {
+  if (!previous?.summary || !previous?.market) return null;
+  const kline = Array.isArray(market.kline) ? market.kline : [];
+  const lastKline = kline.length ? kline[kline.length - 1] : null;
+  const quotePrice = Number(market.indexPrice);
+  const hasQuotePrice = Number.isFinite(quotePrice) && quotePrice > 0;
+  const quoteUpdated = Boolean(details.quoteUpdated);
+  if (!lastKline && !(quoteUpdated && hasQuotePrice)) return null;
+
+  const snapshot = JSON.parse(JSON.stringify(previous));
+  const previousMarket = snapshot.market || {};
+  snapshot.generatedAt = generatedAt.toISOString();
+  snapshot.market = {
+    ...previousMarket,
+    indexName: market.indexName || previousMarket.indexName || "上证指数",
+    indexPrice: lastKline?.close ?? (quoteUpdated && hasQuotePrice ? quotePrice : previousMarket.indexPrice ?? null),
+    indexChange: quoteUpdated && Number.isFinite(Number(market.indexChange))
+      ? Number(market.indexChange)
+      : Number(previousMarket.indexChange) || 0,
+    turnover: quoteUpdated && Number(market.totalAmount) > 0 ? formatAmount(market.totalAmount) : previousMarket.turnover,
+    kline: kline.length ? kline.slice(-90) : (previousMarket.kline || [])
+  };
+  snapshot.meta = {
+    ...(snapshot.meta || {}),
+    marketOnly: true,
+    staleSentiment: true,
+    sentimentTradeDate: snapshot.tradeDate || null,
+    marketTradeDate: lastKline?.date || snapshot.meta?.marketTradeDate || null,
+    marketUpdatedAt: generatedAt.toISOString(),
+    collectionError: details.error || null
+  };
+  if (details.marketError) snapshot.meta.marketError = details.marketError;
+  return snapshot;
 }
 
 async function readPreviousSnapshots(dailyDir, tradeDate) {
@@ -41,6 +84,391 @@ async function readPreviousSnapshots(dailyDir, tradeDate) {
     } catch {}
   }
   return snapshots;
+}
+
+function shanghaiDateKey(value) {
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Shanghai",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(date);
+}
+
+function backfillParseAnchor(tradeDate) {
+  return new Date(`${tradeDate.slice(0, 4)}-01-01T12:00:00+08:00`);
+}
+
+function normalizeBackfillDate(value) {
+  const text = String(value || "").trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) throw new Error(`invalid date: ${text || "(empty)"}`);
+  const date = new Date(`${text}T12:00:00+08:00`);
+  if (Number.isNaN(date.getTime()) || shanghaiDateKey(date) !== text) throw new Error(`invalid date: ${text}`);
+  return text;
+}
+
+async function readDailySnapshots(dailyDir) {
+  let names = [];
+  try {
+    names = await fs.readdir(dailyDir);
+  } catch {
+    return [];
+  }
+  const snapshots = [];
+  for (const name of names.filter(item => /^\d{4}-\d{2}-\d{2}\.json$/.test(item)).sort()) {
+    try {
+      const snapshot = JSON.parse(await fs.readFile(path.join(dailyDir, name), "utf8"));
+      if (snapshot?.tradeDate && snapshot?.summary) snapshots.push(snapshot);
+    } catch {}
+  }
+  return snapshots.sort((left, right) => String(left.tradeDate).localeCompare(String(right.tradeDate)));
+}
+
+async function publishBackfillSnapshots(dataRoot, logger) {
+  const dailyDir = path.join(dataRoot, "daily");
+  const snapshots = await readDailySnapshots(dailyDir);
+  const latestFile = path.join(dataRoot, "latest.json");
+  const seedFile = path.join(dataRoot, "seed.json");
+  const current = await readJsonFile(latestFile);
+  const latestDaily = snapshots[snapshots.length - 1] || null;
+  const useDaily = latestDaily && (!current || String(latestDaily.tradeDate) > String(current.tradeDate || ""));
+  const published = useDaily ? JSON.parse(JSON.stringify(latestDaily)) : current;
+  if (!published) return null;
+
+  const trendMap = new Map();
+  for (const item of Array.isArray(current?.trend) ? current.trend : []) {
+    if (item?.date) trendMap.set(String(item.date), item);
+  }
+  for (const snapshot of snapshots) {
+    trendMap.set(String(snapshot.tradeDate), {
+      date: String(snapshot.tradeDate),
+      score: Math.round(Number(snapshot.summary?.sentimentScore) || 0),
+      volume: Number(snapshot.summary?.mentionCount) || 0
+    });
+  }
+  published.trend = [...trendMap.values()]
+    .filter(item => item?.date)
+    .sort((left, right) => String(left.date).localeCompare(String(right.date)))
+    .slice(-30);
+  published.meta = {
+    ...(published.meta || {}),
+    backfillHistoryUpdatedAt: new Date().toISOString()
+  };
+
+  await writeJson(latestFile, published);
+  await writeJson(seedFile, published);
+  logger?.log?.(`eastmoney backfill published: latest ${published.tradeDate}, seed synced`);
+  return published;
+}
+
+async function fetchBackfillMarket(client, tradeDate, logger) {
+  const market = {
+    indexName: "上证指数",
+    indexPrice: null,
+    indexChange: 0,
+    totalAmount: 0,
+    advance: 0,
+    decline: 0,
+    limitUp: 0,
+    limitDown: 0,
+    breadth: 50,
+    sampleSize: 0,
+    tradeDate,
+    kline: []
+  };
+  try {
+    const payload = await client.fetchIndexKline(240);
+    const kline = parseIndexKline(payload);
+    const index = kline.findIndex(row => row.date === tradeDate);
+    if (index < 0) {
+      return { market, partial: true, error: `${tradeDate} 没有指数行情，可能不是交易日` };
+    }
+    const row = kline[index];
+    return {
+      market: {
+        ...market,
+        indexPrice: row.close,
+        indexChange: row.changePercent,
+        totalAmount: row.amount,
+        kline: kline.slice(0, index + 1).slice(-90)
+      },
+      partial: true,
+      error: null
+    };
+  } catch (error) {
+    logger?.warn?.(`eastmoney backfill ${tradeDate} market failed: ${describeError(error)}`);
+    return { market, partial: true, error: describeError(error) };
+  }
+}
+
+async function fetchBackfillStockPosts(client, stock, { tradeDate, pageSize, maxPages, sorttype, logger, parseNow }) {
+  const posts = [];
+  let pagesFetched = 0;
+  let rowsSeen = 0;
+  for (let page = 1; page <= maxPages; page += 1) {
+    let payload;
+    try {
+      payload = await client.fetchGubaPage(stock, { page, pageSize, sorttype, retries: 1 });
+    } catch (error) {
+      if (posts.length) {
+        logger?.warn?.(`eastmoney backfill ${stock.code} stopped at page ${page}: ${describeError(error)}`);
+        break;
+      }
+      throw error;
+    }
+    pagesFetched = page;
+    const rows = parseGubaPage(payload, stock, parseNow);
+    if (!rows.length) {
+      if (page === 1) logger?.warn?.(`eastmoney backfill ${stock.code} sorttype=${sorttype} page 1 empty: ${describePayload(payload)}`);
+      break;
+    }
+    rowsSeen += rows.length;
+    const targetPosts = rows.filter(post => shanghaiDateKey(post.publishedAt) === tradeDate);
+    posts.push(...targetPosts);
+    const dateKeys = rows.map(post => shanghaiDateKey(post.publishedAt)).filter(Boolean).sort();
+    const newestDate = dateKeys[dateKeys.length - 1];
+    if (newestDate && newestDate < tradeDate) break;
+    if (rows.length < pageSize) break;
+  }
+  return { posts, pagesFetched, rowsSeen };
+}
+
+async function fetchBackfillHtmlPosts(client, stock, { tradeDate, maxPages, logger }) {
+  const posts = [];
+  const seenIds = new Set();
+  let pagesFetched = 0;
+  let rowsSeen = 0;
+  let lastHtml = "";
+  let lastError = null;
+  const parseNow = backfillParseAnchor(tradeDate);
+
+  for (let page = 1; page <= maxPages; page += 1) {
+    const variants = page === 1 ? ["default"] : ["default", "legacy"];
+    let selectedRows = null;
+    let selectedNewRows = null;
+
+    for (const variant of variants) {
+      try {
+        const html = await client.fetchGubaHtml(stock, { page, variant, retries: page === 1 ? 1 : 0 });
+        pagesFetched += 1;
+        lastHtml = html;
+        const rows = parseGubaHtml(html, stock, parseNow);
+        const newRows = rows.filter(row => !seenIds.has(row.id));
+        if (newRows.length) {
+          selectedRows = rows;
+          selectedNewRows = newRows;
+          break;
+        }
+      } catch (error) {
+        lastError = error;
+      }
+    }
+
+    if (!selectedRows?.length) {
+      if (page === 1) {
+        const detail = lastError ? describeError(lastError) : `${String(lastHtml || "").length} bytes`;
+        logger?.warn?.(`eastmoney backfill ${stock.code} html page 1 empty: ${detail}`);
+      }
+      break;
+    }
+
+    selectedRows.forEach(row => seenIds.add(row.id));
+    rowsSeen += selectedNewRows.length;
+    const targetPosts = selectedNewRows.filter(post => shanghaiDateKey(post.publishedAt) === tradeDate);
+    posts.push(...targetPosts);
+    const dateKeys = selectedRows.map(post => shanghaiDateKey(post.publishedAt)).filter(Boolean).sort();
+    const oldestDate = dateKeys[0];
+    if (oldestDate && oldestDate < tradeDate) break;
+  }
+
+  return { posts, pagesFetched, rowsSeen };
+}
+
+function mergeBackfillPosts(posts) {
+  const seen = new Set();
+  return posts.filter(post => {
+    const key = post.id || post.sourceUrl || `${post.stockCode}-${post.publishedAt}-${post.title}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+async function collectEastmoneyBackfill(options = {}) {
+  const logger = options.logger || console;
+  const dataRoot = options.dataRoot || config.dataRoot;
+  const dates = [...new Set((Array.isArray(options.dates) ? options.dates : [options.date])
+    .map(normalizeBackfillDate))].sort();
+  if (!dates.length) throw new Error("at least one backfill date is required");
+
+  const stocks = await readStocks(options.stocksFile || config.stocksFile);
+  const stockLimit = Math.max(0, Number(options.stockLimit ?? 0));
+  const selectedStocks = stockLimit ? stocks.slice(0, stockLimit) : stocks;
+  const pageSize = Math.max(5, Math.min(50, Number(options.pageSize || 50)));
+  const maxPages = Math.max(1, Math.min(100, Number(options.maxPages || 20)));
+  const configuredSorttype = options.sorttype === undefined || options.sorttype === null
+    ? null
+    : Number(options.sorttype);
+  const sorttype = Number.isFinite(configuredSorttype) ? configuredSorttype : null;
+  const failureCooldownMs = Math.max(0, Number(options.failureCooldownMs ?? 8000));
+  const pause = options.pause || (ms => new Promise(resolve => setTimeout(resolve, ms)));
+  const client = options.client || createEastmoneyClient({
+    rateLimitMs: options.rateLimitMs || config.rateLimitMs,
+    timeoutMs: options.timeoutMs || config.timeoutMs
+  });
+  const results = [];
+
+  for (const tradeDate of dates) {
+    logger.log?.(`eastmoney backfill start: ${tradeDate}`);
+    const marketResult = await fetchBackfillMarket(client, tradeDate, logger);
+    const posts = [];
+    let coveredStocks = 0;
+    let failedStocks = 0;
+    let pagesFetched = 0;
+    let failureStreak = 0;
+    let apiEmptyStreak = 0;
+    let apiDisabled = false;
+    let htmlFallbackStocks = 0;
+
+    const noteFailure = async () => {
+      failureStreak += 1;
+      if (failureStreak >= 5) {
+        failureStreak = 0;
+        if (failureCooldownMs) await pause(failureCooldownMs);
+      }
+    };
+
+    for (const stock of selectedStocks) {
+      let apiResult = { posts: [], pagesFetched: 0, rowsSeen: 0 };
+      let apiError = null;
+
+      if (!apiDisabled) {
+        try {
+          for (const candidate of sorttype === null ? [1, 0] : [sorttype]) {
+            const attempt = await fetchBackfillStockPosts(client, stock, {
+              tradeDate,
+              pageSize,
+              maxPages,
+              sorttype: candidate,
+              logger,
+              parseNow: backfillParseAnchor(tradeDate)
+            });
+            pagesFetched += attempt.pagesFetched;
+            apiResult = attempt;
+            if (attempt.posts.length || attempt.rowsSeen) break;
+          }
+        } catch (error) {
+          apiError = error;
+          logger.warn?.(`eastmoney backfill ${tradeDate} ${stock.code} api failed: ${describeError(error)}`);
+          await noteFailure();
+        }
+
+        if (apiResult.rowsSeen) {
+          apiEmptyStreak = 0;
+        } else {
+          apiEmptyStreak += 1;
+          if (apiEmptyStreak >= 3) {
+            apiDisabled = true;
+            logger.warn?.("eastmoney backfill json api unavailable; switching to html-only for remaining stocks");
+          }
+        }
+      }
+
+      let htmlResult = { posts: [], pagesFetched: 0, rowsSeen: 0 };
+      if (!apiResult.posts.length && typeof client.fetchGubaHtml === "function") {
+        try {
+          htmlResult = await fetchBackfillHtmlPosts(client, stock, { tradeDate, maxPages, logger });
+          pagesFetched += htmlResult.pagesFetched;
+          if (htmlResult.rowsSeen) htmlFallbackStocks += 1;
+        } catch (error) {
+          logger.warn?.(`eastmoney backfill ${tradeDate} ${stock.code} html failed: ${describeError(error)}`);
+          await noteFailure();
+        }
+      }
+
+      const stockPosts = mergeBackfillPosts([...apiResult.posts, ...htmlResult.posts]);
+      if (stockPosts.length) {
+        posts.push(...stockPosts);
+        coveredStocks += 1;
+        failureStreak = 0;
+        const source = apiResult.posts.length && htmlResult.posts.length
+          ? "api+html"
+          : (apiResult.posts.length ? "api" : "html");
+        logger.log?.(`eastmoney backfill ${tradeDate} ${stock.code} ${stock.name}: ${stockPosts.length} posts (${source})`);
+      } else {
+        failedStocks += 1;
+        if (apiError) logger.warn?.(`eastmoney backfill ${tradeDate} ${stock.code} failed: ${describeError(apiError)}`);
+      }
+    }
+
+    if (!posts.length) {
+      results.push({
+        tradeDate,
+        ok: false,
+        error: marketResult.error || "没有找到目标日期帖子",
+        pagesFetched,
+        coveredStocks,
+        failedStocks
+      });
+      logger.warn?.(`eastmoney backfill ${tradeDate}: no posts`);
+      continue;
+    }
+
+    const rawDir = path.join(dataRoot, "raw", tradeDate);
+    const dailyDir = path.join(dataRoot, "daily");
+    await fs.mkdir(rawDir, { recursive: true });
+    await fs.writeFile(path.join(rawDir, "posts.jsonl"), posts.map(post => JSON.stringify(post)).join("\n") + "\n", "utf8");
+    await writeJson(path.join(rawDir, "market.json"), marketResult.market);
+
+    const generatedAt = new Date();
+    const previousSnapshots = await readPreviousSnapshots(dailyDir, tradeDate);
+    const snapshot = buildSnapshot({
+      posts,
+      market: marketResult.market,
+      previousSnapshots,
+      generatedAt,
+      stocksCovered: coveredStocks
+    });
+    snapshot.meta = {
+      ...snapshot.meta,
+      backfill: true,
+      backfillSource: "eastmoney-guba-paged",
+      requestedStocks: selectedStocks.length,
+      coveredStocks,
+      failedStocks,
+      partial: failedStocks > 0,
+      pagesFetched,
+      htmlFallbackStocks,
+      apiUnavailable: apiDisabled,
+      marketDataPartial: marketResult.partial,
+      marketError: marketResult.error,
+      sentimentTradeDate: tradeDate,
+      marketTradeDate: tradeDate,
+      files: {
+        rawPosts: path.relative(process.cwd(), path.join(rawDir, "posts.jsonl")),
+        rawMarket: path.relative(process.cwd(), path.join(rawDir, "market.json")),
+        daily: path.relative(process.cwd(), path.join(dailyDir, `${tradeDate}.json`))
+      }
+    };
+    await writeJson(path.join(dailyDir, `${tradeDate}.json`), snapshot);
+    results.push({
+      tradeDate,
+      ok: true,
+      posts: snapshot.meta.postCount,
+      stocks: coveredStocks,
+      pagesFetched,
+      sentimentScore: snapshot.summary.sentimentScore,
+      files: snapshot.meta.files
+    });
+    logger.log?.(`eastmoney backfill done: ${tradeDate}, ${snapshot.meta.postCount} posts`);
+  }
+
+  const published = results.some(result => result.ok)
+    ? await publishBackfillSnapshots(dataRoot, logger)
+    : null;
+  return { results, publishedTradeDate: published?.tradeDate || null };
 }
 
 function describePayload(payload) {
@@ -115,6 +543,8 @@ async function collectEastmoneyOnce(options = {}) {
   const selectedStocks = stockLimit ? stocks.slice(0, stockLimit) : stocks;
   const pageSize = Math.max(5, Number(options.pageSize || config.pageSize));
   const pages = Math.max(1, Number(options.pages || config.pages));
+  const failureCooldownMs = Math.max(0, Number(options.failureCooldownMs ?? 8000));
+  const pause = options.pause || (ms => new Promise(resolve => setTimeout(resolve, ms)));
   const client = options.client || createEastmoneyClient({
     rateLimitMs: options.rateLimitMs || config.rateLimitMs,
     timeoutMs: options.timeoutMs || config.timeoutMs
@@ -126,6 +556,9 @@ async function collectEastmoneyOnce(options = {}) {
   let lastError = null;
   let apiEmptyStreak = 0;
   let skipApi = false;
+  let coveredStocks = 0;
+  let failedStocks = 0;
+  let partial = false;
 
   for (const stock of selectedStocks) {
     try {
@@ -143,23 +576,40 @@ async function collectEastmoneyOnce(options = {}) {
         skipApi = false;
       }
       if (stockPosts === 0) emptyStreak += 1;
-      else emptyStreak = 0;
+      else {
+        emptyStreak = 0;
+        coveredStocks += 1;
+      }
       failureStreak = 0;
       const sourceLabel = result.source === "html" ? " (html fallback)" : "";
       logger.log?.(`eastmoney guba ${stock.code} ${stock.name}: ${stockPosts} posts${sourceLabel}`);
-      if (emptyStreak >= 5) throw new Error("eastmoney guba returned no posts for 5 consecutive stocks");
+      if (emptyStreak >= 5) {
+        if (posts.length) {
+          partial = true;
+          logger.warn?.("eastmoney guba returned no posts for 5 consecutive stocks; keeping partial snapshot");
+        } else {
+          lastError = new Error("eastmoney guba returned no posts for 5 consecutive stocks");
+          logger.warn?.("eastmoney guba returned no posts for 5 consecutive stocks; trying market data only");
+        }
+        break;
+      }
     } catch (error) {
-      if (error.message.includes("returned no posts for 5 consecutive stocks")) throw error;
       lastError = error;
       failureStreak += 1;
+      failedStocks += 1;
       logger.warn?.(`eastmoney guba ${stock.code} failed: ${describeError(error)}`);
       if (failureStreak >= 5) {
-        throw new Error(`eastmoney guba request aborted after repeated failures: ${error.message}`);
+        if (posts.length) {
+          partial = true;
+          logger.warn?.("eastmoney guba failed for 5 consecutive stocks; keeping partial snapshot and continuing");
+        } else {
+          logger.warn?.("eastmoney guba failed for 5 consecutive stocks; cooling down before continuing");
+        }
+        failureStreak = 0;
+        if (failureCooldownMs) await pause(failureCooldownMs);
       }
     }
   }
-
-  if (!posts.length) throw lastError || new Error("eastmoney guba returned no posts");
 
   let market = {
     indexName: "上证指数",
@@ -224,11 +674,26 @@ async function collectEastmoneyOnce(options = {}) {
   if (typeof client.fetchIndexKline === "function") {
     if (klineResult.status === "fulfilled") {
       const kline = parseIndexKline(klineResult.value);
-      if (kline.length) market.kline = kline;
+      if (kline.length) {
+        market.kline = kline;
+      }
       else logger.warn?.("eastmoney index kline returned no rows");
     } else {
       logger.warn?.(`eastmoney index kline failed: ${describeError(klineResult.reason)}`);
     }
+  }
+
+  if (!posts.length) {
+    const previous = await readJsonFile(path.join(dataRoot, "latest.json"));
+    const merged = buildMarketOnlySnapshot(previous, market, generatedAt, {
+      error: lastError ? describeError(lastError) : "eastmoney guba returned no posts",
+      marketError,
+      quoteUpdated: quoteResult.status === "fulfilled"
+    });
+    if (!merged) throw lastError || new Error("eastmoney guba returned no posts");
+    logger.warn?.(`eastmoney guba unavailable; updated market only (${merged.meta.marketTradeDate || "latest"})`);
+    await writeJson(path.join(dataRoot, "latest.json"), merged);
+    return merged;
   }
 
   const rawDir = path.join(dataRoot, "raw", tradeDate);
@@ -238,13 +703,18 @@ async function collectEastmoneyOnce(options = {}) {
   await writeJson(path.join(rawDir, "market.json"), market);
 
   const previousSnapshots = await readPreviousSnapshots(dailyDir, tradeDate);
+  failedStocks = Math.max(0, selectedStocks.length - coveredStocks);
   const snapshot = buildSnapshot({
     posts,
     market,
     previousSnapshots,
     generatedAt,
-    stocksCovered: selectedStocks.length
+    stocksCovered: coveredStocks
   });
+  snapshot.meta.partial = partial || failedStocks > 0;
+  snapshot.meta.requestedStocks = selectedStocks.length;
+  snapshot.meta.failedStocks = failedStocks;
+  snapshot.meta.coveredStocks = coveredStocks;
   if (marketError) snapshot.meta.marketError = marketError;
   snapshot.meta.files = {
     rawPosts: path.relative(process.cwd(), path.join(rawDir, "posts.jsonl")),
@@ -279,4 +749,9 @@ function isCollectionRunning() {
   return Boolean(activeCollection);
 }
 
-module.exports = { collectEastmoney, isCollectionRunning };
+module.exports = {
+  collectEastmoney,
+  collectEastmoneyBackfill,
+  isCollectionRunning,
+  shanghaiDateKey
+};

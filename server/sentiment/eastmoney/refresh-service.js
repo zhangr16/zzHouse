@@ -56,7 +56,13 @@ function createRefreshService(options = {}) {
             sentimentScore: snapshot.summary?.sentimentScore ?? null,
             signal: snapshot.summary?.signal?.label || "",
             posts: snapshot.meta?.postCount ?? 0,
-            stocks: snapshot.meta?.stocksCovered ?? 0
+            stocks: snapshot.meta?.stocksCovered ?? 0,
+            partial: Boolean(snapshot.meta?.partial),
+            requestedStocks: snapshot.meta?.requestedStocks ?? null,
+            coveredStocks: snapshot.meta?.coveredStocks ?? snapshot.meta?.stocksCovered ?? null,
+            marketOnly: Boolean(snapshot.meta?.marketOnly),
+            marketTradeDate: snapshot.meta?.marketTradeDate ?? null,
+            sentimentTradeDate: snapshot.meta?.sentimentTradeDate ?? snapshot.tradeDate ?? null
           }
         };
         logger.log?.(`[refresh] completed: ${state.summary.posts} posts, tradeDate ${state.summary.tradeDate}`);

@@ -16,6 +16,7 @@ module.exports = {
   endpoints: {
     guba: process.env.EASTMONEY_GUBA_API || "https://gbapi.eastmoney.com/webarticlelist/api/Article/Articlelist",
     gubaHtml: process.env.EASTMONEY_GUBA_HTML || "https://guba.eastmoney.com/list,{code}.html",
+    gubaHtmlPage: process.env.EASTMONEY_GUBA_HTML_PAGE || "https://guba.eastmoney.com/list,{code},f_{page}.html",
     quote: process.env.EASTMONEY_QUOTE_API || "https://push2.eastmoney.com/api/qt/stock/get",
     stockSearch: process.env.EASTMONEY_STOCK_SEARCH_API || "https://searchapi.eastmoney.com/api/suggest/get",
     indexList: process.env.EASTMONEY_INDEX_LIST_API || "https://push2.eastmoney.com/api/qt/ulist.np/get",

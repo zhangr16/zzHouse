@@ -4,12 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080d17">
-  <title>纳斯达克 · 走势与自选</title>
-  <link rel="stylesheet" href="assets/css/leek.css?v=20261202h">
+  <title>021277 · 基金净值与长期持有参考</title>
+  <link rel="stylesheet" href="assets/css/leek.css?v=20261207f">
 </head>
 <body data-loading="true">
   <div class="ambient ambient-a" aria-hidden="true"></div>
   <div class="ambient ambient-b" aria-hidden="true"></div>
+
+  <div class="data-loading" id="data-loading" role="status" aria-live="polite">
+    <span class="data-loading-spinner" aria-hidden="true"></span>
+    <span id="data-loading-text">正在加载纳斯达克指数、情绪与基金净值…</span>
+  </div>
 
   <div class="app">
     <header class="topbar">
@@ -17,55 +22,175 @@
       <div class="brand">
         <span class="brand-icon" aria-hidden="true">🌐</span>
         <div>
-          <span class="kicker">NASDAQ · TREND &amp; WATCHLIST</span>
-          <h1>纳斯达克</h1>
-          <p>指数走势 · 个股搜索 · 自选收藏</p>
+          <span class="kicker">FUND NAV · NASDAQ SENTIMENT</span>
+          <h1>021277 基金观察</h1>
+          <p>广发全球精选股票(QDII)C · 纳指情绪参考</p>
         </div>
       </div>
       <div class="top-actions">
         <a class="stock-jump-button" href="index.html">A股版</a>
-        <button class="stock-jump-button" id="stock-jump-button" type="button">搜个股</button>
-        <span class="data-chip live" id="data-source">东方财富美股行情</span>
-        <button class="refresh-button" id="refresh-button" type="button">刷新行情</button>
+        <button class="stock-jump-button" id="stock-jump-button" type="button">搜美股</button>
+        <span class="data-chip live" id="data-source">基金净值 · 021277</span>
+        <button class="refresh-button" id="refresh-button" type="button">刷新数据</button>
       </div>
     </header>
 
     <main class="dashboard">
-      <section class="card index-card">
+      <section class="card quant-card" id="retail-card" aria-labelledby="retail-title" aria-busy="true">
         <div class="card-head">
           <div>
-            <span class="eyebrow">NASDAQ TREND</span>
-            <h2>纳斯达克走势</h2>
+            <span class="eyebrow">RETAIL SENTIMENT</span>
+            <h2 id="retail-title">纳斯达克市场情绪</h2>
+            <p class="quant-target">纳指综合指数 / CNN / CBOE VXN / Put-Call / Reddit · 作为 021277 的逆向情绪输入</p>
           </div>
-          <div class="segmented" id="kline-tabs" aria-label="纳斯达克走势范围">
-            <button type="button" data-kline-range="30">30 日</button>
-            <button class="active" type="button" data-kline-range="60">60 日</button>
-            <button type="button" data-kline-range="90">90 日</button>
+          <span class="quant-badge neutral" id="retail-badge">读取中</span>
+        </div>
+        <p class="quant-summary" id="retail-summary">正在读取 CBOE VXN、Put/Call 与 Reddit 提及量…</p>
+        <div class="index-trend">
+          <div class="index-trend-head">
+            <div>
+              <span class="eyebrow" id="index-eyebrow">NASDAQ INDEX · TREND</span>
+              <h3 id="index-title">纳斯达克综合指数</h3>
+            </div>
+            <div class="segmented" id="index-tabs" aria-label="纳指综合走势范围">
+              <button type="button" data-index-range="30">30 日</button>
+              <button type="button" data-index-range="60">60 日</button>
+              <button class="active" type="button" data-index-range="90">90 日</button>
+            </div>
+          </div>
+          <div class="kline-summary index-summary">
+            <div><span>最新点位<small>最近一个交易日收盘</small></span><strong id="index-last">—</strong></div>
+            <div><span>今日涨跌<small>比前一个交易日涨跌</small></span><strong id="index-change">—</strong></div>
+            <div><span>区间位置<small>现在偏近期低位还是高位</small></span><strong id="index-position">—</strong></div>
+            <div><span>MA20 偏离<small>比近 20 日均线高/低多少</small></span><strong id="index-ma20">—</strong></div>
+          </div>
+          <div class="chart-wrap kline-wrap index-chart" id="index-chart">
+            <div class="chart-loading">正在读取纳斯达克综合指数…</div>
+          </div>
+          <div class="chart-legend">
+            <span><i class="legend-line"></i>指数点位</span>
+            <span><i class="legend-ma5"></i>MA5</span>
+            <span><i class="legend-ma20"></i>MA20</span>
           </div>
         </div>
+        <div class="quant-grid quant-grid-six">
+          <article class="quant-stat quant-score-card">
+            <span>情绪分数</span>
+            <strong id="retail-score">—</strong>
+            <small id="retail-label">正在计算</small>
+            <div class="quant-meter"><i id="retail-meter"></i></div>
+          </article>
+          <article class="quant-stat" title="CBOE VXN：纳斯达克 100 波动率指数，高位通常代表恐惧">
+            <span>纳指波动率 VXN</span>
+            <strong id="retail-vxn">—</strong>
+            <small id="retail-vxn-detail">历史分位</small>
+          </article>
+          <article class="quant-stat" title="CBOE Put/Call：看跌期权与看涨期权成交比，高位通常代表防御情绪">
+            <span>Put / Call</span>
+            <strong id="retail-putcall">—</strong>
+            <small id="retail-putcall-detail">历史分位</small>
+          </article>
+          <article class="quant-stat" title="当前提及量相对 24 小时前的变化">
+            <span>散户关注度</span>
+            <strong id="retail-change">—</strong>
+            <small id="retail-change-detail">—</small>
+          </article>
+          <article class="quant-stat" title="021277 基金单位净值近 5 个净值日涨跌">
+            <span>5 日涨跌</span>
+            <strong id="retail-return5">—</strong>
+            <small>基金净值短期动量</small>
+          </article>
+          <article class="quant-stat" title="关注度与价格动量的综合拥挤度">
+            <span>拥挤度</span>
+            <strong id="retail-crowding">—</strong>
+            <small>热度 + 价格动量</small>
+          </article>
+        </div>
+        <div class="quant-signals" id="retail-top"></div>
+        <p class="quant-summary" id="retail-hint">—</p>
+      </section>
+
+      <section class="card index-card strategy-card longterm-card" id="longterm-card" aria-labelledby="longterm-title" aria-busy="true">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">FUND NAV · LONG-TERM PLAYBOOK</span>
+            <h2 id="longterm-title">021277 · 长期持有操作台</h2>
+            <p class="quant-target">广发全球精选股票(QDII)C · 净值走势与纳指逆向情绪</p>
+          </div>
+          <div class="strategy-head-actions">
+            <div class="strategy-head-meta">
+              <span class="strategy-regime neutral" id="longterm-regime">读取中</span>
+              <span class="strategy-observe" id="longterm-mode">规则参考 · 不读取实际持仓</span>
+            </div>
+            <div class="segmented" id="kline-tabs" aria-label="基金净值走势范围">
+              <button type="button" data-kline-range="30">30 日</button>
+              <button class="active" type="button" data-kline-range="60">60 日</button>
+              <button type="button" data-kline-range="90">90 日</button>
+            </div>
+          </div>
+        </div>
+        <p class="strategy-summary" id="longterm-summary">正在综合纳斯达克情绪、021277 净值趋势与回撤…</p>
         <div class="kline-summary">
-          <div><span>纳斯达克<small>指数现在多少点</small></span><strong id="kline-last">—</strong></div>
+          <div><span>单位净值<small>最近公布的基金净值</small></span><strong id="kline-last">—</strong></div>
+          <div><span>最新日涨跌<small>最近一个净值日涨跌</small></span><strong id="kline-change">—</strong></div>
           <div><span>区间位置<small>现在偏近期低位还是高位</small></span><strong id="kline-position">—</strong></div>
-          <div><span>MA20 偏离<small>比近 20 日均线高/低多少</small></span><strong id="kline-ma20">—</strong></div>
-          <div><span>量能比<small>成交额是近期均量的几倍</small></span><strong id="kline-volume-ratio">—</strong></div>
+          <div><span>MA20 偏离<small>比近 20 个净值日均值高/低多少</small></span><strong id="kline-ma20">—</strong></div>
         </div>
         <div class="chart-wrap kline-wrap" id="kline-chart">
-          <div class="chart-loading">正在读取纳斯达克指数走势…</div>
+          <div class="chart-loading">正在读取 021277 基金净值…</div>
         </div>
-        <div class="chart-legend">
-          <span><i class="legend-candle-up"></i>收涨</span>
-          <span><i class="legend-candle-down"></i>收跌</span>
+        <div class="chart-legend fund-legend">
+          <span><i class="legend-line"></i>单位净值</span>
           <span><i class="legend-ma5"></i>MA5</span>
           <span><i class="legend-ma20"></i>MA20</span>
-          <span><i class="legend-volume"></i>成交额</span>
         </div>
+
+        <div class="strategy-stats">
+          <div class="strategy-stat">
+            <span>当前动作</span>
+            <strong class="strategy-action-value" id="longterm-action">—</strong>
+            <small id="longterm-action-note">基础仓=长期底仓；增量=额外加仓预算</small>
+          </div>
+          <div class="strategy-stat">
+            <span>执行节奏</span>
+            <strong class="longterm-pace-value" id="longterm-pace">—</strong>
+            <small id="longterm-pace-detail">—</small>
+          </div>
+          <div class="strategy-stat">
+            <span>情绪状态</span>
+            <strong id="longterm-market">—</strong>
+            <small id="longterm-market-detail">—</small>
+          </div>
+          <div class="strategy-stat">
+            <span>长期趋势</span>
+            <strong id="longterm-trend">—</strong>
+            <small id="longterm-trend-detail">—</small>
+          </div>
+        </div>
+
+        <div class="strategy-advice" id="longterm-advice" aria-label="021277 具体操作建议"></div>
+
+        <div class="strategy-body">
+          <div class="strategy-evidence">
+            <span class="strategy-subtitle">当前触发</span>
+            <div class="strategy-triggers" id="longterm-triggers"></div>
+          </div>
+          <div class="strategy-evidence">
+            <span class="strategy-subtitle">判断依据</span>
+            <ul class="strategy-reasons" id="longterm-reasons"></ul>
+            <span class="strategy-subtitle">操作纪律与 QDII 风险</span>
+            <ul class="strategy-risks" id="longterm-risks"></ul>
+          </div>
+        </div>
+
+        <p class="strategy-disclaimer" id="longterm-disclaimer">基于公开市场情绪与基金净值趋势的规则化参考，不构成个性化投资建议。</p>
       </section>
 
       <section class="card watchlist-card" id="watchlist-card">
         <div class="card-head">
           <div>
             <span class="eyebrow">NASDAQ WATCHLIST</span>
-            <h2>我的自选</h2>
+            <h2>美股辅助自选</h2>
           </div>
           <span class="watchlist-count" id="watchlist-count">0 只</span>
         </div>
@@ -77,7 +202,7 @@
         <div class="card-head">
           <div>
             <span class="eyebrow">NASDAQ STOCK</span>
-            <h2>纳斯达克个股</h2>
+            <h2>纳指个股（辅助）</h2>
           </div>
           <div class="segmented" id="stock-tabs" aria-label="个股走势范围">
             <button type="button" data-stock-range="30">30 日</button>
@@ -139,21 +264,22 @@
       <section class="card narrative-card">
         <div class="narrative-head">
           <span class="eyebrow">DATA NOTE</span>
-          <h2>纳斯达克版说明</h2>
+          <h2>基金观察版说明</h2>
         </div>
-        <p>本页复用 A 股版的指数走势、区间位置、MA20 偏离、量能比、个股搜索和自选收藏，行情数据全部来自东方财富美股接口。A 股版的散户情绪和逆向仓位模块基于东方财富股吧，暂不直接套用到纳斯达克。</p>
+        <p>主观察对象是 021277 广发全球精选股票(QDII)C，净值和区间指标来自东方财富基金历史净值；本地接口不可用时会浏览器直连同一份东财基金脚本。纳斯达克市场情绪使用 CNN Fear &amp; Greed、CBOE VXN、CBOE Put/Call、FRED VIX 和 ApeWisdom 的 Reddit 提及量，只作为这只 QDII 基金的逆向情绪参考。长期持有操作台把纳指情绪、VXN/Put-Call、基金净值 5/20 日涨跌、MA200 和回撤合成为动作区间，并给出底仓、加仓、减仓和复查四类具体建议，只作规则参考，不读取也不建议实际仓位。下方个股搜索和自选仅作为辅助观察工具。</p>
         <p class="disclaimer">仅作行情研究，不构成投资建议。</p>
       </section>
     </main>
 
     <footer class="page-footer">
-      <p>数据来源：东方财富美股行情</p>
+      <p>数据来源：东方财富基金净值、东方财富美股行情、CNN Fear &amp; Greed、CBOE VXN、CBOE Put/Call、FRED VIX、ApeWisdom（Reddit 提及量）</p>
       <p>仅作行情研究，不构成投资建议。</p>
     </footer>
   </div>
 
   <div class="toast" id="toast" hidden aria-live="polite"></div>
-  <script src="assets/js/api-config.js?v=20261202a"></script>
-  <script type="module" src="assets/js/nasdaq.js?v=20261202p"></script>
+  <script>window.NOT_A_LEEK_LOCAL_API = true;</script>
+  <script src="assets/js/api-config.js?v=20261202d"></script>
+  <script type="module" src="assets/js/nasdaq.js?v=20261207f"></script>
 </body>
 </html>

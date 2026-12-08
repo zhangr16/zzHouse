@@ -9,6 +9,8 @@
 - 同房间文字聊天与最近 50 条房间消息
 - 心跳、断线清理、客户端自动重连
 - 东方财富股吧情绪采集、每日聚合与散户情绪 API
+- 东方财富基金历史净值、MA200 与长期持有参考接口
+- 趋势评分、历史同分区统计与滚动回测 API
 
 当前版本故意不接入数据库和账号体系，房间状态全部在服务进程内存中，适合先验证多人体验。
 
@@ -50,8 +52,8 @@ http://localhost:8000/cloud-worship/?ws=ws://127.0.0.1:3000/ws&room=demo
 服务器上没有 macOS launchd，Docker 镜像默认使用服务内置调度器：
 
 - `EASTMONEY_AUTO_CRAWL=1`
-- `EASTMONEY_AUTO_CRAWL_TIMES=11:45,15:10`（北京时间）
-- 工作日每天 11:45、15:10 各执行一次全量采集
+- `EASTMONEY_AUTO_CRAWL_TIMES=12:30,15:10`（北京时间）
+- 工作日每天 12:30、15:10 各执行一次全量采集
 - 服务启动时如果 `latest.json` 缺失或已超过 120 小时，会自动补跑一次
 
 容器必须把持久化存储挂到 `/app/data`，否则容器重建后 `latest.json` 会丢失。CloudBase 云托管中建议挂载 CFS/持久卷到 `/app/data`，并保持最小、最大实例数都为 `1`，避免多个实例重复采集。
@@ -79,7 +81,7 @@ docker exec <容器名> node scripts/crawl-eastmoney.js --limit=50 --page-size=3
 | `EASTMONEY_RATE_LIMIT_MS` | `450` | 请求间隔毫秒数，最低 200 |
 | `EASTMONEY_MAX_AGE_HOURS` | `120` | 快照超过该时长后回退 mock |
 | `EASTMONEY_AUTO_CRAWL` | `0`（Docker 镜像默认 `1`） | 是否在服务进程内定时采集 |
-| `EASTMONEY_AUTO_CRAWL_TIMES` | `11:45,15:10` | 定时采集时间，北京时间，逗号分隔多个时间；旧的单值变量 `EASTMONEY_AUTO_CRAWL_TIME` 仍兼容 |
+| `EASTMONEY_AUTO_CRAWL_TIMES` | `12:30,15:10` | 定时采集时间，北京时间，逗号分隔多个时间；旧的单值变量 `EASTMONEY_AUTO_CRAWL_TIME` 仍兼容 |
 | `EASTMONEY_AUTO_CRAWL_STARTUP` | `1` | 启动时快照缺失或过期是否补跑一次 |
 | `EASTMONEY_GUBA_API` | 东方财富股吧接口 | 可覆盖的股吧接口地址 |
 | `EASTMONEY_GUBA_HTML` | 东方财富股吧列表页 | 接口返回空时使用的 HTML 兜底地址，`{code}` 会替换为股票代码 |
@@ -114,7 +116,11 @@ POST /api/not-a-leek/refresh
 GET  /api/not-a-leek/refresh/status
 ```
 
-页面右上角“刷新数据”会先启动一次东方财富采集，再轮询状态，采集成功后自动重新加载看板。采集任务异步执行，接口会立即返回，不会阻塞页面。同一时间只允许一个采集任务运行；如果定时任务正在跑，刷新接口会返回 `crawl_running`。
+页面右上角“刷新数据”和提示条里的“立即采集”走同一个刷新接口：先启动一次东方财富采集，再轮询状态，采集成功后自动重新加载看板。采集任务异步执行，接口会立即返回，不会阻塞页面。同一时间只允许一个采集任务运行；如果定时任务正在跑，刷新接口会返回 `crawl_running`。按钮和 `npm run refresh:seed` 使用同一套采集逻辑，不需要为了按钮生效额外执行命令。
+
+如果一次采集中途连续失败，但前面已经抓到部分股票，采集器会保留这部分快照并标记 `meta.partial = true`；前端会提示实际覆盖了多少只股票，而不是把整次结果丢掉。
+
+如果股吧帖子完全抓不到、但东方财富的指数行情接口可用，采集器会写回“仅行情”快照：保留上一交易日的情绪数据，同时更新上证指数、成交额和 K 线，并标记 `meta.marketOnly = true`、`meta.sentimentTradeDate` 和 `meta.marketTradeDate`。页面会明确提示“行情已更新至某日，但股吧情绪仍为上一交易日”，避免把旧情绪当成新数据。
 
 ### 个股搜索与走势
 
@@ -127,69 +133,91 @@ GET /api/not-a-leek/stocks/kline?secid=1.600519&range=90
 
 页面的“我的自选”保存在浏览器 `localStorage`，不会上传到服务端。收藏数量上限为 30 只。
 
-### 纳斯达克行情
+### 基金净值与纳斯达克情绪
 
 ```text
+GET /api/not-a-leek/fund?code=021277&range=240
 GET /api/not-a-leek/nasdaq/index?range=90
 GET /api/not-a-leek/nasdaq/search?q=AAPL
 GET /api/not-a-leek/nasdaq/kline?secid=105.AAPL&range=90
+GET /api/not-a-leek/nasdaq/sentiment
 ```
 
-纳指版页面是 `not-a-leek/nasdaq.html`，复用指数走势、区间位置、MA20 偏离、量能比、个股搜索和自选收藏。指数优先使用东方财富 `100.IXIC`（纳斯达克综合指数），不可用时回退 `100.NDX`（纳斯达克 100）。个股搜索只保留 `105.` 市场的纳斯达克股票，自选使用独立的 `localStorage` 键。
+纳指版页面 `not-a-leek/nasdaq.html` 现在以 `021277 广发全球精选股票(QDII)C` 为主观察对象。基金单位净值来自东方财富 `pingzhongdata/{code}.js`，接口返回最近最多 240 个净值日，供主图、5/20 日涨跌、MA200、回撤和长期持有操作台使用。页面优先请求本地接口；本地 404 或不可用时，会改用浏览器直连同一份东财基金脚本，并在数据标签上标明“直连”，不使用旧快照兜底。
 
-A 股版的散户情绪与逆向仓位模块依赖东方财富股吧口径，暂不套用到纳斯达克。
+“纳斯达克市场情绪”由五部分组成：CNN Fear & Greed 提供 0-100 的情绪方向，CBOE `VXN` 提供纳指 100 波动率及 252 日历史分位，CBOE `Put/Call` 提供看跌/看涨期权成交比，FRED `VIXCLS` 提供大盘 VIX 参考，ApeWisdom 提供 Reddit 提及量/关注度。方向分默认权重为 VXN 40%、Put/Call 25%、CNN 25%、VIX 10%；某个来源失败时会按可用来源自动重新归一化，不会阻塞整个接口。如果 CBOE 原始 Put/Call CSV 被拒绝，会自动使用 CNN Fear & Greed 中的 `put_call_options` 分项作为兜底，权重降为 10% 以避免与 CNN 总分重复计算。CNN 兜底时，`value` 是 0-100 分项分数，`rawValue` 才是原始 Put/Call 比例，两者量纲不同，因此 `change` 返回 `null`，仅提供 `rawChange` 与 `rawPercentile`。接口会合成方向分数、关注度、拥挤度和逆向提示；前端把基金自身 5 日/20 日净值动量与纳指情绪合成拥挤度和长期操作参考。东方财富股吧情绪当前不可用时，这一模块不受影响。
 
-纳指指数请求会并行尝试东方财富 `100.IXIC`（纳斯达克综合指数）和 `100.NDX`（纳斯达克 100），单次超时默认 6 秒；两者都失败时直接返回 502，不再用旧快照兜底。
+纳指综合指数走势图放在“纳斯达克市场情绪”模块内，指数优先使用东方财富 `100.IXIC`（纳斯达克综合指数），不可用时回退 `100.NDX`（纳斯达克 100）；个股搜索只保留 `105.` 市场的纳斯达克股票。纳指指数请求失败时直接返回 502，不再用旧快照兜底。
 
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
 | `NASDAQ_INDEX_TIMEOUT_MS` | `6000` | 单个纳指指数 K 线请求超时 |
 | `STOCK_KLINE_TIMEOUT_MS` | `8000` | 单只个股 K 线请求超时 |
+| `CBOE_VXN_URL` | CBOE `VXN_History.csv` | CBOE VXN 日度历史 CSV |
+| `CBOE_PUT_CALL_URL` | CBOE `CPC_History.csv` | CBOE Put/Call 日度历史 CSV，未配置时自动尝试 `CPC`、`CPCE` |
 
-### 云端访问不了东方财富时
+可以用 `npm run probe:cboe` 单独检查 VXN、Put/Call 原始 CSV，以及 CNN 的 Put/Call 兜底分项是否可访问及解析。
 
-部分云托管出口访问 `push2his.eastmoney.com` 会被东方财富主动断开，表现为 `UND_ERR_SOCKET / other side closed` 或 K 线接口 HTTP 502。服务端不会用历史缓存冒充实时行情：实时请求失败就直接返回 502，错误信息会带上底层原因。
-
-页面现在优先用浏览器 JSONP 直连东方财富，失败后再请求云端接口：
-
-- A 股个股、纳斯达克个股和纳指指数都会先走浏览器直连。
-- 每次打开展示或刷新都会请求最新行情，不做 K 线落盘缓存，也不在失败时返回旧数据。
-- 数据仍然只来自东方财富，不引入第三方行情源；直连成功时状态栏会显示“浏览器直连东方财富”或右上角显示“（直连）”。
-- 这个方案要求打开页面的浏览器本身能访问东方财富；如果浏览器所在网络也不通，页面会明确显示两条链路各自的失败原因。
-
-服务端启动时会设置 `dns.setDefaultResultOrder("ipv4first")`，避免部分云环境 IPv6 出口不通导致 `fetch failed`。
-
-### 正式环境为什么会出现 404
-
-CloudBase「Web 应用托管」默认只发布 `npm run build` 生成的 `dist` 静态文件，不会同时启动 Node 服务，所以正式域名下的 `/api/not-a-leek/*` 会直接 404：
+### 量化走势
 
 ```text
-https://<环境名>.webapps.tcloudbase.com/api/not-a-leek/nasdaq/index?range=90
+GET /api/not-a-leek/quant/trend?market=a&secid=1.000001&range=240
+GET /api/not-a-leek/quant/trend?market=a&secid=0.300059&range=240
+GET /api/not-a-leek/quant/trend?market=nasdaq&secid=100.IXIC&range=240
+GET /api/not-a-leek/quant/trend?market=nasdaq&secid=105.AAPL&range=240
 ```
 
-这时 A 股页会自动回退到 `data/mock-sentiment.json`，右上角显示“本地演示数据”；纳指页没有 mock 兜底，会直接报接口 404。
+接口会拉取最近最多 240 个交易日 K 线，计算：
 
-处理方式：
+- 趋势评分：由均线结构、5/20 日动量、RSI、量能和波动率加权得到 `0-100` 分。
+- 历史同分区统计：当前评分区间过去在未来 5/20 日的上涨比例、平均收益和样本数。
+- 滚动回测：每个交易日只使用当时及之前的数据生成评分，按“≥60 持有、≤40 空仓、其余半仓”模拟次日收益，返回次日方向命中率、策略收益、基准收益和最大回撤。
 
-1. 把本目录 `server/` 重新部署到 CloudBase 云托管，确认启动日志出现 `not-a-leek api: /sentiment, /stocks/*, /nasdaq/*, /refresh, /diagnostics`。
-2. 确认云托管地址的 `/healthz` 返回 `ok`。
-3. 静态页面会按下面的顺序选择 API 地址：
-   - URL 参数 `?api=https://你的云托管域名`（会记住到 localStorage，传 `?api=reset` 清除）
-   - `window.NOT_A_LEEK_API_ORIGIN`
-   - 本地页面：`http://127.0.0.1:3000`
-   - 非本地页面：默认使用现有云托管服务 `https://temple-realtime-352396-5-1253854600.sh.run.tcloudbase.com`
-   - 传 `?api=same` 可强制使用同源 `/api`（适合已经配好反向代理的域名）
+趋势评分不是价格预测：它只把历史行情压缩成一个方向参考，回测也未计交易成本和滑点。运行 `npm run test:quant` 可以验证上涨、下跌、横盘、数据不足和无未来数据泄漏。
 
-如果换了新的云托管服务，只需要在 `not-a-leek/assets/js/api-config.js` 里改 `DEFAULT_REMOTE_ORIGIN`，或者打开页面时加一次 `?api=https://新域名`。
+### 前端统一走本地服务
+
+`not-a-leek/index.html` 和 `not-a-leek/nasdaq.html` 默认都请求 `http://127.0.0.1:3000`，不再把 CloudBase 作为数据源。基金净值本地接口优先，失败时回退浏览器直连东方财富基金脚本；个股 K 线在本地接口失败时仍会回退浏览器 JSONP 直连东方财富。
+
+- 每次展示或刷新都请求最新行情，不做 K 线落盘缓存，也不在失败时返回旧数据。
+- 本地接口失败时状态栏会显示原因；个股 K 线还会再尝试浏览器直连。
+- 数据仍然只来自东方财富，不引入第三方行情源。
+
+服务端启动时会设置 `dns.setDefaultResultOrder("ipv4first")`，减少 IPv6 出口不通导致的 `fetch failed`。
+
+### 本地分析怎么打开
+
+先启动数据服务：
+
+```bash
+cd /Users/zhangrunze/泽泽小屋/server
+npm start
+```
+
+另开一个终端启动静态页：
+
+```bash
+cd /Users/zhangrunze/泽泽小屋
+python3 -m http.server 8000
+```
+
+然后打开：
+
+```text
+http://127.0.0.1:8000/not-a-leek/
+http://127.0.0.1:8000/not-a-leek/nasdaq.html
+```
+
+不要用 HTTPS 的 CloudBase 静态页访问本地接口：浏览器会以 mixed content 拦截 `http://127.0.0.1:3000`，页面会给出提示。如果本地 API 换了端口，可以用 `?api=http://127.0.0.1:3001` 临时覆盖；`?api=reset` 恢复默认。
 
 ### A 股页仍显示演示数据
 
-纳指接口是实时请求东方财富 K 线，不依赖本地快照；A 股情绪接口读取的是 `server/data/eastmoney/latest.json`。云托管每次重建容器都会清空 `/app/data`，如果没有挂载持久卷，`latest.json` 就会消失，接口只能回退 mock。
+基金净值和纳指接口都是实时请求东方财富，不依赖本地快照；A 股情绪接口读取的是本地 `server/data/eastmoney/latest.json`。
 
 服务端现在按下面的顺序取快照：
 
 1. `latest.json`：采集任务写入的最新快照。
-2. `seed.json`：随镜像发布的种子快照，保证新容器第一次打开页面就有真实数据。
+2. `seed.json`：本地种子快照，保证首次打开页面或当天抓取失败时仍有真实数据可看。
 3. mock：前两者都不存在或都超过 `EASTMONEY_MAX_AGE_HOURS`（默认 120 小时）时，才回退演示数据。
 
 页面在演示数据状态下会显示一条提示，说明是“快照不存在”“快照过期”还是“最近采集失败”，并带一个“立即采集”按钮。也可以直接查看：
@@ -203,14 +231,20 @@ GET /api/not-a-leek/diagnostics
 - `latest` / `seed`：是否存在、快照年龄、交易日、帖子数、股票数、是否过期。
 - `refresh`：最近一次手动采集的运行状态、成功与否和错误信息。
 
-长期使用建议把 CloudBase CFS/持久卷挂载到 `/app/data`，否则每次重新部署后都要等采集任务重新跑一遍。种子快照可以用最近一次成功采集覆盖：
+not-a-leek 现在按本地分析使用，不需要把数据发布到云端；种子快照可以用最近一次成功采集覆盖：
 
 ```bash
 cd server
 npm run refresh:seed -- --limit=50 --page-size=30 --pages=1
 ```
 
-`refresh:seed` 会先执行东方财富采集，校验 `latest.json` 是有效的 `live` 快照，再覆盖 `seed.json`。如果云端日志或 `/api/not-a-leek/refresh/status` 一直显示 `fetch failed`，说明云托管出口访问不了东方财富，就在本机执行上面的命令，提交 `seed.json` 后重新部署 server。
+`refresh:seed` 会先执行东方财富采集，校验 `latest.json` 是有效的 `live` 快照，再覆盖 `seed.json`。如果本次采集已经成功，只想把 `latest.json` 同步成 `seed.json`，可以直接执行：
+
+```bash
+npm run sync:seed
+```
+
+如果 `/api/not-a-leek/refresh/status` 一直显示 `fetch failed`，或日志里反复出现 `html fallback returned no posts`，说明本机当前访问不了东方财富股吧（网络或上游限流），此时按钮和 `refresh:seed` 都会失败；检查网络并等上游恢复后，直接再点一次“立即采集”即可。
 
 ### 逆向仓位策略框架
 
@@ -306,9 +340,11 @@ npm run crawl:eastmoney -- --limit=20 --pages=1 --page-size=30
 
 采集器只在执行 `crawl:eastmoney` 时更新 `latest.json`；服务启动和页面刷新都不会主动抓取。快照超过 `EASTMONEY_MAX_AGE_HOURS=120` 后会回退 mock。
 
+本机的 `crawl-daily.sh` 在采集成功后会继续执行 `sync:seed`，自动把 `latest.json` 复制成 `seed.json`。本地分析直接读取这两个文件，不需要再同步到云端。
+
 ### 每日自动采集（macOS launchd）
 
-项目提供工作日 `11:45`、`15:10` 自动采集脚本，默认抓取 50 只股票：
+项目提供工作日 `12:30`、`15:10` 自动采集脚本，默认抓取 50 只股票：
 
 ```bash
 cd /Users/zhangrunze/泽泽小屋/server/scripts
@@ -320,6 +356,7 @@ cd /Users/zhangrunze/泽泽小屋/server/scripts
 - 日志：`~/codex_andy/logs/eastmoney-crawl.log`
 - 查看状态：`launchctl print gui/$(id -u)/com.zeze.eastmoney-crawl`
 - 手动立即执行：`./crawl-daily.sh --force`
+- 抓取成功后会同步更新 `latest.json` 和 `seed.json`
 - 只检查命令不执行：`DRY_RUN=1 ./crawl-daily.sh`
 - 卸载：
 
@@ -329,6 +366,23 @@ rm ~/Library/LaunchAgents/com.zeze.eastmoney-crawl.plist
 ```
 
 如果升级或切换了 Node 版本，重新执行一次安装脚本，让它更新 plist 里的 Node 路径。
+
+### 按日期回补 A 股情绪
+
+如果某个交易日采集失败、`daily/YYYY-MM-DD.json` 缺失，可以按东方财富股吧历史列表分页回补：
+
+```bash
+cd /Users/zhangrunze/泽泽小屋/server
+npm run backfill:eastmoney -- --date=2026-12-02,2026-12-04 --limit=50 --page-size=50 --max-pages=20
+```
+
+- `--date` 支持逗号分隔多个交易日，脚本会按日期升序处理。
+- 每只股票最多向前翻 `--max-pages` 页，只保留目标日期发布的帖子。
+- 成功后会写入 `raw/YYYY-MM-DD/` 和 `daily/YYYY-MM-DD.json`。
+- 如果回补日期比当前 `latest.json` 更新，会自动提升为最新快照，并同步到 `seed.json`。
+- 无论是否提升，都会把可用的 `daily` 历史重新合并到页面趋势中。
+- 历史行情只能从东财指数 K 线取得指数点位、涨跌和成交额，涨跌家数无法还原，因此回补快照的 `meta.marketDataPartial` 会标记为 `true`。
+- 如果目标日期没有抓到帖子，不会生成伪造快照。
 
 如果 `npm start` 提示 `EADDRINUSE`，说明 3000 端口已有旧服务在运行：
 

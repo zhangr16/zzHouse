@@ -44,7 +44,14 @@ fi
 
 log "start: $CMD"
 if npm run crawl:eastmoney -- --limit="$LIMIT" --page-size="$PAGE_SIZE" --pages="$PAGES" >> "$LOG_FILE" 2>&1; then
-  log "done"
+  if node scripts/sync-seed.js >> "$LOG_FILE" 2>&1; then
+    log "seed synced"
+    log "done"
+  else
+    code=$?
+    log "seed sync failed: exit $code"
+    exit "$code"
+  fi
 else
   code=$?
   log "failed: exit $code"
