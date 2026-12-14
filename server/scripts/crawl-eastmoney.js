@@ -24,6 +24,9 @@ async function main() {
     signal: snapshot.summary.signal.label,
     posts: snapshot.meta.postCount,
     stocks: snapshot.meta.stocksCovered,
+    quality: snapshot.meta.quality,
+    published: snapshot.meta.published,
+    sourceBreakdown: snapshot.meta.sourceBreakdown,
     files: snapshot.meta.files
   }, null, 2));
 }

@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d19">
+  <meta name="description" content="金铲铲之战 S19 弈子推荐装备、海克斯评级、起手过渡与阵容克制速查，一页看完全部弈子的五件推荐装与 MetaTFT 对局数据。">
+  <title>铲铲装备图鉴 · S19</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="page-glow page-glow-a" aria-hidden="true"></div>
+  <div class="page-glow page-glow-b" aria-hidden="true"></div>
+
+  <aside class="side-rail">
+    <button class="rail-toggle" id="railToggle" type="button" aria-label="展开侧栏" aria-expanded="false" title="展开侧栏">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+    </button>
+    <a class="brand" href="#" aria-label="铲铲装备图鉴首页">
+      <span class="brand-mark">铲</span>
+      <span class="brand-copy">
+        <strong>铲铲图鉴</strong>
+        <small>JCC DATA LAB</small>
+      </span>
+    </a>
+
+    <div class="season-card">
+      <div class="season-orbit" aria-hidden="true"></div>
+      <span class="season-kicker">当前资料版本</span>
+      <strong>S19</strong>
+      <p>音乐宇宙 · 弈子装备速查</p>
+      <div class="season-status"><i></i> 数据已同步</div>
+    </div>
+
+    <nav class="side-nav" aria-label="主导航">
+      <span class="nav-label">数据工作台</span>
+      <a class="nav-item" href="#hexes" data-nav-target="hexes" data-label="海克斯评级" title="海克斯评级">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg>
+        海克斯评级
+        <span class="nav-count">360</span>
+      </a>
+      <a class="nav-item" href="#heroes" data-nav-target="heroes" data-label="弈子装备" title="弈子装备">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>
+        弈子装备
+        <span class="nav-count">94</span>
+      </a>
+      <a class="nav-item" href="#lineups" data-nav-target="lineups" data-label="阵容评级与介绍" title="阵容评级与介绍">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V9m5 10V5m5 14v-7m5 7V7"/></svg>
+        阵容评级
+        <span class="nav-count" id="lineupNavCount">63</span>
+      </a>
+      <a class="nav-item" href="#starter-comps" data-nav-target="starter-comps" data-label="起手装备阵容" title="起手装备阵容">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14M5 20h14M7 4l5 7 5-7M7 20l5-7 5 7"/></svg>
+        起手装备阵容
+        <span class="nav-count" id="starterNavCount">35</span>
+      </a>
+      <a class="nav-item" href="#matchups" data-nav-target="matchups" data-label="阵容克制关系" title="阵容克制关系">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7l2 5 2-5h5M4 17h5l3-5 3 5h5M7 4v6M17 14v6"/></svg>
+        阵容克制关系
+        <span class="nav-count" id="matchupNavCount">55</span>
+      </a>
+      <span class="nav-divider"></span>
+      <span class="nav-label">即将上线</span>
+      <a class="nav-item disabled" href="javascript:void(0)" aria-disabled="true" data-label="阵容模拟器 · 即将上线" title="阵容模拟器 · 即将上线">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V9m5 10V5m5 14v-7m5 7V7"/></svg>
+        阵容模拟器
+        <span class="soon">SOON</span>
+      </a>
+      <a class="nav-item disabled" href="javascript:void(0)" aria-disabled="true" data-label="弈子排行 · 即将上线" title="弈子排行 · 即将上线">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM12 13v4m-4 3h8"/></svg>
+        弈子排行
+        <span class="soon">SOON</span>
+      </a>
+      <a class="nav-item disabled" href="javascript:void(0)" aria-disabled="true" data-label="羁绊网络 · 即将上线" title="羁绊网络 · 即将上线">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>
+        羁绊网络
+        <span class="soon">SOON</span>
+      </a>
+    </nav>
+
+    <div class="rail-note" data-label="数据说明" title="数据说明">
+      <span class="rail-note-icon">i</span>
+      <p>弈子装备、阵容评级、对局表现、海克斯评级、起手阵容与克制关系均取自 MetaTFT 当前 S19 排位统计。</p>
+    </div>
+  </aside>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="breadcrumb">
+        <span>资料库</span>
+        <i>/</i>
+        <strong>弈子装备</strong>
+      </div>
+      <div class="topbar-actions">
+        <span class="update-pill"><i></i> 更新于 2026.12.14</span>
+        <a class="source-link" href="https://www.metatft.com/" target="_blank" rel="noreferrer">数据来源 · MetaTFT ↗</a>
+        <button class="mobile-menu" type="button" aria-label="展开导航">☰</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-section" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <span class="eyebrow"><i></i> S19 · 弈子装备白皮书</span>
+          <h1 id="page-title">每个弈子，<br><em>都有最优解。</em></h1>
+          <p>按 MetaTFT 当前 S19 对局样本，给出 94 位弈子的五件高登场装备；再用 360 条海克斯评级定节奏，快速补齐主 C 核心装。</p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="#heroes">浏览全部弈子 <span>↓</span></a>
+            <a class="ghost-btn" href="#hexes">查看海克斯评级 <span>↗</span></a>
+          </div>
+          <div class="hero-meta">
+            <span><b>94</b> 位弈子</span>
+            <span><b>38</b> 件推荐装</span>
+            <span><b>6</b> 档费用</span>
+          </div>
+        </div>
+
+        <div class="spotlight" id="spotlight" aria-label="本版焦点弈子">
+          <div class="spotlight-head">
+            <span>本版焦点</span>
+            <span class="live-dot">LIVE DATA</span>
+          </div>
+          <div class="spotlight-body">
+            <div class="spotlight-portrait">
+              <div class="portrait-ring"></div>
+              <img id="spotlightImage" src="assets/heroes/919497.jpg" alt="焦点弈子">
+              <span class="spotlight-cost" id="spotlightCost">7费</span>
+            </div>
+            <div class="spotlight-info">
+              <span class="spotlight-role" id="spotlightRole">魔法刺客</span>
+              <h2 id="spotlightName">洛</h2>
+              <p id="spotlightTitle">幻翎</p>
+              <div class="spotlight-stats">
+                <span><b id="spotlightTop4">93.9%</b><small>前四率</small></span>
+                <span><b id="spotlightWin">40.7%</b><small>登顶率</small></span>
+              </div>
+            </div>
+          </div>
+          <div class="spotlight-build">
+            <span class="build-label">推荐五件</span>
+            <div class="spotlight-items" id="spotlightItems"></div>
+          </div>
+          <div class="spotlight-grid" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="metric-strip" aria-label="数据概览">
+        <article class="metric-card">
+          <span class="metric-icon violet">♟</span>
+          <div><strong id="metricHeroes">94</strong><p>收录弈子</p></div>
+          <span class="metric-trend">S19 全量</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-icon cyan">◆</span>
+          <div><strong id="metricItems">38</strong><p>核心推荐装</p></div>
+          <span class="metric-trend">MetaTFT</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-icon gold">◎</span>
+          <div><strong id="metricSample">607万</strong><p>统计对局样本</p></div>
+          <span class="metric-trend">铂金+ · 近3天</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-icon pink">✧</span>
+          <div><strong id="metricSeason">S19</strong><p>当前资料赛季</p></div>
+          <span class="metric-trend">持续更新</span>
+        </article>
+      </section>
+
+      <section class="hex-section" id="hexes" aria-labelledby="hexes-title">
+        <div class="section-heading hex-heading">
+          <div>
+            <span class="section-kicker">AUGMENT TIER BOARD · METATFT</span>
+            <h2 id="hexes-title">海克斯评级 · MetaTFT</h2>
+          </div>
+          <p>MetaTFT 公开海克斯评级，按 S/A/B/C/D 展示；中文名与效果同步自 MetaTFT TFTSet19 资料。</p>
+        </div>
+        <div class="hex-toolbar">
+          <div class="hex-tier-filters" id="hexTiers" role="group" aria-label="按评级筛选海克斯"></div>
+          <label class="search-box hex-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+            <input id="hexSearchInput" type="search" placeholder="搜索海克斯、效果或分类" autocomplete="off">
+          </label>
+          <a class="hex-source" href="https://www.metatft.com/augments" target="_blank" rel="noreferrer">Data: MetaTFT ↗</a>
+        </div>
+        <div class="hex-subfilters" aria-label="海克斯品质与回合筛选">
+          <div class="hex-filter-group">
+            <span class="hex-filter-label">品质</span>
+            <div class="hex-option-group" id="hexRarityFilters" role="group" aria-label="按强化品质筛选"></div>
+          </div>
+          <div class="hex-filter-group">
+            <span class="hex-filter-label">回合</span>
+            <div class="hex-option-group" id="hexRoundFilters" role="group" aria-label="按出现回合筛选"></div>
+          </div>
+        </div>
+        <div class="hex-result-bar">
+          <p>强度榜共 <strong id="hexResultCount">360</strong> 个海克斯 <span id="hexFilterHint">· S–D 全部评级</span> · 鼠标悬停查看效果</p>
+        </div>
+        <div class="hex-grid" id="hexGrid" aria-live="polite"></div>
+        <div class="empty-state hex-empty-state" id="hexEmptyState" hidden>
+          <span>⌕</span>
+          <h3>没有找到这个海克斯</h3>
+          <p>换一个名称、效果关键词或分类试试。</p>
+          <button type="button" id="resetHexFilters">清空筛选</button>
+        </div>
+      </section>
+
+      <div class="content-layout">
+        <section class="catalog" id="heroes" aria-labelledby="catalog-title">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">CHAMPION LOADOUTS</span>
+              <h2 id="catalog-title">弈子推荐装备</h2>
+            </div>
+            <p>卡片只保留头像、名字和五件推荐装，点击可查看技能、羁绊与装备效果。</p>
+          </div>
+
+          <div class="filter-panel">
+            <div class="cost-filters" id="costFilters" role="group" aria-label="按费用筛选"></div>
+            <div class="filter-tools">
+              <label class="search-box">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+                <input id="searchInput" type="search" placeholder="搜索弈子、羁绊或装备" autocomplete="off">
+                <kbd>/</kbd>
+              </label>
+              <label class="sort-box">
+                <span>排序</span>
+                <select id="sortSelect" aria-label="排序方式">
+                  <option value="default">费用优先</option>
+                  <option value="top4">前四率</option>
+                  <option value="win">登顶率</option>
+                  <option value="name">名称</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="result-bar">
+            <p>共找到 <strong id="resultCount">94</strong> 位弈子 <span id="filterHint">· 全部费用</span></p>
+            <div class="legend">
+              <span><i class="legend-dot cost-1"></i>1费</span>
+              <span><i class="legend-dot cost-2"></i>2费</span>
+              <span><i class="legend-dot cost-3"></i>3费</span>
+              <span><i class="legend-dot cost-4"></i>4费</span>
+              <span><i class="legend-dot cost-5"></i>5费</span>
+            </div>
+          </div>
+
+          <div class="hero-grid" id="heroGrid" aria-live="polite"></div>
+          <div class="empty-state" id="emptyState" hidden>
+            <span>⌕</span>
+            <h3>没有找到这个弈子</h3>
+            <p>换一个名字、羁绊或装备试试。</p>
+            <button type="button" id="resetFilters">清空筛选</button>
+          </div>
+        </section>
+
+      </div>
+
+      <section class="lineup-section" id="lineups" aria-labelledby="lineups-title">
+        <div class="section-heading lineup-heading">
+          <div>
+            <span class="section-kicker">META COMPS · TIER LIST &amp; FAVORITES</span>
+            <h2 id="lineups-title">阵容评级榜单</h2>
+          </div>
+          <p>按 MetaTFT 当前补丁、近 3 天排位数据实时排列，S/A/B/C/D 直接由平均名次分档；默认展示推荐度更高的 S/A/B，点击阵容可查看详细思路与主 C 三件套。</p>
+        </div>
+
+        <div class="lineup-toolbar">
+          <div class="lineup-tier-filters" id="lineupTiers" role="group" aria-label="按阵容评级筛选"></div>
+          <label class="lineup-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+            <input id="lineupSearchInput" type="search" placeholder="搜索阵容名称、主 C 或羁绊" autocomplete="off">
+          </label>
+          <div class="lineup-toolbar-actions">
+            <span class="lineup-result"><b id="lineupResultCount">32</b> 套可见</span>
+            <button class="lineup-favorite-filter" id="lineupFavoriteFilter" type="button" aria-pressed="false" title="只看我收藏的阵容">
+              <span aria-hidden="true">☆</span> 我的收藏 <small id="lineupFavoriteCount">0</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="lineup-grid" id="lineupGrid" aria-live="polite"></div>
+        <div class="empty-state lineup-empty-state" id="lineupEmptyState" hidden>
+          <span>⌕</span>
+          <h3>没有匹配的阵容</h3>
+          <p>切换评级或清空收藏筛选试试。</p>
+        </div>
+
+        <p class="lineup-source">
+          <i></i>数据口径：MetaTFT 2026-12-14 当前补丁 · 近 3 天 · 排位 1100 · 铂金至王者，共 5,652,216 局、63 套阵容。评级直接按平均名次分档：S&lt;4.25、A&lt;4.50、B&lt;4.75、C&lt;5.00、D≥5.00，不做历史样本加权；收藏保存在本机浏览器。
+          <a href="https://www.metatft.com/comps" target="_blank" rel="noreferrer">MetaTFT Comps ↗</a>
+        </p>
+      </section>
+
+      <section class="starter-section" id="starter-comps" aria-labelledby="starter-title">
+        <div class="section-heading starter-heading">
+          <div>
+            <span class="section-kicker">OPENING ITEM → TRANSITION → COMP</span>
+            <h2 id="starter-title">起手装备适配阵容</h2>
+          </div>
+          <p>依据 MetaTFT 当前阵容聚类的三件套构筑，反查起手装备适合哪些 1–3 费弈子过渡，以及最终成型主 C 和完整阵容。</p>
+        </div>
+
+        <div class="starter-layout">
+          <aside class="starter-picker" aria-label="选择起手装备">
+            <div class="starter-picker-head">
+              <span>选择起手装备</span>
+              <strong id="starterItemCount">35</strong>
+            </div>
+            <label class="search-box starter-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+              <input id="starterSearchInput" type="search" placeholder="搜索羊刀、无尽或阵容" autocomplete="off">
+            </label>
+            <div class="starter-item-list" id="starterItemList"></div>
+          </aside>
+          <div class="starter-detail" id="starterDetail" aria-live="polite"></div>
+        </div>
+
+        <p class="starter-source">
+          数据口径：起手装备来自当前标准成装；过渡弈子按 MetaTFT 推荐该装备的 1–3 费弈子前四率排序，缺少推荐时改用阵容内低费弈子；最终阵容与样本来自 MetaTFT Comps 2026-12-14 快照。
+          <a href="https://www.metatft.com/comps" target="_blank" rel="noreferrer">MetaTFT Comps ↗</a>
+        </p>
+      </section>
+
+      <section class="matchup-section" id="matchups" aria-labelledby="matchups-title">
+        <div class="section-heading matchup-heading">
+          <div>
+            <span class="section-kicker">MATCHUP MATRIX · META COUNTERS</span>
+            <h2 id="matchups-title">阵容克制关系</h2>
+          </div>
+          <p>基于 MetaTFT 当前聚类对位数据，对比两套阵容同场时的平均名次变化，快速判断哪些阵容更难打、哪些更好打。</p>
+        </div>
+
+        <div class="matchup-layout">
+          <aside class="matchup-picker" aria-label="选择阵容">
+            <div class="matchup-picker-head">
+              <span>选择当前阵容</span>
+              <strong id="matchupCount">55</strong>
+            </div>
+            <label class="search-box matchup-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+              <input id="matchupSearchInput" type="search" placeholder="搜索羁绊、主 C 或弈子" autocomplete="off">
+            </label>
+            <div class="matchup-comp-list" id="matchupCompList"></div>
+          </aside>
+
+          <div class="matchup-detail" id="matchupDetail" aria-live="polite"></div>
+        </div>
+
+        <p class="matchup-source">
+          数据口径：MetaTFT 聚类对位名次变化（2026-12-14 快照）。+0.10 表示该阵容面对对手时平均名次后退 0.10 名，数值越高越难打；负值表示平均名次提升、对位更有利。重合度代表双方阵容成员相似程度。
+          <a href="https://www.metatft.com/comps" target="_blank" rel="noreferrer">MetaTFT Comps ↗</a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>铲铲图鉴 · Personal Data Lab</span>
+      <span>数据来源：MetaTFT；头像、装备与海克斯图标为本地素材，仅作个人学习与阵容速查。</span>
+    </footer>
+  </div>
+
+  <div class="hex-hover-preview" id="hexHoverPreview" hidden></div>
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="detail-drawer" id="detailDrawer" aria-hidden="true" aria-label="数据详情">
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭详情">×</button>
+    <div id="drawerContent"></div>
+  </aside>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/meta-overrides.js"></script>
+  <script src="assets/js/comps.js"></script>
+  <script src="assets/js/lineup-data.js"></script>
+  <script src="assets/js/matchups.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

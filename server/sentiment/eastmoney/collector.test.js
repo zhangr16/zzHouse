@@ -6,6 +6,12 @@ const path = require("node:path");
 const { collectEastmoney, collectEastmoneyBackfill } = require("./collector");
 
 const logger = { log() {}, warn() {} };
+const LOW_QUALITY_GATES = Object.freeze({
+  minCoverageRate: 0,
+  minStocks: 0,
+  minPosts: 1,
+  minScore: 0
+});
 
 const previousSnapshot = {
   tradeDate: "2026-12-01",
@@ -204,6 +210,7 @@ test("连续失败后冷却并继续采集剩余股票", async () => {
       tradeDate: "2026-12-02",
       pageSize: 5,
       pages: 1,
+      qualityGates: LOW_QUALITY_GATES,
       failureCooldownMs: 0,
       logger
     });
@@ -289,6 +296,7 @@ test("按日期回补会筛选目标日帖子并发布历史趋势", async () =>
       client,
       pageSize: 5,
       maxPages: 2,
+      qualityGates: LOW_QUALITY_GATES,
       failureCooldownMs: 0,
       logger
     });
@@ -357,6 +365,7 @@ test("股吧接口为空时按日期回补会使用 HTML 分页", async () => {
       client,
       pageSize: 50,
       maxPages: 5,
+      qualityGates: LOW_QUALITY_GATES,
       failureCooldownMs: 0,
       logger
     });
@@ -374,6 +383,188 @@ test("股吧接口为空时按日期回补会使用 HTML 分页", async () => {
     assert.equal(raw.includes("目标日帖子"), true);
     assert.equal(raw.includes("更早帖子"), false);
     assert.equal(raw.includes("今天帖子"), false);
+  } finally {
+    await fs.rm(root, { recursive: true, force: true });
+  }
+});
+
+test("低质量实时采集只写 daily，不覆盖已有 latest", async () => {
+  const { root, dataRoot, stocksFile } = await makeFixture();
+  try {
+    const client = {
+      ...createFakeClient(),
+      async fetchGubaPage(stock) {
+        if (stock.code !== "600000") return { re: [] };
+        return {
+          re: [{
+            post_id: "low-quality-1",
+            post_title: "只有一只股票的一条帖子",
+            post_content: "不足以代表市场",
+            post_publish_time: "2026-12-02 10:00:00",
+            stockbar_code: stock.code,
+            stockbar_name: stock.name
+          }]
+        };
+      }
+    };
+
+    const snapshot = await collectEastmoney({
+      dataRoot,
+      stocksFile,
+      client,
+      generatedAt: new Date("2026-12-02T07:30:00Z"),
+      tradeDate: "2026-12-02",
+      pageSize: 5,
+      pages: 1,
+      failureCooldownMs: 0,
+      logger
+    });
+
+    assert.equal(snapshot.meta.published, false);
+    assert.equal(snapshot.meta.quality.publishable, false);
+    const latest = JSON.parse(await fs.readFile(path.join(dataRoot, "latest.json"), "utf8"));
+    const daily = JSON.parse(await fs.readFile(path.join(dataRoot, "daily/2026-12-02.json"), "utf8"));
+    assert.equal(latest.tradeDate, "2026-12-01");
+    assert.equal(daily.tradeDate, "2026-12-02");
+    assert.equal(daily.meta.quality.publishable, false);
+  } finally {
+    await fs.rm(root, { recursive: true, force: true });
+  }
+});
+
+test("低质量回补不会覆盖 50 股票的最新快照和 seed", async () => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "eastmoney-backfill-quality-"));
+  try {
+    const dataRoot = path.join(root, "data");
+    const stocksFile = path.join(root, "stocks.json");
+    const stocks = [
+      { code: "600000", name: "浦发银行" },
+      { code: "600036", name: "招商银行" }
+    ];
+    await fs.mkdir(path.join(dataRoot, "daily"), { recursive: true });
+    await fs.writeFile(stocksFile, JSON.stringify(stocks), "utf8");
+    const goodLatest = {
+      mode: "live",
+      tradeDate: "2026-12-01",
+      generatedAt: "2026-12-01T10:00:00.000Z",
+      summary: { sentimentScore: 61.9, neutral: 0.4 },
+      market: {
+        indexChange: -0.58,
+        breadth: 52,
+        advance: 2600,
+        decline: 2400,
+        kline: [{ date: "2026-12-01", close: 3653.22 }]
+      },
+      trend: [{ date: "2026-12-01", score: 62, volume: 1415 }],
+      meta: {
+        provider: "eastmoney",
+        requestedStocks: 50,
+        coveredStocks: 50,
+        stocksCovered: 50,
+        uniqueStocks: 50,
+        postCount: 1415,
+        uniqueAuthors: 600,
+        historyDays: 20
+      }
+    };
+    await fs.writeFile(path.join(dataRoot, "latest.json"), JSON.stringify(goodLatest), "utf8");
+    await fs.writeFile(path.join(dataRoot, "daily/2026-12-01.json"), JSON.stringify(goodLatest), "utf8");
+
+    const client = {
+      ...createFakeClient(),
+      async fetchGubaPage(stock) {
+        return {
+          re: [{
+            post_id: `${stock.code}-low`,
+            post_title: "目标日低覆盖帖子",
+            post_content: "只有两只股票，不能发布",
+            post_publish_time: "2026-12-04 10:00:00",
+            stockbar_code: stock.code,
+            stockbar_name: stock.name
+          }]
+        };
+      },
+      async fetchIndexKline() {
+        return {
+          data: {
+            klines: [
+              "2026-12-03,3600.00,3610.00,3620.00,3590.00,100,100000000000,0.8,0.2,7.00,1.0",
+              "2026-12-04,3610.00,3620.00,3630.00,3600.00,120,120000000000,0.8,0.3,10.00,1.1"
+            ]
+          }
+        };
+      }
+    };
+
+    const response = await collectEastmoneyBackfill({
+      dates: ["2026-12-04"],
+      dataRoot,
+      stocksFile,
+      client,
+      pageSize: 5,
+      maxPages: 1,
+      failureCooldownMs: 0,
+      logger
+    });
+
+    assert.equal(response.results[0].ok, true);
+    assert.equal(response.results[0].publishable, false);
+    assert.equal(response.publishedTradeDate, null);
+    const latest = JSON.parse(await fs.readFile(path.join(dataRoot, "latest.json"), "utf8"));
+    assert.equal(latest.tradeDate, "2026-12-01");
+    const daily = JSON.parse(await fs.readFile(path.join(dataRoot, "daily/2026-12-04.json"), "utf8"));
+    assert.equal(daily.meta.quality.publishable, false);
+    await assert.rejects(() => fs.readFile(path.join(dataRoot, "seed.json"), "utf8"), /ENOENT/);
+  } finally {
+    await fs.rm(root, { recursive: true, force: true });
+  }
+});
+
+test("东方财富股吧被拦截时会使用备用股吧源", async () => {
+  const { root, dataRoot, stocksFile } = await makeFixture();
+  try {
+    const fallback = {
+      name: "sina-test",
+      async fetchPosts(stock) {
+        return {
+          source: "sina-test",
+          posts: [{
+            id: `sina-${stock.code}`,
+            title: `${stock.name}看多加仓`,
+            content: "备用源样本",
+            author: `作者${stock.code}`,
+            authorId: stock.code,
+            stockCode: stock.code,
+            stockName: stock.name,
+            readCount: 100,
+            commentCount: 5,
+            publishedAt: "2026-12-02T02:00:00.000Z",
+            sourceUrl: `https://guba.sina.com.cn/?s=thread&tid=${stock.code}`,
+            source: "sina-guba"
+          }]
+        };
+      }
+    };
+
+    const snapshot = await collectEastmoney({
+      dataRoot,
+      stocksFile,
+      client: createFakeClient(),
+      gubaFallbackSources: [fallback],
+      generatedAt: new Date("2026-12-02T07:30:00Z"),
+      tradeDate: "2026-12-02",
+      pageSize: 5,
+      pages: 1,
+      qualityGates: LOW_QUALITY_GATES,
+      failureCooldownMs: 0,
+      logger
+    });
+
+    assert.equal(snapshot.meta.postCount, 5);
+    assert.equal(snapshot.meta.coveredStocks, 5);
+    assert.equal(snapshot.meta.partial, false);
+    assert.equal(snapshot.meta.sourceBreakdown["sina-guba"], 5);
+    assert.equal(snapshot.items[0].source, "新浪股吧");
   } finally {
     await fs.rm(root, { recursive: true, force: true });
   }

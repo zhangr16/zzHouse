@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d17">
+  <title>A股版 · 我不是韭菜</title>
+  <link rel="stylesheet" href="assets/css/leek.css?v=20261210h">
+</head>
+<body data-loading="true">
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <a class="back-link" href="../index.html">← 首页</a>
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">📊</span>
+        <div>
+          <span class="kicker">NOT A LEEK · A-SHARE</span>
+          <h1>A 股情绪</h1>
+          <p>辅助页 · 散户情绪、拥挤度与反向信号</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="stock-jump-button" href="index.html">纳指主页</a>
+        <button class="stock-jump-button" id="stock-jump-button" type="button">搜个股</button>
+        <span class="data-chip" id="data-source">读取中…</span>
+        <button class="refresh-button" id="refresh-button" type="button">刷新数据</button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <div class="data-alert" id="data-alert" role="status" hidden>
+        <span id="data-alert-text">—</span>
+        <button class="data-alert-action" id="data-alert-action" type="button">立即采集</button>
+      </div>
+      <section class="card decision-card" id="decision-card" data-tone="neutral" aria-labelledby="decision-title">
+        <div class="decision-head">
+          <div>
+            <span class="eyebrow">TODAY'S DECISION</span>
+            <h2 id="decision-title">今天怎么做</h2>
+            <div class="decision-title-row">
+              <strong class="decision-action" id="decision-action">正在综合数据</strong>
+              <span class="decision-badge neutral" id="decision-badge">等待信号</span>
+            </div>
+            <p class="decision-summary" id="decision-summary">正在把情绪、市场趋势、仓位参考和数据质量合成一条明确结论…</p>
+          </div>
+          <span class="decision-date" id="decision-date">—</span>
+        </div>
+        <div class="decision-metrics">
+          <div class="decision-metric">
+            <span>散户情绪</span>
+            <strong id="decision-sentiment">—</strong>
+            <small id="decision-sentiment-note">温度与历史分位</small>
+          </div>
+          <div class="decision-metric">
+            <span>市场趋势</span>
+            <strong id="decision-trend">—</strong>
+            <small id="decision-trend-note">趋势评分与方向</small>
+          </div>
+          <div class="decision-metric">
+            <span>参考仓位</span>
+            <strong id="decision-position">—</strong>
+            <small id="decision-position-note">规则参考，不代表实际持仓</small>
+          </div>
+          <div class="decision-metric">
+            <span>数据可信度</span>
+            <strong id="decision-quality">—</strong>
+            <small id="decision-quality-note">覆盖率、样本与时效</small>
+          </div>
+        </div>
+        <div class="decision-reasons" id="decision-reasons"></div>
+        <p class="decision-next" id="decision-next">下一步：等待数据完成加载。</p>
+      </section>
+      <section class="card index-card">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">A-SHARE TREND</span>
+            <h2>大A走势</h2>
+          </div>
+          <div class="segmented" id="kline-tabs" aria-label="指数走势范围">
+            <button type="button" data-kline-range="30">30 日</button>
+            <button class="active" type="button" data-kline-range="60">60 日</button>
+            <button type="button" data-kline-range="90">90 日</button>
+          </div>
+        </div>
+        <div class="kline-summary">
+          <div title="所选区间最后一个交易日的上证指数收盘价"><span>上证指数<small>大盘现在多少点</small></span><strong id="kline-last">—</strong></div>
+          <div title="当前收盘价在所选区间最低点到最高点之间的位置"><span>区间位置<small>现在偏近期低位还是高位</small></span><strong id="kline-position">—</strong></div>
+          <div title="当前收盘价相对 MA20 的偏离幅度"><span>MA20 偏离<small>比近 20 日均线高/低多少</small></span><strong id="kline-ma20">—</strong></div>
+          <div title="当日成交额相对近 20 个交易日均额的倍数"><span>量能比<small>成交额是近期均量的几倍</small></span><strong id="kline-volume-ratio">—</strong></div>
+        </div>
+        <div class="chart-wrap kline-wrap" id="kline-chart">
+          <div class="chart-loading">正在生成大A走势…</div>
+        </div>
+        <div class="chart-legend">
+          <span><i class="legend-candle-up"></i>收涨</span>
+          <span><i class="legend-candle-down"></i>收跌</span>
+          <span><i class="legend-ma5"></i>MA5</span>
+          <span><i class="legend-ma20"></i>MA20</span>
+          <span><i class="legend-volume"></i>成交额</span>
+        </div>
+        <details class="inline-details">
+          <summary>查看明日模型估算 <span>非核心指标</span></summary>
+          <div class="forecast-block" id="tomorrow-forecast">
+          <div class="forecast-head">
+            <div>
+              <span class="eyebrow">NEXT SESSION</span>
+              <h3>明日预测</h3>
+            </div>
+            <span class="forecast-confidence" id="forecast-confidence">等待量化数据</span>
+          </div>
+          <div class="tomorrow-card neutral" id="tomorrow-card">
+            <span class="tomorrow-label">预测明日收盘</span>
+            <strong id="tomorrow-close">—</strong>
+            <small id="tomorrow-change">等待趋势数据…</small>
+            <div class="tomorrow-range" id="tomorrow-range">预测区间 —</div>
+          </div>
+          <p class="forecast-note" id="forecast-note">基于均线结构、5 日动量、RSI 与历史同分区表现的规则估算，不保证准确，不构成投资建议。</p>
+          </div>
+        </details>
+      </section>
+
+      <details class="advanced-section">
+        <summary><span>量化走势与个股工具</span><small>展开查看趋势评分、自选股与个股 K 线</small></summary>
+        <div class="advanced-content">
+      <section class="card quant-card" id="quant-card" aria-labelledby="quant-title" aria-busy="true">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">QUANT TREND</span>
+            <h2 id="quant-title">量化走势</h2>
+            <p class="quant-target" id="quant-target">上证指数</p>
+          </div>
+          <div class="quant-head-actions">
+            <button class="quant-index-button" id="quant-index-button" type="button" hidden>看指数</button>
+            <span class="quant-badge neutral" id="quant-badge">计算中</span>
+          </div>
+        </div>
+        <p class="quant-summary" id="quant-summary">正在读取历史行情，计算趋势评分与滚动回测…</p>
+        <div class="quant-grid">
+          <article class="quant-stat quant-score-card">
+            <span>趋势评分</span>
+            <strong id="quant-score">—</strong>
+            <small id="quant-label">正在计算</small>
+            <div class="quant-meter"><i id="quant-meter"></i></div>
+          </article>
+          <article class="quant-stat" title="历史上评分落在同一区间时，未来 5 个交易日上涨的样本比例">
+            <span>同分区 5 日上涨率</span>
+            <strong id="quant-5d">—</strong>
+            <small id="quant-5d-detail">—</small>
+          </article>
+          <article class="quant-stat" title="历史上评分落在同一区间时，未来 20 个交易日上涨的样本比例">
+            <span>同分区 20 日上涨率</span>
+            <strong id="quant-20d">—</strong>
+            <small id="quant-20d-detail">—</small>
+          </article>
+          <article class="quant-stat" title="逐个交易日只用当时可见数据评分，再检查下一交易日方向是否判断正确">
+            <span>次日方向命中率</span>
+            <strong id="quant-backtest">—</strong>
+            <small id="quant-backtest-detail">—</small>
+          </article>
+        </div>
+        <div class="quant-signals" id="quant-signals"></div>
+        <p class="quant-note" id="quant-note">评分与回测仅使用历史行情，方向预测为概率估计，不预测具体点位。</p>
+      </section>
+
+      <section class="card watchlist-card" id="watchlist-card">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">MY WATCHLIST</span>
+            <h2>我的自选</h2>
+          </div>
+          <span class="watchlist-count" id="watchlist-count">0 只</span>
+        </div>
+        <p class="watchlist-note">收藏的股票集中在这里，点击任意一只即可查看下方个股走势。</p>
+        <div class="watchlist-grid" id="stock-favorites"></div>
+      </section>
+
+      <section class="card stock-card" id="stock-card">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">STOCK TREND</span>
+            <h2>个股走势</h2>
+          </div>
+          <div class="segmented" id="stock-tabs" aria-label="个股走势范围">
+            <button type="button" data-stock-range="30">30 日</button>
+            <button class="active" type="button" data-stock-range="60">60 日</button>
+            <button type="button" data-stock-range="90">90 日</button>
+          </div>
+        </div>
+
+        <form class="stock-search" id="stock-search-form" role="search">
+          <div class="stock-search-field">
+            <span class="stock-search-icon" aria-hidden="true">⌕</span>
+            <input id="stock-search-input" type="search" placeholder="输入股票代码或名称，如 600519、贵州茅台" autocomplete="off" spellcheck="false" aria-label="搜索股票代码或名称">
+            <button class="stock-search-button" type="submit">搜索</button>
+          </div>
+          <div class="stock-search-results" id="stock-search-results" hidden></div>
+        </form>
+        <p class="stock-search-status" id="stock-search-status">搜索任意 A 股，查看具体走势并收藏到自选。</p>
+        <div class="stock-quick" id="stock-quick" aria-label="热门股票快捷搜索">
+          <span>热门</span>
+          <button type="button" data-stock-query="贵州茅台">贵州茅台</button>
+          <button type="button" data-stock-query="宁德时代">宁德时代</button>
+          <button type="button" data-stock-query="比亚迪">比亚迪</button>
+          <button type="button" data-stock-query="东方财富">东方财富</button>
+          <button type="button" data-stock-query="中芯国际">中芯国际</button>
+        </div>
+
+        <div class="stock-empty" id="stock-empty">
+          <strong>还没有选择股票</strong>
+          <p>在上方输入代码或名称，选择结果后会显示日 K、区间位置和均线偏离。</p>
+        </div>
+
+        <div class="stock-detail" id="stock-detail" hidden>
+          <div class="stock-title-row">
+            <div class="stock-title">
+              <h3 id="stock-name">—</h3>
+              <span id="stock-code">—</span>
+            </div>
+            <button class="stock-star-button" id="stock-favorite-toggle" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+          <div class="kline-summary stock-summary">
+            <div><span>最新价<small>最近一个交易日收盘</small></span><strong id="stock-last">—</strong></div>
+            <div><span>今日涨跌<small>比前一个交易日涨跌多少</small></span><strong id="stock-change">—</strong></div>
+            <div><span>区间位置<small>现在偏近期低位还是高位</small></span><strong id="stock-position">—</strong></div>
+            <div><span>MA20 偏离<small>比近 20 日均线高/低多少</small></span><strong id="stock-ma20">—</strong></div>
+          </div>
+          <div class="chart-wrap kline-wrap" id="stock-chart">
+            <div class="chart-loading">正在读取个股走势…</div>
+          </div>
+          <div class="chart-legend">
+            <span><i class="legend-candle-up"></i>收涨</span>
+            <span><i class="legend-candle-down"></i>收跌</span>
+            <span><i class="legend-ma5"></i>MA5</span>
+            <span><i class="legend-ma20"></i>MA20</span>
+            <span><i class="legend-volume"></i>成交额</span>
+          </div>
+        </div>
+      </section>
+        </div>
+      </details>
+
+      <details class="advanced-section">
+        <summary><span>情绪拆解、仓位计划与数据质量</span><small>展开查看温度分项、反向信号和调仓参考</small></summary>
+        <div class="advanced-content">
+      <section class="hero-grid">
+        <article class="card gauge-card" id="gauge-card">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow">DAILY SENTIMENT</span>
+              <h2>今日散户情绪</h2>
+            </div>
+            <span class="date-chip" id="trade-date">—</span>
+          </div>
+
+          <div class="gauge-layout">
+            <div class="gauge-ring" id="gauge-ring">
+              <div class="gauge-core">
+                <strong id="gauge-score">—</strong>
+                <span id="gauge-label">读取中</span>
+              </div>
+            </div>
+            <div class="gauge-copy">
+              <div class="score-change" id="score-change">—</div>
+              <p id="gauge-summary">正在计算今日的市场情绪温度。</p>
+              <div class="mini-stats">
+                <span>历史分位 <b id="percentile">—</b></span>
+                <span>Z-Score <b id="z-score">—</b></span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card signal-card">
+          <div class="card-head">
+            <div>
+              <span class="eyebrow">CONTRARIAN SIGNAL</span>
+              <h2>反向信号</h2>
+            </div>
+            <span class="signal-badge" id="signal-badge">—</span>
+          </div>
+          <strong class="signal-title" id="signal-label">—</strong>
+          <p class="signal-description" id="signal-description">—</p>
+          <div class="signal-action">
+            <span>当前建议</span>
+            <strong id="signal-action">—</strong>
+          </div>
+          <div class="confidence-line">
+            <span>信号置信度</span>
+            <div class="confidence-track"><i id="confidence-bar"></i></div>
+            <b id="confidence-value">—</b>
+          </div>
+          <div class="signal-list" id="signal-list"></div>
+        </article>
+      </section>
+
+      <section class="metrics-grid" aria-label="核心指标">
+        <article class="metric-card">
+          <span class="metric-label">看多占比</span>
+          <strong class="metric-value heat" id="bullish-value">—</strong>
+          <div class="stacked-bar" aria-label="看多、中性、看空占比">
+            <i class="stack-bull" id="bull-stack"></i>
+            <i class="stack-neutral" id="neutral-stack"></i>
+            <i class="stack-bear" id="bear-stack"></i>
+          </div>
+          <p id="stance-summary">—</p>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">讨论量</span>
+          <strong class="metric-value" id="mention-count">—</strong>
+          <p class="metric-change" id="mention-change">—</p>
+          <span class="metric-foot">东方财富股吧、人气榜与行情</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">交易拥挤度</span>
+          <strong class="metric-value caution" id="crowding-value">—</strong>
+          <div class="progress-track"><i id="crowding-bar"></i></div>
+          <p class="metric-foot">情绪、成交额与热门题材的综合拥挤程度</p>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">市场宽度</span>
+          <strong class="metric-value" id="market-breadth">—</strong>
+          <div class="breadth-row">
+            <span>涨 <b id="advance-count">—</b></span>
+            <span>跌 <b id="decline-count">—</b></span>
+          </div>
+          <p class="metric-foot" id="market-index-note">—</p>
+        </article>
+      </section>
+
+      <section class="card quality-card" id="quality-card">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">DATA QUALITY</span>
+            <h2>数据质量</h2>
+          </div>
+          <span class="quality-grade" id="quality-grade">—</span>
+        </div>
+        <div class="quality-grid">
+          <div class="quality-stat">
+            <span>质量分</span>
+            <strong id="quality-score">—</strong>
+            <small>覆盖率、样本量与行情完整性</small>
+          </div>
+          <div class="quality-stat">
+            <span>股票覆盖</span>
+            <strong id="quality-coverage">—</strong>
+            <small id="quality-coverage-note">—</small>
+          </div>
+          <div class="quality-stat">
+            <span>有效帖子</span>
+            <strong id="quality-posts">—</strong>
+            <small id="quality-posts-note">—</small>
+          </div>
+          <div class="quality-stat">
+            <span>唯一作者</span>
+            <strong id="quality-authors">—</strong>
+            <small id="quality-date-note">—</small>
+          </div>
+        </div>
+        <p class="quality-note" id="quality-note">正在检查数据覆盖与样本质量…</p>
+      </section>
+
+      <section class="card strategy-card" id="strategy-card">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">CONTRARIAN SENTIMENT GAUGE</span>
+            <h2>逆向情绪参考</h2>
+          </div>
+          <div class="strategy-head-meta">
+            <span class="strategy-regime" id="strategy-regime">—</span>
+            <span class="strategy-observe" id="strategy-observe" hidden>观察模式</span>
+          </div>
+        </div>
+
+        <p class="strategy-summary" id="strategy-summary">正在计算整体情绪参考…</p>
+
+        <div class="strategy-stats">
+          <div class="strategy-stat">
+            <span>参考权益仓位</span>
+            <strong class="strategy-target-value" id="strategy-target">—</strong>
+            <small id="strategy-cash">—</small>
+          </div>
+          <div class="strategy-stat">
+            <span>情绪对应动作</span>
+            <strong class="strategy-action-value" id="strategy-action">—</strong>
+            <small id="strategy-urgency">—</small>
+          </div>
+          <div class="strategy-stat">
+            <span>历史样本</span>
+            <strong id="strategy-sample">—</strong>
+            <small id="strategy-sample-note">用于判断信号稳定性</small>
+          </div>
+          <div class="strategy-stat">
+            <span>信号置信度</span>
+            <strong id="strategy-confidence">—</strong>
+            <div class="confidence-track strategy-confidence-track"><i id="strategy-confidence-bar"></i></div>
+          </div>
+        </div>
+
+        <div class="position-panel" id="position-panel">
+          <div class="position-panel-head">
+            <div>
+              <span class="eyebrow">POSITION PLANNER</span>
+              <h3>我的仓位与调仓计划</h3>
+            </div>
+            <span class="position-local-note">仅保存在本机</span>
+          </div>
+          <p class="position-intro">输入当前权益仓位和账户总资金，系统会把情绪参考仓位换算成差额、批次和金额。</p>
+          <form class="position-form" id="position-form">
+            <label class="position-field">
+              <span>当前权益仓位</span>
+              <span class="position-input-wrap">
+                <input id="position-current" type="number" min="0" max="100" step="1" inputmode="decimal" placeholder="例如 50">
+                <b>%</b>
+              </span>
+            </label>
+            <label class="position-field">
+              <span>账户总资金（元，可选）</span>
+              <span class="position-input-wrap">
+                <input id="position-capital" type="number" min="0" step="100" inputmode="decimal" placeholder="例如 100000">
+                <b>元</b>
+              </span>
+            </label>
+            <div class="position-actions">
+              <button class="position-submit" type="submit">生成调仓计划</button>
+              <button class="position-reset" id="position-reset" type="button">清空</button>
+            </div>
+          </form>
+          <div class="position-result" id="position-result" aria-live="polite">
+            <div class="position-empty" id="position-empty">
+              <strong>尚未输入当前仓位</strong>
+              <span>输入后即可看到与参考仓位的差额、分批方向和每批金额。</span>
+            </div>
+            <div class="position-plan" id="position-plan" hidden>
+              <div class="position-plan-stats">
+                <div><span>当前仓位</span><strong id="position-current-value">—</strong></div>
+                <div><span>参考仓位</span><strong id="position-target-value">—</strong></div>
+                <div><span>差额</span><strong id="position-gap-value">—</strong></div>
+                <div><span>建议动作</span><strong id="position-action-value">—</strong></div>
+              </div>
+              <p class="position-note" id="position-note">—</p>
+              <div class="position-batches" id="position-batches"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="strategy-body">
+          <div class="strategy-evidence">
+            <span class="strategy-subtitle">触发依据</span>
+            <div class="strategy-triggers" id="strategy-triggers"></div>
+          </div>
+          <div class="strategy-evidence">
+            <span class="strategy-subtitle">判断说明</span>
+            <ul class="strategy-reasons" id="strategy-reasons"></ul>
+            <span class="strategy-subtitle">风险纪律</span>
+            <ul class="strategy-risks" id="strategy-risks"></ul>
+          </div>
+        </div>
+
+        <p class="strategy-disclaimer" id="strategy-disclaimer">—</p>
+      </section>
+        </div>
+      </details>
+
+      <details class="advanced-section">
+        <summary><span>预警、趋势与原始样本</span><small>展开查看异动预警、讨论趋势、热门概念和帖子样本</small></summary>
+        <div class="advanced-content">
+      <section class="card alert-card" id="alert-card">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">ALERT CENTER</span>
+            <h2>异动预警</h2>
+            <p class="alert-subtitle">页面打开时检查情绪、拥挤度和大盘跌幅；命中后写入下方本机预警记录。</p>
+          </div>
+          <span class="alert-status" id="alert-status">未开启</span>
+        </div>
+        <form class="alert-form" id="alert-form">
+          <label class="alert-field">
+            <span>情绪高位</span>
+            <span class="position-input-wrap">
+              <input id="alert-sentiment-high" type="number" min="50" max="100" step="1" inputmode="decimal">
+              <b>分</b>
+            </span>
+          </label>
+          <label class="alert-field">
+            <span>情绪低位</span>
+            <span class="position-input-wrap">
+              <input id="alert-sentiment-low" type="number" min="0" max="50" step="1" inputmode="decimal">
+              <b>分</b>
+            </span>
+          </label>
+          <label class="alert-field">
+            <span>拥挤度阈值</span>
+            <span class="position-input-wrap">
+              <input id="alert-crowding-high" type="number" min="50" max="100" step="1" inputmode="decimal">
+              <b>分</b>
+            </span>
+          </label>
+          <label class="alert-field">
+            <span>大盘跌幅</span>
+            <span class="position-input-wrap">
+              <input id="alert-index-drop" type="number" min="0.2" max="20" step="0.1" inputmode="decimal">
+              <b>%</b>
+            </span>
+          </label>
+          <label class="alert-field">
+            <span>自动检查</span>
+            <span class="position-input-wrap">
+              <input id="alert-refresh-minutes" type="number" min="0" max="60" step="1" inputmode="numeric">
+              <b>分钟</b>
+            </span>
+          </label>
+          <label class="alert-toggle">
+            <input id="alert-enabled" type="checkbox">
+            <span>启用监控</span>
+          </label>
+          <label class="alert-toggle">
+            <input id="alert-browser" type="checkbox">
+            <span>浏览器通知</span>
+          </label>
+          <div class="alert-actions">
+            <button class="alert-save" type="submit">保存规则</button>
+            <button class="alert-test" id="alert-test" type="button">测试通知</button>
+          </div>
+        </form>
+        <div class="alert-rules" id="alert-rules-preview"></div>
+        <div class="alert-history-head">
+          <span>最近预警</span>
+          <button id="alert-clear" type="button">清空记录</button>
+        </div>
+        <div class="alert-history" id="alert-history" aria-live="polite"></div>
+      </section>
+
+      <section class="card trend-card">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">SENTIMENT TREND</span>
+            <h2>情绪温度与讨论量</h2>
+          </div>
+          <div class="segmented" id="trend-tabs" aria-label="趋势范围">
+            <button type="button" data-range="7">7 日</button>
+            <button class="active" type="button" data-range="30">30 日</button>
+          </div>
+        </div>
+        <div class="chart-wrap" id="trend-chart">
+          <div class="chart-loading">正在生成趋势图…</div>
+        </div>
+        <div class="chart-legend">
+          <span><i class="legend-line"></i>情绪温度</span>
+          <span><i class="legend-bar"></i>讨论量</span>
+          <span><i class="legend-hot"></i>偏热区 70+</span>
+          <span><i class="legend-cold"></i>偏冷区 30-</span>
+        </div>
+      </section>
+
+      <section class="card topics-card">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">HOT NARRATIVES</span>
+            <h2>热门概念</h2>
+          </div>
+          <span class="panel-live">热度</span>
+        </div>
+        <div class="topic-list" id="topic-list"></div>
+      </section>
+
+      <section class="card feed-card">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">HIGH-HEAT FEED</span>
+            <h2>今日高热内容</h2>
+          </div>
+          <span class="feed-note" id="feed-note">情绪样本</span>
+        </div>
+        <div class="feed-list" id="feed-list"></div>
+      </section>
+
+      <section class="card narrative-card">
+        <div class="narrative-head">
+          <span class="eyebrow">DAILY NOTE</span>
+          <h2>今日情绪观察</h2>
+        </div>
+        <p id="narrative">正在读取今日观察…</p>
+        <p class="disclaimer" id="disclaimer">—</p>
+      </section>
+        </div>
+      </details>
+    </main>
+
+    <footer class="page-footer">
+      <p>数据更新时间：<span id="generated-time">—</span></p>
+      <p>仅作情绪研究，不构成投资建议。</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" hidden aria-live="polite"></div>
+  <div class="feed-modal-backdrop" id="feed-modal" hidden>
+    <div class="feed-modal" role="dialog" aria-modal="true" aria-labelledby="feed-modal-title">
+      <button class="feed-modal-close" id="feed-modal-close" type="button" aria-label="关闭详情">×</button>
+      <div class="feed-modal-meta" id="feed-modal-meta">—</div>
+      <h3 class="feed-modal-title" id="feed-modal-title">—</h3>
+      <p class="feed-modal-content" id="feed-modal-content">—</p>
+      <div class="feed-modal-foot">
+        <span id="feed-modal-stats">—</span>
+        <a class="feed-modal-link" id="feed-modal-link" href="#" target="_blank" rel="noopener noreferrer" hidden>在东方财富查看原帖 →</a>
+      </div>
+    </div>
+  </div>
+  <script>window.NOT_A_LEEK_LOCAL_API = true;</script>
+  <script src="assets/js/api-config.js?v=20261202c"></script>
+  <script type="module" src="assets/js/leek.js?v=20261210g"></script>
+</body>
+</html>

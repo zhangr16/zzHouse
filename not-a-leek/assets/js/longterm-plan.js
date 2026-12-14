@@ -90,7 +90,10 @@ function marketSnapshot(sentiment = {}) {
     directionScore: finite(sentiment?.directionScore),
     directionLabel: sentiment?.directionLabel || "方向未知",
     attentionScore: finite(sentiment?.attentionScore),
-    crowdingScore: finite(sentiment?.crowdingScore)
+    crowdingScore: finite(sentiment?.crowdingScore),
+    qualityPublishable: sentiment?.quality ? sentiment.quality.publishable !== false : true,
+    qualityScore: finite(sentiment?.quality?.score),
+    qualityReasons: Array.isArray(sentiment?.quality?.reasons) ? sentiment.quality.reasons : []
   };
 }
 
@@ -207,6 +210,19 @@ function scoreSignals(market, metrics) {
 }
 
 function choosePlan(market, metrics, scores) {
+  if (market.qualityPublishable === false) {
+    const reasonText = market.qualityReasons.length
+      ? market.qualityReasons.join("；")
+      : "独立来源或数据时效不足";
+    return {
+      status: "quality-pause",
+      tone: "neutral",
+      side: "hold",
+      action: "观望等待",
+      paceShort: "暂不操作",
+      paceDetail: `情绪数据质量未过门槛：${reasonText}。暂停依据情绪加减仓，仅保留基金净值观察。`
+    };
+  }
   if (market.cnnScore === null && market.vixValue === null && metrics.sampleSize === 0) {
     return {
       status: "observe",
@@ -289,6 +305,7 @@ function buildSummary(plan, market, metrics) {
     : `MA200 ${metrics.ma200Deviation >= 0 ? "上方" : "下方"} ${Math.abs(metrics.ma200Deviation).toFixed(1)}%`;
 
   const lead = `${navText}，${cnnText}、${vxnText}、${putCallText}、${vixText}，${return5Text}，${trendText}。`;
+  if (plan.status === "quality-pause") return `${lead} 情绪数据质量不足，暂停依据情绪加减仓，先观察。`;
   if (plan.status === "observe") return `${lead} 数据不足，先观察，不生成操作结论。`;
   if (plan.status === "trim") return `${lead} 情绪偏热，适合把部分浮盈分批落袋，但不做一次性清仓。`;
   if (plan.status === "add") return `${lead} 恐慌与回撤形成共振，可用增量资金分批加仓，基础仓不动。`;
@@ -358,6 +375,7 @@ export function buildLongTermPlan({ sentiment = {}, kline = [], fund = DEFAULT_F
   ].join(" · ");
 
   const reasons = [
+    `情绪数据质量：${market.qualityScore === null ? "未评估" : `${Math.round(market.qualityScore)}/100`}${market.qualityPublishable ? "" : `，未过门槛（${market.qualityReasons.join("；")}）`}。`,
     `情绪方向：${market.cnnScore === null ? "CNN 暂无" : `CNN ${market.cnnScore.toFixed(1)}（${market.cnnLabel}）`}；${market.vxnValue === null ? "纳指 VXN 暂无" : `VXN ${market.vxnValue.toFixed(2)}（分位 ${market.vxnPercentile === null ? "—" : `${market.vxnPercentile.toFixed(1)}%`}）`}；${market.putCallScore === null ? "Put/Call 暂无" : `Put/Call ${Math.round(market.putCallScore)} 分${market.putCallFallback ? "（CNN 分量）" : ""}`}；${market.vixValue === null ? "VIX 暂无" : `VIX ${market.vixValue.toFixed(2)}`}；${market.attentionScore === null ? "Reddit 关注度暂无" : `Reddit 关注度 ${Math.round(market.attentionScore)}/100`}；${market.crowdingScore === null ? "拥挤度暂无" : `拥挤度 ${Math.round(market.crowdingScore)}/100`}。`,
     `基金净值位置：5 日 ${signedPercent(metrics.return5)}，20 日 ${signedPercent(metrics.return20)}，${metrics.ma200Deviation === null ? "MA200 样本不足" : `MA200 偏离 ${signedPercent(metrics.ma200Deviation)}`}。`,
     "执行原则：基础仓长期持有；逆向操作只使用计划增量资金，情绪极端时也只做小幅调整。"

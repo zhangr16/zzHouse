@@ -14,9 +14,12 @@ async function fetchJson(url, timeout = 4500) {
   }
 }
 
-function appendRange(url, range) {
+function appendQuery(url, range, position) {
   const target = new URL(url, location.href);
   target.searchParams.set("range", String(range));
+  if (position !== null && position !== undefined && position !== "") {
+    target.searchParams.set("position", String(position));
+  }
   return target.href;
 }
 
@@ -24,11 +27,11 @@ export function createSentimentAdapter(options = {}) {
   const apiUrl = options.apiUrl ?? window.NOT_A_LEEK_SENTIMENT_API ?? DEFAULT_API;
   const mockUrl = options.mockUrl ?? MOCK_URL;
 
-  async function load(range = 30) {
+  async function load(range = 30, options = {}) {
     let apiError = null;
     if (apiUrl) {
       try {
-        const data = await fetchJson(appendRange(apiUrl, range));
+        const data = await fetchJson(appendQuery(apiUrl, range, options.position));
         return { data, source: "api" };
       } catch (error) {
         apiError = error;

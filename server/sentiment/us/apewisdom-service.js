@@ -1,6 +1,7 @@
 const APEWISDOM_URL = process.env.APEWISDOM_URL
   || "https://apewisdom.io/api/v1.0/filter/all-stocks/page/1";
 const DEFAULT_CACHE_TTL_MS = 10 * 60 * 1000;
+const MIN_CHANGE_PREVIOUS_MENTIONS = 10;
 const USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
 const NASDAQ_SYMBOLS = new Set([
@@ -42,6 +43,7 @@ function normalizeRow(row) {
     name: String(row.name || ticker),
     mentions,
     previousMentions,
+    comparisonReliable: previousMentions >= MIN_CHANGE_PREVIOUS_MENTIONS,
     upvotes: Math.max(0, finiteNumber(row.upvotes) ?? 0),
     rank: finiteNumber(row.rank),
     previousRank: finiteNumber(row.rank_24h_ago)
@@ -62,6 +64,8 @@ function buildAttention(rows, now) {
   const totalMentions = matched.reduce((total, row) => total + row.mentions, 0);
   const previousMentions = matched.reduce((total, row) => total + row.previousMentions, 0);
   const totalUpvotes = matched.reduce((total, row) => total + row.upvotes, 0);
+  const reliableRows = matched.filter(row => row.comparisonReliable);
+  const comparisonCoverage = matched.length ? round((reliableRows.length / matched.length) * 100) / 100 : 0;
   const mentionChangePct = previousMentions > 0
     ? ((totalMentions - previousMentions) / previousMentions) * 100
     : 0;
@@ -71,9 +75,10 @@ function buildAttention(rows, now) {
     .slice(0, 8)
     .map(row => ({
       ...row,
-      mentionChangePct: row.previousMentions > 0
+      mentionChangePct: row.comparisonReliable && row.previousMentions > 0
         ? round(((row.mentions - row.previousMentions) / row.previousMentions) * 100)
-        : null
+        : null,
+      lowSample: !row.comparisonReliable
     }));
   const topFiveMentions = top.slice(0, 5).reduce((total, row) => total + row.mentions, 0);
 
@@ -92,13 +97,17 @@ function buildAttention(rows, now) {
     mentionChangePct: round(mentionChangePct),
     totalUpvotes,
     matchedSymbols: matched.length,
+    reliableSymbols: reliableRows.length,
+    comparisonCoverage,
     totalRows: normalized.length,
     top,
     attentionScore: round(attentionScore),
     accelerationScore: round(accelerationScore),
     concentrationScore,
     heatScore,
-    heatLabel
+    heatLabel,
+    changeReliable: previousMentions > 0 && comparisonCoverage >= 0.5,
+    comparisonMinPreviousMentions: MIN_CHANGE_PREVIOUS_MENTIONS
   };
 }
 
@@ -184,5 +193,6 @@ module.exports = {
   buildAttention,
   buildSignal,
   normalizeRow,
-  NASDAQ_SYMBOLS
+  NASDAQ_SYMBOLS,
+  MIN_CHANGE_PREVIOUS_MENTIONS
 };

@@ -1,4 +1,5 @@
 const { analyzePost, hashText, normalizeText } = require("./analyzer");
+const { evaluateSnapshotQuality, isPublishableSnapshot } = require("./quality");
 
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
@@ -7,6 +8,12 @@ function clamp(value, min, max) {
 function round(value, digits = 1) {
   const factor = 10 ** digits;
   return Math.round((Number(value) || 0) * factor) / factor;
+}
+
+function finiteOrNull(value) {
+  if (value === null || value === undefined || value === "") return null;
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
 }
 
 function mean(values) {
@@ -112,7 +119,15 @@ function preparePosts(posts) {
   return { prepared, spamCount, duplicateCount };
 }
 
-function buildSnapshot({ posts, market, previousSnapshots = [], generatedAt = new Date(), stocksCovered = 0 }) {
+function buildSnapshot({
+  posts,
+  market,
+  previousSnapshots = [],
+  generatedAt = new Date(),
+  stocksCovered = 0,
+  requestedStocks = 0,
+  qualityGates = undefined
+}) {
   const { prepared, spamCount, duplicateCount } = preparePosts(posts);
   if (!prepared.length) throw new Error("no usable eastmoney posts");
 
@@ -123,21 +138,36 @@ function buildSnapshot({ posts, market, previousSnapshots = [], generatedAt = ne
   const neutral = stanceWeight.neutral / totalWeight;
   const bearish = stanceWeight.bearish / totalWeight;
   const gubaScore = clamp(50 + (bullish - bearish) * 62, 0, 100);
-  const indexChange = Number(market?.indexChange) || 0;
-  const breadth = clamp(Number(market?.breadth) || 50, 0, 100);
+  const indexChange = finiteOrNull(market?.indexChange);
+  const rawBreadth = finiteOrNull(market?.breadth);
+  const breadth = rawBreadth === null ? null : clamp(rawBreadth, 0, 100);
   const totalAmount = Number(market?.totalAmount) || 0;
-  const limitUp = Number(market?.limitUp) || 0;
-  const limitDown = Number(market?.limitDown) || 0;
-  const limitBalance = clamp(50 + ((limitUp - limitDown) / (limitUp + limitDown + 10)) * 50, 0, 100);
-  const activity = clamp((totalAmount / 1200000000000) * 100, 0, 100);
-  const crowding = clamp(breadth * 0.5 + activity * 0.3 + limitBalance * 0.2, 0, 100);
+  const limitUp = finiteOrNull(market?.limitUp);
+  const limitDown = finiteOrNull(market?.limitDown);
+  const limitBalance = limitUp === null || limitDown === null
+    ? null
+    : clamp(50 + ((limitUp - limitDown) / (limitUp + limitDown + 10)) * 50, 0, 100);
+  const activity = totalAmount > 0 ? clamp((totalAmount / 1200000000000) * 100, 0, 100) : null;
+  const crowdingParts = [];
+  if (breadth !== null) crowdingParts.push([breadth, 0.5]);
+  if (activity !== null) crowdingParts.push([activity, 0.3]);
+  if (limitBalance !== null) crowdingParts.push([limitBalance, 0.2]);
+  const crowdingWeight = crowdingParts.reduce((total, [, weight]) => total + weight, 0);
+  const crowding = crowdingWeight
+    ? clamp(crowdingParts.reduce((total, [value, weight]) => total + value * weight, 0) / crowdingWeight, 0, 100)
+    : null;
   const discussionCount = prepared.length + prepared.reduce((total, post) => total + (Number(post.commentCount) || 0), 0);
   const popularityScore = clamp(50 + Math.log1p(discussionCount) * 5, 0, 100);
-  const marketScore = clamp(50 + indexChange * 8 + (breadth - 50) * 0.7, 0, 100);
+  const marketScore = clamp(
+    50 + (indexChange ?? 0) * 8 + (breadth === null ? 0 : (breadth - 50) * 0.7),
+    0,
+    100
+  );
   const sentimentScore = clamp(gubaScore * 0.65 + popularityScore * 0.25 + marketScore * 0.1, 0, 100);
 
   const history = previousSnapshots
     .filter(snapshot => snapshot?.tradeDate && snapshot?.summary)
+    .filter(snapshot => isPublishableSnapshot(snapshot, { gates: qualityGates, fresh: true }))
     .sort((a, b) => String(a.tradeDate).localeCompare(String(b.tradeDate)))
     .slice(-60);
   const tradeDate = market?.tradeDate || tradeDateNow(new Date(generatedAt));
@@ -181,10 +211,10 @@ function buildSnapshot({ posts, market, previousSnapshots = [], generatedAt = ne
     {
       key: "crowding",
       label: "交易拥挤度",
-      value: `${Math.round(crowding)} / 100`,
+      value: crowding === null ? "样本不足" : `${Math.round(crowding)} / 100`,
       threshold: "≥ 75",
-      passed: crowding >= 75,
-      detail: "由市场宽度、成交额与涨跌停结构合成"
+      passed: crowding !== null && crowding >= 75,
+      detail: crowding === null ? "市场宽度与成交结构均不可用" : "由市场宽度、成交额与涨跌停结构合成"
     },
     {
       key: "persistence",
@@ -271,7 +301,7 @@ function buildSnapshot({ posts, market, previousSnapshots = [], generatedAt = ne
     .sort((a, b) => b.weight - a.weight)
     .slice(0, 6)
     .map(post => ({
-      source: "股吧",
+      source: post.source === "sina-guba" ? "新浪股吧" : "东方财富股吧",
       author: post.author,
       title: post.title || post.content.slice(0, 48) || "无标题帖子",
       content: String(post.content || "").slice(0, 400),
@@ -314,12 +344,19 @@ function buildSnapshot({ posts, market, previousSnapshots = [], generatedAt = ne
       weight: 0.1,
       score: round(marketScore),
       volume: market?.sampleSize || 0,
-      change: round(indexChange / 100, 3),
+      change: indexChange === null ? null : round(indexChange / 100, 3),
       stance: { bullish: 0, neutral: 1, bearish: 0 }
     }
   ];
 
-  return {
+  const uniqueStocks = new Set(prepared.map(post => String(post.stockCode || ""))).size;
+  const uniqueAuthors = new Set(prepared.map(post => post.authorHash)).size;
+  const sourceBreakdown = prepared.reduce((counts, post) => {
+    const key = post.source || "eastmoney-guba";
+    counts[key] = (counts[key] || 0) + 1;
+    return counts;
+  }, {});
+  const snapshot = {
     tradeDate,
     generatedAt: new Date(generatedAt).toISOString(),
     mode: "live",
@@ -333,7 +370,7 @@ function buildSnapshot({ posts, market, previousSnapshots = [], generatedAt = ne
       bearish: round(bearish, 3),
       mentionCount: discussionCount,
       mentionChange: round(mentionChange, 3),
-      crowding: Math.round(crowding),
+      crowding: crowding === null ? null : Math.round(crowding),
       zScore: round(sentimentZ, 2),
       signal: {
         level: signal.level,
@@ -346,13 +383,13 @@ function buildSnapshot({ posts, market, previousSnapshots = [], generatedAt = ne
     market: {
       indexName: market?.indexName || "上证指数",
       indexPrice: Number(market?.indexPrice) || null,
-      indexChange: round(indexChange, 2),
+      indexChange: indexChange === null ? null : round(indexChange, 2),
       turnover: formatAmount(totalAmount),
-      limitUp,
-      limitDown,
-      advance: Number(market?.advance) || 0,
-      decline: Number(market?.decline) || 0,
-      breadth: round(breadth, 1),
+      limitUp: limitUp ?? null,
+      limitDown: limitDown ?? null,
+      advance: finiteOrNull(market?.advance),
+      decline: finiteOrNull(market?.decline),
+      breadth: breadth === null ? null : round(breadth, 1),
       kline: Array.isArray(market?.kline) ? market.kline.slice(-90) : []
     },
     sources,
@@ -365,12 +402,18 @@ function buildSnapshot({ posts, market, previousSnapshots = [], generatedAt = ne
     meta: {
       provider: "eastmoney",
       stocksCovered,
+      requestedStocks: requestedStocks || stocksCovered,
+      uniqueStocks,
+      uniqueAuthors,
+      sourceBreakdown,
       postCount: prepared.length,
       spamCount,
       duplicateCount,
       historyDays: history.length
     }
   };
+  snapshot.meta.quality = evaluateSnapshotQuality(snapshot, { gates: qualityGates });
+  return snapshot;
 }
 
 module.exports = { buildSnapshot, tradeDateNow, formatAmount };

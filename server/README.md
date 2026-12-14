@@ -80,6 +80,12 @@ docker exec <容器名> node scripts/crawl-eastmoney.js --limit=50 --page-size=3
 | `EASTMONEY_PAGES` | `1` | 每只股票抓取页数 |
 | `EASTMONEY_RATE_LIMIT_MS` | `450` | 请求间隔毫秒数，最低 200 |
 | `EASTMONEY_MAX_AGE_HOURS` | `120` | 快照超过该时长后回退 mock |
+| `EASTMONEY_MIN_COVERAGE_RATE` | `0.7` | 发布快照所需的最低股票覆盖率 |
+| `EASTMONEY_MIN_STOCKS` | `20` | 发布快照所需的最少有效股票数 |
+| `EASTMONEY_MIN_POSTS` | `100` | 发布快照所需的最少有效帖子数 |
+| `EASTMONEY_MIN_QUALITY_SCORE` | `60` | 发布快照所需的最低数据质量分 |
+| `EASTMONEY_GUBA_FALLBACK` | `1` | 东方财富股吧失败时是否切换到新浪股吧备用源，设为 `0` 可关闭 |
+| `SINA_GUBA_RATE_LIMIT_MS` | `900` | 新浪股吧备用源请求间隔毫秒数，最低 300 |
 | `EASTMONEY_AUTO_CRAWL` | `0`（Docker 镜像默认 `1`） | 是否在服务进程内定时采集 |
 | `EASTMONEY_AUTO_CRAWL_TIMES` | `12:30,15:10` | 定时采集时间，北京时间，逗号分隔多个时间；旧的单值变量 `EASTMONEY_AUTO_CRAWL_TIME` 仍兼容 |
 | `EASTMONEY_AUTO_CRAWL_STARTUP` | `1` | 启动时快照缺失或过期是否补跑一次 |
@@ -120,6 +126,25 @@ GET  /api/not-a-leek/refresh/status
 
 如果一次采集中途连续失败，但前面已经抓到部分股票，采集器会保留这部分快照并标记 `meta.partial = true`；前端会提示实际覆盖了多少只股票，而不是把整次结果丢掉。
 
+快照发布前会生成 `meta.quality`，综合股票覆盖率、有效帖子数、股票数、唯一作者数、历史天数和行情完整性计算 0-100 分。低于发布门槛时，本次结果只写入 `daily/{日期}.json` 供审计，不会覆盖 `latest.json` 或 `seed.json`；单个股票的回填也不能覆盖覆盖充分的实时快照。页面“数据质量”面板会显示质量分、股票覆盖、有效帖子、唯一作者以及具体未通过原因。
+
+采集异常时先运行诊断，确认是接口空返回、HTML 空壳还是“身份核实”拦截：
+
+```bash
+npm run probe:guba
+npm run probe:guba -- 600000 600036 601318
+```
+
+输出会列出每只股票的 API 行数、HTML 字节数、新闻链接数、解析帖子数，以及是否命中身份核实页。
+
+如果要比较备用股吧源，可以运行：
+
+```bash
+npm run probe:guba-sources -- 600000 600036 601318
+```
+
+当前默认把新浪股吧作为东方财富股吧失败后的备用情绪源；快照中的 `meta.sourceBreakdown` 会记录有效样本来源。同花顺页面目前可访问，但内容偏投顾流，股票针对性不足；雪球接口需要登录，暂不作为自动兜底。备用源默认开启，设置 `EASTMONEY_GUBA_FALLBACK=0` 可以关闭。
+
 如果股吧帖子完全抓不到、但东方财富的指数行情接口可用，采集器会写回“仅行情”快照：保留上一交易日的情绪数据，同时更新上证指数、成交额和 K 线，并标记 `meta.marketOnly = true`、`meta.sentimentTradeDate` 和 `meta.marketTradeDate`。页面会明确提示“行情已更新至某日，但股吧情绪仍为上一交易日”，避免把旧情绪当成新数据。
 
 ### 个股搜索与走势
@@ -143,11 +168,13 @@ GET /api/not-a-leek/nasdaq/kline?secid=105.AAPL&range=90
 GET /api/not-a-leek/nasdaq/sentiment
 ```
 
-纳指版页面 `not-a-leek/nasdaq.html` 现在以 `021277 广发全球精选股票(QDII)C` 为主观察对象。基金单位净值来自东方财富 `pingzhongdata/{code}.js`，接口返回最近最多 240 个净值日，供主图、5/20 日涨跌、MA200、回撤和长期持有操作台使用。页面优先请求本地接口；本地 404 或不可用时，会改用浏览器直连同一份东财基金脚本，并在数据标签上标明“直连”，不使用旧快照兜底。
+纳指主页面 `not-a-leek/index.html` 现在以 `021277 广发全球精选股票(QDII)C` 为主观察对象，A 股页位于 `not-a-leek/a-share.html`，旧 `not-a-leek/nasdaq.html` 会兼容跳转到纳指主页。基金单位净值来自东方财富 `pingzhongdata/{code}.js`，接口返回最近最多 240 个净值日，供主图、5/20 日涨跌、MA200、回撤和长期持有操作台使用。页面优先请求本地接口；本地 404 或不可用时，会改用浏览器直连同一份东财基金脚本，并在数据标签上标明“直连”，不使用旧快照兜底。
 
 “纳斯达克市场情绪”由五部分组成：CNN Fear & Greed 提供 0-100 的情绪方向，CBOE `VXN` 提供纳指 100 波动率及 252 日历史分位，CBOE `Put/Call` 提供看跌/看涨期权成交比，FRED `VIXCLS` 提供大盘 VIX 参考，ApeWisdom 提供 Reddit 提及量/关注度。方向分默认权重为 VXN 40%、Put/Call 25%、CNN 25%、VIX 10%；某个来源失败时会按可用来源自动重新归一化，不会阻塞整个接口。如果 CBOE 原始 Put/Call CSV 被拒绝，会自动使用 CNN Fear & Greed 中的 `put_call_options` 分项作为兜底，权重降为 10% 以避免与 CNN 总分重复计算。CNN 兜底时，`value` 是 0-100 分项分数，`rawValue` 才是原始 Put/Call 比例，两者量纲不同，因此 `change` 返回 `null`，仅提供 `rawChange` 与 `rawPercentile`。接口会合成方向分数、关注度、拥挤度和逆向提示；前端把基金自身 5 日/20 日净值动量与纳指情绪合成拥挤度和长期操作参考。东方财富股吧情绪当前不可用时，这一模块不受影响。
 
-纳指综合指数走势图放在“纳斯达克市场情绪”模块内，指数优先使用东方财富 `100.IXIC`（纳斯达克综合指数），不可用时回退 `100.NDX`（纳斯达克 100）；个股搜索只保留 `105.` 市场的纳斯达克股票。纳指指数请求失败时直接返回 502，不再用旧快照兜底。
+情绪接口同时返回 `quality` 元数据：质量分、等级、独立来源数、方向权重覆盖、各来源日期与延迟、兜底/失败数量、发布门槛和警告。默认至少需要 2 个独立方向来源、70% 方向权重覆盖，且最旧方向数据不超过 4 天；不满足时 `quality.publishable=false`，页面会标记“低置信”，长期操作台暂停依据情绪加减仓。CNN 总分与其 Put/Call 分项不会被当成两个独立来源。ApeWisdom 个股 24 小时前提及量低于 10 次时不再展示夸张的百分比变化，只标记“24 小时前样本不足”。
+
+纳指综合指数走势图放在“纳斯达克市场情绪”模块内，指数优先使用东方财富 `100.IXIC`（纳斯达克综合指数），不可用时回退 `100.NDX`（纳斯达克 100）；两者都失败后再调用纳斯达克官方行情接口（`COMP` / `NDX`）。个股与指数都保留东方财富优先、纳斯达克官方行情兜底的顺序，响应中的 `source=eastmoney` 或 `source=nasdaq-official` 标明实际来源。个股搜索只保留 `105.` 市场的纳斯达克股票。所有行情请求失败时直接返回 502，不使用旧快照兜底。
 
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
@@ -177,7 +204,7 @@ GET /api/not-a-leek/quant/trend?market=nasdaq&secid=105.AAPL&range=240
 
 ### 前端统一走本地服务
 
-`not-a-leek/index.html` 和 `not-a-leek/nasdaq.html` 默认都请求 `http://127.0.0.1:3000`，不再把 CloudBase 作为数据源。基金净值本地接口优先，失败时回退浏览器直连东方财富基金脚本；个股 K 线在本地接口失败时仍会回退浏览器 JSONP 直连东方财富。
+`not-a-leek/index.html`（纳指主页）和 `not-a-leek/a-share.html`（A 股页）默认都请求 `http://127.0.0.1:3000`，不再把 CloudBase 作为数据源。基金净值本地接口优先，失败时回退浏览器直连东方财富基金脚本；个股 K 线在本地接口失败时仍会回退浏览器 JSONP 直连东方财富。
 
 - 每次展示或刷新都请求最新行情，不做 K 线落盘缓存，也不在失败时返回旧数据。
 - 本地接口失败时状态栏会显示原因；个股 K 线还会再尝试浏览器直连。
@@ -205,10 +232,16 @@ python3 -m http.server 8000
 
 ```text
 http://127.0.0.1:8000/not-a-leek/
-http://127.0.0.1:8000/not-a-leek/nasdaq.html
+http://127.0.0.1:8000/not-a-leek/a-share.html
 ```
 
 不要用 HTTPS 的 CloudBase 静态页访问本地接口：浏览器会以 mixed content 拦截 `http://127.0.0.1:3000`，页面会给出提示。如果本地 API 换了端口，可以用 `?api=http://127.0.0.1:3001` 临时覆盖；`?api=reset` 恢复默认。
+
+### 本机仓位与预警
+
+A 股页的“我的仓位与调仓计划”会把当前权益仓位通过 `position` 参数传给情绪接口，服务端沿用现有分批调仓逻辑返回缺口、批次和建议动作。账户总资金只用于把批次换算成金额，不参与策略计算。
+
+仓位设置、预警规则和预警记录只保存在当前浏览器的 `localStorage`，不会上传到服务端。预警在页面打开时检查，可手动刷新或设置自动检查间隔；浏览器系统通知需要用户主动授权。演示数据不会触发预警，同一交易日同一规则只记录一次。
 
 ### A 股页仍显示演示数据
 

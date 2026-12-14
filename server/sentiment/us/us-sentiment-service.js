@@ -4,6 +4,21 @@ const { createApeWisdomService } = require("./apewisdom-service");
 const { createCboeVxnService } = require("./cboe-vxn");
 const { createCboePutCallService } = require("./cboe-put-call");
 
+const DEFAULT_QUALITY_GATES = Object.freeze({
+  minScore: 70,
+  minIndependentSources: 2,
+  minDirectionCoverage: 0.7,
+  maxSourceAgeDays: 4,
+  maxDateSpreadDays: 3
+});
+
+const DIRECTION_SOURCE_DEFS = Object.freeze([
+  { key: "cnn", label: "CNN Fear & Greed", provider: "cnn", weight: 0.25 },
+  { key: "vxn", label: "CBOE VXN", provider: "cboe-vxn", weight: 0.4 },
+  { key: "putCall", label: "CBOE Put/Call", provider: "cboe-put-call", weight: 0.25 },
+  { key: "vix", label: "FRED VIX", provider: "fred-vix", weight: 0.1 }
+]);
+
 function clamp(value, min = 0, max = 100) {
   return Math.min(max, Math.max(min, value));
 }
@@ -48,6 +63,217 @@ function labelFromScore(score) {
   return "极度恐惧";
 }
 
+function normalizeDate(value) {
+  if (typeof value === "number" || /^\d{10,13}$/.test(String(value || ""))) {
+    const number = Number(value);
+    const date = new Date(number < 100000000000 ? number * 1000 : number);
+    return Number.isNaN(date.getTime()) ? null : date.toISOString().slice(0, 10);
+  }
+  const match = String(value || "").trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return match ? match[0] : null;
+}
+
+function dayNumber(value) {
+  const date = normalizeDate(value);
+  if (!date) return null;
+  const [year, month, day] = date.split("-").map(Number);
+  return Date.UTC(year, month - 1, day);
+}
+
+function sourceAgeDays(value, nowValue) {
+  const sourceDay = dayNumber(value);
+  const currentDay = dayNumber(nowValue);
+  if (sourceDay === null || currentDay === null) return null;
+  return Math.max(0, Math.round((currentDay - sourceDay) / 86400000));
+}
+
+function buildSourceStatus({
+  key,
+  label,
+  ok,
+  date,
+  fallback = false,
+  error = null,
+  provider,
+  weight = null,
+  kind = "direction",
+  nowIso
+}) {
+  const ageDays = sourceAgeDays(date, nowIso);
+  let status = "ok";
+  if (!ok) status = "failed";
+  else if (fallback) status = "fallback";
+  else if (ageDays !== null && ageDays > 4) status = "stale";
+  return {
+    key,
+    label,
+    kind,
+    ok: Boolean(ok),
+    status,
+    provider: provider || null,
+    weight,
+    date: normalizeDate(date),
+    ageDays,
+    fallback: Boolean(fallback),
+    error: error || null
+  };
+}
+
+function buildSentimentQuality({
+  cnn,
+  vix,
+  vxn,
+  putCall,
+  attention,
+  directionScore,
+  errors = {},
+  nowValue,
+  gates: gateOverrides = {}
+}) {
+  const gates = { ...DEFAULT_QUALITY_GATES, ...gateOverrides };
+  const nowIso = normalizeDate(nowValue) || new Date(nowValue).toISOString().slice(0, 10);
+  const values = { cnn, vix, vxn, putCall };
+  const sources = DIRECTION_SOURCE_DEFS.map(definition => {
+    const value = values[definition.key];
+    const fallback = definition.key === "putCall" && Boolean(value?.fallback);
+    const provider = fallback ? "cnn" : definition.provider;
+    const weight = fallback ? 0.1 : definition.weight;
+    const date = definition.key === "cnn" ? value?.timestamp : value?.date;
+    const sourceError = definition.key === "putCall"
+      ? (value?.rawError || errors.putCallRaw || errors.putCall || null)
+      : errors[definition.key] || null;
+    return buildSourceStatus({
+      key: definition.key,
+      label: definition.label,
+      ok: Boolean(value),
+      date,
+      fallback,
+      error: sourceError,
+      provider,
+      weight,
+      kind: "direction",
+      nowIso
+    });
+  });
+  const attentionDate = attention?.generatedAt || null;
+  const attentionFallback = Boolean(attention && attention.scope && attention.scope !== "nasdaq");
+  const attentionReliable = Boolean(
+    attention
+    && !attentionFallback
+    && Number(attention.comparisonCoverage ?? 1) >= 0.5
+  );
+  sources.push(buildSourceStatus({
+    key: "apewisdom",
+    label: "ApeWisdom Reddit",
+    ok: Boolean(attention),
+    date: attentionDate,
+    fallback: attentionFallback,
+    error: errors.apewisdom || null,
+    provider: "apewisdom",
+    kind: "attention",
+    nowIso
+  }));
+
+  const directionSources = sources.filter(source => source.kind === "direction");
+  const availableDirectionSources = directionSources.filter(source => source.ok);
+  const independentProviders = new Set(availableDirectionSources.map(source => source.provider));
+  const independentSources = independentProviders.size;
+  const directionCoverage = round(clamp(
+    availableDirectionSources.reduce((total, source) => total + Number(source.weight || 0), 0),
+    0,
+    1
+  ) * 100) / 100;
+  const datedSources = availableDirectionSources.filter(source => source.date);
+  const ages = datedSources.map(source => source.ageDays).filter(Number.isFinite);
+  const maxSourceAgeDays = ages.length ? Math.max(...ages) : null;
+  const dateValues = datedSources.map(source => dayNumber(source.date)).filter(Number.isFinite);
+  const dateSpreadDays = dateValues.length
+    ? Math.round((Math.max(...dateValues) - Math.min(...dateValues)) / 86400000)
+    : null;
+  const fallbackSources = sources.filter(source => source.fallback);
+  const failedSources = sources.filter(source => !source.ok);
+
+  const coveragePoints = directionCoverage * 45;
+  const independencePoints = Math.min(independentSources / 4, 1) * 20;
+  const freshnessPoints = maxSourceAgeDays === null
+    ? 0
+    : maxSourceAgeDays <= 2
+      ? 15
+      : maxSourceAgeDays <= gates.maxSourceAgeDays
+        ? 10
+        : maxSourceAgeDays <= 7
+          ? 4
+          : 0;
+  const fallbackPoints = fallbackSources.length ? 0 : 10;
+  const attentionPoints = !attention ? 0 : attentionReliable ? 10 : 6;
+  const score = round(clamp(
+    coveragePoints + independencePoints + freshnessPoints + fallbackPoints + attentionPoints,
+    0,
+    100
+  ));
+
+  const reasons = [];
+  if (directionScore === null) reasons.push("方向分数不可用");
+  if (independentSources < gates.minIndependentSources) {
+    reasons.push(`独立方向来源 ${independentSources} 个，少于 ${gates.minIndependentSources} 个`);
+  }
+  if (directionCoverage < gates.minDirectionCoverage) {
+    reasons.push(`方向权重覆盖 ${Math.round(directionCoverage * 100)}%，低于 ${Math.round(gates.minDirectionCoverage * 100)}%`);
+  }
+  if (maxSourceAgeDays !== null && maxSourceAgeDays > gates.maxSourceAgeDays) {
+    reasons.push(`最旧方向数据已延迟 ${maxSourceAgeDays} 天`);
+  }
+  if (score < gates.minScore) reasons.push(`质量分 ${score}，低于 ${gates.minScore}`);
+
+  const warnings = [];
+  if (putCall?.fallback) warnings.push("CBOE 原始 Put/Call 不可用，当前使用 CNN 分量兜底");
+  if (dateSpreadDays !== null && dateSpreadDays > gates.maxDateSpreadDays) {
+    warnings.push(`方向源日期跨度 ${dateSpreadDays} 天`);
+  }
+  if (maxSourceAgeDays !== null && maxSourceAgeDays > 2) {
+    warnings.push(`部分方向源延迟 ${maxSourceAgeDays} 天`);
+  }
+  if (failedSources.length) {
+    warnings.push(`失败来源：${failedSources.map(source => source.label).join("、")}`);
+  }
+  if (!attention) warnings.push("Reddit 关注度不可用");
+  else if (attentionFallback) warnings.push("纳指匹配不足，关注度已退化为美股热门榜");
+  else if (!attentionReliable) warnings.push("Reddit 可比样本不足，关注度变化仅供参考");
+
+  const publishable = reasons.length === 0;
+  let grade = "E";
+  if (score >= 85) grade = "A";
+  else if (score >= 70) grade = "B";
+  else if (score >= 60) grade = "C";
+  else if (score >= 40) grade = "D";
+  const confidence = score >= 85 && publishable
+    ? "high"
+    : score >= 70 && publishable
+      ? "medium"
+      : "low";
+
+  return {
+    version: 1,
+    score,
+    grade,
+    confidence,
+    publishable,
+    directionCoverage,
+    independentSources,
+    availableSources: availableDirectionSources.length,
+    configuredSources: directionSources.length,
+    fallbackSources: fallbackSources.length,
+    failedSources: failedSources.length,
+    maxSourceAgeDays,
+    dateSpreadDays,
+    attentionReliable,
+    gates,
+    reasons,
+    warnings,
+    sources
+  };
+}
+
 function buildHint(directionScore, attentionScore) {
   if (directionScore === null && attentionScore === null) {
     return "情绪方向与关注度暂不可用，保持观察。";
@@ -80,6 +306,7 @@ function buildHint(directionScore, attentionScore) {
 }
 
 function buildComposite({ cnn, vix, vxn, putCall, attention, kline = [], errors = {}, now = () => new Date() }) {
+  const generatedAt = now();
   const directionScore = weightedScore([
     { score: cnn?.score, weight: 0.25 },
     { score: vix?.sentimentScore, weight: 0.1 },
@@ -92,13 +319,26 @@ function buildComposite({ cnn, vix, vxn, putCall, attention, kline = [], errors 
     { score: directionScore, weight: 0.5 },
     { score: attentionScore, weight: 0.5 }
   ]);
+  const quality = buildSentimentQuality({
+    cnn,
+    vix,
+    vxn,
+    putCall,
+    attention,
+    directionScore,
+    errors,
+    nowValue: generatedAt
+  });
 
   return {
     source: "us-sentiment",
-    generatedAt: now().toISOString(),
+    generatedAt: generatedAt.toISOString(),
     directionScore,
-    directionLabel: cnn?.label || labelFromScore(directionScore),
+    directionLabel: labelFromScore(directionScore),
+    directionLabelSource: directionScore === null ? "none" : "composite",
+    cnnLabel: cnn?.label || null,
     directionChange: cnn?.change ?? null,
+    directionChangeSource: "cnn",
     attentionScore,
     attentionLabel: attention?.heatLabel || (attentionScore === null ? "未知" : "关注度"),
     mentionChangePct: attention?.mentionChangePct ?? null,
@@ -125,6 +365,7 @@ function buildComposite({ cnn, vix, vxn, putCall, attention, kline = [], errors 
       putCall: {
         ok: Boolean(putCall),
         error: errors.putCall || null,
+        rawError: errors.putCallRaw || null,
         ...(putCall || {})
       },
       apewisdom: {
@@ -136,7 +377,8 @@ function buildComposite({ cnn, vix, vxn, putCall, attention, kline = [], errors 
         heatScore: attention?.heatScore ?? null,
         mentionChangePct: attention?.mentionChangePct ?? null
       }
-    }
+    },
+    quality
   };
 }
 
@@ -176,6 +418,7 @@ function createUsSentimentService(options = {}) {
         putCall: putCallResult.status === "rejected" && !(cnnResult.status === "fulfilled" && cnnResult.value?.putCall)
           ? describeError(putCallResult.reason)
           : null,
+        putCallRaw: putCallResult.status === "rejected" ? describeError(putCallResult.reason) : null,
         apewisdom: apeResult.status === "rejected" ? describeError(apeResult.reason) : null
       },
       now
@@ -188,7 +431,11 @@ function createUsSentimentService(options = {}) {
 module.exports = {
   createUsSentimentService,
   buildComposite,
+  buildSentimentQuality,
   computeMomentum,
   buildHint,
-  labelFromScore
+  labelFromScore,
+  normalizeDate,
+  sourceAgeDays,
+  DEFAULT_QUALITY_GATES
 };

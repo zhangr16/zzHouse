@@ -1,5 +1,5 @@
 import { fetchEastmoneyKline } from "./eastmoney-jsonp.js?v=20261202c";
-import { buildLongTermPlan } from "./longterm-plan.js?v=20261207c";
+import { buildLongTermPlan, computeIndexMetrics } from "./longterm-plan.js?v=20261210b";
 import { loadEastmoneyFundDirect } from "./fund-source.js?v=20261202b";
 
 const numberFormat = new Intl.NumberFormat("zh-CN");
@@ -25,11 +25,27 @@ let toastTimer = 0;
 let dataLoadingCount = 0;
 let dataLoadingTimer = 0;
 let lastRetailSentiment = null;
+let latestLongTermPlan = null;
 
 const elements = {
   dataSource: document.getElementById("data-source"),
   refreshButton: document.getElementById("refresh-button"),
   stockJumpButton: document.getElementById("stock-jump-button"),
+  decisionCard: document.getElementById("decision-card"),
+  decisionAction: document.getElementById("decision-action"),
+  decisionBadge: document.getElementById("decision-badge"),
+  decisionSummary: document.getElementById("decision-summary"),
+  decisionDate: document.getElementById("decision-date"),
+  decisionSentiment: document.getElementById("decision-sentiment"),
+  decisionSentimentNote: document.getElementById("decision-sentiment-note"),
+  decisionTrend: document.getElementById("decision-trend"),
+  decisionTrendNote: document.getElementById("decision-trend-note"),
+  decisionFund: document.getElementById("decision-fund"),
+  decisionFundNote: document.getElementById("decision-fund-note"),
+  decisionQuality: document.getElementById("decision-quality"),
+  decisionQualityNote: document.getElementById("decision-quality-note"),
+  decisionReasons: document.getElementById("decision-reasons"),
+  decisionNext: document.getElementById("decision-next"),
   klineTabs: document.getElementById("kline-tabs"),
   klineChart: document.getElementById("kline-chart"),
   klineLast: document.getElementById("kline-last"),
@@ -52,6 +68,17 @@ const elements = {
   retailCrowding: document.getElementById("retail-crowding"),
   retailTop: document.getElementById("retail-top"),
   retailHint: document.getElementById("retail-hint"),
+  sentimentQualityCard: document.getElementById("sentiment-quality-card"),
+  sentimentQualityGrade: document.getElementById("sentiment-quality-grade"),
+  sentimentQualityScore: document.getElementById("sentiment-quality-score"),
+  sentimentQualityScoreNote: document.getElementById("sentiment-quality-score-note"),
+  sentimentQualityCoverage: document.getElementById("sentiment-quality-coverage"),
+  sentimentQualityCoverageNote: document.getElementById("sentiment-quality-coverage-note"),
+  sentimentQualityDates: document.getElementById("sentiment-quality-dates"),
+  sentimentQualityDateNote: document.getElementById("sentiment-quality-date-note"),
+  sentimentQualitySources: document.getElementById("sentiment-quality-sources"),
+  sentimentQualitySourceNote: document.getElementById("sentiment-quality-source-note"),
+  sentimentQualityNote: document.getElementById("sentiment-quality-note"),
   indexTabs: document.getElementById("index-tabs"),
   indexEyebrow: document.getElementById("index-eyebrow"),
   indexTitle: document.getElementById("index-title"),
@@ -124,6 +151,17 @@ function round(value, digits = 1) {
   return Math.round(value * factor) / factor;
 }
 
+function finiteNumber(value) {
+  if (value === null || value === undefined || value === "") return null;
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
+}
+
+function shortDate(value) {
+  const text = String(value || "");
+  return /^\d{4}-\d{2}-\d{2}/.test(text) ? text.slice(5) : text || "—";
+}
+
 function formatAmount(value) {
   const number = Number(value) || 0;
   if (number >= 1e12) return `${(number / 1e12).toFixed(2)} 万亿`;
@@ -137,6 +175,11 @@ function showToast(message) {
   elements.toast.hidden = false;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { elements.toast.hidden = true; }, 2800);
+}
+
+function revealDetails(element) {
+  const details = element?.closest?.("details");
+  if (details) details.open = true;
 }
 
 function startDataLoading(message = "正在加载纳斯达克指数、情绪与基金净值…") {
@@ -553,15 +596,21 @@ function renderIndexChart() {
 function applyIndexData(data) {
   indexKline = Array.isArray(data.kline) ? data.kline : [];
   if (!indexKline.length) throw new Error("纳指综合指数返回为空");
+  const sourceSuffix = data.source === "nasdaq-official"
+    ? " · NASDAQ官方"
+    : data.source === "eastmoney"
+      ? " · 东方财富"
+      : "";
   if (elements.indexEyebrow) {
-    elements.indexEyebrow.textContent = data.secid === "100.IXIC"
+    elements.indexEyebrow.textContent = (data.secid === "100.IXIC"
       ? "NASDAQ COMPOSITE · IXIC"
       : data.secid === "100.NDX"
         ? "NASDAQ 100 · NDX"
-        : "NASDAQ INDEX · TREND";
+        : "NASDAQ INDEX · TREND") + sourceSuffix;
   }
   if (elements.indexTitle) elements.indexTitle.textContent = data.name || "纳斯达克综合指数";
   renderIndexChart();
+  renderDecision();
 }
 
 async function loadIndex(showToastOnError = true) {
@@ -581,6 +630,7 @@ async function loadIndex(showToastOnError = true) {
     }
     indexKline = [];
     elements.indexChart.innerHTML = '<div class="chart-loading">纳指综合指数读取失败</div>';
+    renderDecision();
     if (showToastOnError) showToast(`纳指综合指数读取失败：${friendlyApiError(localError, `${API_BASE}/index`)}`);
     return false;
   }
@@ -685,6 +735,63 @@ function renderMarketSourceMetric(valueElement, detailElement, source, digits = 
     : "";
 }
 
+function renderSentimentQuality(quality, error = null) {
+  if (!elements.sentimentQualityCard) return;
+  if (!quality) {
+    elements.sentimentQualityCard.dataset.quality = "unknown";
+    elements.sentimentQualityGrade.textContent = "未评估";
+    elements.sentimentQualityGrade.className = "quality-grade unknown";
+    elements.sentimentQualityScore.textContent = "—";
+    elements.sentimentQualityScoreNote.textContent = "当前接口没有质量元数据";
+    elements.sentimentQualityCoverage.textContent = "—";
+    elements.sentimentQualityCoverageNote.textContent = "无法判断独立来源数量";
+    elements.sentimentQualityDates.textContent = "—";
+    elements.sentimentQualityDateNote.textContent = "无法判断数据时效";
+    elements.sentimentQualitySources.textContent = "—";
+    elements.sentimentQualitySourceNote.textContent = "无法判断备用源状态";
+    elements.sentimentQualityNote.textContent = error
+      ? `情绪数据读取失败：${friendlyApiError(error)}`
+      : "当前情绪接口未返回质量评估，请重启或更新本地 server。";
+    return;
+  }
+
+  const score = Math.round(Number(quality.score) || 0);
+  const gradeLabels = { A: "A · 高可信", B: "B · 可用", C: "C · 偏低", D: "D · 低", E: "E · 不可用" };
+  const directionSources = (Array.isArray(quality.sources) ? quality.sources : [])
+    .filter(source => source.kind === "direction" && source.ok && source.date)
+    .sort((left, right) => left.date.localeCompare(right.date));
+  const oldest = directionSources[0]?.date || "";
+  const latest = directionSources[directionSources.length - 1]?.date || "";
+  const sourceStatusLabels = { ok: "正常", fallback: "兜底", failed: "失败", stale: "过期" };
+  const sourceText = (Array.isArray(quality.sources) ? quality.sources : [])
+    .map(source => `${source.label} ${sourceStatusLabels[source.status] || source.status}`)
+    .join(" · ");
+  const reasons = Array.isArray(quality.reasons) && quality.reasons.length
+    ? `未通过发布门槛：${quality.reasons.join("；")}。`
+    : "已通过发布门槛。";
+  const warnings = Array.isArray(quality.warnings) && quality.warnings.length
+    ? ` 注意：${quality.warnings.join("；")}。`
+    : "";
+  const confidenceText = quality.confidence === "high" ? "高置信" : quality.confidence === "medium" ? "中等置信" : "低置信";
+
+  elements.sentimentQualityCard.dataset.quality = quality.publishable ? "ok" : "low";
+  elements.sentimentQualityGrade.textContent = gradeLabels[quality.grade] || quality.grade || "未评估";
+  elements.sentimentQualityGrade.className = `quality-grade ${quality.publishable ? "ok" : "low"}`;
+  elements.sentimentQualityScore.textContent = `${score} / 100`;
+  elements.sentimentQualityScoreNote.textContent = `${confidenceText} · ${quality.publishable ? "可发布" : "仅参考"}`;
+  elements.sentimentQualityCoverage.textContent = `${Math.round((Number(quality.directionCoverage) || 0) * 100)}%`;
+  elements.sentimentQualityCoverageNote.textContent = `${quality.independentSources ?? 0}/${quality.configuredSources ?? 4} 个独立来源 · ${quality.availableSources ?? 0} 个方向源`;
+  elements.sentimentQualityDates.textContent = oldest ? (oldest === latest ? oldest.slice(5) : `${oldest.slice(5)} → ${latest.slice(5)}`) : "—";
+  elements.sentimentQualityDateNote.textContent = quality.maxSourceAgeDays === null || quality.maxSourceAgeDays === undefined
+    ? "无法判断延迟"
+    : `最旧 ${quality.maxSourceAgeDays} 天 · 日期跨度 ${quality.dateSpreadDays ?? "—"} 天`;
+  elements.sentimentQualitySources.textContent = `${quality.fallbackSources ?? 0} / ${quality.failedSources ?? 0}`;
+  elements.sentimentQualitySourceNote.textContent = quality.attentionReliable
+    ? "Reddit 可比样本正常"
+    : "Reddit 样本偏弱或不可用";
+  elements.sentimentQualityNote.textContent = `${reasons}${warnings}${sourceText ? ` 来源：${sourceText}。` : ""}`;
+}
+
 function renderRetail(sentiment) {
   lastRetailSentiment = sentiment;
   const direction = Number(sentiment.directionScore);
@@ -694,8 +801,9 @@ function renderRetail(sentiment) {
   const score = hasDirection ? Math.round(direction) : null;
   const signal = buildRetailSignal(sentiment);
   const tone = score === null ? "neutral" : retailTone(score);
+  const qualityLow = Boolean(sentiment.quality && sentiment.quality.publishable === false);
   elements.retailCard?.setAttribute("aria-busy", "false");
-  elements.retailBadge.textContent = sentiment.directionLabel || "方向未知";
+  elements.retailBadge.textContent = `${sentiment.directionLabel || "方向未知"}${qualityLow ? " · 低置信" : ""}`;
   elements.retailBadge.className = `quant-badge ${tone}`;
   elements.retailSummary.textContent = buildRetailSummary(sentiment);
   elements.retailScore.textContent = score === null ? "—" : String(score);
@@ -728,20 +836,147 @@ function renderRetail(sentiment) {
     return `<div class="quant-signal ${positive ? "positive" : "negative"}">
       <span>${escapeHtml(item.ticker)}</span>
       <strong>${numberFormat.format(item.mentions || 0)}</strong>
-      <small>${itemChange === null ? "24h 前无数据" : `24h ${itemChange >= 0 ? "+" : ""}${itemChange.toFixed(1)}%`} · 排名 ${item.rank ?? "—"}</small>
+      <small>${item.lowSample ? "24h 前样本不足" : itemChange === null ? "24h 前无数据" : `24h ${itemChange >= 0 ? "+" : ""}${itemChange.toFixed(1)}%`} · 排名 ${item.rank ?? "—"}</small>
     </div>`;
   }).join("");
-  elements.retailHint.textContent = sentiment.hint || signal.hint;
+  elements.retailHint.textContent = `${sentiment.hint || signal.hint}${qualityLow ? " 数据质量未过发布门槛，仅作观察。" : ""}`;
+  renderSentimentQuality(sentiment.quality);
   renderLongTermPlan();
+}
+
+function renderDecision() {
+  if (!elements.decisionCard) return;
+  const sentiment = lastRetailSentiment;
+  const plan = latestLongTermPlan;
+  const fundMetrics = plan?.metrics || computeIndexMetrics(fundKline);
+  const indexMetrics = computeIndexMetrics(indexKline);
+  const directionScore = finiteNumber(sentiment?.directionScore);
+  const directionLabel = sentiment?.directionLabel || "方向未知";
+  const attentionScore = finiteNumber(sentiment?.attentionScore);
+  const cnn = sentiment?.sources?.cnn?.ok ? sentiment.sources.cnn : null;
+  const quality = sentiment?.quality;
+  const qualityLow = Boolean(quality && quality.publishable === false);
+  const qualityScore = finiteNumber(quality?.score);
+  const fundNav = finiteNumber(fundMetrics.last);
+  const fundChange = finiteNumber(fundMetrics.latestChangePercent);
+  const fundReturn5 = finiteNumber(fundMetrics.return5);
+  const indexLast = finiteNumber(indexMetrics.last);
+  const indexChange = finiteNumber(indexMetrics.latestChangePercent);
+  const indexMa20 = finiteNumber(indexMetrics.ma20Deviation);
+  const indexPosition = finiteNumber(indexMetrics.position60);
+  const tone = qualityLow ? "neutral" : plan?.tone || "neutral";
+  const action = plan?.action || (sentiment || fundNav !== null ? "观察等待" : "等待数据");
+
+  elements.decisionCard.dataset.tone = tone;
+  elements.decisionAction.textContent = action;
+  elements.decisionBadge.className = `decision-badge ${tone}`;
+  elements.decisionBadge.textContent = qualityLow
+    ? "低置信"
+    : directionScore !== null
+      ? directionLabel
+      : plan
+        ? action
+        : "等待信号";
+
+  const dateParts = [];
+  if (fundMetrics.lastDate) dateParts.push(`净值 ${shortDate(fundMetrics.lastDate)}`);
+  if (indexMetrics.lastDate) dateParts.push(`指数 ${shortDate(indexMetrics.lastDate)}`);
+  elements.decisionDate.textContent = dateParts.join(" · ") || "—";
+
+  if (!sentiment && fundNav === null && indexLast === null) {
+    elements.decisionSummary.textContent = "正在等待纳指情绪、指数行情和 021277 基金净值返回…";
+  } else if (qualityLow) {
+    const sentimentText = directionScore === null
+      ? "纳指情绪数据未通过质量门槛"
+      : `纳指情绪 ${Math.round(directionScore)} 分（${directionLabel}），但数据质量未过发布门槛`;
+    elements.decisionSummary.textContent = `${sentimentText}；今天暂停依据情绪加减仓，021277 只保留净值趋势观察。`;
+  } else {
+    const summaryParts = [];
+    if (directionScore !== null) summaryParts.push(`纳指情绪 ${Math.round(directionScore)} 分（${directionLabel}）`);
+    if (indexLast !== null) {
+      summaryParts.push(`指数 ${indexLast.toFixed(0)} 点${indexMa20 === null ? "" : `、MA20 ${signedPercent(indexMa20)}`}`);
+    }
+    if (fundNav !== null) {
+      summaryParts.push(`021277 净值 ${fundNav.toFixed(4)}${fundReturn5 === null ? "" : `、5 日 ${signedPercent(fundReturn5)}`}`);
+    }
+    summaryParts.push(`规则结论：${action}${plan?.paceShort ? `，${plan.paceShort}` : ""}`);
+    elements.decisionSummary.textContent = `${summaryParts.join("；")}。`;
+  }
+
+  elements.decisionSentiment.textContent = directionScore === null ? "—" : `${Math.round(directionScore)} · ${directionLabel}`;
+  const cnnText = cnn
+    ? `CNN ${Number(cnn.score).toFixed(1)}（${cnn.label || cnn.rating || "—"}）`
+    : "CNN 暂无";
+  const attentionText = attentionScore === null ? "关注度暂无" : `Reddit 关注 ${Math.round(attentionScore)}`;
+  elements.decisionSentimentNote.textContent = `${cnnText} · ${attentionText}`;
+
+  elements.decisionTrend.textContent = indexLast === null ? "—" : indexLast.toFixed(2);
+  const trendNotes = [];
+  if (indexChange !== null) trendNotes.push(`日 ${signedPercent(indexChange)}`);
+  if (indexMa20 !== null) trendNotes.push(`MA20 ${signedPercent(indexMa20)}`);
+  if (indexPosition !== null) trendNotes.push(`区间位置 ${Math.round(indexPosition)}%`);
+  elements.decisionTrendNote.textContent = trendNotes.join(" · ") || "纳指行情待补";
+
+  elements.decisionFund.textContent = fundNav === null ? "—" : fundNav.toFixed(4);
+  const fundNotes = [];
+  if (fundChange !== null) fundNotes.push(`日 ${signedPercent(fundChange)}`);
+  if (fundReturn5 !== null) fundNotes.push(`5 日 ${signedPercent(fundReturn5)}`);
+  if (fundMetrics.ma200Deviation !== null) {
+    fundNotes.push(fundMetrics.ma200Deviation >= 0 ? "MA200 上方" : "MA200 下方");
+  }
+  elements.decisionFundNote.textContent = fundNotes.join(" · ") || "净值数据待补";
+
+  elements.decisionQuality.className = `decision-quality-chip ${qualityLow ? "low" : quality ? "ok" : "unknown"}`;
+  elements.decisionQuality.textContent = quality ? `数据 ${quality.grade || "—"} · ${Math.round(qualityScore || 0)}` : "数据质量 未评估";
+  if (!quality) {
+    elements.decisionQualityNote.textContent = "当前接口没有质量元数据";
+  } else if (qualityLow) {
+    elements.decisionQualityNote.textContent = quality.reasons?.[0] || "未通过发布门槛";
+  } else {
+    const coverage = Math.round((Number(quality.directionCoverage) || 0) * 100);
+    elements.decisionQualityNote.textContent = `${coverage}% 覆盖 · ${quality.independentSources ?? "—"} 个独立源 · 可发布`;
+  }
+
+  const reasonItems = [];
+  if (directionScore !== null) {
+    const cnnReason = cnn ? ` · CNN ${cnn.label || cnn.rating || "—"}` : "";
+    reasonItems.push(`情绪 ${Math.round(directionScore)} 分（${directionLabel}）${cnnReason}`);
+  }
+  if (fundReturn5 !== null) {
+    const longTrend = fundMetrics.ma200Deviation === null
+      ? ""
+      : fundMetrics.ma200Deviation >= 0 ? " · MA200 上方" : " · MA200 下方";
+    reasonItems.push(`基金 5 日 ${signedPercent(fundReturn5)}${longTrend}`);
+  }
+  if (indexMa20 !== null) reasonItems.push(`纳指相对 MA20 ${signedPercent(indexMa20)}`);
+  if (!reasonItems.length && quality) reasonItems.push(`情绪数据质量 ${quality.grade || "—"} · ${Math.round(qualityScore || 0)} 分`);
+  elements.decisionReasons.innerHTML = reasonItems.slice(0, 2).map(item => `<span>${escapeHtml(item)}</span>`).join("");
+
+  if (qualityLow) {
+    elements.decisionNext.textContent = "下一步：先确认数据源恢复，暂停依据情绪加减仓；021277 仍按原长期计划持有并观察净值。";
+  } else if (plan?.status === "trim") {
+    elements.decisionNext.textContent = "下一步：只处理 10%–20% 的浮盈，不做一次性清仓；单日大涨不追加。";
+  } else if (plan?.status === "add") {
+    elements.decisionNext.textContent = "下一步：只使用计划增量资金，按 2–3 批投入，不追单日反弹。";
+  } else if (plan?.status === "add-light") {
+    elements.decisionNext.textContent = "下一步：先用 1/3 增量资金试探；恐慌继续升温或回撤扩大时再补下一批。";
+  } else if (plan?.status === "pause") {
+    elements.decisionNext.textContent = "下一步：不追高，底仓继续持有；等待情绪回落或出现明确回撤再动增量资金。";
+  } else if (plan?.status === "observe") {
+    elements.decisionNext.textContent = "下一步：先等情绪与净值数据补齐，不生成方向性操作。";
+  } else {
+    elements.decisionNext.textContent = "下一步：底仓不动，等待 CNN ≤ 30、≥ 75，或基金回撤达到规则阈值再动作。";
+  }
 }
 
 function renderLongTermPlan() {
   if (!elements.longtermRegime) return;
   const plan = buildLongTermPlan({ sentiment: lastRetailSentiment, kline: fundKline });
+  latestLongTermPlan = plan;
   elements.longtermCard?.setAttribute("aria-busy", "false");
   elements.longtermRegime.className = `strategy-regime ${plan.tone}`;
   elements.longtermRegime.textContent = plan.action;
-  elements.longtermSummary.textContent = plan.summary;
+  elements.longtermSummary.textContent = `规则动作：${plan.action}，${plan.paceShort}。净值与触发明细见下方。`;
   elements.longtermAction.textContent = plan.action;
   elements.longtermAction.className = `strategy-action-value ${plan.side}`;
   elements.longtermActionNote.textContent = `执行节奏：${plan.actionNote}`;
@@ -772,6 +1007,7 @@ function renderLongTermPlan() {
   elements.longtermReasons.innerHTML = plan.reasons.map(reason => `<li>${escapeHtml(reason)}</li>`).join("");
   elements.longtermRisks.innerHTML = plan.riskControls.map(control => `<li>${escapeHtml(control)}</li>`).join("");
   elements.longtermDisclaimer.textContent = plan.disclaimer;
+  renderDecision();
 }
 
 async function loadRetailSentiment() {
@@ -781,6 +1017,7 @@ async function loadRetailSentiment() {
     return true;
   } catch (error) {
     lastRetailSentiment = null;
+    renderSentimentQuality(null, error);
     elements.retailCard?.setAttribute("aria-busy", "false");
     elements.retailBadge.textContent = "不可用";
     elements.retailBadge.className = "quant-badge neutral";
@@ -915,7 +1152,8 @@ async function loadStockKline(stock) {
       elements.stockName.textContent = data.name;
     }
     renderStockChart();
-    setStockStatus(`已加载 ${activeStock.name} · ${activeStockKline.length} 个交易日（本地接口）`);
+    const sourceLabel = data.source === "nasdaq-official" ? "纳斯达克官方行情" : "东方财富本地接口";
+    setStockStatus(`已加载 ${activeStock.name} · ${activeStockKline.length} 个交易日（${sourceLabel}）`);
     return true;
   } catch (localError) {
     if (token !== stockLoadToken) return false;
@@ -1070,6 +1308,7 @@ elements.stockFavorites.addEventListener("click", event => {
   const stock = stockFavorites.find(item => item.secid === selectButton.dataset.favSelect);
   if (stock) {
     selectStock(stock);
+    revealDetails(elements.stockCard);
     elements.stockCard.scrollIntoView?.({ behavior: "smooth", block: "start" });
   }
 });
@@ -1077,6 +1316,7 @@ elements.stockFavorites.addEventListener("click", event => {
 elements.stockFavoriteToggle.addEventListener("click", toggleFavorite);
 elements.refreshButton.addEventListener("click", refreshAll);
 elements.stockJumpButton.addEventListener("click", () => {
+  revealDetails(elements.stockCard);
   elements.stockCard.scrollIntoView?.({ behavior: "smooth", block: "start" });
   setTimeout(() => elements.stockSearchInput.focus?.(), 350);
 });

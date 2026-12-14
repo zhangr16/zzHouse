@@ -12,6 +12,14 @@ module.exports = {
   pages: Math.max(1, Math.min(5, Number(process.env.EASTMONEY_PAGES || 1))),
   stockLimit: Math.max(0, Number(process.env.EASTMONEY_STOCK_LIMIT || 0)),
   maxAgeHours: Math.max(1, Number(process.env.EASTMONEY_MAX_AGE_HOURS || 120)),
+  qualityGates: {
+    minCoverageRate: Math.max(0, Math.min(1, Number(process.env.EASTMONEY_MIN_COVERAGE_RATE || 0.7))),
+    minStocks: Math.max(0, Number(process.env.EASTMONEY_MIN_STOCKS || 20)),
+    minPosts: Math.max(0, Number(process.env.EASTMONEY_MIN_POSTS || 100)),
+    minScore: Math.max(0, Math.min(100, Number(process.env.EASTMONEY_MIN_QUALITY_SCORE || 60)))
+  },
+  gubaFallbackEnabled: process.env.EASTMONEY_GUBA_FALLBACK !== "0",
+  sinaGubaRateLimitMs: Math.max(300, Number(process.env.SINA_GUBA_RATE_LIMIT_MS || 900)),
   ut: process.env.EASTMONEY_UT || "fa5fd1943c7b386f172d6893dbfba10b",
   endpoints: {
     guba: process.env.EASTMONEY_GUBA_API || "https://gbapi.eastmoney.com/webarticlelist/api/Article/Articlelist",

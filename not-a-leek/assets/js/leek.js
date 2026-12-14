@@ -1,4 +1,4 @@
-import { createSentimentAdapter } from "./sentiment-data.js?v=20261202i";
+import { createSentimentAdapter } from "./sentiment-data.js?v=20261210a";
 import { fetchEastmoneyKline } from "./eastmoney-jsonp.js?v=20261202c";
 import { createQuantTrend } from "./quant-trend.js?v=20261207g";
 
@@ -12,9 +12,17 @@ const quantTrend = createQuantTrend({
   },
   onEvent: event => {
     if (event.target?.kind !== "index") return;
-    if (event.loading) resetTomorrowForecast("计算中");
-    else if (event.error) resetTomorrowForecast("暂不可用");
-    else if (event.data) renderTomorrowForecast(event.data);
+    if (event.loading) {
+      latestQuantTrend = { loading: true };
+      resetTomorrowForecast("计算中");
+    } else if (event.error) {
+      latestQuantTrend = { error: event.error };
+      resetTomorrowForecast("暂不可用");
+    } else if (event.data) {
+      latestQuantTrend = { data: event.data };
+      renderTomorrowForecast(event.data);
+    }
+    renderDecision(currentData);
   }
 });
 const numberFormat = new Intl.NumberFormat("zh-CN");
@@ -27,6 +35,18 @@ const SENTIMENT_API_BASE = window.NOT_A_LEEK_SENTIMENT_API
 const REFRESH_API = siblingApiUrl(SENTIMENT_API_BASE, "refresh");
 const DIAGNOSTICS_API = siblingApiUrl(SENTIMENT_API_BASE, "diagnostics");
 const STOCK_FAVORITES_KEY = "not-a-leek-favorites-v1";
+const POSITION_SETTINGS_KEY = "not-a-leek-position-settings-v1";
+const ALERT_SETTINGS_KEY = "not-a-leek-alert-settings-v1";
+const ALERT_HISTORY_KEY = "not-a-leek-alert-history-v1";
+const DEFAULT_ALERT_SETTINGS = Object.freeze({
+  enabled: false,
+  browser: false,
+  sentimentHigh: 75,
+  sentimentLow: 25,
+  crowdingHigh: 80,
+  indexDrop: 1.5,
+  refreshMinutes: 10
+});
 let currentData = null;
 let range = 30;
 let klineRange = 60;
@@ -38,7 +58,13 @@ let activeStock = null;
 let activeStockKline = [];
 let stockLoadToken = 0;
 let stockFavorites = [];
+let positionSettings = loadPositionSettings();
+let alertSettings = loadAlertSettings();
+let alertHistory = loadAlertHistory();
+let lastAlertCheckAt = null;
+let alertRefreshTimer = 0;
 let toastTimer = 0;
+let latestQuantTrend = null;
 
 const elements = {
   dataSource: document.getElementById("data-source"),
@@ -47,6 +73,21 @@ const elements = {
   dataAlertAction: document.getElementById("data-alert-action"),
   refreshButton: document.getElementById("refresh-button"),
   stockJumpButton: document.getElementById("stock-jump-button"),
+  decisionCard: document.getElementById("decision-card"),
+  decisionAction: document.getElementById("decision-action"),
+  decisionBadge: document.getElementById("decision-badge"),
+  decisionSummary: document.getElementById("decision-summary"),
+  decisionDate: document.getElementById("decision-date"),
+  decisionSentiment: document.getElementById("decision-sentiment"),
+  decisionSentimentNote: document.getElementById("decision-sentiment-note"),
+  decisionTrend: document.getElementById("decision-trend"),
+  decisionTrendNote: document.getElementById("decision-trend-note"),
+  decisionPosition: document.getElementById("decision-position"),
+  decisionPositionNote: document.getElementById("decision-position-note"),
+  decisionQuality: document.getElementById("decision-quality"),
+  decisionQualityNote: document.getElementById("decision-quality-note"),
+  decisionReasons: document.getElementById("decision-reasons"),
+  decisionNext: document.getElementById("decision-next"),
   tradeDate: document.getElementById("trade-date"),
   gaugeCard: document.getElementById("gauge-card"),
   gaugeRing: document.getElementById("gauge-ring"),
@@ -78,6 +119,31 @@ const elements = {
   strategyReasons: document.getElementById("strategy-reasons"),
   strategyRisks: document.getElementById("strategy-risks"),
   strategyDisclaimer: document.getElementById("strategy-disclaimer"),
+  positionForm: document.getElementById("position-form"),
+  positionCurrent: document.getElementById("position-current"),
+  positionCapital: document.getElementById("position-capital"),
+  positionReset: document.getElementById("position-reset"),
+  positionEmpty: document.getElementById("position-empty"),
+  positionPlan: document.getElementById("position-plan"),
+  positionCurrentValue: document.getElementById("position-current-value"),
+  positionTargetValue: document.getElementById("position-target-value"),
+  positionGapValue: document.getElementById("position-gap-value"),
+  positionActionValue: document.getElementById("position-action-value"),
+  positionNote: document.getElementById("position-note"),
+  positionBatches: document.getElementById("position-batches"),
+  alertStatus: document.getElementById("alert-status"),
+  alertForm: document.getElementById("alert-form"),
+  alertSentimentHigh: document.getElementById("alert-sentiment-high"),
+  alertSentimentLow: document.getElementById("alert-sentiment-low"),
+  alertCrowdingHigh: document.getElementById("alert-crowding-high"),
+  alertIndexDrop: document.getElementById("alert-index-drop"),
+  alertRefreshMinutes: document.getElementById("alert-refresh-minutes"),
+  alertEnabled: document.getElementById("alert-enabled"),
+  alertBrowser: document.getElementById("alert-browser"),
+  alertTest: document.getElementById("alert-test"),
+  alertRulesPreview: document.getElementById("alert-rules-preview"),
+  alertHistory: document.getElementById("alert-history"),
+  alertClear: document.getElementById("alert-clear"),
   bullishValue: document.getElementById("bullish-value"),
   bullStack: document.getElementById("bull-stack"),
   neutralStack: document.getElementById("neutral-stack"),
@@ -91,6 +157,16 @@ const elements = {
   advanceCount: document.getElementById("advance-count"),
   declineCount: document.getElementById("decline-count"),
   marketIndexNote: document.getElementById("market-index-note"),
+  qualityCard: document.getElementById("quality-card"),
+  qualityGrade: document.getElementById("quality-grade"),
+  qualityScore: document.getElementById("quality-score"),
+  qualityCoverage: document.getElementById("quality-coverage"),
+  qualityCoverageNote: document.getElementById("quality-coverage-note"),
+  qualityPosts: document.getElementById("quality-posts"),
+  qualityPostsNote: document.getElementById("quality-posts-note"),
+  qualityAuthors: document.getElementById("quality-authors"),
+  qualityDateNote: document.getElementById("quality-date-note"),
+  qualityNote: document.getElementById("quality-note"),
   trendChart: document.getElementById("trend-chart"),
   trendTabs: document.getElementById("trend-tabs"),
   klineChart: document.getElementById("kline-chart"),
@@ -234,6 +310,11 @@ function showToast(message) {
   toastTimer = setTimeout(() => { elements.toast.hidden = true; }, 2800);
 }
 
+function revealDetails(element) {
+  const details = element?.closest?.("details");
+  if (details) details.open = true;
+}
+
 function renderGauge(data) {
   const summary = data.summary;
   const historyDays = Math.max(0, Number(data.meta?.historyDays) || 0);
@@ -309,19 +390,475 @@ function renderMetrics(data) {
   elements.mentionCount.textContent = numberFormat.format(summary.mentionCount || 0);
   elements.mentionChange.textContent = `较昨日 ${mentionChange >= 0 ? "+" : ""}${percent(mentionChange, 1)}`;
   elements.mentionChange.className = `metric-change ${mentionChange < 0 ? "down" : ""}`.trim();
-  const crowding = Math.max(0, Math.min(100, Number(summary.crowding) || 0));
-  elements.crowdingValue.textContent = `${crowding} / 100`;
-  elements.crowdingBar.style.width = `${crowding}%`;
-  const breadth = Number(market.breadth) || 0;
-  elements.marketBreadth.textContent = `${breadth.toFixed(1)}%`;
-  elements.advanceCount.textContent = numberFormat.format(market.advance || 0);
-  elements.declineCount.textContent = numberFormat.format(market.decline || 0);
-  elements.marketIndexNote.textContent = `${market.indexName || "指数"} ${signedPercent(market.indexChange || 0)} · 成交额 ${market.turnover || "—"}`;
+  const hasCrowding = summary.crowding !== null && summary.crowding !== undefined && Number.isFinite(Number(summary.crowding));
+  const crowding = hasCrowding ? Math.max(0, Math.min(100, Number(summary.crowding))) : null;
+  elements.crowdingValue.textContent = crowding === null ? "样本不足" : `${Math.round(crowding)} / 100`;
+  elements.crowdingBar.style.width = `${crowding ?? 0}%`;
+  const hasBreadth = market.breadth !== null && market.breadth !== undefined && Number.isFinite(Number(market.breadth));
+  const breadth = hasBreadth ? Number(market.breadth) : null;
+  elements.marketBreadth.textContent = breadth === null ? "样本不足" : `${breadth.toFixed(1)}%`;
+  elements.advanceCount.textContent = Number.isFinite(Number(market.advance)) ? numberFormat.format(Number(market.advance)) : "—";
+  elements.declineCount.textContent = Number.isFinite(Number(market.decline)) ? numberFormat.format(Number(market.decline)) : "—";
+  const changeText = Number.isFinite(Number(market.indexChange)) ? signedPercent(Number(market.indexChange)) : "涨跌数据不可用";
+  elements.marketIndexNote.textContent = `${market.indexName || "指数"} ${changeText} · 成交额 ${market.turnover || "—"}`;
+}
+
+function renderQuality(data) {
+  const quality = data.meta?.quality;
+  if (!quality) {
+    elements.qualityGrade.textContent = "未评估";
+    elements.qualityGrade.className = "quality-grade unknown";
+    elements.qualityScore.textContent = "—";
+    elements.qualityCoverage.textContent = "—";
+    elements.qualityCoverageNote.textContent = "当前快照没有质量元数据";
+    elements.qualityPosts.textContent = "—";
+    elements.qualityPostsNote.textContent = "—";
+    elements.qualityAuthors.textContent = "—";
+    elements.qualityDateNote.textContent = `情绪 ${data.tradeDate || "—"}`;
+    elements.qualityNote.textContent = data.mode === "mock" ? "演示数据不参与质量评估。" : "当前快照未附带质量评估，请重新采集。";
+    elements.qualityCard.dataset.quality = "unknown";
+    return;
+  }
+
+  const gradeLabels = { A: "A · 可信", B: "B · 良好", C: "C · 合格", D: "D · 偏低", E: "E · 不可用" };
+  const coverage = Math.round((Number(quality.coverageRate) || 0) * 100);
+  elements.qualityGrade.textContent = gradeLabels[quality.grade] || quality.grade || "未评估";
+  elements.qualityGrade.className = `quality-grade ${quality.publishable ? "ok" : "low"}`;
+  elements.qualityScore.textContent = `${Math.round(Number(quality.score) || 0)} / 100`;
+  elements.qualityCoverage.textContent = `${quality.coveredStocks ?? 0} / ${quality.requestedStocks ?? 0}`;
+  elements.qualityCoverageNote.textContent = `覆盖率 ${coverage}% · 至少 ${quality.gates?.minStocks ?? 20} 只`;
+  elements.qualityPosts.textContent = numberFormat.format(Number(quality.postCount) || 0);
+  elements.qualityPostsNote.textContent = `门槛 ${numberFormat.format(Number(quality.gates?.minPosts) || 0)} 条 · 重复率 ${Math.round(Number(quality.duplicateRate || 0) * 100)}%`;
+  elements.qualityAuthors.textContent = numberFormat.format(Number(quality.uniqueAuthors) || 0);
+  const sentimentDate = data.meta?.sentimentTradeDate || data.tradeDate || "—";
+  const marketDate = data.meta?.marketTradeDate || data.market?.kline?.at?.(-1)?.date || "—";
+  elements.qualityDateNote.textContent = `情绪 ${sentimentDate} · 行情 ${marketDate}`;
+  const sourceText = Object.entries(data.meta?.sourceBreakdown || {})
+    .map(([key, count]) => `${key === "sina-guba" ? "新浪股吧" : key === "eastmoney-guba" ? "东方财富股吧" : key} ${numberFormat.format(Number(count) || 0)} 条`)
+    .join(" · ");
+  const reasonText = Array.isArray(quality.reasons) && quality.reasons.length
+    ? `未通过发布门槛：${quality.reasons.join("；")}。`
+    : "本次快照通过发布门槛，可用于情绪与反向信号计算。";
+  const warnText = Array.isArray(quality.warnings) && quality.warnings.length
+    ? ` 注意：${quality.warnings.join("；")}。`
+    : "";
+  elements.qualityNote.textContent = `${reasonText}${warnText}${sourceText ? ` 样本来源：${sourceText}。` : ""}`;
+  elements.qualityCard.dataset.quality = quality.publishable ? "ok" : "low";
 }
 
 function numberValue(value, fallback) {
+  if (value === null || value === undefined || value === "") return fallback;
   const number = Number(value);
   return Number.isFinite(number) ? number : fallback;
+}
+
+function readStorage(key, fallback) {
+  try {
+    const raw = window.localStorage?.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeStorage(key, value) {
+  try {
+    window.localStorage?.setItem(key, JSON.stringify(value));
+  } catch {}
+}
+
+function normalizePercent(value) {
+  if (value === null || value === undefined || value === "") return null;
+  const number = Number(value);
+  return Number.isFinite(number) ? clamp(number, 0, 100) : null;
+}
+
+function normalizeCapital(value) {
+  if (value === null || value === undefined || value === "") return null;
+  const number = Number(value);
+  return Number.isFinite(number) && number > 0 ? number : null;
+}
+
+function loadPositionSettings() {
+  const saved = readStorage(POSITION_SETTINGS_KEY, {});
+  return {
+    current: normalizePercent(saved?.current),
+    capital: normalizeCapital(saved?.capital)
+  };
+}
+
+function savePositionSettings() {
+  writeStorage(POSITION_SETTINGS_KEY, positionSettings);
+}
+
+function normalizeAlertSettings(raw = {}) {
+  const source = raw && typeof raw === "object" ? raw : {};
+  const high = clamp(numberValue(source.sentimentHigh, DEFAULT_ALERT_SETTINGS.sentimentHigh), 50, 100);
+  const low = clamp(numberValue(source.sentimentLow, DEFAULT_ALERT_SETTINGS.sentimentLow), 0, 50);
+  return {
+    enabled: Boolean(source.enabled),
+    browser: Boolean(source.browser),
+    sentimentHigh: high,
+    sentimentLow: Math.min(low, Math.max(0, high - 5)),
+    crowdingHigh: clamp(numberValue(source.crowdingHigh, DEFAULT_ALERT_SETTINGS.crowdingHigh), 50, 100),
+    indexDrop: clamp(numberValue(source.indexDrop, DEFAULT_ALERT_SETTINGS.indexDrop), 0.2, 20),
+    refreshMinutes: clamp(Math.round(numberValue(source.refreshMinutes, DEFAULT_ALERT_SETTINGS.refreshMinutes)), 0, 60)
+  };
+}
+
+function loadAlertSettings() {
+  return normalizeAlertSettings(readStorage(ALERT_SETTINGS_KEY, {}));
+}
+
+function saveAlertSettings() {
+  writeStorage(ALERT_SETTINGS_KEY, alertSettings);
+}
+
+function loadAlertHistory() {
+  const saved = readStorage(ALERT_HISTORY_KEY, []);
+  return (Array.isArray(saved) ? saved : [])
+    .filter(item => item && item.id && item.triggeredAt)
+    .slice(0, 50);
+}
+
+function saveAlertHistory() {
+  writeStorage(ALERT_HISTORY_KEY, alertHistory.slice(0, 50));
+}
+
+function formatMoney(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number) || number <= 0) return "—";
+  return `¥${numberFormat.format(Math.round(number))}`;
+}
+
+function buildPositionPlan(data, currentPct, capital) {
+  const strategy = data?.strategy || fallbackStrategy(data);
+  const targetPct = clamp(
+    numberValue(strategy.targetPositionPct, numberValue(strategy.targetPosition, 0.5) * 100),
+    0,
+    100
+  );
+  const execution = strategy.executionPlan;
+  const serverCurrentPct = Number(execution?.currentPosition) * 100;
+  if (execution && Number.isFinite(serverCurrentPct) && Math.abs(serverCurrentPct - currentPct) < 0.01) {
+    return execution;
+  }
+
+  const gapPct = targetPct - currentPct;
+  if (Math.abs(gapPct) < 2.5) {
+    return {
+      currentPosition: currentPct / 100,
+      gap: gapPct / 100,
+      side: "hold",
+      actionLabel: "维持仓位",
+      totalAdjustment: 0,
+      plannedAdjustment: 0,
+      planTargetPosition: targetPct / 100,
+      batches: [],
+      note: "当前仓位与参考仓位接近，暂不需要调仓。"
+    };
+  }
+
+  const side = gapPct > 0 ? "buy" : "sell";
+  const observationMode = Boolean(strategy.observationMode);
+  const plannedGapPct = observationMode ? Math.min(Math.abs(gapPct), 20) : Math.abs(gapPct);
+  const batchSizePct = clamp(numberValue(strategy.batchSizePct, 15), 5, 20);
+  const count = Math.min(5, Math.max(1, Math.ceil(plannedGapPct / batchSizePct)));
+  const stepPct = plannedGapPct / count;
+  const planTargetPct = clamp(currentPct + (side === "buy" ? plannedGapPct : -plannedGapPct), 0, 100);
+  const batches = [];
+  let positionPct = currentPct;
+  for (let index = 0; index < count; index += 1) {
+    const nextPct = index === count - 1
+      ? planTargetPct
+      : clamp(positionPct + (side === "buy" ? stepPct : -stepPct), 0, 100);
+    const sizePct = Math.abs(nextPct - positionPct);
+    batches.push({
+      index: index + 1,
+      side,
+      size: sizePct / 100,
+      positionAfter: nextPct / 100,
+      amount: capital ? capital * sizePct / 100 : null
+    });
+    positionPct = nextPct;
+  }
+
+  return {
+    currentPosition: currentPct / 100,
+    gap: gapPct / 100,
+    side,
+    actionLabel: observationMode
+      ? `观察 · 分批${side === "buy" ? "加仓" : "减仓"}`
+      : `分批${side === "buy" ? "加仓" : "减仓"}`,
+    totalAdjustment: Math.abs(gapPct) / 100,
+    plannedAdjustment: plannedGapPct / 100,
+    planTargetPosition: planTargetPct / 100,
+    batches,
+    note: observationMode
+      ? `历史样本不足，先只演练调整 ${Math.round(plannedGapPct)} 个百分点，其余等待样本积累。`
+      : side === "buy"
+        ? "按参考仓位分批加仓，单批不超过 20 个百分点；加仓后复核情绪与止跌确认。"
+        : "按参考仓位分批减仓，单批不超过 20 个百分点；减仓后复核拥挤度与趋势。"
+  };
+}
+
+function renderPositionPlan(data = currentData) {
+  if (!elements.positionPlan || !elements.positionEmpty) return;
+  const currentPct = normalizePercent(positionSettings.current);
+  if (currentPct === null) {
+    if (elements.strategyUrgency) elements.strategyUrgency.textContent = "不涉及个人实际仓位";
+    elements.positionPlan.hidden = true;
+    elements.positionEmpty.hidden = false;
+    elements.positionEmpty.innerHTML = `
+      <strong>尚未输入当前仓位</strong>
+      <span>输入后即可看到与参考仓位的差额、分批方向和每批金额。</span>
+    `;
+    return;
+  }
+  if (!data) {
+    elements.positionPlan.hidden = true;
+    elements.positionEmpty.hidden = false;
+    elements.positionEmpty.innerHTML = `
+      <strong>正在读取情绪数据</strong>
+      <span>数据到达后会自动生成调仓计划。</span>
+    `;
+    return;
+  }
+
+  const capital = normalizeCapital(positionSettings.capital);
+  const plan = buildPositionPlan(data, currentPct, capital);
+  const strategy = data.strategy || fallbackStrategy(data);
+  const targetPct = clamp(
+    numberValue(strategy.targetPositionPct, numberValue(strategy.targetPosition, 0.5) * 100),
+    0,
+    100
+  );
+  const gapPct = numberValue(plan.gap, 0) * 100;
+  const actionTone = ["buy", "sell", "hold"].includes(plan.side) ? plan.side : "hold";
+
+  if (elements.strategyUrgency) elements.strategyUrgency.textContent = "按本机仓位计算，不上传";
+  elements.positionEmpty.hidden = true;
+  elements.positionPlan.hidden = false;
+  elements.positionCurrentValue.textContent = `${currentPct.toFixed(0)}%`;
+  elements.positionTargetValue.textContent = `${targetPct.toFixed(0)}%`;
+  elements.positionGapValue.textContent = `${gapPct > 0 ? "+" : ""}${gapPct.toFixed(0)}%`;
+  elements.positionGapValue.className = actionTone;
+  elements.positionActionValue.textContent = plan.actionLabel || "—";
+  elements.positionActionValue.className = actionTone;
+  elements.positionNote.textContent = plan.note || "—";
+
+  const batches = Array.isArray(plan.batches) ? plan.batches : [];
+  if (!batches.length) {
+    elements.positionBatches.innerHTML = `
+      <div class="position-batch-empty">当前仓位与参考仓位接近，暂不需要分批操作。</div>
+    `;
+    return;
+  }
+  elements.positionBatches.innerHTML = batches.map(batch => {
+    const side = batch.side || actionTone;
+    const amount = batch.amount ?? (capital ? capital * numberValue(batch.size, 0) : null);
+    return `
+      <div class="position-batch ${side}">
+        <span>第 ${batch.index || "—"} 批</span>
+        <strong>${side === "buy" ? "加仓" : "减仓"} ${Math.abs(numberValue(batch.size, 0) * 100).toFixed(0)}%</strong>
+        <small>${amount ? `${formatMoney(amount)} · ` : ""}调后 ${Math.round(numberValue(batch.positionAfter, 0) * 100)}%</small>
+      </div>
+    `;
+  }).join("");
+}
+
+function applyPositionInputs() {
+  if (elements.positionCurrent) {
+    elements.positionCurrent.value = positionSettings.current === null ? "" : String(Math.round(positionSettings.current));
+  }
+  if (elements.positionCapital) {
+    elements.positionCapital.value = positionSettings.capital === null ? "" : String(positionSettings.capital);
+  }
+}
+
+function buildAlertCandidates(data) {
+  if (!data || data.mode === "mock" || !data.summary) return [];
+  const score = clamp(numberValue(data.summary.sentimentScore, 50), 0, 100);
+  const crowding = clamp(numberValue(data.summary.crowding, 0), 0, 100);
+  const indexChange = numberValue(data.market?.indexChange, 0);
+  const tradeDate = data.tradeDate || data.meta?.marketTradeDate || new Date().toISOString().slice(0, 10);
+  const sampleText = data.meta?.historyDays
+    ? `历史样本 ${data.meta.historyDays} 天`
+    : "历史样本不足";
+  const candidates = [];
+
+  if (score >= alertSettings.sentimentHigh) {
+    candidates.push({
+      id: `${tradeDate}:sentiment-high`,
+      level: "risk",
+      title: `情绪进入高位 · ${score.toFixed(1)} 分`,
+      body: `东方财富股吧情绪达到 ${score.toFixed(1)}，高于阈值 ${alertSettings.sentimentHigh}；${sampleText}。`
+    });
+  }
+  if (score <= alertSettings.sentimentLow) {
+    candidates.push({
+      id: `${tradeDate}:sentiment-low`,
+      level: "safe",
+      title: `情绪进入低位 · ${score.toFixed(1)} 分`,
+      body: `东方财富股吧情绪降至 ${score.toFixed(1)}，低于阈值 ${alertSettings.sentimentLow}；${sampleText}。`
+    });
+  }
+  if (crowding >= alertSettings.crowdingHigh) {
+    candidates.push({
+      id: `${tradeDate}:crowding-high`,
+      level: "risk",
+      title: `交易拥挤度升高 · ${Math.round(crowding)} 分`,
+      body: `市场拥挤度达到 ${Math.round(crowding)}，高于阈值 ${alertSettings.crowdingHigh}，注意追高风险。`
+    });
+  }
+  if (indexChange <= -alertSettings.indexDrop) {
+    candidates.push({
+      id: `${tradeDate}:index-drop`,
+      level: "risk",
+      title: `大盘快速下跌 · ${signedPercent(indexChange, 2)}`,
+      body: `${data.market?.indexName || "上证指数"} 当日跌幅 ${signedPercent(indexChange, 2)}，超过阈值 -${alertSettings.indexDrop.toFixed(1)}%。`
+    });
+  }
+  return candidates;
+}
+
+function isAlertRecorded(candidate) {
+  return alertHistory.some(item => item.id === candidate.id);
+}
+
+function renderAlertForm() {
+  if (!elements.alertForm) return;
+  elements.alertSentimentHigh.value = alertSettings.sentimentHigh;
+  elements.alertSentimentLow.value = alertSettings.sentimentLow;
+  elements.alertCrowdingHigh.value = alertSettings.crowdingHigh;
+  elements.alertIndexDrop.value = alertSettings.indexDrop;
+  elements.alertRefreshMinutes.value = alertSettings.refreshMinutes;
+  elements.alertEnabled.checked = alertSettings.enabled;
+  elements.alertBrowser.checked = alertSettings.browser;
+  const supported = "Notification" in window;
+  elements.alertBrowser.disabled = !supported;
+  elements.alertBrowser.title = supported ? "" : "当前浏览器不支持系统通知";
+}
+
+function renderAlertRulesPreview() {
+  if (!elements.alertRulesPreview) return;
+  elements.alertRulesPreview.innerHTML = `
+    <span class="alert-rule-chip">情绪 ≥ ${alertSettings.sentimentHigh}</span>
+    <span class="alert-rule-chip">情绪 ≤ ${alertSettings.sentimentLow}</span>
+    <span class="alert-rule-chip">拥挤度 ≥ ${alertSettings.crowdingHigh}</span>
+    <span class="alert-rule-chip">上证 ≤ -${alertSettings.indexDrop.toFixed(1)}%</span>
+    <span class="alert-rule-chip muted">${alertSettings.refreshMinutes > 0 ? `每 ${alertSettings.refreshMinutes} 分钟检查` : "仅手动刷新时检查"}</span>
+  `;
+}
+
+function renderAlertStatus(data = currentData) {
+  if (!elements.alertStatus) return;
+  if (!alertSettings.enabled) {
+    elements.alertStatus.className = "alert-status";
+    elements.alertStatus.textContent = "未开启";
+    elements.alertStatus.title = "保存规则并勾选“启用监控”后开始检查";
+    return;
+  }
+  if (!data || data.mode === "mock") {
+    elements.alertStatus.className = "alert-status";
+    elements.alertStatus.textContent = data ? "等待真实数据" : "等待数据";
+    elements.alertStatus.title = "演示数据不会触发预警，连接本地服务并刷新后开始检查";
+    return;
+  }
+  const pending = buildAlertCandidates(data).filter(candidate => !isAlertRecorded(candidate));
+  elements.alertStatus.className = `alert-status live${pending.length ? " warning" : ""}`;
+  elements.alertStatus.textContent = pending.length ? `待确认 · ${pending.length} 条` : "监控中";
+  elements.alertStatus.title = lastAlertCheckAt
+    ? `上次检查：${formatDateTime(lastAlertCheckAt.toISOString())}`
+    : "页面打开时会自动检查";
+}
+
+function renderAlertHistory() {
+  if (!elements.alertHistory) return;
+  if (!alertHistory.length) {
+    elements.alertHistory.innerHTML = `
+      <div class="alert-empty">
+        <strong>暂无预警记录</strong>
+        <span>启用监控后，命中规则会记录在这里，同一交易日同一规则只提醒一次。</span>
+      </div>
+    `;
+    return;
+  }
+  elements.alertHistory.innerHTML = alertHistory.slice(0, 12).map(item => `
+    <article class="alert-item ${item.level === "safe" ? "safe" : "risk"}">
+      <div>
+        <strong>${escapeHtml(item.title)}</strong>
+        <p>${escapeHtml(item.body)}</p>
+      </div>
+      <time>${escapeHtml(formatDateTime(item.triggeredAt))}</time>
+    </article>
+  `).join("");
+}
+
+function sendBrowserNotification(title, body) {
+  if (!("Notification" in window) || Notification.permission !== "granted") return false;
+  try {
+    new Notification(title, { body, tag: "not-a-leek-alert" });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function requestNotificationPermission() {
+  if (!("Notification" in window)) {
+    showToast("当前浏览器不支持系统通知，仍会保留页面内预警记录");
+    return false;
+  }
+  if (Notification.permission === "granted") return true;
+  if (Notification.permission === "denied") {
+    showToast("浏览器通知已被拒绝，可在浏览器站点设置中重新允许");
+    return false;
+  }
+  try {
+    const permission = await Notification.requestPermission();
+    return permission === "granted";
+  } catch {
+    return false;
+  }
+}
+
+function evaluateAlerts(data = currentData) {
+  lastAlertCheckAt = new Date();
+  if (!alertSettings.enabled || !data) {
+    renderAlertStatus(data);
+    return;
+  }
+  if (data.mode === "mock") {
+    renderAlertStatus(data);
+    return;
+  }
+  const candidates = buildAlertCandidates(data).filter(candidate => !isAlertRecorded(candidate));
+  if (!candidates.length) {
+    renderAlertStatus(data);
+    return;
+  }
+  const triggeredAt = new Date().toISOString();
+  const newItems = candidates.map(candidate => ({ ...candidate, triggeredAt }));
+  alertHistory = [...newItems, ...alertHistory].slice(0, 50);
+  saveAlertHistory();
+  renderAlertHistory();
+  renderAlertStatus(data);
+  showToast(`预警：${newItems[0].title}`);
+  if (alertSettings.browser) {
+    const title = newItems.length === 1 ? `韭菜预警 · ${newItems[0].title}` : `韭菜预警 · ${newItems.length} 条规则触发`;
+    sendBrowserNotification(title, newItems.map(item => item.body).join("\n"));
+  }
+}
+
+function scheduleAlertRefresh() {
+  clearInterval(alertRefreshTimer);
+  alertRefreshTimer = 0;
+  if (!alertSettings.enabled || alertSettings.refreshMinutes <= 0) return;
+  alertRefreshTimer = window.setInterval(() => {
+    if (document.hidden) return;
+    refresh(false, { auto: true });
+  }, alertSettings.refreshMinutes * 60000);
 }
 
 function fallbackStrategy(data) {
@@ -415,6 +952,105 @@ function renderStrategy(data) {
   `).join("");
   elements.strategyReasons.innerHTML = (strategy.reasons || []).map(reason => `<li>${escapeHtml(reason)}</li>`).join("");
   elements.strategyRisks.innerHTML = (strategy.riskControls || []).map(control => `<li>${escapeHtml(control)}</li>`).join("");
+}
+
+function renderDecision(data) {
+  if (!elements.decisionCard || !data) return;
+  const summary = data.summary || {};
+  const market = data.market || {};
+  const strategy = data.strategy || fallbackStrategy(data);
+  const signal = summary.signal || {};
+  const quality = data.meta?.quality;
+  const side = ["buy", "sell", "hold"].includes(strategy.side) ? strategy.side : "hold";
+  const tone = side === "buy" ? "safe" : side === "sell" ? "risk" : "neutral";
+  const score = Number(summary.sentimentScore);
+  const targetPct = Number(strategy.targetPositionPct) || Math.round((Number(strategy.targetPosition) || 0) * 100);
+  const historyDays = Math.max(0, numberValue(strategy.historyDays, numberValue(data.meta?.historyDays, 0)));
+  const observationMode = Boolean(strategy.observationMode);
+  const qualityScore = Number(quality?.score);
+  const qualityGrade = quality?.grade || "未评估";
+  const qualityLow = Boolean(quality && quality.publishable === false);
+  const displayTone = qualityLow ? "neutral" : tone;
+  const trend = latestQuantTrend?.data;
+  const trendScore = Number(trend?.score);
+  const trendLabel = trend?.label || "计算中";
+  const trendConfidence = Number(trend?.confidence);
+  const temperature = summary.temperature || signal.label || "等待信号";
+  const action = strategy.mechanicalAction || strategy.actionLabel || signal.action || "保持观察";
+  const displayAction = qualityLow
+    ? "暂停操作"
+    : observationMode
+      ? side === "sell" ? "观察为主 · 暂缓减仓" : side === "buy" ? "观察为主 · 小仓试探" : "观察为主"
+      : action;
+  const crowding = Number(summary.crowding);
+  const percentile = Number(summary.percentile);
+  const indexChange = Number(market.indexChange);
+  const breadth = Number(market.breadth);
+
+  elements.decisionCard.dataset.tone = displayTone;
+  elements.decisionAction.textContent = displayAction;
+  elements.decisionBadge.className = `decision-badge ${displayTone}`;
+  elements.decisionBadge.textContent = qualityLow ? "低置信" : observationMode ? "观察模式" : temperature;
+  elements.decisionSummary.textContent = qualityLow
+    ? "当前快照没有通过数据质量门槛，情绪、趋势和仓位信号暂不作为操作依据。"
+    : strategy.summary || signal.description || "暂未形成明确结论，保持观察。";
+  elements.decisionDate.textContent = formatTradeDate(data.tradeDate);
+
+  elements.decisionSentiment.textContent = Number.isFinite(score) ? `${Math.round(score)} · ${temperature}` : "—";
+  elements.decisionSentimentNote.textContent = Number.isFinite(percentile)
+    ? `历史分位 ${percentile}%${Number.isFinite(crowding) ? ` · 拥挤度 ${Math.round(crowding)}` : ""}`
+    : `历史样本 ${historyDays} 天，分位暂不可用`;
+
+  if (trend) {
+    elements.decisionTrend.textContent = Number.isFinite(trendScore) ? `${Math.round(trendScore)} · ${trendLabel}` : "—";
+    elements.decisionTrendNote.textContent = Number.isFinite(trendConfidence)
+      ? `趋势置信度 ${Math.round(trendConfidence * 100)}%`
+      : "趋势评分仅供参考";
+  } else if (latestQuantTrend?.error) {
+    elements.decisionTrend.textContent = "暂不可用";
+    elements.decisionTrendNote.textContent = "量化接口未返回趋势评分";
+  } else {
+    elements.decisionTrend.textContent = "计算中";
+    elements.decisionTrendNote.textContent = "正在读取历史行情";
+  }
+
+  elements.decisionPosition.textContent = `${targetPct}%`;
+  elements.decisionPositionNote.textContent = observationMode
+    ? "样本不足，当前只作观察"
+    : `现金参考 ${Math.max(0, 100 - targetPct)}% · ${historyDays} 天样本`;
+  elements.decisionQuality.textContent = quality ? `${qualityGrade} · ${Math.round(qualityScore || 0)}` : "未评估";
+  elements.decisionQualityNote.textContent = qualityLow
+    ? (quality?.reasons?.[0] || "数据未通过发布门槛")
+    : quality ? "已通过发布门槛" : "当前接口没有质量元数据";
+
+  const reasonItems = [];
+  if (Number.isFinite(score)) {
+    const percentileText = Number.isFinite(percentile) ? `，历史分位 ${percentile}%` : "";
+    const crowdingText = Number.isFinite(crowding) ? `，拥挤度 ${Math.round(crowding)}` : "";
+    reasonItems.push(`情绪 ${Math.round(score)} 分（${temperature}）${percentileText}${crowdingText}`);
+  }
+  if (Number.isFinite(indexChange)) {
+    const breadthText = Number.isFinite(breadth) ? `，上涨家数占比 ${breadth.toFixed(1)}%` : "";
+    reasonItems.push(`${market.indexName || "上证指数"} ${signedPercent(indexChange)}${breadthText}`);
+  }
+  if (quality) reasonItems.push(`数据质量 ${qualityGrade} ${Math.round(qualityScore || 0)} 分，${qualityLow ? "暂不用于强信号" : "可用于当前判断"}`);
+  elements.decisionReasons.innerHTML = reasonItems.slice(0, 3).map(item => `<span>${escapeHtml(item)}</span>`).join("");
+
+  if (qualityLow) {
+    elements.decisionNext.textContent = "下一步：先等待数据质量恢复，暂不执行情绪驱动的加减仓。";
+  } else if (observationMode) {
+    elements.decisionNext.textContent = side === "sell"
+      ? "下一步：历史样本不足，暂不执行减仓动作；继续积累样本，并观察高拥挤是否持续。"
+      : side === "buy"
+        ? "下一步：历史样本不足，只允许小仓位试探，不把当前信号当成确定方向。"
+        : "下一步：继续积累历史样本，暂不根据单一信号做方向性操作。";
+  } else if (side === "buy") {
+    elements.decisionNext.textContent = "下一步：按计划分批执行，单日大涨不追；下一轮重点看情绪是否继续降温和指数是否站稳 MA20。";
+  } else if (side === "sell") {
+    elements.decisionNext.textContent = "下一步：只处理部分浮盈，不一次性清仓；下一轮重点看情绪是否回落和成交额是否继续放大。";
+  } else {
+    elements.decisionNext.textContent = "下一步：维持原计划，等待情绪进入 70 以上或 30 以下的明确区间。";
+  }
 }
 
 function smoothPath(points) {
@@ -1155,9 +1791,12 @@ function render(data, source, apiError = null) {
   const isMock = data.mode === "mock";
   const usingSeed = data.meta?.snapshotFile === "seed.json";
   const marketOnly = Boolean(data.meta?.marketOnly);
+  const usingSinaGuba = Object.keys(data.meta?.sourceBreakdown || {}).some(key => key === "sina-guba");
   elements.dataSource.textContent = isMock
     ? (source === "api" ? "API · 演示数据" : apiError ? "演示数据 · 未连后端" : "本地演示数据")
-    : marketOnly ? "东方财富数据 · 行情已更新" : usingSeed ? "东方财富数据 · 种子快照（本地）" : "东方财富数据 · 本地服务";
+    : marketOnly ? "东方财富数据 · 行情已更新"
+      : usingSinaGuba ? "东方财富行情 · 新浪股吧"
+        : usingSeed ? "东方财富数据 · 种子快照（本地）" : "东方财富数据 · 本地服务";
   elements.dataSource.title = apiError
     ? `接口请求失败：${apiError.message || "未知错误"}`
     : marketOnly
@@ -1167,7 +1806,11 @@ function render(data, source, apiError = null) {
   renderGauge(data);
   renderSignal(data);
   renderMetrics(data);
+  renderQuality(data);
   renderStrategy(data);
+  renderDecision(data);
+  renderPositionPlan(data);
+  evaluateAlerts(data);
   renderChart(data.trend || [], range);
   renderKlineChart(data.market?.kline || [], klineRange, data.market?.indexPrice);
   renderTopics(data);
@@ -1193,6 +1836,13 @@ function setDataAlert(message = "") {
   if (!elements.dataAlert) return;
   elements.dataAlert.hidden = !message;
   if (message) elements.dataAlertText.textContent = message;
+}
+
+function qualityAlertText(quality) {
+  const reasons = Array.isArray(quality?.reasons) && quality.reasons.length
+    ? quality.reasons.join("；")
+    : "股票覆盖或有效样本不足";
+  return `本次采集质量不足，未覆盖最新快照：${reasons}。历史有效快照保持不变，可稍后重试采集。`;
 }
 
 async function describeDataProblem(apiError) {
@@ -1324,7 +1974,10 @@ async function triggerDataRefresh() {
     if (!loaded) throw new Error("采集完成，但看板数据读取失败");
     const summary = status.summary || {};
     const score = Number(summary.sentimentScore);
-    if (summary.marketOnly) {
+    if (summary.published === false || summary.quality?.publishable === false) {
+      setDataAlert(qualityAlertText(summary.quality));
+      showToast("本次数据质量不足，已保留上一份有效快照");
+    } else if (summary.marketOnly) {
       setDataAlert(`行情已更新至 ${summary.marketTradeDate || "最新交易日"}，但股吧情绪仍为 ${summary.sentimentTradeDate || "上一交易日"}（本次帖子采集失败）。`);
       showToast(`行情已更新 · 情绪仍为 ${summary.sentimentTradeDate || "上一交易日"}`);
     } else if (summary.partial) {
@@ -1346,17 +1999,20 @@ async function triggerDataRefresh() {
   }
 }
 
-async function refresh(manual = false) {
+async function refresh(manual = false, options = {}) {
   elements.refreshButton.classList.add("busy");
   elements.dataSource.textContent = "正在读取…";
   try {
-    const { data, source, error } = await adapter.load(range);
+    const position = options.position === undefined ? positionSettings.current : options.position;
+    const { data, source, error } = await adapter.load(range, { position });
     render(data, source, error);
     quantTrend.load(quantTarget(data), { silent: true });
     if (window.NOT_A_LEEK_LOCAL_API_BLOCKED) {
       setDataAlert("当前页面是 HTTPS，浏览器会拦截本地 HTTP 接口。请用 http://127.0.0.1:8000/not-a-leek/ 打开本地页面，并先启动 server。");
     } else if (data.mode === "mock") {
       setDataAlert(await describeDataProblem(error));
+    } else if (data.meta?.quality?.publishable === false) {
+      setDataAlert(qualityAlertText(data.meta.quality));
     } else if (data.meta?.marketOnly) {
       setDataAlert(`行情已更新至 ${data.meta?.marketTradeDate || "最新交易日"}，但股吧情绪仍为 ${data.meta?.sentimentTradeDate || data.tradeDate || "上一交易日"}（本次帖子采集失败）。`);
     } else if (data.meta?.snapshotFile === "seed.json") {
@@ -1464,6 +2120,7 @@ elements.stockFavorites.addEventListener("click", event => {
   const stock = stockFavorites.find(item => item.secid === selectButton.dataset.favSelect);
   if (stock) {
     selectStock(stock);
+    revealDetails(elements.stockCard);
     elements.stockCard.scrollIntoView?.({ behavior: "smooth", block: "start" });
   }
 });
@@ -1502,6 +2159,7 @@ document.addEventListener?.("keydown", event => {
 stockFavorites = loadStockFavorites();
 renderStockFavorites();
 elements.stockJumpButton.addEventListener("click", () => {
+  revealDetails(elements.stockCard);
   elements.stockCard.scrollIntoView?.({ behavior: "smooth", block: "start" });
   setTimeout(() => elements.stockSearchInput.focus?.(), 350);
 });
@@ -1514,4 +2172,109 @@ elements.stockQuick.addEventListener("click", event => {
 });
 elements.refreshButton.addEventListener("click", triggerDataRefresh);
 elements.dataAlertAction?.addEventListener("click", triggerDataRefresh);
+
+applyPositionInputs();
+renderPositionPlan(null);
+renderAlertForm();
+renderAlertRulesPreview();
+renderAlertHistory();
+renderAlertStatus();
+scheduleAlertRefresh();
+
+elements.positionForm?.addEventListener("submit", async event => {
+  event.preventDefault();
+  const rawPosition = elements.positionCurrent.value.trim();
+  const current = rawPosition === "" ? null : normalizePercent(rawPosition);
+  const capital = normalizeCapital(elements.positionCapital.value);
+  positionSettings = { current, capital };
+  savePositionSettings();
+  applyPositionInputs();
+  renderPositionPlan(currentData);
+  if (current === null) {
+    showToast("当前仓位已清空");
+    return;
+  }
+
+  const submit = event.currentTarget.querySelector('button[type="submit"]');
+  const originalLabel = submit?.textContent || "生成调仓计划";
+  if (submit) {
+    submit.disabled = true;
+    submit.textContent = "计算中…";
+  }
+  try {
+    const { data } = await adapter.load(range, { position: current });
+    if (data.mode === "mock" && currentData && currentData.mode !== "mock") {
+      renderPositionPlan(currentData);
+      renderAlertStatus(currentData);
+      showToast("策略接口未更新，已按当前快照生成本地调仓计划");
+    } else {
+      currentData = data;
+      renderStrategy(data);
+      renderPositionPlan(data);
+      renderAlertStatus(data);
+      showToast("调仓计划已更新");
+    }
+  } catch (error) {
+    showToast(`调仓计划更新失败：${friendlyApiError(error)}`);
+  } finally {
+    if (submit) {
+      submit.disabled = false;
+      submit.textContent = originalLabel;
+    }
+  }
+});
+
+elements.positionReset?.addEventListener("click", () => {
+  positionSettings = { current: null, capital: null };
+  savePositionSettings();
+  applyPositionInputs();
+  renderPositionPlan(currentData);
+  showToast("本机仓位设置已清空");
+});
+
+elements.alertForm?.addEventListener("submit", async event => {
+  event.preventDefault();
+  alertSettings = normalizeAlertSettings({
+    enabled: elements.alertEnabled.checked,
+    browser: elements.alertBrowser.checked,
+    sentimentHigh: elements.alertSentimentHigh.value,
+    sentimentLow: elements.alertSentimentLow.value,
+    crowdingHigh: elements.alertCrowdingHigh.value,
+    indexDrop: elements.alertIndexDrop.value,
+    refreshMinutes: elements.alertRefreshMinutes.value
+  });
+  if (alertSettings.browser) {
+    const granted = await requestNotificationPermission();
+    if (!granted) alertSettings.browser = false;
+  }
+  saveAlertSettings();
+  renderAlertForm();
+  renderAlertRulesPreview();
+  scheduleAlertRefresh();
+  showToast(alertSettings.enabled ? "预警规则已保存" : "预警监控已关闭");
+  evaluateAlerts(currentData);
+});
+
+elements.alertTest?.addEventListener("click", async () => {
+  const granted = await requestNotificationPermission();
+  if (!granted) return;
+  const sent = sendBrowserNotification(
+    "我不是韭菜 · 测试通知",
+    "浏览器通知已开启。页面打开时会按你设置的阈值检查情绪和行情。"
+  );
+  showToast(sent ? "测试通知已发送" : "通知发送失败，请检查浏览器设置");
+});
+
+elements.alertClear?.addEventListener("click", () => {
+  alertHistory = [];
+  saveAlertHistory();
+  renderAlertHistory();
+  renderAlertStatus(currentData);
+  showToast("预警记录已清空");
+});
+
+document.addEventListener?.("visibilitychange", () => {
+  if (!document.hidden && alertSettings.enabled) refresh(false, { auto: true });
+});
+
 refresh(false);

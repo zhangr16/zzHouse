@@ -1,5 +1,6 @@
 const { createEastmoneyClient } = require("./client");
 const { parseIndexKline, stripHtml } = require("./parser");
+const { fetchNasdaqOfficialKline, INDEX_SYMBOLS } = require("../us/nasdaq-official");
 
 const INDEX_SECIDS = ["100.IXIC", "100.NDX"];
 const SEARCH_CACHE_TTL = 5 * 60 * 1000;
@@ -96,6 +97,7 @@ function indexDisplayName(secid, rawName) {
 function createNasdaqService(options = {}) {
   const indexTimeoutMs = Math.max(2000, Number(options.indexTimeoutMs || process.env.NASDAQ_INDEX_TIMEOUT_MS || DEFAULT_INDEX_TIMEOUT_MS));
   const client = options.client || createEastmoneyClient({ timeoutMs: indexTimeoutMs });
+  const officialFetcher = options.officialFetcher || fetchNasdaqOfficialKline;
   const searchCache = new Map();
   let lastIndexError = null;
   let lastIndexErrorAt = null;
@@ -110,13 +112,49 @@ function createNasdaqService(options = {}) {
         code: String(payload?.data?.code || secid.split(".")[1] || ""),
         name: indexDisplayName(secid, payload?.data?.name),
         market: "纳斯达克",
+        source: "eastmoney",
         kline
       };
     }));
     const success = attempts.find(result => result.status === "fulfilled");
     if (success) return success.value;
     const failure = attempts.find(result => result.status === "rejected");
-    throw new Error(describeError(failure?.reason || new Error("index_kline_unavailable")));
+    const eastmoneyError = describeError(failure?.reason || new Error("index_kline_unavailable"));
+    const officialErrors = [];
+    for (const secid of INDEX_SECIDS) {
+      const config = INDEX_SYMBOLS[secid];
+      if (!config) continue;
+      try {
+        const official = await officialFetcher({
+          symbol: config.symbol,
+          assetclass: "index",
+          secid,
+          range,
+          name: config.name,
+          market: config.market,
+          timeoutMs: indexTimeoutMs
+        });
+        if (!official?.kline?.length) throw new Error("nasdaq official index kline empty");
+        return official;
+      } catch (error) {
+        officialErrors.push(`${secid}: ${describeError(error)}`);
+      }
+    }
+    throw new Error(`eastmoney: ${eastmoneyError}; nasdaq-official: ${officialErrors.join(" | ") || "unavailable"}`);
+  }
+
+  async function fetchOfficialStock(secid, range) {
+    if (!secid.startsWith("105.")) throw new Error("nasdaq official fallback only supports 105 market");
+    const code = secid.slice(4).toUpperCase();
+    return officialFetcher({
+      symbol: code,
+      assetclass: "stocks",
+      secid,
+      range,
+      name: code,
+      market: "纳斯达克",
+      timeoutMs: indexTimeoutMs
+    });
   }
 
   async function lookupSymbol(query) {
@@ -166,29 +204,39 @@ function createNasdaqService(options = {}) {
     }
     const range = Math.max(30, Math.min(240, Math.floor(Number(rawRange) || 90)));
 
-    let payload;
+    let eastmoneyError = null;
     try {
-      payload = await client.fetchKline(secid, range, { retries: 0, timeoutMs: indexTimeoutMs });
+      const payload = await client.fetchKline(secid, range, { retries: 0, timeoutMs: indexTimeoutMs });
+      const data = payload?.data;
+      const kline = parseIndexKline(payload);
+      if (!kline.length) throw new Error("kline_unavailable");
+      return {
+        secid,
+        code: String(data?.code || secid.split(".")[1] || ""),
+        name: stripHtml(data?.name || ""),
+        market: secid.startsWith("105.") ? "纳斯达克" : "美股",
+        source: "eastmoney",
+        range,
+        kline
+      };
     } catch (error) {
-      const wrapped = new Error(describeError(error));
-      wrapped.statusCode = 502;
-      throw wrapped;
+      eastmoneyError = error;
     }
-    const data = payload?.data;
-    const kline = parseIndexKline(payload);
-    if (!kline.length) {
-      const error = new Error("kline_unavailable");
-      error.statusCode = 502;
-      throw error;
+
+    let officialError = null;
+    try {
+      const official = await fetchOfficialStock(secid, range);
+      if (!official?.kline?.length) throw new Error("nasdaq official stock kline empty");
+      return { ...official, secid, range };
+    } catch (error) {
+      officialError = error;
     }
-    const value = {
-      secid,
-      code: String(data?.code || secid.split(".")[1] || ""),
-      name: stripHtml(data?.name || ""),
-      market: secid.startsWith("105.") ? "纳斯达克" : "美股",
-      kline
-    };
-    return { ...value, range };
+
+    const error = new Error(
+      `eastmoney: ${describeError(eastmoneyError)}; nasdaq-official: ${describeError(officialError)}`
+    );
+    error.statusCode = 502;
+    throw error;
   }
 
   async function getIndexKline(rawRange = 90) {

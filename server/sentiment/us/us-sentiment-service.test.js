@@ -137,7 +137,9 @@ test("CNN、VIX、VXN 与 Put/Call 合成方向分数", () => {
     now: () => new Date("2026-12-02T08:00:00Z")
   });
   assert.equal(result.directionScore, 42.2);
-  assert.equal(result.directionLabel, "恐惧");
+  assert.equal(result.directionLabel, "中性");
+  assert.equal(result.cnnLabel, "恐惧");
+  assert.equal(result.directionLabelSource, "composite");
   assert.equal(result.attentionScore, 57.1);
   assert.equal(result.crowdingScore, 49.7);
   assert.equal(result.sources.cnn.ok, true);
@@ -179,6 +181,11 @@ test("CBOE Put/Call CSV 失败时回退到 CNN Put/Call 分项", async () => {
   assert.equal(result.sources.putCall.source, "cnn-put-call");
   assert.equal(result.sources.putCall.value, 42);
   assert.equal(result.sources.putCall.error, null);
+  assert.equal(result.sources.putCall.rawError, "CBOE history HTTP 403");
+  assert.equal(result.quality.publishable, false);
+  assert.equal(result.quality.independentSources, 3);
+  assert.equal(result.quality.fallbackSources, 1);
+  assert.match(result.quality.warnings.join("；"), /CNN 分量兜底/);
 });
 
 test("只有关注度时方向为空但仍有提示", () => {
@@ -201,4 +208,68 @@ test("动量按 5 日和 20 日收盘计算", () => {
   const momentum = computeMomentum(kline);
   assert.equal(momentum.return5, 5.3);
   assert.equal(momentum.return20, 11.1);
+});
+
+test("情绪质量会识别兜底、独立来源和日期延迟", () => {
+  const result = buildComposite({
+    cnn: {
+      score: 28.8,
+      label: "恐惧",
+      timestamp: "2026-12-09T23:59:43+00:00",
+      putCall: {
+        source: "cnn-put-call",
+        sentimentScore: 24.8,
+        value: 24.8,
+        date: "2026-12-09",
+        fallback: true
+      }
+    },
+    vix: { sentimentScore: 15.5, value: 21.83, date: "2026-12-08" },
+    vxn: { sentimentScore: 15.1, value: 28.87, date: "2026-12-09" },
+    putCall: {
+      source: "cnn-put-call",
+      sentimentScore: 24.8,
+      value: 24.8,
+      date: "2026-12-09",
+      fallback: true
+    },
+    attention: {
+      heatScore: 86.3,
+      heatLabel: "关注度升温",
+      generatedAt: "2026-12-10T03:45:38.519Z",
+      scope: "nasdaq",
+      comparisonCoverage: 0.75,
+      totalMentions: 2175,
+      matchedSymbols: 24,
+      top: []
+    },
+    now: () => new Date("2026-12-10T03:45:38.519Z")
+  });
+  assert.equal(result.directionLabel, "极度恐惧");
+  assert.equal(result.quality.publishable, true);
+  assert.equal(result.quality.grade, "B");
+  assert.equal(result.quality.directionCoverage, 0.85);
+  assert.equal(result.quality.independentSources, 3);
+  assert.equal(result.quality.maxSourceAgeDays, 2);
+  assert.equal(result.quality.dateSpreadDays, 1);
+  assert.match(result.quality.warnings.join("；"), /CNN 分量兜底/);
+});
+
+test("单一方向来源不会通过质量发布门槛", () => {
+  const result = buildComposite({
+    vxn: { sentimentScore: 20, value: 32, date: "2026-12-09" },
+    attention: {
+      heatScore: 80,
+      heatLabel: "关注度升温",
+      generatedAt: "2026-12-10T03:45:38.519Z",
+      scope: "nasdaq",
+      comparisonCoverage: 0.8,
+      top: []
+    },
+    now: () => new Date("2026-12-10T03:45:38.519Z")
+  });
+  assert.equal(result.quality.publishable, false);
+  assert.equal(result.quality.independentSources, 1);
+  assert.match(result.quality.reasons.join("；"), /独立方向来源 1 个/);
+  assert.match(result.quality.reasons.join("；"), /方向权重覆盖 40%/);
 });

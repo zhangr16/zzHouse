@@ -27,6 +27,9 @@ test("只统计纳指成分并计算关注度", () => {
   assert.equal(attention.totalMentions, 1125);
   assert.equal(attention.previousMentions, 993);
   assert.equal(attention.matchedSymbols, 5);
+  assert.equal(attention.reliableSymbols, 5);
+  assert.equal(attention.comparisonCoverage, 1);
+  assert.equal(attention.changeReliable, true);
   assert.equal(attention.top[0].ticker, "NVDA");
   assert.ok(!attention.top.some(row => row.ticker === "SPY"));
   assert.ok(attention.heatScore >= 0 && attention.heatScore <= 100);
@@ -39,6 +42,22 @@ test("纳指成分不足时回退到美股热门", () => {
   ], () => new Date("2026-12-02T08:00:00Z"));
   assert.equal(attention.scope, "us");
   assert.equal(attention.matchedSymbols, 2);
+});
+
+test("24 小时前样本过低时不展示失真的个股变化率", () => {
+  const attention = buildAttention([
+    { ticker: "NVDA", mentions: 120, mentions_24h_ago: 1 },
+    { ticker: "MSFT", mentions: 80, mentions_24h_ago: 2 },
+    { ticker: "AAPL", mentions: 70, mentions_24h_ago: 3 },
+    { ticker: "AMZN", mentions: 60, mentions_24h_ago: 4 },
+    { ticker: "META", mentions: 50, mentions_24h_ago: 5 }
+  ], () => new Date("2026-12-02T08:00:00Z"));
+  assert.equal(attention.scope, "nasdaq");
+  assert.equal(attention.reliableSymbols, 0);
+  assert.equal(attention.comparisonCoverage, 0);
+  assert.equal(attention.changeReliable, false);
+  assert.equal(attention.top[0].mentionChangePct, null);
+  assert.equal(attention.top[0].lowSample, true);
 });
 
 test("热度高且短期涨幅大时给出追高提示", () => {

@@ -307,7 +307,7 @@ function parseIndexQuote(payload) {
   const quote = {
     indexName: stripHtml(data.f58 || data.f14 || "上证指数"),
     indexPrice: price,
-    indexChange: change ?? toNumber(data.f3) ?? 0,
+    indexChange: change ?? toNumber(data.f3) ?? null,
     totalAmount: amount ?? toNumber(data.f6) ?? 0
   };
   const countFields = {
@@ -321,6 +321,10 @@ function parseIndexQuote(payload) {
     const value = toNumber(data[field]);
     if (value !== null) quote[key] = value;
   }
+  if (Number.isFinite(quote.advance) && Number.isFinite(quote.decline)) {
+    const active = quote.advance + quote.decline;
+    quote.breadth = active ? (quote.advance / active) * 100 : null;
+  }
   return quote;
 }
 
@@ -332,7 +336,7 @@ function parseMarketOverview(payload) {
   const overview = {
     indexName: shanghai.indexName || "上证指数",
     indexPrice: shanghai.indexPrice ?? null,
-    indexChange: shanghai.indexChange || 0,
+    indexChange: shanghai.indexChange ?? null,
     totalAmount: (shanghai.totalAmount || 0) + (shenzhen.totalAmount || 0)
   };
   for (const key of ["advance", "decline", "flat", "limitUp", "limitDown"]) {
@@ -341,7 +345,7 @@ function parseMarketOverview(payload) {
   }
   if (Number.isFinite(overview.advance) && Number.isFinite(overview.decline)) {
     const active = overview.advance + overview.decline;
-    overview.breadth = active ? (overview.advance / active) * 100 : 50;
+    overview.breadth = active ? (overview.advance / active) * 100 : null;
   }
   return overview;
 }
@@ -403,7 +407,7 @@ function parseMarketList(payload) {
     limitUp,
     limitDown,
     totalAmount,
-    breadth: active ? (advance / active) * 100 : 50,
+    breadth: active ? (advance / active) * 100 : null,
     sampleSize: rows.length,
     sampleLimited: rows.length < 500
   };

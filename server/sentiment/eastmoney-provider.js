@@ -1,6 +1,7 @@
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const config = require("./eastmoney/config");
+const { attachSnapshotQuality, evaluateSnapshotQuality } = require("./eastmoney/quality");
 
 const latestFile = process.env.EASTMONEY_LATEST_FILE || path.join(config.dataRoot, "latest.json");
 const seedFile = process.env.EASTMONEY_SEED_FILE || path.join(config.dataRoot, "seed.json");
@@ -25,7 +26,8 @@ function describeSnapshot(file, data, ageHours, stale) {
     tradeDate: data.tradeDate || null,
     mode: data.mode || null,
     posts: data.meta?.postCount ?? null,
-    stocks: data.meta?.stocksCovered ?? null
+    stocks: data.meta?.stocksCovered ?? null,
+    quality: data.meta?.quality || evaluateSnapshotQuality(data, { fresh: true })
   };
 }
 
@@ -62,7 +64,7 @@ async function fetchDaily() {
   for (const file of [latestFile, seedFile]) {
     try {
       const { data, ageHours } = await loadSnapshot(file);
-      return {
+      const snapshot = {
         ...data,
         meta: {
           ...(data.meta || {}),
@@ -71,6 +73,7 @@ async function fetchDaily() {
           snapshotFile: file === seedFile ? "seed.json" : "latest.json"
         }
       };
+      return attachSnapshotQuality(snapshot, { fresh: true });
     } catch (error) {
       if (file === latestFile) {
         latestError = error;
