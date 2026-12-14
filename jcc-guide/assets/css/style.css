@@ -1519,6 +1519,12 @@ main {
   margin-bottom: 15px;
 }
 
+.lineup-heading h2 {
+  font-size: clamp(44px, 4.2vw, 56px);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+
 .lineup-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -1590,6 +1596,34 @@ main {
 .lineup-result b {
   color: #e7ecf5;
   font-size: 11px;
+}
+
+.lineup-code-count {
+  display: inline-flex;
+  height: 28px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 9px;
+  color: #9fe3cb;
+  font-size: 7.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: rgba(67, 219, 164, 0.07);
+  border: 1px solid rgba(67, 219, 164, 0.14);
+  border-radius: 8px;
+}
+
+.lineup-code-count i {
+  width: 5px;
+  height: 5px;
+  background: #43dba4;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(67, 219, 164, 0.8);
+}
+
+.lineup-code-count b {
+  color: #d9fff2;
+  font-size: 10px;
 }
 
 .lineup-favorite-filter {
@@ -4588,6 +4622,7 @@ body.drawer-open .detail-drawer {
 
   .lineup-toolbar-actions {
     width: 100%;
+    flex-wrap: wrap;
     justify-content: space-between;
   }
 
@@ -5473,6 +5508,123 @@ body.drawer-open .detail-drawer {
   border-radius: 5px;
 }
 
+.lineup-code-panel {
+  position: relative;
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 12px;
+  background:
+    linear-gradient(100deg, rgba(67, 219, 164, 0.07), transparent 42%),
+    rgba(255, 255, 255, 0.018);
+  border: 1px solid rgba(67, 219, 164, 0.13);
+  border-radius: 9px;
+}
+
+.lineup-code-panel.is-unavailable {
+  background: rgba(255, 255, 255, 0.016);
+  border-color: rgba(255, 255, 255, 0.055);
+}
+
+.lineup-code-copy {
+  min-width: 0;
+}
+
+.lineup-code-kicker {
+  display: block;
+  color: #75c7ab;
+  font-size: 6.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.lineup-code-panel.is-unavailable .lineup-code-kicker {
+  color: var(--muted-2);
+}
+
+.lineup-code-copy strong {
+  display: block;
+  margin-top: 3px;
+  color: #edf6f2;
+  font-size: 10px;
+}
+
+.lineup-code-copy p {
+  max-width: 660px;
+  margin: 3px 0 0;
+  color: #92a49f;
+  font-size: 7.5px;
+  line-height: 1.6;
+}
+
+.lineup-code-copy p b {
+  color: #baf4df;
+}
+
+.lineup-code-copy code {
+  display: block;
+  max-width: 680px;
+  margin-top: 6px;
+  overflow: hidden;
+  color: #8c9a95;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 6.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lineup-code-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.lineup-copy-code {
+  height: 29px;
+  padding: 0 12px;
+  color: #06150f;
+  font: inherit;
+  font-size: 8px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #6ee7bf, #43dba4);
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: filter 0.17s ease, transform 0.17s ease;
+}
+
+.lineup-copy-code:hover,
+.lineup-copy-code:focus-visible {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.lineup-copy-code.is-copied {
+  background: linear-gradient(135deg, #d9fff2, #9fe3cb);
+}
+
+.lineup-code-actions a {
+  color: #7f8c87;
+  font-size: 6.5px;
+  text-decoration: none;
+}
+
+.lineup-code-actions a:hover {
+  color: #baf4df;
+}
+
+.lineup-code-status {
+  max-width: 190px;
+  color: #75c7ab;
+  font-size: 6.5px;
+  line-height: 1.45;
+  text-align: right;
+}
+
 @media (max-width: 1150px) {
   .lineup-row {
     grid-template-columns: 54px 164px minmax(0, 1fr) 170px 34px;
@@ -5541,9 +5693,17 @@ body.drawer-open .detail-drawer {
   .lineup-detail-wide {
     grid-column: auto;
   }
+
+  .lineup-code-panel {
+    flex-wrap: wrap;
+  }
 }
 
 @media (max-width: 720px) {
+  .lineup-heading h2 {
+    font-size: 36px;
+  }
+
   .lineup-row {
     grid-template-areas:
       "tier identity favorite"
@@ -5588,5 +5748,38 @@ body.drawer-open .detail-drawer {
   .lineup-carry-build {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .lineup-code-panel {
+    grid-column: auto;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+    padding-bottom: 13px;
+  }
+
+  .lineup-code-copy p {
+    font-size: 8px;
+  }
+
+  .lineup-code-copy code {
+    display: -webkit-box;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .lineup-code-actions {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .lineup-code-actions .lineup-code-status {
+    max-width: none;
+    flex: 1 1 100%;
+    text-align: left;
   }
 }

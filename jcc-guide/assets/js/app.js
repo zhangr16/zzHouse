@@ -108,6 +108,8 @@
   const HEX_TIER_ORDER = ["S", "A", "B", "C", "D"];
   const LINEUP_TIER_ORDER = ["S", "A", "B", "C", "D"];
   const LINEUP_RECOMMENDED_TIERS = new Set(["S", "A", "B"]);
+  const DEFAULT_HERO_COST_FILTER = "4-5";
+  const HIGH_COST_FILTER = new Set([4, 5]);
   const LINEUP_TIER_LABELS = {
     S: "版本强势",
     A: "稳定上分",
@@ -115,6 +117,8 @@
     C: "条件阵容",
     D: "低优先度",
   };
+  const JCC_CODE_EXACT_ROSTER_THRESHOLD = 0.8;
+  const JCC_CODE_CARRY_ROSTER_THRESHOLD = 0.5;
   const FAVORITE_COMPS_KEY = "jcc-favorite-lineups-v1";
   const HEX_RARITIES = [
     { key: "all", label: "全部" },
@@ -144,6 +148,7 @@
     lineupFavoriteFilter: document.querySelector("#lineupFavoriteFilter"),
     lineupFavoriteCount: document.querySelector("#lineupFavoriteCount"),
     lineupResultCount: document.querySelector("#lineupResultCount"),
+    lineupCodeCount: document.querySelector("#lineupCodeCount"),
     lineupGrid: document.querySelector("#lineupGrid"),
     lineupEmptyState: document.querySelector("#lineupEmptyState"),
     matchupNavCount: document.querySelector("#matchupNavCount"),
@@ -191,7 +196,7 @@
   let navScrollFrame = 0;
 
   const state = {
-    cost: "all",
+    cost: DEFAULT_HERO_COST_FILTER,
     query: "",
     sort: "default",
     hexTier: "all",
@@ -215,6 +220,8 @@
   const itemMatches = buildItemMatches();
   const compCatalog = buildCompCatalog();
   const lineupCatalog = buildLineupCatalog();
+  const jccLineupCodeCatalog = buildJccLineupCodeCatalog();
+  attachJccLineupCodes(lineupCatalog, jccLineupCodeCatalog);
   const compByClusterId = new Map(compCatalog.map((comp) => [comp.clusterId, comp]));
   const starterCompsByItem = buildStarterCompIndex(compCatalog);
   const starterItemsData = buildStarterItems();
@@ -519,6 +526,81 @@
     }).filter(Boolean);
   }
 
+  function isValidJccLineupCode(code) {
+    return /^【阵容码】#[^#]+#[A-Za-z0-9+/=]+$/.test(String(code || "").trim());
+  }
+
+  function buildJccLineupCodeCatalog() {
+    const snapshot = window.JCC_LINEUP_CODES;
+    if (!snapshot || !Array.isArray(snapshot.strategies)) return [];
+
+    return snapshot.strategies
+      .map((strategy) => {
+        const heroIds = Array.from(new Set((strategy.heroIds || []).map(String).filter(Boolean)));
+        const code = String(strategy.code || "").trim();
+        if (!heroIds.length || !isValidJccLineupCode(code)) return null;
+        return {
+          ...strategy,
+          code,
+          heroIds,
+          heroIdSet: new Set(heroIds),
+          carryId: String(strategy.carryId || ""),
+        };
+      })
+      .filter(Boolean);
+  }
+
+  function jccCodeMatchFor(lineup, strategies) {
+    const lineupIds = new Set(lineup.roster.map((hero) => String(hero.id)));
+    const carryId = String(lineup.carry?.id || "");
+    let best = null;
+
+    strategies.forEach((strategy) => {
+      let overlap = 0;
+      lineupIds.forEach((heroId) => {
+        if (strategy.heroIdSet.has(heroId)) overlap += 1;
+      });
+      if (!overlap) return;
+
+      const unionSize = new Set([...lineupIds, ...strategy.heroIds]).size;
+      const rosterSimilarity = overlap / unionSize;
+      const exactRoster = overlap === lineupIds.size && overlap === strategy.heroIds.length;
+      const carryMatch = carryId === strategy.carryId;
+      const accepted =
+        exactRoster ||
+        rosterSimilarity >= JCC_CODE_EXACT_ROSTER_THRESHOLD ||
+        (carryMatch && rosterSimilarity >= JCC_CODE_CARRY_ROSTER_THRESHOLD);
+      if (!accepted) return;
+
+      const score = (exactRoster ? 1000 : 0) + (carryMatch ? 120 : 0) + rosterSimilarity * 100 + overlap;
+      if (!best || score > best.score) {
+        best = {
+          strategy,
+          overlap,
+          rosterSimilarity,
+          exactRoster,
+          carryMatch,
+          score,
+          label: exactRoster && carryMatch
+            ? "同构阵容 · 同主 C"
+            : exactRoster
+              ? "同构阵容"
+              : carryMatch
+                ? "同主 C 高重合"
+                : "高重合参考阵容",
+        };
+      }
+    });
+
+    return best;
+  }
+
+  function attachJccLineupCodes(lineups, strategies) {
+    lineups.forEach((lineup) => {
+      lineup.jccCodeMatch = jccCodeMatchFor(lineup, strategies);
+    });
+  }
+
   function loadFavoriteCompIds() {
     try {
       const raw = window.localStorage && window.localStorage.getItem(FAVORITE_COMPS_KEY);
@@ -663,6 +745,37 @@
     };
   }
 
+  function lineupCodePanel(lineup) {
+    const match = lineup.jccCodeMatch;
+    if (!match) {
+      return `
+        <div class="lineup-code-panel is-unavailable">
+          <div class="lineup-code-copy">
+            <span class="lineup-code-kicker">JCC LINEUP CODE</span>
+            <strong>暂无同构金铲铲阵容码</strong>
+            <p>当前 MetaTFT 变体还没有匹配到金铲铲 S19 的高重合阵容。为避免导入后棋子或装备错位，这里不生成占位码。</p>
+          </div>
+        </div>`;
+    }
+
+    const strategy = match.strategy;
+    const overlapText = `${match.overlap}/${lineup.roster.length}`;
+    return `
+      <div class="lineup-code-panel">
+        <div class="lineup-code-copy">
+          <span class="lineup-code-kicker">JCC LINEUP CODE</span>
+          <strong>${escapeHtml(strategy.title)} · ${escapeHtml(match.label)}</strong>
+          <p>与当前阵容重合 <b>${overlapText}</b> 名弈子，阵容相似度 <b>${formatSimilarity(match.rosterSimilarity)}</b>。阵容码来自金铲铲 S19 阵容库，复制后可在金铲铲阵容工具中导入；棋子星级与装备分配以该码为准。</p>
+          <code title="${escapeHtml(strategy.code)}">${escapeHtml(strategy.code)}</code>
+        </div>
+        <div class="lineup-code-actions">
+          <button class="lineup-copy-code" type="button" data-copy-code="${lineup.clusterId}">复制阵容码</button>
+          <a href="${escapeHtml(strategy.sourceUrl)}" target="_blank" rel="noreferrer">查看来源 ↗</a>
+          <span class="lineup-code-status" aria-live="polite"></span>
+        </div>
+      </div>`;
+  }
+
   function lineupCard(lineup) {
     const isFavorite = favoriteCompIds.has(String(lineup.clusterId));
     const isExpanded = state.expandedLineupId === String(lineup.clusterId);
@@ -747,6 +860,7 @@
             </div>
             <div class="lineup-build-items">${buildItems}</div>
           </div>
+          ${lineupCodePanel(lineup)}
         </div>
       </article>`;
   }
@@ -774,6 +888,11 @@
     }
     if (els.lineupFavoriteCount) els.lineupFavoriteCount.textContent = favoriteCompIds.size;
     if (els.lineupNavCount) els.lineupNavCount.textContent = lineupCatalog.length;
+    if (els.lineupCodeCount) {
+      const count = lineupCatalog.filter((lineup) => lineup.jccCodeMatch).length;
+      const value = els.lineupCodeCount.querySelector("b");
+      if (value) value.textContent = count;
+    }
   }
 
   function renderLineups() {
@@ -802,6 +921,49 @@
         });
       }
     }
+  }
+
+  function copyTextToClipboard(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise((resolve, reject) => {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      textarea.style.pointerEvents = "none";
+      document.body.appendChild(textarea);
+      textarea.select();
+      const copied = document.execCommand && document.execCommand("copy");
+      document.body.removeChild(textarea);
+      copied ? resolve() : reject(new Error("copy failed"));
+    });
+  }
+
+  function copyLineupCode(clusterId, button) {
+    const lineup = lineupCatalog.find((item) => String(item.clusterId) === String(clusterId));
+    const code = lineup?.jccCodeMatch?.strategy?.code;
+    if (!code || !button) return;
+    const panel = button.closest(".lineup-code-panel");
+    const status = panel?.querySelector(".lineup-code-status");
+
+    copyTextToClipboard(code)
+      .then(() => {
+        button.textContent = "已复制 ✓";
+        button.classList.add("is-copied");
+        if (status) status.textContent = "阵容码已复制，可前往金铲铲阵容工具导入。";
+        window.setTimeout(() => {
+          if (!document.contains(button)) return;
+          button.textContent = "复制阵容码";
+          button.classList.remove("is-copied");
+          if (status) status.textContent = "";
+        }, 1800);
+      })
+      .catch(() => {
+        if (status) status.textContent = "自动复制失败，请手动选中上方阵容码复制。";
+      });
   }
 
   function buildStarterCompIndex(comps) {
@@ -967,7 +1129,8 @@
     const query = normalize(state.query);
     return sortedHeroes(
       data.heroes.filter((hero) => {
-        if (state.cost !== "all" && String(hero.cost) !== state.cost) return false;
+        if (state.cost === DEFAULT_HERO_COST_FILTER && !HIGH_COST_FILTER.has(Number(hero.cost))) return false;
+        if (!["all", DEFAULT_HERO_COST_FILTER].includes(state.cost) && String(hero.cost) !== state.cost) return false;
         return !query || heroSearchText(hero).includes(query);
       })
     );
@@ -1005,12 +1168,18 @@
 
   function renderCostFilters() {
     const costCounts = data.meta.costCounts;
-    const buttons = [`<button class="cost-filter active" type="button" data-cost="all">全部 <small>${data.meta.heroCount}</small></button>`];
+    const highCostCount = Array.from(HIGH_COST_FILTER).reduce((sum, cost) => sum + Number(costCounts[cost] || 0), 0);
+    const buttons = [
+      `<button class="cost-filter${state.cost === DEFAULT_HERO_COST_FILTER ? " active" : ""}" type="button" data-cost="${DEFAULT_HERO_COST_FILTER}">
+        4–5费 <small>${highCostCount}</small>
+      </button>`,
+      `<button class="cost-filter${state.cost === "all" ? " active" : ""}" type="button" data-cost="all">全部 <small>${data.meta.heroCount}</small></button>`,
+    ];
     Object.keys(costCounts)
       .sort((a, b) => Number(a) - Number(b))
       .forEach((cost) => {
         buttons.push(`
-          <button class="cost-filter" type="button" data-cost="${cost}">
+          <button class="cost-filter${state.cost === cost ? " active" : ""}" type="button" data-cost="${cost}">
             <i class="cost-dot cost-${cost}"></i>${cost}费 <small>${costCounts[cost]}</small>
           </button>`);
       });
@@ -1482,7 +1651,12 @@
   function renderHeroes() {
     const heroes = filteredHeroes();
     els.resultCount.textContent = heroes.length;
-    els.filterHint.textContent = state.cost === "all" ? "· 全部费用" : `· ${state.cost}费弈子`;
+    els.filterHint.textContent =
+      state.cost === "all"
+        ? "· 全部费用"
+        : state.cost === DEFAULT_HERO_COST_FILTER
+          ? "· 4–5费弈子"
+          : `· ${state.cost}费弈子`;
     els.heroGrid.innerHTML = heroes.map(heroCard).join("");
     els.heroGrid.hidden = heroes.length === 0;
     els.emptyState.hidden = heroes.length !== 0;
@@ -1587,13 +1761,13 @@
   }
 
   function resetFilters() {
-    state.cost = "all";
+    state.cost = DEFAULT_HERO_COST_FILTER;
     state.query = "";
     state.sort = "default";
     els.searchInput.value = "";
     els.sortSelect.value = "default";
     els.costFilters.querySelectorAll(".cost-filter").forEach((button) => {
-      button.classList.toggle("active", button.dataset.cost === "all");
+      button.classList.toggle("active", button.dataset.cost === DEFAULT_HERO_COST_FILTER);
     });
     renderHeroes();
   }
@@ -1678,6 +1852,13 @@
 
     if (els.lineupGrid) {
       els.lineupGrid.addEventListener("click", (event) => {
+        const copyButton = event.target.closest("[data-copy-code]");
+        if (copyButton) {
+          event.preventDefault();
+          event.stopPropagation();
+          copyLineupCode(copyButton.dataset.copyCode, copyButton);
+          return;
+        }
         const favoriteButton = event.target.closest("[data-favorite-comp]");
         if (favoriteButton) {
           event.preventDefault();
@@ -1691,13 +1872,14 @@
           handleHeroActivate(event);
           return;
         }
+        if (event.target.closest("a")) return;
         const card = event.target.closest("[data-lineup-id]");
         if (card) toggleExpandedLineup(card.dataset.lineupId);
       });
 
       els.lineupGrid.addEventListener("keydown", (event) => {
         if (event.key !== "Enter" && event.key !== " ") return;
-        if (event.target.closest("button")) return;
+        if (event.target.closest("button, a")) return;
         const card = event.target.closest("[data-lineup-id]");
         if (!card) return;
         event.preventDefault();

@@ -3,7 +3,7 @@ const path = require("node:path");
 
 const root = process.cwd();
 const output = path.join(root, "dist");
-const entries = ["index.html", "portal.css", "cloud-worship", "cloud-fishing", "food-fun", "not-a-leek"];
+const entries = ["index.html", "portal.css", "cloud-worship", "cloud-fishing", "food-fun", "not-a-leek", "jcc-guide"];
 
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output, { recursive: true });
