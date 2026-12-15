@@ -24,6 +24,7 @@
   <link rel="icon" type="image/png" sizes="256x256" href="assets/images/favicon-crest.png">
   <link rel="apple-touch-icon" href="assets/images/favicon-crest.png">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/hero-detail.css">
 </head>
 <body class="rail-expanded">
   <div class="page-glow page-glow-a" aria-hidden="true"></div>
@@ -196,7 +197,7 @@
             <span class="section-kicker">COMPS · TIER LIST &amp; FAVORITES</span>
             <h2 id="lineups-title">阵容评级榜单</h2>
           </div>
-          <p>按金铲铲 S19 版本 19.1a 的真实对局样本排列，采用 S/A/B/C/D 评级；默认展示推荐度更高的 S/A/B，点击阵容可查看详细数据、主 C 装备、站位与金铲铲阵容码。</p>
+          <p>按金铲铲 S19 版本 19.1a 的真实对局样本排列，采用 S/A/B/C/D 评级，默认展示全部阵容；可按推荐或评级筛选，点击阵容可查看详细数据、主 C 装备、站位与金铲铲阵容码。</p>
         </div>
 
         <div class="lineup-toolbar">
@@ -207,7 +208,7 @@
           </label>
           <div class="lineup-toolbar-actions">
             <span class="lineup-code-count" id="lineupCodeCount" title="可用的金铲铲 S19 阵容码"><i></i><b>24</b> 套可复制阵容码</span>
-            <span class="lineup-result"><b id="lineupResultCount">9</b> 套可见</span>
+            <span class="lineup-result"><b id="lineupResultCount">24</b> 套可见</span>
             <button class="lineup-favorite-filter" id="lineupFavoriteFilter" type="button" aria-pressed="false" title="只看我收藏的阵容">
               <span aria-hidden="true">☆</span> 我的收藏 <small id="lineupFavoriteCount">0</small>
             </button>
@@ -461,6 +462,7 @@
   <script src="assets/js/matchups.js"></script>
   <script src="assets/js/equip-fit-data.js"></script>
   <script src="assets/js/dataj-data.js"></script>
+  <script src="assets/js/hero-detail.js"></script>
   <script src="assets/js/version-update-data.js"></script>
   <script src="assets/js/app.js"></script>
 </body>

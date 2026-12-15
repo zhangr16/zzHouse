@@ -533,7 +533,7 @@
     equipFitQuery: "",
     equipFitKey: "",
     equipFitExpanded: false,
-    lineupTier: "recommended",
+    lineupTier: "all",
     lineupQuery: "",
     lineupFavoritesOnly: false,
     expandedLineupId: "",
@@ -893,7 +893,11 @@
   function heroDetailAttrs(hero, customTitle = "") {
     const name = hero?.name || "棋子";
     const title = customTitle || `查看${name}详情页`;
-    return `href="${escapeHtml(lineupHeroHref(hero))}" title="${escapeHtml(title)}" aria-label="查看${escapeHtml(name)}详情页"`;
+    const heroId = hero?.id ? ` data-hero-id="${escapeHtml(hero.id)}"` : "";
+    const heroKey = hero?.key ? ` data-hero-key="${escapeHtml(hero.key)}"` : "";
+    const datajHeroId = lineupHeroDatajId(hero);
+    const dataj = datajHeroId ? ` data-dataj-hero-id="${escapeHtml(datajHeroId)}"` : "";
+    return `href="${escapeHtml(lineupHeroHref(hero))}" data-hero-drawer="1"${heroId}${heroKey}${dataj} title="${escapeHtml(title)}" aria-label="查看${escapeHtml(name)}详情页"`;
   }
 
   function isTankRole(hero) {
@@ -1987,9 +1991,9 @@
           <span>${favoritesOnly ? "☆" : "⌕"}</span>
           <h3>${favoritesOnly ? "还没有收藏阵容" : "这个评级暂无阵容"}</h3>
           <p>${favoritesOnly ? "点击阵容右侧的星标，就能在这里快速找到。" : "切换其他评级或清空筛选条件试试。"}</p>
-          <button type="button" id="lineupEmptyReset">查看推荐阵容</button>`;
+          <button type="button" id="lineupEmptyReset">查看全部阵容</button>`;
         document.querySelector("#lineupEmptyReset")?.addEventListener("click", () => {
-          state.lineupTier = "recommended";
+          state.lineupTier = "all";
           state.lineupQuery = "";
           state.lineupFavoritesOnly = false;
           if (els.lineupSearchInput) els.lineupSearchInput.value = "";
@@ -2576,6 +2580,12 @@
     const color = COST_COLORS[hero.cost] || COST_COLORS[4];
     if (els.spotlightLink) {
       els.spotlightLink.href = lineupHeroHref(hero);
+      els.spotlightLink.dataset.heroDrawer = "1";
+      els.spotlightLink.dataset.heroId = String(hero.id || "");
+      els.spotlightLink.dataset.heroKey = String(hero.key || "");
+      const datajHeroId = lineupHeroDatajId(hero);
+      if (datajHeroId) els.spotlightLink.dataset.datajHeroId = datajHeroId;
+      else delete els.spotlightLink.dataset.datajHeroId;
       els.spotlightLink.title = `查看${hero.name}详情页`;
       els.spotlightLink.setAttribute("aria-label", `查看${hero.name}详情页`);
     }
@@ -4807,99 +4817,97 @@
     }
   }
 
-  function drawerItem(item) {
-    return `
-      <article class="drawer-item">
-        <img src="${escapeHtml(item.icon)}" alt="${escapeHtml(item.name)}" loading="lazy">
-        <div class="drawer-item-copy">
-          <strong>${escapeHtml(item.name)}</strong>
-          <p>${escapeHtml(item.effect || "装备效果以游戏内说明为准。")}</p>
-        </div>
-        <div class="drawer-item-stat">
-          <span><b>${formatPercent(item.top4)}</b>前四</span>
-          <span><b>${formatCount(item.count)}</b>登场</span>
-        </div>
-      </article>`;
+  function heroRefFromHref(href) {
+    try {
+      const raw = String(href || "");
+      const queryIndex = raw.indexOf("?");
+      const query = queryIndex >= 0 ? raw.slice(queryIndex + 1) : raw;
+      const params = new URLSearchParams(query);
+      const ref = {
+        id: params.get("hero") || "",
+        key: params.get("key") || "",
+        datajHeroId: params.get("dataj") || "",
+      };
+      return ref.id || ref.key || ref.datajHeroId ? ref : null;
+    } catch (error) {
+      return null;
+    }
   }
 
-  function renderDrawer(hero) {
-    const color = COST_COLORS[hero.cost] || COST_COLORS[4];
-    const glow = COST_GLOWS[hero.cost] || COST_GLOWS[4];
-    const hasDataJItems = hero.items.some((item) => item.source === "DataJ");
-    const itemSectionLabel = hasDataJItems ? "优先推荐 5 件" : "补充推荐 5 件";
-    const itemNote = hasDataJItems
-      ? "装备顺序与单件胜率来自金铲铲 S19 对局统计；缺失的装备或补齐项使用补充样本。"
-      : "暂无该弈子的推荐装备统计，当前装备顺序与胜率使用补充样本。";
-    const statsLabel = hero.stats?.source === "DataJ" ? data.meta.statsScope || "金铲铲统计" : data.meta.statsScope || "对局统计";
-    const traits = hero.traits
-      .map((trait) => `<span class="drawer-trait">${escapeHtml(trait)}</span>`)
-      .join("");
-
-    els.drawerContent.innerHTML = `
-      <div class="drawer-hero" style="--drawer-cost:${color};--drawer-glow:${glow}">
-        <div class="drawer-ident">
-          <a class="drawer-portrait" ${heroDetailAttrs(hero)}><img src="${escapeHtml(hero.img)}" alt="${escapeHtml(hero.name)}"></a>
-          <div class="drawer-name-wrap">
-            <span class="drawer-cost">${hero.cost}费 · ${escapeHtml(hero.role)}</span>
-            <h2>${escapeHtml(hero.name)}</h2>
-            <p>${escapeHtml(hero.title || hero.nickname || "")}</p>
-          </div>
-        </div>
-        <div class="drawer-traits">${traits}</div>
-      </div>
-      <div class="drawer-body">
-        <section class="drawer-section">
-          <div class="drawer-section-head">
-            <h3>推荐装备</h3>
-            <span>${escapeHtml(itemSectionLabel)}</span>
-          </div>
-          <div class="drawer-items">${hero.items.map(drawerItem).join("")}</div>
-        </section>
-        <section class="drawer-section">
-          <div class="drawer-section-head">
-            <h3>对局表现</h3>
-            <span>${escapeHtml(statsLabel)}</span>
-          </div>
-          <div class="drawer-metrics">
-            <div class="drawer-metric"><b>${formatPercent(hero.stats.top4)}</b><span>前四率</span></div>
-            <div class="drawer-metric"><b>${formatPercent(hero.stats.win)}</b><span>登顶率</span></div>
-            <div class="drawer-metric"><b>${formatPlace(hero.stats.place)}</b><span>平均名次</span></div>
-            <div class="drawer-metric"><b>${formatCount(hero.stats.count)}</b><span>登场次数</span></div>
-          </div>
-        </section>
-        <section class="drawer-section">
-          <div class="drawer-section-head">
-            <h3>${escapeHtml(hero.skillName || "英雄技能")}</h3>
-            <span>技能说明</span>
-          </div>
-          <div class="skill-card">
-            <strong>${escapeHtml(hero.skillName || "被动 / 主动技能")}</strong>
-            <p>${escapeHtml(hero.skill || "暂未收录技能详情。")}</p>
-          </div>
-        </section>
-        <p class="drawer-note">${escapeHtml(itemNote)} 不同强化符文、站位与对局环境会影响最终选择。</p>
-      </div>`;
+  function resolveHeroRef(input) {
+    if (!input) return null;
+    if (typeof input === "string") {
+      return (
+        heroById.get(input) ||
+        heroByKey.get(input) ||
+        heroByDatajId.get(input) ||
+        heroRefFromHref(input)
+      );
+    }
+    if (typeof input === "object") {
+      if (input.hero && typeof input.hero === "object") return input.hero;
+      return (
+        heroById.get(String(input.id || "")) ||
+        heroByKey.get(String(input.key || "")) ||
+        heroByDatajId.get(String(input.datajHeroId || input.dataj || "")) ||
+        input
+      );
+    }
+    return null;
   }
 
-  function openDrawer(heroId, trigger) {
-    const hero = heroById.get(String(heroId));
-    if (!hero) return;
+  function heroRefFromElement(element) {
+    if (!element || typeof element.getAttribute !== "function") return null;
+    const dataset = element.dataset || {};
+    const hrefRef = heroRefFromHref(element.getAttribute("href") || "") || {};
+    const ref = {
+      id: dataset.heroId || hrefRef.id || "",
+      key: dataset.heroKey || hrefRef.key || "",
+      datajHeroId: dataset.datajHeroId || hrefRef.datajHeroId || "",
+    };
+    if (!ref.id && !ref.key && !ref.datajHeroId) return null;
+    return resolveHeroRef(ref) || ref;
+  }
+
+  function openDrawer(heroOrRef, trigger) {
+    if (!els.drawer || !els.drawerContent) return;
+    const heroRef = resolveHeroRef(heroOrRef);
+    if (!heroRef) return;
+    const detailApi = window.JCC_HERO_DETAIL;
     state.lastTrigger = trigger || document.activeElement;
-    renderDrawer(hero);
     els.drawerBackdrop.hidden = false;
     els.drawer.setAttribute("aria-hidden", "false");
     document.body.classList.add("drawer-open");
+    els.drawer.scrollTop = 0;
+    if (detailApi && typeof detailApi.mount === "function") {
+      detailApi.mount(els.drawerContent, heroRef, { mode: "drawer" });
+    } else {
+      els.drawerContent.innerHTML = `
+        <div class="hd-page-empty">
+          <h1>详情模块加载失败</h1>
+          <p>请刷新页面后重试。</p>
+        </div>`;
+    }
     window.requestAnimationFrame(() => els.drawerClose.focus());
   }
 
   function closeDrawer() {
+    if (window.JCC_HERO_DETAIL && typeof window.JCC_HERO_DETAIL.cancel === "function") {
+      window.JCC_HERO_DETAIL.cancel();
+    }
     document.body.classList.remove("drawer-open");
     els.drawer.setAttribute("aria-hidden", "true");
+    const lastTrigger = state.lastTrigger;
     window.setTimeout(() => {
-      if (!document.body.classList.contains("drawer-open")) els.drawerBackdrop.hidden = true;
+      if (!document.body.classList.contains("drawer-open")) {
+        els.drawerBackdrop.hidden = true;
+        els.drawerContent.innerHTML = "";
+      }
     }, 310);
-    if (state.lastTrigger && document.contains(state.lastTrigger)) {
-      window.setTimeout(() => state.lastTrigger.focus(), 320);
+    if (lastTrigger && document.contains(lastTrigger)) {
+      window.setTimeout(() => {
+        if (!document.body.classList.contains("drawer-open")) lastTrigger.focus();
+      }, 320);
     }
   }
 
@@ -4934,20 +4942,38 @@
     renderHexes();
   }
 
-  function openHeroDetail(heroOrId) {
-    const hero = typeof heroOrId === "object" ? heroOrId : heroById.get(String(heroOrId || ""));
-    if (!hero) return;
-    window.location.href = lineupHeroHref(hero);
+  function openHeroDetail(heroOrId, trigger) {
+    const heroRef = resolveHeroRef(heroOrId);
+    if (!heroRef) return;
+    openDrawer(heroRef, trigger);
   }
 
   function handleHeroActivate(event) {
-    const card = event.target.closest("[data-hero-id]");
-    if (!card) return;
+    const card = event.target?.closest?.(
+      'a[href*="hero-detail.html"], [data-hero-drawer="1"], [data-hero-id]'
+    );
+    if (!card) return false;
+    const heroRef = heroRefFromElement(card);
+    if (!heroRef) return false;
     event.preventDefault();
-    openHeroDetail(card.dataset.heroId);
+    event.stopPropagation();
+    openHeroDetail(heroRef, card);
+    return true;
   }
 
   function bindEvents() {
+    document.addEventListener(
+      "click",
+      (event) => {
+        if (event.defaultPrevented) return;
+        const target = event.target?.closest?.(
+          'a[href*="hero-detail.html"], [data-hero-drawer="1"], [data-hero-id]'
+        );
+        if (target) handleHeroActivate(event);
+      },
+      true
+    );
+
     if (els.versionUpdateModule) {
       els.versionUpdateModule.addEventListener("click", (event) => {
         const tab = event.target.closest("[data-version-tab]");
@@ -5222,10 +5248,10 @@
     els.heroGrid.addEventListener("click", handleHeroActivate);
     els.heroGrid.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
-        const card = event.target.closest("[data-hero-id]");
+        const card = event.target.closest('a[href*="hero-detail.html"], [data-hero-drawer="1"], [data-hero-id]');
         if (card) {
           event.preventDefault();
-          openHeroDetail(card.dataset.heroId);
+          openHeroDetail(heroRefFromElement(card), card);
         }
       }
     });

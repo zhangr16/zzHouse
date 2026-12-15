@@ -1,10 +1,10 @@
 (function () {
   "use strict";
 
-  const DATA = window.JCC_DATA || { heroes: [], items: [] };
-  const LINEUPS = window.JCC_LINEUP_DATA || { comps: [] };
-  const DATAJ = window.JCC_DATAJ_DATA || { heroes: {}, items: {} };
-  const EQUIP_FIT = window.JCC_EQUIP_FIT_DATA || { items: [] };
+  let DATA = window.JCC_DATA || { heroes: [], items: [] };
+  let LINEUPS = window.JCC_LINEUP_DATA || { comps: [] };
+  let DATAJ = window.JCC_DATAJ_DATA || { heroes: {}, items: {} };
+  let EQUIP_FIT = window.JCC_EQUIP_FIT_DATA || { items: [] };
 
   const API_BASE = "https://www.dataj.cc/api/web";
   const API_QUERY = "setId=19&gameVersion=19.1a";
@@ -27,9 +27,14 @@
     D: "#7dd3fc",
   };
 
-  const root = document.querySelector("#heroDetailRoot");
-  const backBtn = document.querySelector("#heroBackBtn");
-  if (!root) return;
+  let root = null;
+  let backBtn = null;
+  let hero = null;
+  let heroVisuals = new Map();
+  let itemCatalog = { byId: new Map(), byName: new Map() };
+  let state = null;
+  let activeSession = 0;
+  const activeControllers = new Set();
 
   const MINIAPP_STORAGE_KEY = "jcc-miniapp-mode";
 
@@ -210,16 +215,49 @@
     return { byId, byName };
   }
 
-  const heroVisuals = buildHeroVisualMap();
-  const itemCatalog = buildItemCatalog();
-  const params = new URLSearchParams(window.location.search);
-  const requested = {
-    hero: params.get("hero") || "",
-    key: params.get("key") || "",
-    dataj: params.get("dataj") || "",
-  };
+  function refreshDataSources() {
+    DATA = window.JCC_DATA || { heroes: [], items: [] };
+    LINEUPS = window.JCC_LINEUP_DATA || { comps: [] };
+    DATAJ = window.JCC_DATAJ_DATA || { heroes: {}, items: {} };
+    EQUIP_FIT = window.JCC_EQUIP_FIT_DATA || { items: [] };
+    heroVisuals = buildHeroVisualMap();
+    itemCatalog = buildItemCatalog();
+  }
 
-  function findLocalHero() {
+  function requestedFromParams(params) {
+    return {
+      hero: params.get("hero") || "",
+      key: params.get("key") || "",
+      dataj: params.get("dataj") || params.get("datajHeroId") || "",
+    };
+  }
+
+  function normalizeRequestedRef(ref) {
+    if (ref instanceof URLSearchParams) return requestedFromParams(ref);
+    if (typeof ref === "string") {
+      const raw = ref.trim();
+      if (/^(?:https?:|hero-detail\.html|\?)/.test(raw) || raw.includes("hero=")) {
+        const queryIndex = raw.indexOf("?");
+        return requestedFromParams(new URLSearchParams(queryIndex >= 0 ? raw.slice(queryIndex + 1) : raw));
+      }
+      return { hero: raw, key: "", dataj: "" };
+    }
+    if (!ref || typeof ref !== "object") return { hero: "", key: "", dataj: "" };
+
+    const element = ref.nodeType === 1 ? ref : null;
+    const href = element?.getAttribute?.("href") || ref.href || ref.url || "";
+    const parsed = href ? normalizeRequestedRef(href) : { hero: "", key: "", dataj: "" };
+    const dataset = element?.dataset || {};
+    return {
+      hero: String(dataset.heroId || ref.hero || ref.id || ref.heroId || parsed.hero || ""),
+      key: String(dataset.heroKey || ref.key || parsed.key || ""),
+      dataj: String(
+        dataset.datajHeroId || ref.dataj || ref.datajHeroId || parsed.dataj || ""
+      ),
+    };
+  }
+
+  function findLocalHero(requested) {
     return (
       (DATA.heroes || []).find(
         (unit) =>
@@ -235,7 +273,7 @@
     );
   }
 
-  function findLineupUnit() {
+  function findLineupUnit(requested) {
     for (const comp of LINEUPS.comps || []) {
       const found = (comp.units || []).find(
         (unit) =>
@@ -248,64 +286,97 @@
     return null;
   }
 
-  function resolveHero() {
-    const local = findLocalHero();
-    const lineupUnit = findLineupUnit();
-    const djHero = local ? DATAJ.heroes?.[local.key] : null;
+  function resolveHero(ref) {
+    refreshDataSources();
+    const requested = normalizeRequestedRef(ref);
+    const source = ref && typeof ref === "object" && ref.nodeType !== 1 ? ref : {};
+    const local = findLocalHero(requested);
+    const lineupUnit = findLineupUnit(requested);
+    const djHero =
+      (local && DATAJ.heroes?.[local.key]) ||
+      Object.values(DATAJ.heroes || {}).find(
+        (entry) => requested.dataj && String(entry?.datajHeroId || "") === requested.dataj
+      ) ||
+      null;
     const datajHeroId = String(
       requested.dataj ||
         local?.datajHeroId ||
         djHero?.datajHeroId ||
         lineupUnit?.datajHeroId ||
+        source.datajHeroId ||
         ""
     );
-    if (!local && !lineupUnit && !datajHeroId) return null;
+    if (!local && !lineupUnit && !datajHeroId && !source.name) return null;
 
     const localStats = local?.stats || {};
+    const sourceStats = source.stats || {};
     const djStats = djHero || {};
+    const traits = Array.isArray(local?.traits)
+      ? local.traits
+      : Array.isArray(source.traits)
+        ? source.traits
+        : Array.isArray(lineupUnit?.traits)
+          ? lineupUnit.traits
+          : [];
     return {
-      id: String(local?.id || lineupUnit?.id || requested.hero || ""),
-      key: String(local?.key || lineupUnit?.key || requested.key || ""),
+      id: String(local?.id || lineupUnit?.id || source.id || requested.hero || ""),
+      key: String(local?.key || lineupUnit?.key || source.key || requested.key || ""),
       datajHeroId,
-      name: local?.name || lineupUnit?.name || djHero?.datajName || `棋子 ${datajHeroId}`,
-      nickname: local?.nickname || "",
-      title: local?.title || "",
-      cost: Number(local?.cost ?? lineupUnit?.cost ?? 0),
-      role: local?.role || (lineupUnit?.cost ? `${lineupUnit.cost} 费特殊单位` : "特殊单位"),
-      roleKey: local?.roleKey || "",
-      traits: Array.isArray(local?.traits) ? local.traits : [],
-      skillName: local?.skillName || "",
-      skill: local?.skill || "",
-      img: local?.img || lineupUnit?.img || heroVisuals.get(datajHeroId)?.img || "",
+      name:
+        local?.name ||
+        lineupUnit?.name ||
+        source.name ||
+        djHero?.datajName ||
+        `棋子 ${datajHeroId}`,
+      nickname: local?.nickname || source.nickname || "",
+      title: local?.title || source.title || "",
+      cost: Number(local?.cost ?? lineupUnit?.cost ?? source.cost ?? 0),
+      role:
+        local?.role ||
+        source.role ||
+        (lineupUnit?.cost ? `${lineupUnit.cost} 费特殊单位` : "特殊单位"),
+      roleKey: local?.roleKey || source.roleKey || "",
+      traits,
+      skillName: local?.skillName || source.skillName || "",
+      skill: local?.skill || source.skill || "",
+      img:
+        local?.img ||
+        lineupUnit?.img ||
+        source.img ||
+        heroVisuals.get(datajHeroId)?.img ||
+        "",
       localItems: Array.isArray(local?.items) ? local.items : [],
       stats: {
-        top4: firstFinite(djStats.top4, localStats.top4),
-        win: firstFinite(djStats.win, localStats.win),
-        avg: firstFinite(djStats.avg, localStats.place),
-        count: firstFinite(djStats.count, localStats.count),
-        pick: firstFinite(djStats.pick),
+        top4: firstFinite(djStats.top4, localStats.top4, sourceStats.top4),
+        win: firstFinite(djStats.win, localStats.win, sourceStats.win),
+        avg: firstFinite(djStats.avg, localStats.place, sourceStats.avg, sourceStats.place),
+        count: firstFinite(djStats.count, localStats.count, sourceStats.count),
+        pick: firstFinite(djStats.pick, sourceStats.pick),
       },
     };
   }
 
-  const hero = resolveHero();
-
-  const state = {
-    detail: null,
-    combos: [],
-    comps: [],
-    combosLoaded: false,
-    combosError: false,
-    corePromise: null,
-    positionStatus: "idle",
-    positionGroups: [],
-    positionAll: null,
-    positionGroupKey: "all",
-    positionFocusKey: "",
-    positionCompCount: 0,
-    positionError: "",
-    expandedComboId: "",
-  };
+  function createInitialState() {
+    return {
+      detail: null,
+      combos: [],
+      comps: [],
+      combosLoaded: false,
+      combosError: false,
+      corePromise: null,
+      coreSettled: false,
+      positionStatus: "idle",
+      positionSettled: false,
+      positionGroups: [],
+      positionAll: null,
+      positionGroupKey: "all",
+      positionFocusKey: "",
+      positionCompCount: 0,
+      positionError: "",
+      expandedComboId: "",
+      loading: true,
+    };
+  }
 
   function bindBackButton() {
     if (!backBtn || backBtn.dataset.backBound === "1") return;
@@ -340,6 +411,7 @@
   function fetchApi(path) {
     if (typeof window.fetch !== "function") return Promise.reject(new Error("fetch unavailable"));
     const controller = typeof window.AbortController === "function" ? new window.AbortController() : null;
+    if (controller) activeControllers.add(controller);
     const timer = controller ? window.setTimeout(() => controller.abort(), 18000) : 0;
     return window
       .fetch(`${API_BASE}${path}`, { mode: "cors", signal: controller?.signal })
@@ -349,7 +421,29 @@
       })
       .finally(() => {
         if (timer) window.clearTimeout(timer);
+        if (controller) activeControllers.delete(controller);
       });
+  }
+
+  function cancelRequests() {
+    activeControllers.forEach((controller) => {
+      try {
+        controller.abort();
+      } catch (error) {
+        // Ignore abort errors from already completed requests.
+      }
+    });
+    activeControllers.clear();
+  }
+
+  function syncLoading() {
+    if (!root || !hero || !state) return;
+    const needsRemoteData = Boolean(hero.datajHeroId);
+    const loading = needsRemoteData && (!state.coreSettled || !state.positionSettled);
+    state.loading = loading;
+    root.setAttribute("aria-busy", String(loading));
+    const indicator = root.querySelector("#heroDetailLoading");
+    if (indicator) indicator.hidden = !loading;
   }
 
   function resolveEquip(equip) {
@@ -424,7 +518,7 @@
   }
 
   function renderHeader() {
-    const head = document.querySelector("#heroDetailHead");
+    const head = root?.querySelector("#heroDetailHead");
     if (head) head.innerHTML = heroHeaderHtml();
   }
 
@@ -554,7 +648,7 @@
   }
 
   function renderItemsPanel() {
-    const panel = document.querySelector("#panel-items");
+    const panel = root?.querySelector("#panel-items");
     if (!panel) return;
     const allCombos = Array.isArray(state.combos) ? state.combos : [];
     const combos = allCombos.slice().sort(
@@ -887,12 +981,19 @@
     state.positionFocusKey = "";
   }
 
-  function ensurePositionData() {
+  function ensurePositionData(session = activeSession) {
+    if (!root || !hero || session !== activeSession) return;
+    const finish = () => {
+      if (session !== activeSession) return;
+      state.positionSettled = true;
+      syncLoading();
+    };
     if (!hero.datajHeroId) {
       resetPositionView();
       state.positionStatus = "done";
       state.positionError = "暂无可用站位数据";
       renderPositionPanel();
+      finish();
       return;
     }
     if (state.positionStatus === "loading" || state.positionStatus === "done") return;
@@ -900,6 +1001,7 @@
     renderPositionPanel();
 
     const run = () => {
+      if (session !== activeSession) return;
       const comps = relatedComps()
         .filter((comp) => comp.compId)
         .slice()
@@ -910,6 +1012,7 @@
         state.positionStatus = "done";
         state.positionError = "暂无关联阵容站位样本";
         renderPositionPanel();
+        finish();
         return;
       }
 
@@ -922,6 +1025,7 @@
         )
       )
         .then((results) => {
+          if (session !== activeSession) return;
           const builds = [];
           results.forEach((result) => {
             if (result.status !== "fulfilled") return;
@@ -938,17 +1042,22 @@
           state.positionStatus = "done";
           state.positionError = view.totalSamples ? "" : "暂无可用的真实站位样本";
           renderPositionPanel();
+          finish();
         })
         .catch(() => {
+          if (session !== activeSession) return;
           resetPositionView();
           state.positionStatus = "done";
           state.positionError = "站位数据加载失败，请稍后刷新重试。";
           renderPositionPanel();
+          finish();
         });
     };
 
     if (state.corePromise) {
-      state.corePromise.finally(run);
+      state.corePromise.finally(() => {
+        if (session === activeSession) run();
+      });
     } else {
       run();
     }
@@ -1071,7 +1180,7 @@
   }
 
   function renderPositionPanel() {
-    const panel = document.querySelector("#panel-position");
+    const panel = root?.querySelector("#panel-position");
     if (!panel) return;
 
     if (state.positionStatus === "idle" || state.positionStatus === "loading") {
@@ -1127,7 +1236,7 @@
 
   function toggleCombo(id) {
     state.expandedComboId = state.expandedComboId === id ? "" : id;
-    document.querySelectorAll(".hd-combo-card[data-combo-id]").forEach((card) => {
+    root?.querySelectorAll(".hd-combo-card[data-combo-id]").forEach((card) => {
       const active = card.dataset.comboId === state.expandedComboId;
       card.classList.toggle("is-expanded", active);
       const button = card.querySelector("[data-combo-toggle]");
@@ -1145,92 +1254,161 @@
 
   function updatePositionFocus(key, persist = false) {
     if (persist) state.positionFocusKey = key;
-    const container = document.querySelector("#hdPositionFocus");
+    const container = root?.querySelector("#hdPositionFocus");
     if (container) container.innerHTML = renderPositionFocus(key);
     if (persist) {
-      document.querySelectorAll(".hd-hex-cell[data-pos-key]").forEach((cell) => {
+      root?.querySelectorAll(".hd-hex-cell[data-pos-key]").forEach((cell) => {
         cell.classList.toggle("is-selected", cell.dataset.posKey === key);
       });
     }
   }
 
   function bindEvents() {
+    if (!root || root.dataset.heroDetailEvents === "1") return;
+    root.dataset.heroDetailEvents = "1";
     root.addEventListener("click", (event) => {
-      const comboButton = event.target.closest("[data-combo-toggle]");
+      if (!state || !root) return;
+      const comboButton = event.target.closest?.("[data-combo-toggle]");
       if (comboButton) {
         toggleCombo(comboButton.dataset.comboToggle);
         return;
       }
-      const groupButton = event.target.closest("[data-pos-group]");
+      const groupButton = event.target.closest?.("[data-pos-group]");
       if (groupButton) {
         setPositionGroup(groupButton.dataset.posGroup);
         return;
       }
-      const cell = event.target.closest("[data-pos-key]");
+      const cell = event.target.closest?.("[data-pos-key]");
       if (cell) updatePositionFocus(cell.dataset.posKey, true);
     });
 
     root.addEventListener("pointerover", (event) => {
-      const cell = event.target.closest("[data-pos-key]");
+      if (!state || !root) return;
+      const cell = event.target.closest?.("[data-pos-key]");
       if (cell) updatePositionFocus(cell.dataset.posKey);
     });
 
     root.addEventListener("focusin", (event) => {
-      const cell = event.target.closest("[data-pos-key]");
+      if (!state || !root) return;
+      const cell = event.target.closest?.("[data-pos-key]");
       if (cell) updatePositionFocus(cell.dataset.posKey);
     });
   }
 
-  function loadCoreData() {
+  function loadCoreData(session = activeSession) {
     if (!hero.datajHeroId) {
       state.combosLoaded = true;
-      return;
+      state.coreSettled = true;
+      state.corePromise = Promise.resolve();
+      syncLoading();
+      return state.corePromise;
     }
     const base = `/stats/hero/${encodeURIComponent(hero.datajHeroId)}`;
     const detailPromise = fetchApi(`${base}/detail?${API_QUERY}`)
       .then((payload) => {
+        if (session !== activeSession) return;
         state.detail = payload?.data || null;
         renderHeader();
       })
       .catch(() => {
+        if (session !== activeSession) return;
         renderHeader();
       });
     const combosPromise = fetchApi(`${base}/three-equip-combos?${API_QUERY}`)
       .then((payload) => {
+        if (session !== activeSession) return;
         state.combos = Array.isArray(payload?.data) ? payload.data : [];
         state.combosLoaded = true;
         renderItemsPanel();
       })
       .catch(() => {
+        if (session !== activeSession) return;
         state.combosLoaded = true;
         state.combosError = true;
         renderItemsPanel();
       });
     const compsPromise = fetchApi(`${base}/comps?${API_QUERY}`)
       .then((payload) => {
+        if (session !== activeSession) return;
         state.comps = Array.isArray(payload?.data) ? payload.data : [];
       })
       .catch(() => {});
-    state.corePromise = Promise.allSettled([detailPromise, combosPromise, compsPromise]);
+    state.corePromise = Promise.allSettled([detailPromise, combosPromise, compsPromise]).then(() => {
+      if (session !== activeSession) return;
+      state.coreSettled = true;
+      syncLoading();
+    });
+    return state.corePromise;
   }
 
-  function init() {
-    bindBackButton();
-    decorateInternalLinks();
-    document.title = `${hero.name} 棋子详情 · 泽铲图鉴`;
+  function cancel() {
+    activeSession += 1;
+    cancelRequests();
+    if (!root) return;
+    root.setAttribute("aria-busy", "false");
+    const indicator = root.querySelector("#heroDetailLoading");
+    if (indicator) indicator.hidden = true;
+  }
+
+  function mount(container, ref, options = {}) {
+    if (!container) return false;
+    activeSession += 1;
+    const session = activeSession;
+    cancelRequests();
+    root = container;
+    backBtn = options.standalone ? document.querySelector("#heroBackBtn") : null;
+    refreshDataSources();
+    hero = resolveHero(ref === undefined || ref === null ? window.location.search : ref);
+    state = createInitialState();
+
+    if (!hero) {
+      if (options.standalone) {
+        renderNotFound();
+      } else {
+        root.setAttribute("aria-busy", "false");
+        root.innerHTML = `
+          <div class="hd-page-empty">
+            <h1>没有找到这个棋子</h1>
+            <p>请重新选择弈子。</p>
+          </div>`;
+      }
+      return false;
+    }
+
+    if (options.standalone) {
+      bindBackButton();
+      decorateInternalLinks();
+      document.title = `${hero.name} 棋子详情 · 泽铲图鉴`;
+    }
+
+    root.setAttribute("aria-busy", "true");
     root.innerHTML = `
+      <div class="drawer-loading-strip" id="heroDetailLoading" role="status" aria-live="polite">
+        <span class="drawer-loading-spinner" aria-hidden="true"></span>
+        <span class="drawer-loading-copy">
+          <strong>正在加载棋子装备与站位…</strong>
+          <small>读取三件套胜率、站位与对局样本</small>
+        </span>
+      </div>
       <div class="hero-detail-head" id="heroDetailHead"></div>
       <section class="hero-detail-content" id="panel-items" aria-label="棋子装备与站位"></section>`;
     renderHeader();
     bindEvents();
-    loadCoreData();
+    loadCoreData(session);
     renderItemsPanel();
-    ensurePositionData();
+    ensurePositionData(session);
+    syncLoading();
+    return true;
   }
 
-  if (!hero) {
-    renderNotFound();
-  } else {
-    init();
+  window.JCC_HERO_DETAIL = {
+    mount,
+    resolveHero,
+    cancel,
+  };
+
+  const standaloneRoot = document.querySelector("#heroDetailRoot");
+  if (standaloneRoot) {
+    mount(standaloneRoot, window.location.search, { standalone: true });
   }
 })();

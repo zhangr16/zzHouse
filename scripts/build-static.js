@@ -12,4 +12,9 @@ for (const entry of entries) {
   fs.cpSync(path.join(root, entry), path.join(output, entry), { recursive: true });
 }
 
+for (const entry of fs.readdirSync(root)) {
+  if (!/^MP_verify_[^/]+\.txt$/.test(entry)) continue;
+  fs.cpSync(path.join(root, entry), path.join(output, entry));
+}
+
 console.log(`Static build completed: ${output}`);

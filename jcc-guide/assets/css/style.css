@@ -4395,7 +4395,7 @@ main {
   top: 0;
   right: 0;
   z-index: 100;
-  width: min(520px, 94vw);
+  width: min(980px, 96vw);
   height: 100vh;
   overflow-y: auto;
   background:
