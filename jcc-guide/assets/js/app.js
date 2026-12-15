@@ -8,6 +8,7 @@
   }
 
   const DATAJ = window.JCC_DATAJ_DATA || null;
+  const VERSION_UPDATE = window.JCC_VERSION_UPDATE || null;
   const SYNTH_ROSTER_SIZE = 8;
   const SYNTH_BEAM_WIDTH = 32;
   const SYNTH_CARRY_LIMIT = 10;
@@ -15,6 +16,29 @@
     ["音乐制作人", "制作人"],
     ["8比特音乐", "8比特"],
   ]);
+  const SYNTH_JAZZ_TRAIT = "爵士乐";
+  const SYNTH_JAZZ_ACTIVE_TRAIT_VALUE = 2.6;
+  const SYNTH_JAZZ_LEVEL_STEP = 1.8;
+  const SYNTH_EMBLEM_TIER_BONUS = 20;
+  const SYNTH_UNUSED_EMBLEM_PENALTY = 14;
+  const SYNTH_FOCUS_UNUSED_EMBLEM_PENALTY = 105;
+  const MINIAPP_STORAGE_KEY = "jcc-miniapp-mode";
+
+  function detectMiniAppMode() {
+    let mini = false;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      mini = params.get("miniapp") === "1" || /miniprogram/i.test(navigator.userAgent);
+      if (mini) window.sessionStorage.setItem(MINIAPP_STORAGE_KEY, "1");
+      else mini = window.sessionStorage.getItem(MINIAPP_STORAGE_KEY) === "1";
+    } catch (error) {
+      mini = /[?&]miniapp=1(?:&|$)/.test(window.location.search) || /miniprogram/i.test(navigator.userAgent);
+    }
+    document.documentElement.classList.toggle("is-miniapp", mini);
+    return mini;
+  }
+
+  const isMiniApp = detectMiniAppMode();
 
   applyMetaOverrides(data);
 
@@ -305,6 +329,11 @@
   const JCC_CODE_EXACT_ROSTER_THRESHOLD = 0.8;
   const JCC_CODE_CARRY_ROSTER_THRESHOLD = 0.5;
   const FAVORITE_COMPS_KEY = "jcc-favorite-lineups-v1";
+  const DATAJ_WEB_API = "https://www.dataj.cc/api/web";
+  const DATAJ_API_QUERY = "setId=19&gameVersion=19.1a";
+  const POSITION_ROW_COUNT = 4;
+  const POSITION_COL_COUNT = 7;
+  const POSITION_MIN_SAMPLE = 20;
   const HEX_RARITIES = [
     { key: "all", label: "全部" },
     { key: "prismatic", label: "彩色", value: "棱彩" },
@@ -313,15 +342,31 @@
   ];
   const HEX_ROUNDS = ["all", "2-1", "3-2", "4-2"];
   const EQUIP_FIT_TYPE_TABS = [
-    { key: "all", label: "全部" },
-    { key: "artifact", label: "神器" },
-    { key: "emblem", label: "纹章" },
+    { key: "standard", label: "基础装备" },
+    { key: "radiant", label: "光明装备" },
+    { key: "artifact", label: "神器装备" },
+    { key: "emblem", label: "纹章装备" },
+    { key: "all", label: "全部装备" },
   ];
-  const EQUIP_FIT_SORT_TABS = [
-    { key: "rating", label: "按评级" },
-    { key: "top4", label: "按前四率" },
-    { key: "count", label: "按样本" },
-  ];
+  const EQUIP_FIT_SORT_DEFAULT_DIR = {
+    name: "asc",
+    pick: "desc",
+    avg: "asc",
+    top4: "desc",
+    win: "desc",
+  };
+  const EQUIP_COMPONENT_IDS = new Set([
+    "1001",
+    "1002",
+    "1003",
+    "1004",
+    "1005",
+    "1006",
+    "1007",
+    "1008",
+    "1009",
+    "1010",
+  ]);
   const HEX_DATAJ_ALIASES = new Map(
     Object.entries({
       "节拍": "爆点 I",
@@ -378,6 +423,9 @@
       Number(hero.cost) !== 7 &&
       !(hero.traits || []).some((trait) => SYNTH_EXCLUDED_TRAITS.has(normalizeTraitName(trait)))
   );
+  const SYNTH_HERO_BIT_BY_KEY = new Map(
+    SYNTH_HERO_POOL.map((hero, index) => [String(hero.id), 1n << BigInt(index)])
+  );
 
   const els = {
     costFilters: document.querySelector("#costFilters"),
@@ -404,7 +452,7 @@
     heroEquipTabMeta: document.querySelector("#heroEquipTabMeta"),
     equipFitTabMeta: document.querySelector("#equipFitTabMeta"),
     heroNavCount: document.querySelector("#heroNavCount"),
-    equipFitTypeSelect: document.querySelector("#equipFitTypeSelect"),
+    equipFitTypeTabs: document.querySelector("#equipFitTypeTabs"),
     equipFitSearchInput: document.querySelector("#equipFitSearchInput"),
     equipFitCount: document.querySelector("#equipFitCount"),
     equipFitTableBody: document.querySelector("#equipFitTableBody"),
@@ -418,6 +466,7 @@
     lineupCodeCount: document.querySelector("#lineupCodeCount"),
     lineupGrid: document.querySelector("#lineupGrid"),
     lineupEmptyState: document.querySelector("#lineupEmptyState"),
+    versionUpdateModule: document.querySelector("#versionUpdateModule"),
     matchupNavCount: document.querySelector("#matchupNavCount"),
     matchupCount: document.querySelector("#matchupCount"),
     matchupSearchInput: document.querySelector("#matchupSearchInput"),
@@ -446,6 +495,7 @@
     sponsorModal: document.querySelector("#sponsorModal"),
     sponsorBackdrop: document.querySelector("#sponsorBackdrop"),
     sponsorClose: document.querySelector("#sponsorClose"),
+    spotlightLink: document.querySelector("#spotlightLink"),
     spotlightImage: document.querySelector("#spotlightImage"),
     spotlightCost: document.querySelector("#spotlightCost"),
     spotlightRole: document.querySelector("#spotlightRole"),
@@ -476,9 +526,10 @@
     emblemQuery: "",
     emblemSlots: ["", "", ""],
     emblemActiveSlot: 0,
-    equipView: "heroes",
+    equipView: "items",
     equipFitType: "artifact",
     equipFitSort: "pick",
+    equipFitSortDir: "desc",
     equipFitQuery: "",
     equipFitKey: "",
     equipFitExpanded: false,
@@ -534,13 +585,15 @@
   const heroTraitNameSets = new Map(
     data.heroes.map((hero) => [String(hero.id), new Set((hero.traits || []).map(normalizeTraitName))])
   );
-  const syntheticStrengthCache = new Map();
+  const syntheticHeroMetaCache = new Map();
   const syntheticCompCache = new Map();
   const matchupCatalog = buildMatchupCatalog();
   state.emblemSlots = ["", "", ""];
   state.equipFitKey = equipFitItems[0]?.key || "";
   state.matchupKey = String(matchupCatalog[0]?.comp.clusterId || "");
   const favoriteCompIds = loadFavoriteCompIds();
+  const lineupPositionCache = new Map();
+  const lineupPositionPending = new Map();
 
   const compactNumber = new Intl.NumberFormat("zh-CN", {
     notation: "compact",
@@ -628,6 +681,7 @@
   }
 
   function openSponsorModal() {
+    if (isMiniApp) return;
     if (!els.sponsorModal || !els.sponsorBackdrop) return;
     els.sponsorModal.hidden = false;
     els.sponsorBackdrop.hidden = false;
@@ -656,14 +710,27 @@
     setActiveNav(targetId);
   }
 
+  function focusNavSearchInput(targetId) {
+    const inputByTarget = {
+      hexes: els.hexSearchInput,
+      heroes: state.equipView === "items" ? els.equipFitSearchInput : els.searchInput,
+      lineups: els.lineupSearchInput,
+      "emblem-comps": els.emblemSearchInput,
+      matchups: els.matchupSearchInput,
+    };
+    const input = inputByTarget[targetId];
+    if (!input || input.disabled) return;
+    input.focus({ preventScroll: true });
+  }
+
   function updateActiveNav() {
     navScrollFrame = 0;
     if (navLockedTarget) return;
     const topbar = document.querySelector(".topbar");
     const threshold = (topbar ? topbar.offsetHeight : 67) + 42;
-    let activeTarget = "heroes";
+    let activeTarget = "lineups";
 
-    ["hexes", "heroes", "lineups", "emblem-comps", "matchups"].forEach((targetId) => {
+    ["hexes", "lineups", "heroes", "emblem-comps", "matchups", "version-update"].forEach((targetId) => {
       const section = navTargets.get(targetId);
       if (section && section.getBoundingClientRect().top <= threshold) {
         activeTarget = targetId;
@@ -788,6 +855,103 @@
     return "D";
   }
 
+  function finiteNumber(value) {
+    if (value === null || value === undefined || value === "") return null;
+    const number = Number(value);
+    return Number.isFinite(number) ? number : null;
+  }
+
+  function parseBoardPosition(raw) {
+    const match = String(raw || "").trim().match(/^(\d+)\s*,\s*(\d+)$/);
+    if (!match) return null;
+    const row = Number(match[1]);
+    const col = Number(match[2]);
+    if (row < 1 || row > POSITION_ROW_COUNT || col < 1 || col > POSITION_COL_COUNT) return null;
+    return { row, col, key: `${row},${col}` };
+  }
+
+  function lineupHeroDatajId(hero) {
+    const localHero = heroById.get(String(hero?.id || ""));
+    return String(
+      hero?.datajHeroId ||
+        localHero?.datajHeroId ||
+        (DATAJ && DATAJ.heroes && hero?.key ? DATAJ.heroes[hero.key]?.datajHeroId : "") ||
+        ""
+    );
+  }
+
+  function lineupHeroHref(hero) {
+    const params = new URLSearchParams();
+    if (hero?.id) params.set("hero", String(hero.id));
+    if (hero?.key) params.set("key", String(hero.key));
+    const datajHeroId = lineupHeroDatajId(hero);
+    if (datajHeroId) params.set("dataj", datajHeroId);
+    if (isMiniApp) params.set("miniapp", "1");
+    return `hero-detail.html?${params.toString()}`;
+  }
+
+  function heroDetailAttrs(hero, customTitle = "") {
+    const name = hero?.name || "棋子";
+    const title = customTitle || `查看${name}详情页`;
+    return `href="${escapeHtml(lineupHeroHref(hero))}" title="${escapeHtml(title)}" aria-label="查看${escapeHtml(name)}详情页"`;
+  }
+
+  function isTankRole(hero) {
+    const localHero = heroById.get(String(hero?.id || ""));
+    return /Tank/i.test(String(localHero?.roleKey || "")) || /坦克/.test(String(localHero?.role || ""));
+  }
+
+  function findLineupTank(roster, carry) {
+    const candidates = roster.filter((hero) => hero.key !== carry.key && Number(hero.cost) > 0);
+    if (!candidates.length) return null;
+    const tankCandidates = candidates.filter(isTankRole);
+    const pool = tankCandidates.length ? tankCandidates : candidates;
+    return (
+      pool
+        .slice()
+        .sort((a, b) => {
+          const coreDiff = Number(Boolean(b.isCore)) - Number(Boolean(a.isCore));
+          if (coreDiff) return coreDiff;
+          const aRow = parseBoardPosition(a.position)?.row ?? POSITION_ROW_COUNT;
+          const bRow = parseBoardPosition(b.position)?.row ?? POSITION_ROW_COUNT;
+          if (aRow !== bRow) return aRow - bRow;
+          return Number(b.cost) - Number(a.cost);
+        })[0] || null
+    );
+  }
+
+  function buildLineupTraitEntries(compTraits, roster) {
+    const traitCounts = new Map();
+    roster.forEach((hero) => {
+      const localHero =
+        heroByKey.get(String(hero.key || "")) ||
+        heroById.get(String(hero.id || "")) ||
+        heroByName.get(normalize(hero.name || ""));
+      (localHero?.traits || []).forEach((traitName) => {
+        const key = normalizeTraitName(traitName);
+        traitCounts.set(key, (traitCounts.get(key) || 0) + 1);
+      });
+    });
+
+    return (Array.isArray(compTraits) ? compTraits : []).map((trait) => {
+      const breakpoints = String(trait.numList || "")
+        .split("|")
+        .map(Number)
+        .filter((value) => Number.isFinite(value) && value > 0);
+      const levelIndex = Math.max(0, (Number(trait.level) || 1) - 1);
+      const activeBreakpoint =
+        breakpoints[Math.min(levelIndex, breakpoints.length - 1)] || breakpoints[0] || 0;
+      const nativeCount = traitCounts.get(normalizeTraitName(trait.name)) || 0;
+      const count = activeBreakpoint ? Math.max(nativeCount, activeBreakpoint) : nativeCount;
+      const nextBreakpoint = breakpoints[levelIndex + 1] || 0;
+      const breakpoint =
+        count > activeBreakpoint && nextBreakpoint && count < nextBreakpoint
+          ? nextBreakpoint
+          : activeBreakpoint;
+      return { ...trait, count, breakpoint };
+    });
+  }
+
   function buildLineupCatalog() {
     const snapshot = window.JCC_LINEUP_DATA;
     if (!snapshot || !Array.isArray(snapshot.comps)) return [];
@@ -810,9 +974,10 @@
       const buildByUnit = new Map(builds.map((build) => [String(build.unitKey || ""), build]));
       const carry = rosterByKey.get(String(comp.carryKey || "")) || builds.find((build) => build.carry)?.carry || roster[0];
       if (!carry) return null;
+      const tank = findLineupTank(roster, carry);
 
       const bestBuild = buildByUnit.get(carry.key) || null;
-      const traits = Array.isArray(comp.traits) ? comp.traits : [];
+      const traits = buildLineupTraitEntries(comp.traits, roster);
       const conditions = Array.isArray(comp.conditions) ? comp.conditions : [];
       const rawTier = String(comp.tier || "").toUpperCase();
       const tier = LINEUP_TIER_ORDER.includes(rawTier) ? rawTier : lineupTierFor(comp.avg);
@@ -827,6 +992,7 @@
         buildByUnit,
         bestBuild,
         carry,
+        tank,
         mainTrait: comp.mainTrait || traits[0]?.name || "混合阵容",
         placementDistribution: Array.isArray(comp.placementDistribution) ? comp.placementDistribution : [],
         overallAvg: comp.avg,
@@ -989,23 +1155,35 @@
   }
 
   function lineupTraitBadge(trait) {
+    const count = Math.max(0, Number(trait.count) || 0);
+    const breakpoint = Math.max(0, Number(trait.breakpoint) || 0);
+    const ratio = breakpoint ? `${count}/${breakpoint}` : count ? String(count) : "";
     const thresholds = String(trait.numList || "")
       .split("|")
       .filter(Boolean)
       .join("/");
-    const label = thresholds ? `${trait.name}（${thresholds}）` : trait.name;
+    const label = [trait.name, ratio || thresholds ? `（${ratio ? ratio.replace("/", " / ") : thresholds}）` : ""]
+      .filter(Boolean)
+      .join(" ");
     return `
-      <span class="lineup-trait trait-style-${Number(trait.style) || 1}" title="${escapeHtml(label)}">
-        <i></i>${escapeHtml(trait.name)}
+      <span class="lineup-trait has-ratio trait-style-${Number(trait.style) || 1}" title="${escapeHtml(label)}">
+        <i></i>
+        <span>${escapeHtml(trait.name)}</span>
+        ${ratio ? `<b>${escapeHtml(ratio)}</b>` : ""}
       </span>`;
   }
 
-  function lineupTraitLabel(trait) {
-    const thresholds = String(trait?.numList || "")
-      .split("|")
-      .filter(Boolean)
-      .join("/");
-    return thresholds ? `${trait.name}（${thresholds}）` : String(trait?.name || "");
+  function emblemTraitBadge(trait) {
+    const count = Math.max(0, Number(trait?.count ?? trait?.effectiveCount) || 0);
+    const breakpoint = Math.max(0, Number(trait?.breakpoint) || 0);
+    const ratio = breakpoint ? `${count}/${breakpoint}` : String(count);
+    const name = trait?.name || "羁绊";
+    return `
+      <span class="lineup-trait emblem-trait trait-style-${Number(trait?.style) || 1}" title="${escapeHtml(`${name} ${ratio}`)}">
+        <i></i>
+        <span>${escapeHtml(name)}</span>
+        <b>${escapeHtml(ratio)}</b>
+      </span>`;
   }
 
   function lineupItemIcon(item, variant = "") {
@@ -1026,149 +1204,678 @@
     const costLabel = hero.cost > 0 ? `${hero.cost}费` : "特殊单位";
     const starLabel = Number(hero.star) === 3 ? "三星" : "";
     const unitTitle = [hero.name, costLabel, starLabel, buildNames ? `推荐装备：${buildNames}` : ""].filter(Boolean).join(" · ");
-    const hasHeroDetail = Boolean(hero.local && heroById.has(String(hero.id)));
+    const hasPageDetail = Boolean(heroById.has(String(hero.id)) || lineupHeroDatajId(hero));
     const avatar = hero.img
       ? `<span class="lineup-unit-avatar"><img src="${escapeHtml(hero.img)}" alt="" loading="lazy"></span>`
       : `<span class="lineup-unit-avatar is-fallback" aria-hidden="true">${escapeHtml((hero.name || "?").slice(0, 1))}</span>`;
-    const className = `lineup-roster-unit${hero.key === lineup.carry.key ? " core" : ""}${hasHeroDetail ? "" : " is-static"}`;
-    if (!hasHeroDetail) {
+    const className = `lineup-roster-unit${hero.key === lineup.carry.key ? " core" : ""}${hasPageDetail ? "" : " is-static"}`;
+    if (hasPageDetail) {
       return `
-        <div class="${className}" title="${escapeHtml(unitTitle)}">
+        <a class="${className}" ${heroDetailAttrs(hero, `${unitTitle} · 查看详情页`)}>
           ${avatar}
           <strong>${escapeHtml(hero.name)}</strong>
           <span class="lineup-unit-items">${items}</span>
-        </div>`;
+        </a>`;
     }
     return `
-      <button class="${className}" type="button" data-hero-id="${escapeHtml(hero.id)}"
-        title="${escapeHtml(unitTitle)}" aria-label="查看${escapeHtml(hero.name)}">
+      <div class="${className}" title="${escapeHtml(unitTitle)}">
         ${avatar}
         <strong>${escapeHtml(hero.name)}</strong>
         <span class="lineup-unit-items">${items}</span>
-      </button>`;
+      </div>`;
   }
 
-  function lineupDetailContent(lineup) {
+  function lineupOperationGuides(lineup) {
+    const carry = lineup.carry || lineup.roster[0] || { name: "主 C", cost: 0 };
+    const carryName = carry.name || "主 C";
+    const carryCost = Number(carry.cost) || 4;
     const mainTrait = lineup.mainTrait || lineup.traits[0]?.name || "核心羁绊";
-    const carry = lineup.carry;
-    const buildItems = lineup.bestBuild?.items || [];
-    const carryItems = buildItems.map((item) => item.name).join(" / ");
-    const secondaryBuilds = lineup.builds
-      .filter((build) => build.carry && build.unitKey !== lineup.carry.key && build.items.length)
-      .map((build) => `${build.carry.name}：${build.items.map((item) => item.name).join(" / ")}`);
-    const coreUnits = lineup.roster.filter((hero) => hero.isCore).map((hero) => hero.name);
-    const threeStarUnits = lineup.roster.filter((hero) => Number(hero.star) === 3).map((hero) => hero.name);
-    const lowCostHeroes = lineup.roster
-      .filter((hero) => hero.cost > 0 && hero.cost <= 2)
-      .sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, "zh-CN"))
-      .slice(0, 5)
+    const combatUnits = lineup.roster.filter((hero) => Number(hero.cost) > 0);
+    const nonCarryUnits = combatUnits.filter((hero) => hero.name !== carryName);
+    const earlyUnits = combatUnits
+      .slice()
+      .sort(
+        (a, b) =>
+          Number(a.cost) - Number(b.cost) ||
+          Number(Boolean(b.isCore)) - Number(Boolean(a.isCore)) ||
+          a.name.localeCompare(b.name, "zh-CN")
+      )
+      .slice(0, 4)
       .map((hero) => hero.name);
-    const traitText = lineup.traits.map(lineupTraitLabel).filter(Boolean).join("、");
-    const conditionText = lineup.conditions.length
-      ? lineup.conditions
-          .map((condition) => `${condition.name}${condition.desc ? `：${condition.desc}` : ""}`)
-          .join("；")
-      : "当前快照未记录这套阵容必须绑定的强化符文条件；实战中优先选择能直接补强主 C 装备、经济或核心羁绊的强化。";
-    const distribution = (lineup.placementDistribution || []).map((value) => Number(value) || 0);
-    const distributionTotal = distribution.reduce((sum, value) => sum + value, 0);
-    const distributionText = distributionTotal > 0
-      ? distribution
-          .map((value, index) => `第 ${index + 1} 名 ${formatInteger(value)} 局（${((value / distributionTotal) * 100).toFixed(1)}%）`)
-          .join("；")
-      : "当前快照未提供完整的 1–8 名分布。";
-    const positionedUnits = lineup.roster
-      .filter((hero) => hero.position)
-      .map((hero) => `${hero.name}（${hero.position}）`);
-    const positionText = positionedUnits.length
-      ? `记录的站位坐标（行,列）为：${positionedUnits.join("、")}。实战中让${carry.name}避开敌方主坦和第一轮爆发，前排分散承伤，并根据对手左右换边。`
-      : `让${carry.name}避开敌方主坦和第一轮爆发，前排分散承伤，并根据对手左右换边。`;
-    const lowCostLead = lowCostHeroes.length ? lowCostHeroes.join("、") : "低费弈子";
-    const economyText =
-      carry.cost > 0 && carry.cost <= 3
-        ? `主 C 为 ${carry.cost} 费，可结合来牌与血量考虑在中期追三星${carry.name}；前期优先用${lowCostLead}过渡，再围绕${mainTrait}补齐 ${lineup.roster.length} 人。`
-        : `主 C 为 ${carry.cost || "高"} 费，优先稳血升级人口寻找${carry.name}；前期可用${lowCostLead}过渡，后期围绕${mainTrait}补齐 ${lineup.roster.length} 人。`;
-    const overview = `${lineup.title} 在金铲铲 S19 版本 ${lineup.gameVersion || "19.1a"} 中，本页按评级排序第 ${lineup.lineupRank} 位，评级 ${lineup.tier}（${LINEUP_TIER_LABELS[lineup.tier] || lineup.tier}）。这是一套 ${lineup.roster.length} 人阵容，以${mainTrait}为主轴，主 C 为${carry.cost > 0 ? ` ${carry.cost} 费` : ""}${carry.name}。样本共 ${formatCount(lineup.count)} 局，平均名次 ${formatPlace(lineup.avg)}，前四率 ${formatPercent(lineup.top4)}，登顶率 ${formatPercent(lineup.win)}，出场率 ${formatLineupRate(lineup.pickRate)}。`;
+    const earlyText = earlyUnits.length ? earlyUnits.join("、") : "低费弈子";
+    const threeStarUnits = combatUnits
+      .filter((hero) => Number(hero.star) === 3)
+      .map((hero) => hero.name);
+    const fourCostUnits = nonCarryUnits.filter((hero) => Number(hero.cost) === 4).map((hero) => hero.name);
+    const highCostUnits = nonCarryUnits.filter((hero) => Number(hero.cost) >= 5).map((hero) => hero.name);
+    const coreUnits = nonCarryUnits
+      .filter((hero) => hero.isCore && hero.name !== carryName)
+      .map((hero) => hero.name);
+    const subCarries = nonCarryUnits
+      .filter((hero) => hero.isSubCarry && hero.name !== carryName)
+      .map((hero) => hero.name);
+    const traitPlan = lineup.traits
+      .slice(0, 3)
+      .map((trait) => {
+        const count = lineup.roster.filter((hero) =>
+          heroTraitNameSets.get(String(hero.id))?.has(normalizeTraitName(trait.name))
+        ).length;
+        return `${trait.name}${count ? ` ${count} 人` : ""}`;
+      })
+      .join("、");
+    const traitGoal = traitPlan ? `最终羁绊：${traitPlan}` : `围绕${mainTrait}补齐羁绊`;
+    const fourCostHint = fourCostUnits.length ? fourCostUnits.slice(0, 4).join("、") : "四费功能卡";
+    const highCostHint = highCostUnits.length ? highCostUnits.slice(0, 5).join("、") : "高费功能卡";
+    const rerollHint = threeStarUnits.length
+      ? `优先追三${threeStarUnits.slice(0, 5).join("、")}`
+      : "没有明确三星标记，优先保经济上人口";
+    const subCarryHint = subCarries.length
+      ? subCarries.slice(0, 3).join("、")
+      : coreUnits.slice(0, 3).join("、");
+    const conditionNames = lineup.conditions.map((condition) => condition.name).filter(Boolean);
+    const conditionLead = conditionNames.length ? `拿到「${conditionNames.join("、")}」时按本阵容定阵；` : "";
 
-    return {
-      overview,
-      equipment: `当前主 C 构筑为：${carry.name} 推荐 ${carryItems || "暂无装备记录"}。${buildItems.length ? "该组合来自对局装备聚合，实战仍需按来牌和强化符文灵活替换。" : "当前快照没有记录主 C 装备，优先按主 C 输出类型补齐三件套。"}`,
-      secondary: secondaryBuilds.length
-        ? `还记录了以下装备分配：${secondaryBuilds.join("；")}。装备有余量时，先保证主 C 三件套，再为副 C 和前排补功能装。`
-        : "当前样本没有稳定记录其他弈子的装备组合，优先保证主 C 三件套，其余装备交给前排和功能位。",
-      conditions: conditionText,
-      economy: economyText,
-      traits: traitText
-        ? `阵容覆盖 ${traitText}。${coreUnits.length ? `标记的核心弈子：${coreUnits.join("、")}。` : ""}${threeStarUnits.length ? `标记需要三星的弈子：${threeStarUnits.join("、")}。` : "当前快照没有标记需要追三星的弈子。"}`
-        : "当前羁绊数据不足，按阵容成员的高费卡与功能位补强。",
-      positioning: positionText,
-      distribution: distributionText,
-    };
+    if (carryCost >= 5) {
+      return [
+        {
+          label: "前期过渡",
+          text: `${conditionLead}用${earlyText}围绕${mainTrait}撑前期，优先连胜保血并合成${carryName}核心装；低费牌只作过渡，不恋战。`,
+        },
+        {
+          label: "中期成型",
+          text: `常规 2-1 升 4、2-5 升 5、3-2 升 6，4-1 前后尽快升 8；用${fourCostHint}和高费打工卡稳血，${traitGoal}。`,
+        },
+        {
+          label: "搜牌节奏",
+          text: `主 C 为 ${carryCost} 费，走速 8 稳血、速 9 找核心的节奏：8 级只小 D 补质量，经济允许后再上 9 搜${carryName}，避免提前梭哈。`,
+        },
+        {
+          label: "后期上限",
+          text: `9 级完成最终阵，补${highCostHint}；装备按${carryName} → ${subCarryHint || "副 C"} → 前排顺序分配，主 C 二星后再补高费功能位。`,
+        },
+      ];
+    }
+
+    if (carryCost === 4) {
+      return [
+        {
+          label: "前期过渡",
+          text: `${conditionLead}用${earlyText}围绕${mainTrait}过渡，优先保血和吃利息；提前留${carryName}主装散件，打工位二星即可，不追无关低费。`,
+        },
+        {
+          label: "中期成型",
+          text: `4-2 前后完成第一轮搜牌；${traitGoal}。血量健康再存钱，血量告急则在 8 级继续补质量。`,
+        },
+        {
+          label: "搜牌节奏",
+          text: `主 C 为 4 费，标准运营走 8 级启动：3-5 至 4-1 升 8，预留 30–40 金搜${carryName}与${fourCostHint}，先保证主 C 二星稳血。`,
+        },
+        {
+          label: "后期上限",
+          text: `经济允许再上 9 补${highCostHint}，多余装备交给${subCarryHint || "副 C"}；后期核心是主 C 二星/三星与高费控制位，不要盲目空搜。`,
+        },
+      ];
+    }
+
+    if (carryCost === 3) {
+      return [
+        {
+          label: "前期过渡",
+          text: `${conditionLead}用${earlyText}围绕${mainTrait}过渡，尽量保血；${carryName}装备到位后即可上场，不为低费牌过度搜牌。`,
+        },
+        {
+          label: "中期成型",
+          text: `质量稳住后升 8，补${fourCostHint}；${traitGoal}。`,
+        },
+        {
+          label: "搜牌节奏",
+          text: `主 C 为 3 费，7 级是主要窗口：4-1 前后升 7，用 20–30 金慢 D，${rerollHint}；同行多或来牌少时及时停手。`,
+        },
+        {
+          label: "后期上限",
+          text: `上 8/9 补${highCostHint}，装备优先${carryName}三件套，再由${subCarryHint || "副 C"}补输出或给前排做功能装。`,
+        },
+      ];
+    }
+
+    if (carryCost === 2) {
+      return [
+        {
+          label: "前期过渡",
+          text: `${conditionLead}2-1 升 4、2-5 升 5，用${earlyText}围绕${mainTrait}过渡；提前留${carryName}与目标三星牌，尽量保持连胜或小连胜。`,
+        },
+        {
+          label: "中期成型",
+          text: `三星或质量稳定后升 7，补${fourCostHint}并开始换入高费功能位；${traitGoal}。`,
+        },
+        {
+          label: "搜牌节奏",
+          text: `主 C 为 2 费，核心搜牌窗口在 6 级：3-2 后攒 40–50 金慢 D，${rerollHint}；数量顺再继续，数量差就尽快停手转运营。`,
+        },
+        {
+          label: "后期上限",
+          text: `稳住血量后上 8 补${highCostHint}，多余装备给${subCarryHint || "副 C"}；主 C 三星优先，后期不要把经济锁死在低人口。`,
+        },
+      ];
+    }
+
+    return [
+      {
+        label: "前期过渡",
+        text: `${conditionLead}用${earlyText}围绕${mainTrait}过渡，优先留${carryName}装备散件；低费牌可留二星与三星位，无关牌及时卖出吃利息。`,
+      },
+      {
+        label: "中期成型",
+        text: `核心三星后停手升 6/7，围绕${mainTrait}补功能位，换上${fourCostHint}；${traitGoal}。`,
+      },
+      {
+        label: "搜牌节奏",
+        text: `主 C 为 ${carryCost} 费，走低费追三节奏：2 阶段尽量保血攒钱，3-1 前后用 40–50 金慢 D，${rerollHint}；卡格紧张再小搜，不提前梭哈。`,
+      },
+      {
+        label: "后期上限",
+        text: `尽快上 8 补${highCostHint}，由${subCarryHint || "高费副 C"}承接多余输出装；主 C 三件套优先，前排补功能装，后期再考虑 9 级。`,
+      },
+    ];
   }
 
   function lineupCodeFor(lineup) {
     return String(lineup?.gameCode || lineup?.jccCodeMatch?.strategy?.code || "").trim();
   }
 
-  function lineupCodePanel(lineup) {
-    const code = lineupCodeFor(lineup);
-    if (lineup.gameCode && code) {
-      return `
-        <div class="lineup-code-panel">
-          <div class="lineup-code-copy">
-            <span class="lineup-code-kicker">JCC LINEUP CODE</span>
-            <strong>${escapeHtml(lineup.title)} · 金铲铲 S19 阵容码</strong>
-            <p>阵容码对应版本 <b>${escapeHtml(lineup.gameVersion || "19.1a")}</b>。复制后可在金铲铲阵容工具中导入；棋子星级、装备分配与站位以该码为准。</p>
-            <code title="${escapeHtml(code)}">${escapeHtml(code)}</code>
-          </div>
-          <div class="lineup-code-actions">
-            <button class="lineup-copy-code" type="button" data-copy-code="${escapeHtml(lineup.clusterId)}">复制阵容码</button>
-            <a href="${escapeHtml(lineup.datajUrl || "https://www.dataj.cc/comp")}" target="_blank" rel="noreferrer">查看阵容详情 ↗</a>
-            <span class="lineup-code-status" aria-live="polite"></span>
-          </div>
-        </div>`;
+  function fetchDataJJson(path) {
+    if (typeof window.fetch !== "function") return Promise.reject(new Error("fetch unavailable"));
+    const controller = typeof window.AbortController === "function" ? new window.AbortController() : null;
+    const timer = controller ? window.setTimeout(() => controller.abort(), 14000) : 0;
+    return window
+      .fetch(`${DATAJ_WEB_API}${path}`, { mode: "cors", signal: controller?.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      })
+      .finally(() => {
+        if (timer) window.clearTimeout(timer);
+      });
+  }
+
+  function flattenBattleBuilds(groups) {
+    const builds = [];
+    (Array.isArray(groups) ? groups : []).forEach((group) => {
+      const peopleNum = finiteNumber(group?.peopleNum) || 0;
+      (Array.isArray(group?.builds) ? group.builds : []).forEach((build) => {
+        const sampleCount = finiteNumber(build?.sampleCount) || 0;
+        if (!sampleCount) return;
+        builds.push({
+          peopleNum,
+          sampleCount,
+          winRate: finiteNumber(build.winRate),
+          top4Rate: finiteNumber(build.top4Rate),
+          topRate: finiteNumber(build.topRate),
+          avgPlacement: finiteNumber(build.avgPlacement),
+          heroes: Array.isArray(build.heroes) ? build.heroes : [],
+        });
+      });
+    });
+    return builds;
+  }
+
+  function weightedValue(sum, weight) {
+    return weight > 0 ? sum / weight : null;
+  }
+
+  function aggregateHeroPositions(builds, hero) {
+    const targetId = lineupHeroDatajId(hero);
+    const empty = {
+      metricKey: "",
+      metricLabel: "",
+      higherIsBetter: true,
+      cellMap: new Map(),
+      cells: [],
+      bestKey: "",
+      totalSamples: 0,
+      totalBuilds: 0,
+      trustSamples: POSITION_MIN_SAMPLE,
+      min: 0,
+      max: 0,
+    };
+    if (!targetId || !builds.length) return empty;
+
+    const matched = builds
+      .map((build) => {
+        const unit = build.heroes.find((entry) => String(entry.heroBaseId) === targetId);
+        const position = parseBoardPosition(unit?.position);
+        return position ? { build, position } : null;
+      })
+      .filter(Boolean);
+    if (!matched.length) return empty;
+
+    const poolWith = (field, minSample = 1) =>
+      matched.filter((entry) => entry.build.sampleCount >= minSample && finiteNumber(entry.build[field]) !== null);
+    let selected = poolWith("top4Rate", POSITION_MIN_SAMPLE);
+    let metricKey = "top4Rate";
+    let metricLabel = "前四率";
+    let higherIsBetter = true;
+    if (!selected.length) {
+      selected = poolWith("winRate", POSITION_MIN_SAMPLE);
+      metricKey = "winRate";
+      metricLabel = "回合胜率";
+    }
+    if (!selected.length) {
+      selected = poolWith("avgPlacement", 1);
+      metricKey = "avgPlacement";
+      metricLabel = "平均名次";
+      higherIsBetter = false;
+    }
+    if (!selected.length) {
+      selected = matched;
+      metricKey = "samples";
+      metricLabel = "构筑样本";
     }
 
-    const match = lineup.jccCodeMatch;
-    if (!match || !code) {
-      return `
-        <div class="lineup-code-panel is-unavailable">
-          <div class="lineup-code-copy">
-            <span class="lineup-code-kicker">JCC LINEUP CODE</span>
-            <strong>暂未提供这套阵容的阵容码</strong>
-            <p>当前快照没有返回可直接导入的金铲铲 S19 阵容码。为避免导入后棋子或装备错位，这里不生成占位码。</p>
-          </div>
-        </div>`;
-    }
+    const cellMap = new Map();
+    selected.forEach(({ build, position }) => {
+      let cell = cellMap.get(position.key);
+      if (!cell) {
+        cell = {
+          key: position.key,
+          row: position.row,
+          col: position.col,
+          samples: 0,
+          builds: 0,
+          metricSum: 0,
+          metricWeight: 0,
+          top4Sum: 0,
+          top4Weight: 0,
+          topSum: 0,
+          topWeight: 0,
+          winSum: 0,
+          winWeight: 0,
+          avgSum: 0,
+          avgWeight: 0,
+        };
+        cellMap.set(position.key, cell);
+      }
+      cell.samples += build.sampleCount;
+      cell.builds += 1;
+      const primary = finiteNumber(build[metricKey]);
+      if (primary !== null && metricKey !== "samples") {
+        cell.metricSum += primary * build.sampleCount;
+        cell.metricWeight += build.sampleCount;
+      }
+      if (build.top4Rate !== null) {
+        cell.top4Sum += build.top4Rate * build.sampleCount;
+        cell.top4Weight += build.sampleCount;
+      }
+      if (build.topRate !== null) {
+        cell.topSum += build.topRate * build.sampleCount;
+        cell.topWeight += build.sampleCount;
+      }
+      if (build.winRate !== null) {
+        cell.winSum += build.winRate * build.sampleCount;
+        cell.winWeight += build.sampleCount;
+      }
+      if (build.avgPlacement !== null) {
+        cell.avgSum += build.avgPlacement * build.sampleCount;
+        cell.avgWeight += build.sampleCount;
+      }
+    });
 
-    const strategy = match.strategy;
-    const overlapText = `${match.overlap}/${lineup.roster.length}`;
+    const cells = Array.from(cellMap.values()).map((cell) => ({
+      ...cell,
+      value: metricKey === "samples" ? cell.samples : weightedValue(cell.metricSum, cell.metricWeight),
+      top4: weightedValue(cell.top4Sum, cell.top4Weight),
+      top: weightedValue(cell.topSum, cell.topWeight),
+      win: weightedValue(cell.winSum, cell.winWeight),
+      avg: weightedValue(cell.avgSum, cell.avgWeight),
+    }));
+    const enrichedCellMap = new Map(cells.map((cell) => [cell.key, cell]));
+    const ranked = cells.filter((cell) => cell.value !== null);
+    const values = ranked.map((cell) => cell.value);
+    const totalSamples = cells.reduce((sum, cell) => sum + cell.samples, 0);
+    const trustSamples = Math.max(POSITION_MIN_SAMPLE, Math.floor(totalSamples * 0.06));
+    const best = ranked
+      .slice()
+      .sort((a, b) => {
+        const trustDiff = Number(b.samples >= trustSamples) - Number(a.samples >= trustSamples);
+        if (trustDiff) return trustDiff;
+        return (higherIsBetter ? b.value - a.value : a.value - b.value) || b.samples - a.samples;
+      })[0];
+
+    return {
+      metricKey,
+      metricLabel,
+      higherIsBetter,
+      cellMap: enrichedCellMap,
+      cells,
+      bestKey: best?.key || "",
+      totalSamples,
+      totalBuilds: selected.length,
+      trustSamples,
+      min: values.length ? Math.min(...values) : 0,
+      max: values.length ? Math.max(...values) : 0,
+    };
+  }
+
+  function formatPositionValue(value, metricKey) {
+    if (!Number.isFinite(Number(value))) return "--";
+    const number = Number(value);
+    if (metricKey === "samples") return formatCount(number);
+    if (metricKey === "avgPlacement") return number.toFixed(2);
+    return `${number.toFixed(1)}%`;
+  }
+
+  function lineupHeroRoleLabel(lineup, hero) {
+    if (!hero) return "弈子";
+    if (String(hero.key) === String(lineup.carry?.key || "")) return "主 C";
+    if (String(hero.key) === String(lineup.tank?.key || "")) return "主坦";
+    if (hero.isSubCarry) return "副 C";
+    if (hero.isCore) return "核心";
+    return "弈子";
+  }
+
+  function lineupRolePriority(roleLabel) {
+    if (roleLabel === "主 C") return 0;
+    if (roleLabel === "主坦") return 1;
+    if (roleLabel === "副 C") return 2;
+    if (roleLabel === "核心") return 3;
+    return 4;
+  }
+
+  function lineupRelevantBuilds(lineup, builds) {
+    const list = (Array.isArray(builds) ? builds : []).filter(Boolean);
+    if (!list.length) return [];
+    const rosterSize = Array.isArray(lineup.roster) ? lineup.roster.length : 0;
+    if (!rosterSize) return list;
+    const targetSize = Math.min(10, Math.max(1, rosterSize));
+    const exact = list.filter((build) => Number(build.peopleNum) === targetSize);
+    if (exact.length) return exact;
+    const distances = list.map((build) => Math.abs((Number(build.peopleNum) || targetSize) - targetSize));
+    const minDistance = Math.min(...distances);
+    return list.filter((build, index) => distances[index] === minDistance);
+  }
+
+  function lineupHeroPositionEntries(lineup, builds) {
+    const roster = Array.isArray(lineup.roster) ? lineup.roster : [];
+    const scopedBuilds = lineupRelevantBuilds(lineup, builds);
+    return roster
+      .map((hero, index) => {
+        const targetId = lineupHeroDatajId(hero);
+        const hasScopedSamples = Boolean(
+          targetId &&
+            scopedBuilds.some((build) => build.heroes.some((unit) => String(unit.heroBaseId) === targetId))
+        );
+        return {
+          hero,
+          index,
+          roleLabel: lineupHeroRoleLabel(lineup, hero),
+          stats: aggregateHeroPositions(hasScopedSamples ? scopedBuilds : builds, hero),
+        };
+      })
+      .sort((a, b) => {
+        const priorityDiff = lineupRolePriority(a.roleLabel) - lineupRolePriority(b.roleLabel);
+        if (priorityDiff) return priorityDiff;
+        const costDiff = (Number(b.hero.cost) || 0) - (Number(a.hero.cost) || 0);
+        if (costDiff) return costDiff;
+        return a.index - b.index;
+      });
+  }
+
+  function lineupPositionCellsByRank(stats) {
+    if (!stats || !Array.isArray(stats.cells)) return [];
+    const trustSamples = stats.trustSamples || POSITION_MIN_SAMPLE;
+    return stats.cells
+      .filter((cell) => cell && cell.value !== null && Number.isFinite(Number(cell.value)))
+      .slice()
+      .sort((a, b) => {
+        const trustDiff = Number(b.samples >= trustSamples) - Number(a.samples >= trustSamples);
+        if (trustDiff) return trustDiff;
+        const valueDiff = stats.higherIsBetter
+          ? Number(b.value) - Number(a.value)
+          : Number(a.value) - Number(b.value);
+        return valueDiff || b.samples - a.samples;
+      })
+      .map((cell) => cell.key);
+  }
+
+  function lineupPreferredPosition(hero, roleLabel, stats) {
+    const fromStats = parseBoardPosition(stats?.bestKey);
+    if (fromStats) return fromStats;
+    const fromHero = parseBoardPosition(hero?.position);
+    if (fromHero) return fromHero;
+    if (roleLabel === "主坦") return { row: 1, col: 4, key: "1,4" };
+    if (roleLabel === "主 C" || roleLabel === "副 C") return { row: 4, col: 4, key: "4,4" };
+    return { row: 2, col: 4, key: "2,4" };
+  }
+
+  function nearestFreeBoardPosition(preferred, occupied) {
+    const anchor = preferred || { row: 4, col: 4 };
+    let best = null;
+    for (let row = 1; row <= POSITION_ROW_COUNT; row += 1) {
+      for (let col = 1; col <= POSITION_COL_COUNT; col += 1) {
+        const key = `${row},${col}`;
+        if (occupied.has(key)) continue;
+        const distance = Math.abs(row - anchor.row) * 1.15 + Math.abs(col - anchor.col);
+        const centerDistance = Math.abs(col - 4);
+        if (
+          !best ||
+          distance < best.distance - 1e-9 ||
+          (Math.abs(distance - best.distance) < 1e-9 && centerDistance < best.centerDistance)
+        ) {
+          best = { row, col, key, distance, centerDistance };
+        }
+      }
+    }
+    return best;
+  }
+
+  function buildLineupTeamFormation(entries) {
+    const occupied = new Map();
+    return entries
+      .map(({ hero, roleLabel, stats }) => {
+        const preferred = lineupPreferredPosition(hero, roleLabel, stats);
+        const declared = parseBoardPosition(hero?.position);
+        const candidateKeys = [];
+        const addCandidate = (key) => {
+          if (key && !candidateKeys.includes(key)) candidateKeys.push(key);
+        };
+        addCandidate(stats?.bestKey);
+        lineupPositionCellsByRank(stats).forEach(addCandidate);
+        addCandidate(declared?.key);
+
+        let position = null;
+        for (const key of candidateKeys) {
+          if (occupied.has(key)) continue;
+          position = parseBoardPosition(key);
+          if (position) break;
+        }
+        if (!position) position = nearestFreeBoardPosition(preferred, occupied);
+        if (!position) return null;
+
+        const stat = stats?.cellMap?.get(position.key) || null;
+        const placement = {
+          hero,
+          roleLabel,
+          position,
+          stat,
+          stats,
+          isBest: Boolean(stats?.bestKey && stats.bestKey === position.key),
+        };
+        occupied.set(position.key, placement);
+        return placement;
+      })
+      .filter(Boolean);
+  }
+
+  function lineupPositionHeat(stat, stats) {
+    if (!stat || !stats) return 0;
+    const rawNormalized =
+      stats.max === stats.min || stat.value === null
+        ? 0.68
+        : 0.3 + ((stat.value - stats.min) / (stats.max - stats.min)) * 0.7;
+    const lowSample = stats.cells.length > 1 && stat.samples < stats.trustSamples;
+    const confidence = lowSample ? Math.max(0.25, stat.samples / Math.max(stats.trustSamples, 1)) : 1;
+    return rawNormalized * (0.55 + confidence * 0.45);
+  }
+
+  function lineupTeamRoleMark(roleLabel) {
+    if (roleLabel === "主 C") return "C";
+    if (roleLabel === "主坦") return "坦";
+    if (roleLabel === "副 C") return "副";
+    if (roleLabel === "核心") return "核";
+    return "";
+  }
+
+  function lineupTeamPositionCell(placement) {
+    if (!placement) return `<div class="lineup-team-cell is-empty" aria-hidden="true"></div>`;
+    const { hero, roleLabel, position, stat, stats, isBest } = placement;
+    const openable = Boolean(heroById.has(String(hero.id)) || lineupHeroDatajId(hero));
+    const avatar = hero.img
+      ? `<span class="lineup-team-avatar"><img src="${escapeHtml(hero.img)}" alt="" loading="lazy"></span>`
+      : `<span class="lineup-team-avatar is-fallback" aria-hidden="true">${escapeHtml((hero.name || "?").slice(0, 1))}</span>`;
+    const titleLines = [`${roleLabel} ${hero.name} · ${position.row}排${position.col}列`];
+    if (stat) {
+      titleLines.push(`${stats.metricLabel} ${formatPositionValue(stat.value, stats.metricKey)}`);
+      if (stat.top4 !== null) titleLines.push(`前四率 ${formatPercent(stat.top4)}`);
+      if (stat.top !== null) titleLines.push(`登顶率 ${formatPercent(stat.top)}`);
+      if (stat.win !== null) titleLines.push(`回合胜率 ${formatPercent(stat.win)}`);
+      titleLines.push(`样本 ${formatInteger(stat.samples)} · ${stat.builds} 套构筑`);
+    } else {
+      titleLines.push("暂无位置样本，按推荐/初始站位展示");
+    }
+    const title = titleLines.join("\n");
+    const classes = ["lineup-team-cell", "has-unit"];
+    if (roleLabel === "主 C") classes.push("is-carry");
+    else if (roleLabel === "主坦") classes.push("is-tank");
+    if (stat) classes.push("has-data");
+    if (isBest) classes.push("is-best");
+    const style = stat ? ` style="--position-heat:${lineupPositionHeat(stat, stats).toFixed(2)}"` : "";
+    const roleMark = lineupTeamRoleMark(roleLabel);
+    const unit = openable
+      ? `<a class="lineup-team-unit" ${heroDetailAttrs(hero, `${title.replace(/\n/g, " · ")} · 查看详情页`)}>${avatar}</a>`
+      : `<span class="lineup-team-unit">${avatar}</span>`;
     return `
-      <div class="lineup-code-panel">
-        <div class="lineup-code-copy">
-          <span class="lineup-code-kicker">JCC LINEUP CODE</span>
-          <strong>${escapeHtml(strategy.title)} · ${escapeHtml(match.label)}</strong>
-          <p>与当前阵容重合 <b>${overlapText}</b> 名弈子，阵容相似度 <b>${formatSimilarity(match.rosterSimilarity)}</b>。阵容码来自金铲铲 S19 阵容库，复制后可在金铲铲阵容工具中导入；棋子星级与装备分配以该码为准。</p>
-          <code title="${escapeHtml(code)}">${escapeHtml(code)}</code>
-        </div>
-        <div class="lineup-code-actions">
-          <button class="lineup-copy-code" type="button" data-copy-code="${escapeHtml(lineup.clusterId)}">复制阵容码</button>
-          <a href="${escapeHtml(strategy.sourceUrl)}" target="_blank" rel="noreferrer">查看阵容详情 ↗</a>
-          <span class="lineup-code-status" aria-live="polite"></span>
-        </div>
+      <div class="${classes.join(" ")}"${style} title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}">
+        ${unit}${roleMark ? `<em>${escapeHtml(roleMark)}</em>` : ""}
       </div>`;
+  }
+
+  function lineupTeamPositionBoard(lineup, entries) {
+    const placements = buildLineupTeamFormation(entries);
+    const cellMap = new Map(placements.map((placement) => [placement.position.key, placement]));
+    const rows = [];
+    for (let row = 1; row <= POSITION_ROW_COUNT; row += 1) {
+      const cells = [];
+      for (let col = 1; col <= POSITION_COL_COUNT; col += 1) {
+        cells.push(lineupTeamPositionCell(cellMap.get(`${row},${col}`) || null));
+      }
+      rows.push(
+        `<div class="lineup-hex-row${row % 2 === 0 ? " is-right" : ""}" role="row">${cells.join("")}</div>`
+      );
+    }
+    return `
+      <div class="lineup-position-frame lineup-team-position-frame">
+        <span class="position-axis">前排</span>
+        <div class="lineup-position-board lineup-team-board" role="grid" aria-label="${escapeHtml(lineup.title)} 4×7 全队站位图">${rows.join("")}</div>
+        <span class="position-axis">后排</span>
+      </div>`;
+  }
+
+  function lineupPositionAnalysis(lineup, cached) {
+    if (!cached) return lineupHeroPositionEntries(lineup, []);
+    if (!cached.analysis) {
+      cached.analysis = lineupHeroPositionEntries(lineup, cached.builds || []);
+    }
+    return cached.analysis;
+  }
+
+  function lineupPositionMetricSummary(entries) {
+    const labels = Array.from(new Set(entries.map((entry) => entry.stats?.metricLabel).filter(Boolean)));
+    if (!labels.length) return "前四率";
+    return labels.length === 1 ? labels[0] : "综合指标";
+  }
+
+  function lineupTeamPositionContent(lineup) {
+    const cached = lineupPositionCache.get(String(lineup.clusterId));
+    const builds = cached?.builds || [];
+    const entries = lineupPositionAnalysis(lineup, cached);
+    const totalBuilds = builds.length;
+    const metricLabel = lineupPositionMetricSummary(entries);
+    let note = "初始站位 · 正在读取真实样本";
+    if (cached) {
+      if (totalBuilds) note = `真实构筑加权 · ${metricLabel} · 点击头像看详情`;
+      else if (cached.error) note = "样本未取到 · 当前显示初始站位";
+      else note = "暂无站位样本 · 当前显示初始站位";
+    }
+    return `
+      <header class="lineup-team-position-head">
+        <div>
+          <h4>全队站位图</h4>
+          <p>${escapeHtml(note)}</p>
+        </div>
+        <span class="lineup-position-total">${lineup.roster.length} 人</span>
+      </header>
+      ${lineupTeamPositionBoard(lineup, entries)}`;
+  }
+
+  function lineupTeamPositionCard(lineup) {
+    return `
+      <aside class="lineup-team-position" data-lineup-team-position="${escapeHtml(lineup.clusterId)}">
+        ${lineupTeamPositionContent(lineup)}
+      </aside>`;
+  }
+
+  function updateLineupPositionPanels(lineup) {
+    const clusterId = String(lineup.clusterId);
+    document.querySelectorAll("[data-lineup-team-position]").forEach((panel) => {
+      if (panel.dataset.lineupTeamPosition === clusterId) panel.innerHTML = lineupTeamPositionContent(lineup);
+    });
+  }
+
+  function ensureLineupPositionData(lineup) {
+    const key = String(lineup.clusterId);
+    if (lineupPositionCache.has(key)) return Promise.resolve(lineupPositionCache.get(key));
+    if (lineupPositionPending.has(key)) return lineupPositionPending.get(key);
+
+    const request = fetchDataJJson(`/comp/${encodeURIComponent(key)}/battle-builds?${DATAJ_API_QUERY}`)
+      .then((payload) => {
+        const entry = {
+          builds: flattenBattleBuilds(Array.isArray(payload?.data) ? payload.data : []),
+          error: false,
+          analysis: null,
+        };
+        lineupPositionCache.set(key, entry);
+        updateLineupPositionPanels(lineup);
+        return entry;
+      })
+      .catch(() => {
+        const entry = { builds: [], error: true, analysis: null };
+        lineupPositionCache.set(key, entry);
+        updateLineupPositionPanels(lineup);
+        return entry;
+      })
+      .finally(() => {
+        lineupPositionPending.delete(key);
+      });
+    lineupPositionPending.set(key, request);
+    return request;
+  }
+
+  function hydrateExpandedLineupPositions() {
+    if (!state.expandedLineupId) return;
+    const lineup = lineupCatalog.find((item) => String(item.clusterId) === state.expandedLineupId);
+    if (lineup) ensureLineupPositionData(lineup);
   }
 
   function lineupCard(lineup) {
     const isFavorite = favoriteCompIds.has(String(lineup.clusterId));
     const isExpanded = state.expandedLineupId === String(lineup.clusterId);
     const traits = lineup.traits.map(lineupTraitBadge).join("");
-    const buildItems = (lineup.bestBuild?.items || []).map((item) => lineupItemIcon(item, "detail")).join("");
     const code = lineupCodeFor(lineup);
-    const detail = lineupDetailContent(lineup);
+    const operations = lineupOperationGuides(lineup);
 
     return `
       <article class="lineup-card tier-${lineup.tier}${isExpanded ? " is-expanded" : ""}" data-lineup-id="${lineup.clusterId}"
-        tabindex="0" role="button" aria-expanded="${isExpanded}" aria-label="${escapeHtml(lineup.title)}阵容，点击查看详细介绍">
+        tabindex="0" role="button" aria-expanded="${isExpanded}" aria-label="${escapeHtml(lineup.title)}阵容，点击查看运营思路">
         <div class="lineup-row">
           <div class="lineup-tier-block" title="${lineup.tier} 级 · ${escapeHtml(LINEUP_TIER_LABELS[lineup.tier])}">
             <strong>${lineup.tier}</strong>
@@ -1211,53 +1918,24 @@
 
         <div class="lineup-details" ${isExpanded ? "" : "hidden"}>
           <div class="lineup-detail-copy">
-            <span class="lineup-detail-kicker">COMP GUIDE · 阵容详解</span>
-            <p class="lineup-detail-lead">${escapeHtml(detail.overview)}</p>
-            <div class="lineup-detail-meta">
-              <span>样本 <b>${formatCount(lineup.count)}</b> 局</span>
-              <span>主 C <b>${escapeHtml(lineup.carry.name)}</b></span>
-              <span>评级 <b>${lineup.tier}</b></span>
-              <span>版本 <b>${escapeHtml(lineup.gameVersion || "19.1a")}</b></span>
-            </div>
             <div class="lineup-detail-grid">
-              <section>
-                <h4>核心装备</h4>
-                <p>${escapeHtml(detail.equipment)}</p>
-              </section>
-              <section>
-                <h4>装备分配</h4>
-                <p>${escapeHtml(detail.secondary)}</p>
-              </section>
-              <section>
-                <h4>强化符文条件</h4>
-                <p>${escapeHtml(detail.conditions)}</p>
-              </section>
-              <section>
-                <h4>羁绊构成</h4>
-                <p>${escapeHtml(detail.traits)}</p>
-              </section>
-              <section class="lineup-detail-wide">
-                <h4>成型思路（参考）</h4>
-                <p>${escapeHtml(detail.economy)}</p>
-              </section>
-              <section class="lineup-detail-wide">
-                <h4>站位记录</h4>
-                <p>${escapeHtml(detail.positioning)}</p>
-              </section>
-              <section class="lineup-detail-wide">
-                <h4>名次分布</h4>
-                <p>${escapeHtml(detail.distribution)}</p>
+              <section class="lineup-detail-wide lineup-operation-section">
+                <h4>运营思路</h4>
+                <div class="lineup-operation-grid">
+                  ${operations
+                    .map(
+                      (step) => `
+                        <article class="lineup-operation-step">
+                          <span>${escapeHtml(step.label)}</span>
+                          <p>${escapeHtml(step.text)}</p>
+                        </article>`
+                    )
+                    .join("")}
+                </div>
               </section>
             </div>
           </div>
-          <div class="lineup-carry-build">
-            <div class="lineup-carry-build-head">
-              <img src="${escapeHtml(lineup.carry.img)}" alt="" loading="lazy">
-              <span><strong>${escapeHtml(lineup.carry.name)}</strong><small>主 C 三件套 · 推荐</small></span>
-            </div>
-            <div class="lineup-build-items">${buildItems}</div>
-          </div>
-          ${lineupCodePanel(lineup)}
+          ${lineupTeamPositionCard(lineup)}
         </div>
       </article>`;
   }
@@ -1299,6 +1977,7 @@
     if (els.lineupResultCount) els.lineupResultCount.textContent = lineups.length;
     els.lineupGrid.innerHTML = lineups.map(lineupCard).join("");
     els.lineupGrid.hidden = lineups.length === 0;
+    hydrateExpandedLineupPositions();
 
     if (els.lineupEmptyState) {
       els.lineupEmptyState.hidden = lineups.length !== 0;
@@ -1320,23 +1999,413 @@
     }
   }
 
-  function copyTextToClipboard(text) {
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-      return navigator.clipboard.writeText(text);
+  function versionHeroAvatar(hero, compact = false) {
+    if (!hero) return "";
+    const name = hero.name || "弈子";
+    const avatar = hero.img
+      ? `<img src="${escapeHtml(hero.img)}" alt="${escapeHtml(name)}" loading="lazy">`
+      : `<span class="version-hero-fallback" aria-hidden="true">${escapeHtml(name.slice(0, 1))}</span>`;
+    return `
+      <a class="version-hero${compact ? " is-compact" : ""}" ${heroDetailAttrs(hero, `查看${name}详情`)}>
+        ${avatar}
+        <span class="version-hero-name">${escapeHtml(name)}</span>
+      </a>`;
+  }
+
+  function versionHeroPortrait(hero) {
+    if (!hero) return "";
+    const name = hero.name || "弈子";
+    const image = hero.img
+      ? `<img src="${escapeHtml(hero.img)}" alt="${escapeHtml(name)}" loading="lazy">`
+      : `<span class="version-hero-fallback" aria-hidden="true">${escapeHtml(name.slice(0, 1))}</span>`;
+    return `<a class="version-hero-portrait" ${heroDetailAttrs(hero, `查看${name}详情`)}>${image}</a>`;
+  }
+
+  function versionHeroesFromKeys(keys) {
+    return (Array.isArray(keys) ? keys : [])
+      .map((key) => heroByKey.get(String(key)) || heroById.get(String(key)))
+      .filter(Boolean);
+  }
+
+  function versionDirectionMeta(direction) {
+    const key = ["buff", "nerf", "adjust"].includes(direction) ? direction : "buff";
+    const labels = { buff: "增强", nerf: "削弱", adjust: "调整" };
+    return { key, label: labels[key] };
+  }
+
+  function versionBalanceStat(change) {
+    const label = change?.label ? `<span>${escapeHtml(change.label)}</span>` : "";
+    const delta = change?.delta ? `<em>${escapeHtml(change.delta)}</em>` : "";
+    if (change?.text) {
+      return `
+        <div class="version-hero-stat is-text">
+          ${label}
+          <div class="version-hero-stat-value">
+            <strong>${escapeHtml(change.text)}</strong>
+            ${delta}
+          </div>
+        </div>`;
     }
-    return new Promise((resolve, reject) => {
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.setAttribute("readonly", "");
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      textarea.style.pointerEvents = "none";
-      document.body.appendChild(textarea);
-      textarea.select();
-      const copied = document.execCommand && document.execCommand("copy");
-      document.body.removeChild(textarea);
-      copied ? resolve() : reject(new Error("copy failed"));
+    return `
+      <div class="version-hero-stat">
+        ${label}
+        <div class="version-hero-stat-value">
+          <del>${escapeHtml(change?.from || "")}</del>
+          <i>→</i>
+          <strong>${escapeHtml(change?.to || "")}</strong>
+          ${delta}
+        </div>
+      </div>`;
+  }
+
+  function versionBalanceIcon(entry) {
+    const hex = entry?.hexId ? hexById.get(String(entry.hexId)) : null;
+    const icon = entry?.icon || hex?.icon || "";
+    const name = entry?.name || "调整项";
+    return icon
+      ? `<img src="${escapeHtml(icon)}" alt="${escapeHtml(name)}" loading="lazy">`
+      : `<span class="version-hero-fallback" aria-hidden="true">${escapeHtml(name.slice(0, 1))}</span>`;
+  }
+
+  function versionHeroChangeCard(entry) {
+    const heroKey = String(entry?.heroKey || "");
+    const hero = heroByKey.get(heroKey) || heroById.get(heroKey);
+    if (!hero) return "";
+    const direction = versionDirectionMeta(entry?.direction);
+    const changes = Array.isArray(entry?.changes) ? entry.changes : [];
+    const summary = entry?.summary
+      ? `<p class="version-hero-change-summary">${escapeHtml(entry.summary)}</p>`
+      : "";
+    return `
+      <article class="version-hero-change is-${direction.key}">
+        <div class="version-hero-change-head">
+          ${versionHeroPortrait(hero)}
+          <div class="version-hero-change-title">
+            <strong>${escapeHtml(hero.name)}</strong>
+            <small>${escapeHtml(`${hero.cost || "?"}费 · ${hero.role || "弈子"}`)}</small>
+          </div>
+          <span class="version-hero-change-tag">${escapeHtml(entry?.directionLabel || direction.label)}</span>
+        </div>
+        ${summary}
+        <div class="version-hero-stat-list">
+          ${changes.map(versionBalanceStat).join("")}
+        </div>
+      </article>`;
+  }
+
+  function versionGenericChangeCard(entry) {
+    if (!entry) return "";
+    const direction = versionDirectionMeta(entry?.direction);
+    const changes = Array.isArray(entry?.changes) ? entry.changes : [];
+    const summary = entry?.summary
+      ? `<p class="version-hero-change-summary">${escapeHtml(entry.summary)}</p>`
+      : "";
+    return `
+      <article class="version-hero-change version-generic-change is-${direction.key}">
+        <div class="version-hero-change-head">
+          <span class="version-balance-icon">${versionBalanceIcon(entry)}</span>
+          <div class="version-hero-change-title">
+            <strong>${escapeHtml(entry?.name || "调整项")}</strong>
+            ${entry?.subtitle ? `<small>${escapeHtml(entry.subtitle)}</small>` : ""}
+          </div>
+          <span class="version-hero-change-tag">${escapeHtml(entry?.directionLabel || direction.label)}</span>
+        </div>
+        ${summary}
+        <div class="version-hero-stat-list">
+          ${changes.map(versionBalanceStat).join("")}
+        </div>
+      </article>`;
+  }
+
+  function versionDirectionSummary(entries) {
+    const counts = { buff: 0, nerf: 0, adjust: 0 };
+    (Array.isArray(entries) ? entries : []).forEach((entry) => {
+      counts[versionDirectionMeta(entry?.direction).key] += 1;
     });
+    return [
+      counts.buff ? `增强 ${counts.buff}` : "",
+      counts.nerf ? `削弱 ${counts.nerf}` : "",
+      counts.adjust ? `调整 ${counts.adjust}` : "",
+    ]
+      .filter(Boolean)
+      .join(" · ");
+  }
+
+  function versionBalancePanel(heroChanges, traitChanges, equipChanges, augmentChanges) {
+    const groups = [
+      {
+        key: "heroes",
+        label: "弈子",
+        items: heroChanges,
+        render: versionHeroChangeCard,
+        empty: "暂无弈子改动数据。",
+      },
+      {
+        key: "traits",
+        label: "羁绊",
+        items: traitChanges,
+        render: versionGenericChangeCard,
+        empty: "暂无羁绊改动数据。",
+      },
+      {
+        key: "equips",
+        label: "装备",
+        items: equipChanges,
+        render: versionGenericChangeCard,
+        empty: "暂无装备改动数据。",
+      },
+      {
+        key: "augments",
+        label: "符文",
+        items: augmentChanges,
+        render: versionGenericChangeCard,
+        empty: "暂无符文改动数据。",
+      },
+    ].filter((group) => group.items.length > 0);
+    if (!groups.length) return "";
+
+    const total = groups.reduce((sum, group) => sum + group.items.length, 0);
+    const tabs = groups
+      .map(
+        (group, index) => `
+          <button class="version-balance-tab${index === 0 ? " is-active" : ""}" type="button" role="tab"
+            id="version-tab-${group.key}" aria-controls="version-panel-${group.key}"
+            aria-selected="${index === 0 ? "true" : "false"}" tabindex="${index === 0 ? "0" : "-1"}"
+            data-version-tab="${group.key}">
+            <span>${escapeHtml(group.label)}</span>
+            <b>${group.items.length}</b>
+          </button>`
+      )
+      .join("");
+    const panels = groups
+      .map(
+        (group, index) => `
+          <div class="version-balance-panel" id="version-panel-${group.key}" role="tabpanel"
+            aria-labelledby="version-tab-${group.key}" data-version-panel="${group.key}"${index === 0 ? "" : " hidden"}>
+            <div class="version-balance-panel-head">
+              <span>${escapeHtml(`${group.items.length} 项 · ${versionDirectionSummary(group.items)}`)}</span>
+              <div class="version-balance-legend" aria-label="颜色说明">
+                <i class="is-buff">增强</i>
+                <i class="is-nerf">削弱</i>
+                <i class="is-adjust">调整</i>
+              </div>
+            </div>
+            <div class="version-hero-change-grid">
+              ${group.items.map(group.render).join("") || `<p class="version-empty">${escapeHtml(group.empty)}</p>`}
+            </div>
+          </div>`
+      )
+      .join("");
+
+    return `
+      <section class="version-panel version-balance-panel-shell">
+        <div class="version-panel-head">
+          <div>
+            <span>PATCH 19.2 · CHANGE NOTES</span>
+            <h3>19.2 改动明细</h3>
+          </div>
+          <small>${total} 项真实改动整理</small>
+        </div>
+        <div class="version-balance-tabs" role="tablist" aria-label="19.2 改动分类">${tabs}</div>
+        ${panels}
+      </section>`;
+  }
+
+  function activateVersionTab(tabName, shouldFocus = false) {
+    const container = els.versionUpdateModule;
+    if (!container) return;
+    const tabs = Array.from(container.querySelectorAll("[data-version-tab]"));
+    if (!tabs.length) return;
+    const target = tabs.find((tab) => tab.dataset.versionTab === tabName) || tabs[0];
+    const activeName = target.dataset.versionTab;
+    tabs.forEach((tab) => {
+      const active = tab.dataset.versionTab === activeName;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+    });
+    container.querySelectorAll("[data-version-panel]").forEach((panel) => {
+      panel.hidden = panel.dataset.versionPanel !== activeName;
+    });
+    if (shouldFocus) target.focus();
+  }
+
+  function versionUpdateChangeRow(change) {
+    const tone = ["up", "down", "watch"].includes(change?.tone) ? change.tone : "watch";
+    const evidence = Array.isArray(change?.evidence) ? change.evidence : [];
+    const heroes = versionHeroesFromKeys(change?.heroKeys);
+    return `
+      <article class="version-change tone-${tone}">
+        <div class="version-change-top">
+          <span class="version-change-category">${escapeHtml(change?.category || "观察")}</span>
+          <span class="version-change-impact">${escapeHtml(change?.impact || "持续观察")}</span>
+        </div>
+        <h4>${escapeHtml(change?.title || "")}</h4>
+        ${heroes.length ? `<div class="version-hero-strip">${heroes.map((hero) => versionHeroAvatar(hero)).join("")}</div>` : ""}
+        <p>${escapeHtml(change?.detail || "")}</p>
+        ${
+          evidence.length
+            ? `<div class="version-evidence">${evidence
+                .map((item) => `<span>${escapeHtml(item)}</span>`)
+                .join("")}</div>`
+            : ""
+        }
+      </article>`;
+  }
+
+  function renderVersionUpdate() {
+    const container = els.versionUpdateModule;
+    if (!container) return;
+    if (!VERSION_UPDATE) {
+      container.innerHTML = '<div class="version-empty">版本前瞻数据暂未加载。</div>';
+      return;
+    }
+
+    const changes = Array.isArray(VERSION_UPDATE.changes) ? VERSION_UPDATE.changes : [];
+    const heroChanges = Array.isArray(VERSION_UPDATE.heroChanges) ? VERSION_UPDATE.heroChanges : [];
+    const traitChanges = Array.isArray(VERSION_UPDATE.traitChanges) ? VERSION_UPDATE.traitChanges : [];
+    const equipChanges = Array.isArray(VERSION_UPDATE.equipChanges) ? VERSION_UPDATE.equipChanges : [];
+    const augmentChanges = Array.isArray(VERSION_UPDATE.augmentChanges) ? VERSION_UPDATE.augmentChanges : [];
+    const balancePanel = versionBalancePanel(heroChanges, traitChanges, equipChanges, augmentChanges);
+    const focusTags = (Array.isArray(VERSION_UPDATE.focusTags) ? VERSION_UPDATE.focusTags : [])
+      .map((tag) => `<span>${escapeHtml(tag)}</span>`)
+      .join("");
+
+    container.innerHTML = `
+      <div class="version-banner">
+        <div class="version-route" aria-label="版本过渡">
+          <div class="version-node is-current">
+            <span>当前版本</span>
+            <strong>${escapeHtml(VERSION_UPDATE.currentVersion || "19.1a")}</strong>
+            <small>${escapeHtml(`${VERSION_UPDATE.season || "S19"} · ${VERSION_UPDATE.sampleLabel || "当前对局样本"}`)}</small>
+          </div>
+          <span class="version-arrow" aria-hidden="true">→</span>
+          <div class="version-node is-next">
+            <span>下个版本</span>
+            <strong>${escapeHtml(VERSION_UPDATE.nextVersion || "待定")}</strong>
+            <small>${escapeHtml(VERSION_UPDATE.nextLabel || "版本前瞻 · 待确认")}</small>
+          </div>
+        </div>
+        <div class="version-copy">
+          <span class="version-badge"><i></i>${escapeHtml(VERSION_UPDATE.statusLabel || "版本前瞻")}</span>
+          <h3>${escapeHtml(VERSION_UPDATE.headline || "下个版本环境前瞻")}</h3>
+          <p>${escapeHtml(VERSION_UPDATE.summary || "")}</p>
+          ${focusTags ? `<div class="version-focus-tags">${focusTags}</div>` : ""}
+        </div>
+      </div>
+
+      ${balancePanel}
+
+      <section class="version-panel version-changes-panel">
+        <div class="version-panel-head">
+          <div>
+            <span>KEY IMPACT · PATCH 19.2</span>
+            <h3>重点改动影响</h3>
+          </div>
+          <small>${changes.length} 项重点</small>
+        </div>
+        <div class="version-change-list">
+          ${changes.map(versionUpdateChangeRow).join("") || '<p class="version-empty">暂无版本观察数据。</p>'}
+        </div>
+      </section>`;
+  }
+
+  function legacyCopyText(text) {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.top = "0";
+    textarea.style.left = "0";
+    textarea.style.width = "1px";
+    textarea.style.height = "1px";
+    textarea.style.opacity = "0";
+    textarea.style.pointerEvents = "none";
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+    textarea.setSelectionRange(0, text.length);
+    let copied = false;
+    try {
+      copied = Boolean(document.execCommand && document.execCommand("copy"));
+    } catch (error) {
+      copied = false;
+    }
+    document.body.removeChild(textarea);
+    return copied;
+  }
+
+  function copyTextToClipboard(text) {
+    const legacyFallback = () => {
+      if (legacyCopyText(text)) return Promise.resolve();
+      return Promise.reject(new Error("copy failed"));
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      return navigator.clipboard.writeText(text).catch(legacyFallback);
+    }
+    return legacyFallback();
+  }
+
+  function closeCopyFallbackModal() {
+    const modal = document.querySelector("#lineupCodeFallback");
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.classList.remove("copy-fallback-open");
+  }
+
+  function ensureCopyFallbackModal() {
+    let modal = document.querySelector("#lineupCodeFallback");
+    if (modal) return modal;
+    modal = document.createElement("div");
+    modal.id = "lineupCodeFallback";
+    modal.className = "copy-fallback";
+    modal.hidden = true;
+    modal.innerHTML = `
+      <div class="copy-fallback-backdrop" data-copy-fallback-close></div>
+      <section class="copy-fallback-dialog" role="dialog" aria-modal="true" aria-labelledby="copyFallbackTitle">
+        <button class="copy-fallback-close" type="button" data-copy-fallback-close aria-label="关闭">×</button>
+        <span class="copy-fallback-kicker">JCC LINEUP CODE</span>
+        <h2 id="copyFallbackTitle">长按选择阵容码</h2>
+        <p>当前环境无法自动复制，请长按下方文本全选后复制。</p>
+        <textarea id="copyFallbackText" readonly spellcheck="false"></textarea>
+        <button class="copy-fallback-select" id="copyFallbackSelect" type="button">全选阵容码</button>
+      </section>`;
+    document.body.appendChild(modal);
+    modal.addEventListener("click", (event) => {
+      if (event.target.closest("[data-copy-fallback-close]")) {
+        closeCopyFallbackModal();
+        return;
+      }
+      if (!event.target.closest("#copyFallbackSelect")) return;
+      const input = modal.querySelector("#copyFallbackText");
+      if (!input) return;
+      input.focus();
+      input.select();
+      input.setSelectionRange(0, input.value.length);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !modal.hidden) closeCopyFallbackModal();
+    });
+    return modal;
+  }
+
+  function showLineupCodeFallback(code) {
+    const modal = ensureCopyFallbackModal();
+    const input = modal.querySelector("#copyFallbackText");
+    if (!input) return;
+    input.value = code;
+    modal.hidden = false;
+    document.body.classList.add("copy-fallback-open");
+    const selectCode = () => {
+      input.focus();
+      input.select();
+      input.setSelectionRange(0, input.value.length);
+    };
+    if (typeof window.requestAnimationFrame === "function") {
+      window.requestAnimationFrame(selectCode);
+    } else {
+      window.setTimeout(selectCode, 0);
+    }
   }
 
   function copyLineupCode(clusterId, button) {
@@ -1359,7 +2428,8 @@
         }, 1800);
       })
       .catch(() => {
-        if (status) status.textContent = "自动复制失败，请手动选中上方阵容码复制。";
+        if (status) status.textContent = "自动复制失败，已打开可长按复制的阵容码。";
+        showLineupCodeFallback(code);
       });
   }
 
@@ -1378,8 +2448,12 @@
   function initNavHighlight() {
     navLinks.forEach((link) => {
       link.addEventListener("click", () => {
-        selectNavTarget(link.dataset.navTarget);
-        if (document.body.classList.contains("mobile-nav-open")) setMobileNavOpen(false, true);
+        const targetId = link.dataset.navTarget;
+        const mobileOpen = document.body.classList.contains("mobile-nav-open");
+        selectNavTarget(targetId);
+        if (mobileOpen) setMobileNavOpen(false, false);
+        window.requestAnimationFrame(() => focusNavSearchInput(targetId));
+        if (mobileOpen) window.setTimeout(() => focusNavSearchInput(targetId), 260);
       });
     });
 
@@ -1492,8 +2566,19 @@
   }
 
   function renderSpotlight() {
-    const hero = data.topHeroes[0] || data.heroes[0];
+    const spotlightPool = data.heroes.filter(
+      (item) => item && item.name && item.img && Array.isArray(item.items) && item.items.length
+    );
+    const hero =
+      spotlightPool[Math.floor(Math.random() * spotlightPool.length)] ||
+      data.topHeroes[0] ||
+      data.heroes[0];
     const color = COST_COLORS[hero.cost] || COST_COLORS[4];
+    if (els.spotlightLink) {
+      els.spotlightLink.href = lineupHeroHref(hero);
+      els.spotlightLink.title = `查看${hero.name}详情页`;
+      els.spotlightLink.setAttribute("aria-label", `查看${hero.name}详情页`);
+    }
     els.spotlightImage.src = hero.img;
     els.spotlightImage.alt = `${hero.name}头像`;
     els.spotlightCost.textContent = `${hero.cost}费`;
@@ -1575,6 +2660,24 @@
           numList: breakpoints.join("|"),
           style: Number(trait.style) || 1,
         });
+      });
+    });
+    const heroTraitCounts = new Map();
+    data.heroes.forEach((hero) => {
+      (hero.traits || []).forEach((trait) => {
+        const name = normalizeTraitName(trait);
+        if (!name) return;
+        heroTraitCounts.set(name, (heroTraitCounts.get(name) || 0) + 1);
+      });
+    });
+    heroTraitCounts.forEach((heroCount, name) => {
+      if (catalog.has(name)) return;
+      const breakpoints = heroCount <= 1 ? [1] : [2, 4, 6];
+      catalog.set(name, {
+        name,
+        breakpoints,
+        numList: breakpoints.join("|"),
+        style: heroCount <= 1 ? 4 : 1,
       });
     });
     return catalog;
@@ -1670,63 +2773,287 @@
       </span>`;
   }
 
-  function syntheticHeroStrength(hero) {
+  function syntheticClamp(value, min, max) {
+    return Math.min(max, Math.max(min, value));
+  }
+
+  function syntheticHeroMeta(hero) {
     const key = String(hero?.id || hero?.key || hero?.name || "");
-    if (syntheticStrengthCache.has(key)) return syntheticStrengthCache.get(key);
-    const stats = hero?.stats || {};
-    const count = Number(stats.count) || 0;
-    const confidence = count / (count + 15000);
-    const strength = (
-      (Number(stats.top4) - 50) * 0.55 +
-      (Number(stats.win) - 12.5) * 0.95 +
-      (4.5 - (Number(stats.place ?? stats.avg) || 4.5)) * 9
-    ) * (0.65 + 0.35 * confidence) + Math.log10(count + 1) * 0.8;
-    syntheticStrengthCache.set(key, strength);
-    return strength;
+    if (syntheticHeroMetaCache.has(key)) return syntheticHeroMetaCache.get(key);
+    const role = String(hero?.role || "");
+    const cost = Number(hero?.cost) || 1;
+    const isTank = /坦克/.test(role);
+    const isCarryRole = !isTank && /射手|术师|刺客|专家|战士/.test(role);
+    const roleTemplate = isTank
+      ? 7.5
+      : /射手|术师|刺客|专家/.test(role)
+        ? 9.5
+        : /战士/.test(role)
+          ? 8.5
+          : 6.5;
+    const costTemplate =
+      cost === 1 ? 6.5 : cost === 2 ? 8 : cost === 3 ? 9.2 : cost === 4 ? 8.6 : cost === 5 ? 6.8 : 3.5;
+    const meta = {
+      cost,
+      role,
+      isTank,
+      isCarryRole,
+      templateValue: roleTemplate + costTemplate,
+    };
+    syntheticHeroMetaCache.set(key, meta);
+    return meta;
+  }
+
+  function syntheticHeroTemplateValue(hero) {
+    return syntheticHeroMeta(hero).templateValue;
+  }
+
+  function syntheticCarryValue(hero, selectedTraits = []) {
+    const meta = syntheticHeroMeta(hero);
+    if (meta.isTank) return -100;
+    const roleBonus = /射手|术师|刺客|专家/.test(meta.role) ? 9 : /战士/.test(meta.role) ? 6 : 3.5;
+    const costBonus = meta.cost >= 5 ? 13 : meta.cost === 4 ? 15 : meta.cost === 3 ? 12 : meta.cost === 2 ? 9 : 6;
+    const traits = heroTraitNameSets.get(String(hero?.id || ""));
+    let affinity = 0;
+    if (traits && selectedTraits.length) {
+      selectedTraits.forEach((trait) => {
+        if (traits.has(trait)) affinity += 2.5;
+      });
+    }
+    return roleBonus + costBonus + affinity;
+  }
+
+  function syntheticPickMainCarry(team, selectedTraits = []) {
+    let best = null;
+    let bestValue = -Infinity;
+    (Array.isArray(team) ? team : []).forEach((hero) => {
+      const value = syntheticCarryValue(hero, selectedTraits);
+      if (
+        !best ||
+        value > bestValue ||
+        (value === bestValue && syntheticHeroMeta(hero).cost > syntheticHeroMeta(best).cost)
+      ) {
+        best = hero;
+        bestValue = value;
+      }
+    });
+    return best;
+  }
+
+  function syntheticSynergyScore(traitScore) {
+    return syntheticClamp(18 + (Number(traitScore) || 0) * 0.28, 0, 100);
+  }
+
+  function syntheticBalanceScore(summary, isolatedCount) {
+    const tankScore =
+      summary.tankCount === 0 ? 20 : summary.tankCount === 1 ? 48 : summary.tankCount <= 4 ? 100 : 68;
+    const coreCount = summary.coreCount;
+    const coreScore =
+      coreCount >= 2 ? Math.min(100, 78 + (coreCount - 2) * 8) : coreCount === 1 ? 55 : 25;
+    const mixScore = summary.damageProfileCount >= 2 ? 100 : 72;
+    const cohesionScore = syntheticClamp(100 - (Number(isolatedCount) || 0) * 14, 35, 100);
+    return syntheticClamp(
+      tankScore * 0.34 + coreScore * 0.24 + mixScore * 0.16 + cohesionScore * 0.26,
+      0,
+      100
+    );
+  }
+
+  function syntheticEaseScore(summary, maxBreakpoint, emblemValueCount) {
+    let difficulty = 0;
+    difficulty += summary.sevenCostCount * 30 + Math.max(0, summary.sevenCostCount - 1) * 18;
+    difficulty +=
+      summary.fiveCostSixCount * 16 + Math.max(0, summary.fiveCostSixCount - 1) * 10;
+    difficulty += summary.fourCostCount * 4;
+    difficulty += Math.max(0, summary.fourCostCount - 2) * 6;
+    if (maxBreakpoint >= 7) difficulty += 12;
+    else if (maxBreakpoint >= 6) difficulty += 7;
+    else if (maxBreakpoint >= 5) difficulty += 4;
+    difficulty += Math.max(0, 3 - Number(emblemValueCount || 0)) * 5;
+    if (summary.carryCost >= 5) difficulty += 8;
+    else if (summary.carryCost === 4) difficulty += 4;
+    if (summary.lowCostCount >= 5) difficulty -= 10;
+    else if (summary.lowCostCount >= 3) difficulty -= 5;
+    return syntheticClamp(88 - difficulty, 15, 88);
+  }
+
+  function syntheticDifficultyLabel(easeScore) {
+    const score = Number(easeScore) || 0;
+    if (score >= 78) return "低";
+    if (score >= 46) return "中";
+    return "高";
+  }
+
+  function syntheticCeilingScore(summary, maxBreakpoint) {
+    let ceiling = 48;
+    const topCost = summary.topCost;
+    ceiling += topCost >= 5 ? 18 : topCost === 4 ? 20 : topCost === 3 ? 12 : 5;
+    ceiling += Math.min(2, summary.fiveCostSixCount) * 7;
+    ceiling += Math.min(3, summary.midCostCount) * 3;
+    ceiling += Math.min(2, summary.fourCostCount) * 4;
+    if (maxBreakpoint >= 5) ceiling += 5;
+    if (maxBreakpoint >= 6) ceiling += 5;
+    if (summary.lowCostCount >= 6) ceiling -= 12;
+    else if (summary.lowCostCount >= 4) ceiling -= 5;
+    if (summary.fiveCostSixCount >= 3) ceiling -= 10;
+    return syntheticClamp(ceiling, 25, 100);
+  }
+
+  function syntheticTraitStyleWeight(definition) {
+    if (definition?.style === 4) return 0.4;
+    if (definition?.style === 3) return 1.18;
+    if (definition?.style === 2) return 1.04;
+    return 0.96;
+  }
+
+  function syntheticTraitTierValue(definition, levelIndex, count) {
+    if (!definition || levelIndex < 0) return 0;
+    const breakpoints = definition.breakpoints || [];
+    const breakpoint = Number(breakpoints[levelIndex]) || 0;
+    const maxBreakpoint = Number(breakpoints[breakpoints.length - 1]) || breakpoint;
+    const highBreakpointBonus =
+      breakpoint >= 7 ? 42 : breakpoint >= 6 ? 18 : breakpoint >= 5 ? 8 : 0;
+    const tierBase = 9 + levelIndex * 6 + breakpoint * 0.75 + highBreakpointBonus;
+    const countBonus = Math.min(Math.max(0, count), maxBreakpoint) * 0.25;
+    return (tierBase + countBonus) * syntheticTraitStyleWeight(definition);
   }
 
   function createSyntheticEvaluator(selected, emblemFocus = false) {
     const selectedTraits = Array.from(new Set(selected.map(emblemTraitName).filter(Boolean)));
-    const selectedTraitSet = new Set(selectedTraits);
-
-    return function evaluate(team) {
-      const nativeCounts = new Map();
-      team.forEach((hero) => {
-        (heroTraitNameSets.get(String(hero.id)) || new Set()).forEach((trait) => {
-          nativeCounts.set(trait, (nativeCounts.get(trait) || 0) + 1);
-        });
+    const fallbackDefinition = { breakpoints: [2, 4, 6], style: 1, numList: "2|4|6" };
+    const traitNameSet = new Set(synthTraitCatalog.keys());
+    heroTraitNameSets.forEach((traits) => traits.forEach((trait) => traitNameSet.add(trait)));
+    selectedTraits.forEach((trait) => traitNameSet.add(trait));
+    const traitNames = Array.from(traitNameSet);
+    const traitCount = traitNames.length;
+    const traitIndexByName = new Map(traitNames.map((name, index) => [name, index]));
+    const selectedTraitFlags = new Uint8Array(traitCount);
+    const selectedTraitIndexes = selectedTraits.map((name) => traitIndexByName.get(name));
+    selectedTraitIndexes.forEach((index) => {
+      selectedTraitFlags[index] = 1;
+    });
+    const jazzTraitIndex = traitIndexByName.get(SYNTH_JAZZ_TRAIT) ?? -1;
+    const maxTraitCount = SYNTH_ROSTER_SIZE + 1;
+    const traitMetrics = traitNames.map((name) => {
+      const definition = synthTraitCatalog.get(name) || fallbackDefinition;
+      const breakpoints = definition.breakpoints || [];
+      const levelByCount = new Int8Array(maxTraitCount + 1);
+      const valueByCount = new Float64Array(maxTraitCount + 1);
+      const breakpointByCount = new Int16Array(maxTraitCount + 1);
+      levelByCount.fill(-1);
+      let levelIndex = -1;
+      for (let count = 0; count <= maxTraitCount; count += 1) {
+        while (
+          levelIndex + 1 < breakpoints.length &&
+          count >= Number(breakpoints[levelIndex + 1])
+        ) {
+          levelIndex += 1;
+        }
+        levelByCount[count] = levelIndex;
+        if (levelIndex >= 0) {
+          valueByCount[count] = syntheticTraitTierValue(definition, levelIndex, count);
+          breakpointByCount[count] = Number(breakpoints[levelIndex]) || 0;
+        } else {
+          breakpointByCount[count] = Number(breakpoints[0]) || 0;
+        }
+      }
+      return {
+        name,
+        definition,
+        levelByCount,
+        valueByCount,
+        breakpointByCount,
+        natural: Number(definition.style) !== 4,
+      };
+    });
+    const profileByKey = new Map();
+    SYNTH_HERO_POOL.forEach((hero) => {
+      const key = String(hero.id);
+      const meta = syntheticHeroMeta(hero);
+      const role = meta.role;
+      const damage = meta.isTank
+        ? ""
+        : /物理/.test(role)
+          ? "physical"
+          : /魔法/.test(role)
+            ? "magic"
+            : "mixed";
+      profileByKey.set(key, {
+        meta,
+        damage,
+        traitIndexes: Array.from(heroTraitNameSets.get(key) || [])
+          .map((trait) => traitIndexByName.get(trait))
+          .filter((index) => index !== undefined),
+        carryValue: syntheticCarryValue(hero, selectedTraits),
       });
-      const traitNames = new Set([...nativeCounts.keys(), ...selectedTraitSet]);
+    });
+    const evaluationCache = new Map();
 
-      let traitScore = 0;
+    function getProfile(hero) {
+      const key = String(hero.id);
+      let profile = profileByKey.get(key);
+      if (profile) return profile;
+      const meta = syntheticHeroMeta(hero);
+      const role = meta.role;
+      profile = {
+        meta,
+        damage: meta.isTank
+          ? ""
+          : /物理/.test(role)
+            ? "physical"
+            : /魔法/.test(role)
+              ? "magic"
+              : "mixed",
+        traitIndexes: Array.from(heroTraitNameSets.get(key) || [])
+          .map((trait) => traitIndexByName.get(trait))
+          .filter((index) => index !== undefined),
+        carryValue: syntheticCarryValue(hero, selectedTraits),
+      };
+      profileByKey.set(key, profile);
+      return profile;
+    }
+
+    function collectTraitCounts(team) {
+      const counts = new Uint8Array(traitCount);
+      const touched = [];
+      for (let index = 0; index < team.length; index += 1) {
+        const profile = getProfile(team[index]);
+        for (
+          let traitPosition = 0;
+          traitPosition < profile.traitIndexes.length;
+          traitPosition += 1
+        ) {
+          const traitIndex = profile.traitIndexes[traitPosition];
+          if (counts[traitIndex] === 0) touched.push(traitIndex);
+          counts[traitIndex] += 1;
+        }
+      }
+      selectedTraitIndexes.forEach((traitIndex) => {
+        if (counts[traitIndex] === 0) touched.push(traitIndex);
+      });
+      return { counts, touched };
+    }
+
+    function buildTraitDetails(team) {
+      const { counts, touched } = collectTraitCounts(team);
       const traitStates = [];
-      traitNames.forEach((name) => {
-        const definition = synthTraitCatalog.get(name) || { breakpoints: [2, 4, 6], style: 1, numList: "2|4|6" };
-        const nativeCount = nativeCounts.get(name) || 0;
-        const emblemCount = selectedTraitSet.has(name) ? 1 : 0;
+      touched.forEach((traitIndex) => {
+        const metric = traitMetrics[traitIndex];
+        const definition = metric.definition;
+        const nativeCount = counts[traitIndex];
+        const selected = selectedTraitFlags[traitIndex] === 1;
+        const emblemCount = selected ? 1 : 0;
         const effectiveCount = nativeCount + emblemCount;
-        let nativeLevelIndex = -1;
-        let effectiveLevelIndex = -1;
-        definition.breakpoints.forEach((breakpoint, index) => {
-          if (nativeCount >= breakpoint) nativeLevelIndex = index;
-          if (effectiveCount >= breakpoint) effectiveLevelIndex = index;
-        });
-        const styleWeight = definition.style === 4 ? 0.45 : definition.style === 3 ? 1.05 : 1;
+        const nativeLevelIndex = metric.levelByCount[nativeCount];
+        const effectiveLevelIndex = metric.levelByCount[effectiveCount];
         const active = effectiveLevelIndex >= 0;
         const gainedTier = effectiveLevelIndex > nativeLevelIndex;
-        if (active) {
-          const maxBreakpoint = definition.breakpoints[definition.breakpoints.length - 1];
-          traitScore += (3 + effectiveLevelIndex * 5 + Math.min(effectiveCount, maxBreakpoint) * 0.35) * styleWeight;
-        }
-        if (selectedTraitSet.has(name)) {
-          if (gainedTier) {
-            traitScore += 38 + effectiveLevelIndex * 9;
-          } else {
-            traitScore += emblemFocus ? -105 : -14;
-          }
-        }
+        const nativeValue = metric.valueByCount[nativeCount];
+        const effectiveValue = active ? metric.valueByCount[effectiveCount] : 0;
+        const emblemGain = Math.max(0, effectiveValue - nativeValue);
+        const breakpoint = metric.breakpointByCount[effectiveCount];
         traitStates.push({
-          name,
+          name: metric.name,
           count: effectiveCount,
           nativeCount,
           emblemCount,
@@ -1735,77 +3062,257 @@
           levelIndex: effectiveLevelIndex,
           nativeLevelIndex,
           gainedTier,
-          breakpoint: active ? definition.breakpoints[effectiveLevelIndex] : definition.breakpoints[0],
+          breakpoint,
           numList: definition.numList,
           style: definition.style,
-          selected: selectedTraitSet.has(name),
+          selected,
+          tierValue: effectiveValue,
+          emblemGain: gainedTier ? emblemGain : 0,
         });
       });
+      return { traitStates, activeTraits: traitStates.filter((trait) => trait.active) };
+    }
 
-      const heroScore = team.reduce((sum, hero) => sum + syntheticHeroStrength(hero), 0);
-      const tankCount = team.filter((hero) => String(hero.role || "").includes("坦克")).length;
-      const fiveCostCount = team.filter((hero) => Number(hero.cost) === 5).length;
-      const sevenCostCount = team.filter((hero) => Number(hero.cost) === 7).length;
-      const rolePenalty =
-        Math.max(0, 2 - tankCount) * 30 +
-        Math.max(0, fiveCostCount - 2) * 15 +
-        Math.max(0, sevenCostCount - 1) * 25;
-      const costPenalty = team.reduce((sum, hero) => {
-        if (Number(hero.cost) === 7) return sum + 8;
-        if (Number(hero.cost) === 5) return sum + 2.5;
-        if (Number(hero.cost) === 4) return sum + 0.6;
-        return sum;
-      }, 0);
-      const naturalActiveTraits = traitStates.filter((trait) => trait.active && trait.style !== 4);
-      const isolatedCount = team.filter((hero) => {
-        const traits = heroTraitNameSets.get(String(hero.id)) || new Set();
-        return !naturalActiveTraits.some((trait) => traits.has(trait.name));
-      }).length;
-      const naturalPenalty = isolatedCount * 8;
-      const activeTraits = traitStates
-        .filter((trait) => trait.active)
-        .sort(
-          (a, b) =>
-            Number(b.selected) - Number(a.selected) ||
-            b.levelIndex - a.levelIndex ||
-            (b.style === 3) - (a.style === 3) ||
-            b.count - a.count
-        );
+    function evaluateTeam(team) {
+      const traitCounts = new Uint8Array(traitCount);
+      const touchedTraitIndexes = [];
+      const profiles = [];
+      const summary = {
+        tankCount: 0,
+        coreCount: 0,
+        sevenCostCount: 0,
+        exactSevenCostCount: 0,
+        fiveCostSixCount: 0,
+        exactFiveCostCount: 0,
+        fourCostCount: 0,
+        midCostCount: 0,
+        lowCostCount: 0,
+        topCost: 1,
+        damageProfileCount: 0,
+        carryCost: 0,
+      };
+      let provisionalCarry = null;
+      let provisionalCarryValue = -Infinity;
+      let hasPhysical = false;
+      let hasMagic = false;
+      let hasMixed = false;
 
-      return {
+      for (let index = 0; index < team.length; index += 1) {
+        const profile = getProfile(team[index]);
+        profiles.push(profile);
+        for (
+          let traitPosition = 0;
+          traitPosition < profile.traitIndexes.length;
+          traitPosition += 1
+        ) {
+          const traitIndex = profile.traitIndexes[traitPosition];
+          if (traitCounts[traitIndex] === 0) touchedTraitIndexes.push(traitIndex);
+          traitCounts[traitIndex] += 1;
+        }
+
+        const meta = profile.meta;
+        if (meta.cost >= 7) summary.sevenCostCount += 1;
+        if (meta.cost === 7) summary.exactSevenCostCount += 1;
+        if (meta.cost === 5 || meta.cost === 6) summary.fiveCostSixCount += 1;
+        if (meta.cost === 5) summary.exactFiveCostCount += 1;
+        if (meta.cost === 4) summary.fourCostCount += 1;
+        if (meta.cost === 3) summary.midCostCount += 1;
+        if (meta.cost <= 2) summary.lowCostCount += 1;
+        if (meta.cost > summary.topCost) summary.topCost = meta.cost;
+        if (meta.isTank) summary.tankCount += 1;
+        if (meta.isCarryRole) summary.coreCount += 1;
+        if (profile.damage === "physical") hasPhysical = true;
+        else if (profile.damage === "magic") hasMagic = true;
+        else if (profile.damage === "mixed") hasMixed = true;
+
+        if (
+          !provisionalCarry ||
+          profile.carryValue > provisionalCarryValue ||
+          (profile.carryValue === provisionalCarryValue &&
+            meta.cost > provisionalCarry.meta.cost)
+        ) {
+          provisionalCarry = profile;
+          provisionalCarryValue = profile.carryValue;
+        }
+      }
+      summary.damageProfileCount =
+        Number(hasPhysical) + Number(hasMagic) + Number(hasMixed);
+      if (provisionalCarry) summary.carryCost = provisionalCarry.meta.cost;
+      selectedTraitIndexes.forEach((traitIndex) => {
+        if (traitCounts[traitIndex] === 0) touchedTraitIndexes.push(traitIndex);
+      });
+
+      let traitScore = 0;
+      let activeTraitCount = 0;
+      let emblemValueCount = 0;
+      let jazzLevelIndex = -1;
+      let maxBreakpoint = 0;
+      let selectedActiveCount = 0;
+      let selectedNativeCount = 0;
+      const naturalActiveFlags = new Uint8Array(traitCount);
+      touchedTraitIndexes.forEach((traitIndex) => {
+        const metric = traitMetrics[traitIndex];
+        const selected = selectedTraitFlags[traitIndex] === 1;
+        const nativeCount = traitCounts[traitIndex];
+        const emblemCount = selected ? 1 : 0;
+        const effectiveCount = nativeCount + emblemCount;
+        const nativeLevelIndex = metric.levelByCount[nativeCount];
+        const effectiveLevelIndex = metric.levelByCount[effectiveCount];
+        const active = effectiveLevelIndex >= 0;
+        const gainedTier = effectiveLevelIndex > nativeLevelIndex;
+        const nativeValue = metric.valueByCount[nativeCount];
+        const effectiveValue = active ? metric.valueByCount[effectiveCount] : 0;
+        const emblemGain = Math.max(0, effectiveValue - nativeValue);
+        const breakpoint = metric.breakpointByCount[effectiveCount];
+        if (active) {
+          traitScore += effectiveValue;
+          activeTraitCount += 1;
+          if (breakpoint > maxBreakpoint) maxBreakpoint = breakpoint;
+          if (metric.natural) naturalActiveFlags[traitIndex] = 1;
+          if (traitIndex === jazzTraitIndex) jazzLevelIndex = effectiveLevelIndex;
+        }
+        if (selected) {
+          if (nativeCount > 0) selectedNativeCount += 1;
+          if (active) selectedActiveCount += 1;
+          if (gainedTier) {
+            traitScore += SYNTH_EMBLEM_TIER_BONUS + emblemGain;
+            emblemValueCount += 1;
+          } else {
+            traitScore += emblemFocus
+              ? -SYNTH_FOCUS_UNUSED_EMBLEM_PENALTY
+              : -SYNTH_UNUSED_EMBLEM_PENALTY;
+          }
+        }
+      });
+
+      const jazzBonus =
+        jazzLevelIndex >= 0 && activeTraitCount > 1
+          ? (activeTraitCount - 1) *
+            (SYNTH_JAZZ_ACTIVE_TRAIT_VALUE + jazzLevelIndex * SYNTH_JAZZ_LEVEL_STEP)
+          : 0;
+      traitScore += jazzBonus;
+
+      let isolatedCount = 0;
+      profiles.forEach((profile) => {
+        let connected = false;
+        for (let index = 0; index < profile.traitIndexes.length; index += 1) {
+          if (naturalActiveFlags[profile.traitIndexes[index]]) {
+            connected = true;
+            break;
+          }
+        }
+        if (!connected) isolatedCount += 1;
+      });
+      const fiveCostCount = summary.exactFiveCostCount;
+      const sevenCostCount = summary.exactSevenCostCount;
+      const synergyScore = syntheticSynergyScore(traitScore);
+      const balanceScore = syntheticBalanceScore(summary, isolatedCount);
+      const easeScore = syntheticEaseScore(summary, maxBreakpoint, emblemValueCount);
+      const emblemScore = syntheticClamp(
+        (emblemValueCount / 3) * 68 +
+          (selectedNativeCount / 3) * 20 +
+          (selectedActiveCount / 3) * 12,
+        0,
+        100
+      );
+      const ceilingScore = syntheticCeilingScore(summary, maxBreakpoint);
+      const totalScore =
+        synergyScore * 0.34 +
+        balanceScore * 0.18 +
+        easeScore * 0.18 +
+        emblemScore * 0.14 +
+        ceilingScore * 0.16;
+
+      let detailsCache = null;
+      const getDetails = () => detailsCache || (detailsCache = buildTraitDetails(team));
+      const result = {
         selectedTraits,
-        score: heroScore + traitScore - rolePenalty - costPenalty - naturalPenalty,
-        heroScore,
+        score: totalScore,
+        totalScore,
+        synergyScore,
+        balanceScore,
+        easeScore,
+        emblemScore,
+        ceilingScore,
+        difficulty: syntheticDifficultyLabel(easeScore),
         traitScore,
-        rolePenalty,
-        costPenalty,
-        naturalPenalty,
+        jazzBonus,
         isolatedCount,
-        tankCount,
+        tankCount: summary.tankCount,
         fiveCostCount,
         sevenCostCount,
-        traitStates,
-        activeTraits,
-        emblemValueCount: traitStates.filter((trait) => trait.selected && trait.gainedTier).length,
+        activeTraitCount,
+        emblemValueCount,
+        emblemNativeCount: selectedNativeCount,
       };
+      Object.defineProperties(result, {
+        traitStates: {
+          enumerable: true,
+          get: () => getDetails().traitStates,
+        },
+        activeTraits: {
+          enumerable: true,
+          get: () => getDetails().activeTraits,
+        },
+      });
+      return result;
+    }
+
+    return function evaluate(team, presetMask) {
+      let cacheKey = presetMask;
+      if (cacheKey === undefined) {
+        let signature = 0n;
+        let canMask = true;
+        for (let index = 0; index < team.length; index += 1) {
+          const bit = SYNTH_HERO_BIT_BY_KEY.get(String(team[index].id));
+          if (!bit) {
+            canMask = false;
+            break;
+          }
+          signature |= bit;
+        }
+        cacheKey = canMask
+          ? signature
+          : team.map((hero) => String(hero.id)).sort().join("|");
+      }
+      if (evaluationCache.has(cacheKey)) return evaluationCache.get(cacheKey);
+      const result = evaluateTeam(team);
+      evaluationCache.set(cacheKey, result);
+      return result;
     };
   }
 
   function buildSyntheticTeamForCarry(carry, heroPool, evaluate) {
-    let states = [{ team: [carry], score: 0 }];
+    const carryFiveCostCount = Number(carry.cost) === 5 ? 1 : 0;
+    let states = [
+      {
+        team: [carry],
+        score: 0,
+        mask: SYNTH_HERO_BIT_BY_KEY.get(String(carry.id)) || 0n,
+        fiveCostCount: carryFiveCostCount,
+        sevenCostCount: Number(carry.cost) === 7 ? 1 : 0,
+      },
+    ];
     for (let depth = 1; depth < SYNTH_ROSTER_SIZE; depth += 1) {
       const next = [];
       states.forEach((state) => {
-        const usedIds = new Set(state.team.map((hero) => String(hero.id)));
-        const fiveCostCount = state.team.filter((hero) => Number(hero.cost) === 5).length;
-        const sevenCostCount = state.team.filter((hero) => Number(hero.cost) === 7).length;
         heroPool.forEach((hero) => {
-          if (usedIds.has(String(hero.id))) return;
-          if (Number(hero.cost) === 5 && fiveCostCount >= 2) return;
-          if (Number(hero.cost) === 7 && sevenCostCount >= 1) return;
+          const heroBit = SYNTH_HERO_BIT_BY_KEY.get(String(hero.id));
+          if (!heroBit || (state.mask & heroBit) !== 0n) return;
+          const cost = Number(hero.cost);
+          if (cost === 5 && state.fiveCostCount >= 2) return;
+          if (cost === 7 && state.sevenCostCount >= 1) return;
+          const nextMask = state.mask | heroBit;
           const team = state.team.concat(hero);
-          const evaluation = evaluate(team);
-          next.push({ team, score: evaluation.score, evaluation });
+          const evaluation = evaluate(team, nextMask);
+          next.push({
+            team,
+            score: evaluation.score,
+            evaluation,
+            mask: nextMask,
+            fiveCostCount: state.fiveCostCount + (cost === 5 ? 1 : 0),
+            sevenCostCount: state.sevenCostCount + (cost === 7 ? 1 : 0),
+          });
         });
       });
       next.sort((a, b) => b.score - a.score);
@@ -1815,34 +3322,12 @@
     return states.filter((state) => state.team.length === SYNTH_ROSTER_SIZE);
   }
 
-  function syntheticWeightedStats(team) {
-    let weightTotal = 0;
-    let top4 = 0;
-    let win = 0;
-    let place = 0;
-    team.forEach((hero) => {
-      const stats = hero.stats || {};
-      const weight = Math.sqrt(Math.max(1, Number(stats.count) || 1));
-      weightTotal += weight;
-      top4 += (Number(stats.top4) || 0) * weight;
-      win += (Number(stats.win) || 0) * weight;
-      place += (Number(stats.place ?? stats.avg) || 4.5) * weight;
-    });
-    return weightTotal
-      ? { top4: top4 / weightTotal, win: win / weightTotal, place: place / weightTotal }
-      : { top4: 0, win: 0, place: 4.5 };
-  }
-
-  function syntheticTierFor(stats, emblemValueCount) {
-    const score = stats.top4 + (stats.win - 12.5) * 1.2 + (4.5 - stats.place) * 6 + emblemValueCount * 1.5;
-    return { score, tier: score >= 68 ? "S" : score >= 62 ? "A" : score >= 55 ? "B" : "C" };
-  }
-
-  function syntheticDifficulty(team) {
-    const highCosts = team.filter((hero) => Number(hero.cost) >= 5).length;
-    if (team.some((hero) => Number(hero.cost) === 7) || highCosts >= 3) return "高";
-    if (highCosts >= 2 || team.filter((hero) => Number(hero.cost) === 4).length >= 4) return "中";
-    return "低";
+  function syntheticTierFor(evaluation) {
+    const score = Number(evaluation?.totalScore ?? evaluation?.score) || 0;
+    return {
+      score,
+      tier: score >= 86 ? "S" : score >= 80 ? "A" : score >= 73 ? "B" : score >= 65 ? "C" : "D",
+    };
   }
 
   function assignSyntheticEmblems(team, selected, mainCarry, evaluation) {
@@ -1856,10 +3341,13 @@
           const aNative = heroTraitNameSets.get(String(a.id))?.has(trait) ? 1 : 0;
           const bNative = heroTraitNameSets.get(String(b.id))?.has(trait) ? 1 : 0;
           if (aNative !== bNative) return aNative - bNative;
-          const aIsCarry = String(a.id) === String(mainCarry.id) ? 1 : 0;
-          const bIsCarry = String(b.id) === String(mainCarry.id) ? 1 : 0;
+          const aIsCarry = String(a.id) === String(mainCarry?.id || "") ? 1 : 0;
+          const bIsCarry = String(b.id) === String(mainCarry?.id || "") ? 1 : 0;
           if (aIsCarry !== bIsCarry) return aIsCarry - bIsCarry;
-          return syntheticHeroStrength(b) - syntheticHeroStrength(a);
+          return (
+            syntheticHeroTemplateValue(b) - syntheticHeroTemplateValue(a) ||
+            String(a.id).localeCompare(String(b.id))
+          );
         });
       const holder = candidates[0] || team[index % team.length];
       if (holder) usedIds.add(String(holder.id));
@@ -1910,39 +3398,83 @@
   }
 
   function buildSyntheticEmblemFocusTeams(selected, heroPool, evaluate) {
-    const plans = Array.from(new Set(selected.map(emblemTraitName).filter(Boolean))).map((trait) => {
+    const traits = Array.from(new Set(selected.map(emblemTraitName).filter(Boolean)));
+    const firstPlans = traits.map((trait) => {
       const definition = synthTraitCatalog.get(trait) || { breakpoints: [2, 4, 6] };
       const required = Math.max(0, Number(definition.breakpoints[0]) - 1);
       const natives = heroPool
         .filter((hero) => heroTraitNameSets.get(String(hero.id))?.has(trait))
-        .sort((a, b) => syntheticHeroStrength(b) - syntheticHeroStrength(a));
+        .sort((a, b) => syntheticHeroTemplateValue(b) - syntheticHeroTemplateValue(a));
       if (required > natives.length) return null;
       return syntheticCombinations(natives, required)
-        .sort((a, b) => b.reduce((sum, hero) => sum + syntheticHeroStrength(hero), 0) - a.reduce((sum, hero) => sum + syntheticHeroStrength(hero), 0))
+        .sort(
+          (a, b) =>
+            b.reduce((sum, hero) => sum + syntheticHeroTemplateValue(hero), 0) -
+            a.reduce((sum, hero) => sum + syntheticHeroTemplateValue(hero), 0)
+        )
         .slice(0, 24);
     });
-    if (plans.some((plan) => !plan)) return [];
 
-    let seeds = [[]];
-    plans.forEach((combos) => {
-      const next = [];
-      seeds.forEach((seed) => {
-        combos.forEach((combo) => {
-          const byId = new Map(seed.concat(combo).map((hero) => [String(hero.id), hero]));
-          if (byId.size <= SYNTH_ROSTER_SIZE) next.push(Array.from(byId.values()));
+    const seeds = [];
+    if (!firstPlans.some((plan) => !plan)) {
+      let combined = [[]];
+      firstPlans.forEach((combos) => {
+        const next = [];
+        combined.forEach((seed) => {
+          combos.forEach((combo) => {
+            const byId = new Map(seed.concat(combo).map((hero) => [String(hero.id), hero]));
+            if (byId.size <= SYNTH_ROSTER_SIZE) next.push(Array.from(byId.values()));
+          });
         });
+        combined = next;
       });
-      seeds = next;
-    });
+      seeds.push(...combined);
+    }
 
     const uniqueSeeds = new Map();
     seeds.forEach((seed) => {
+      if (!seed.length) return;
       const signature = seed.map((hero) => String(hero.id)).sort().join(",");
       if (!uniqueSeeds.has(signature)) uniqueSeeds.set(signature, seed);
     });
     return Array.from(uniqueSeeds.values())
       .sort((a, b) => evaluate(b).score - evaluate(a).score)
-      .slice(0, 36)
+      .slice(0, 48)
+      .map((seed) => completeSyntheticSeed(seed, heroPool, evaluate))
+      .filter(Boolean);
+  }
+
+  function buildSyntheticVerticalTeams(selected, heroPool, evaluate) {
+    const traits = Array.from(new Set(selected.map(emblemTraitName).filter(Boolean)));
+    const seeds = [];
+    traits.forEach((trait) => {
+      const definition = synthTraitCatalog.get(trait) || { breakpoints: [2, 4, 6] };
+      const natives = heroPool
+        .filter((hero) => heroTraitNameSets.get(String(hero.id))?.has(trait))
+        .sort((a, b) => syntheticHeroTemplateValue(b) - syntheticHeroTemplateValue(a));
+      definition.breakpoints.slice(1).forEach((breakpoint) => {
+        const required = Math.max(0, Number(breakpoint) - 1);
+        if (!required || required > SYNTH_ROSTER_SIZE || required > natives.length) return;
+        syntheticCombinations(natives, required)
+          .sort(
+            (a, b) =>
+              b.reduce((sum, hero) => sum + syntheticHeroTemplateValue(hero), 0) -
+              a.reduce((sum, hero) => sum + syntheticHeroTemplateValue(hero), 0)
+          )
+          .slice(0, 10)
+          .forEach((combo) => seeds.push(combo));
+      });
+    });
+
+    const uniqueSeeds = new Map();
+    seeds.forEach((seed) => {
+      if (!seed.length) return;
+      const signature = seed.map((hero) => String(hero.id)).sort().join(",");
+      if (!uniqueSeeds.has(signature)) uniqueSeeds.set(signature, seed);
+    });
+    return Array.from(uniqueSeeds.values())
+      .sort((a, b) => evaluate(b).score - evaluate(a).score)
+      .slice(0, 48)
       .map((seed) => completeSyntheticSeed(seed, heroPool, evaluate))
       .filter(Boolean);
   }
@@ -1950,49 +3482,71 @@
   function buildSyntheticEmblemComps(selected) {
     const cacheKey = selected.map((emblem) => emblem.key).sort().join("|");
     if (syntheticCompCache.has(cacheKey)) return syntheticCompCache.get(cacheKey);
-    const carries = SYNTH_HERO_POOL
-      .filter((hero) => !String(hero.role || "").includes("坦克") && Number(hero.stats?.count) >= 2000)
-      .sort((a, b) => syntheticHeroStrength(b) - syntheticHeroStrength(a))
-      .slice(0, SYNTH_CARRY_LIMIT);
-    const modes = [
-      { key: "max", noSeven: true, emblemFocus: false },
-      { key: "stable", noSeven: true, emblemFocus: false },
-    ];
+    const selectedTraits = Array.from(new Set(selected.map(emblemTraitName).filter(Boolean)));
+    const carryEligible = SYNTH_HERO_POOL
+      .filter((hero) => syntheticHeroMeta(hero).isCarryRole)
+      .sort(
+        (a, b) =>
+          syntheticCarryValue(b, selectedTraits) - syntheticCarryValue(a, selectedTraits) ||
+          syntheticHeroMeta(b).cost - syntheticHeroMeta(a).cost ||
+          String(a.id).localeCompare(String(b.id))
+      );
+    const carrySeeds = [];
+    const addCarrySeed = (hero) => {
+      if (!hero || carrySeeds.some((item) => String(item.id) === String(hero.id))) return;
+      carrySeeds.push(hero);
+    };
+    [5, 4, 3, 2, 1].forEach((cost) =>
+      addCarrySeed(carryEligible.find((hero) => syntheticHeroMeta(hero).cost === cost))
+    );
+    carryEligible.slice(0, 6).forEach(addCarrySeed);
+    carryEligible.forEach((hero) => {
+      if (carrySeeds.length < SYNTH_CARRY_LIMIT) addCarrySeed(hero);
+    });
+    const carries = carrySeeds.slice(0, SYNTH_CARRY_LIMIT);
     const candidates = [];
     const addCandidate = (state, mode) => {
-      const weighted = syntheticWeightedStats(state.team);
-      const tier = syntheticTierFor(weighted, state.evaluation.emblemValueCount);
-      const mainCarry = state.team
-        .filter((hero) => !String(hero.role || "").includes("坦克"))
-        .sort((a, b) => syntheticHeroStrength(b) - syntheticHeroStrength(a))[0] || state.team[0];
+      const tier = syntheticTierFor(state.evaluation);
+      const activeTraits = state.evaluation.activeTraits.slice().sort(
+        (a, b) =>
+          Number(b.selected) - Number(a.selected) ||
+          b.levelIndex - a.levelIndex ||
+          (b.breakpoint || 0) - (a.breakpoint || 0) ||
+          (b.style === 3) - (a.style === 3) ||
+          b.count - a.count
+      );
+      const evaluation = { ...state.evaluation, activeTraits };
+      const mainCarry = syntheticPickMainCarry(state.team, evaluation.selectedTraits) || state.team[0];
       const mainTrait =
-        state.evaluation.activeTraits.find((trait) => trait.selected && trait.gainedTier) ||
-        state.evaluation.activeTraits.find((trait) => trait.selected) ||
-        state.evaluation.activeTraits[0] ||
+        activeTraits.find((trait) => trait.selected && trait.gainedTier) ||
+        activeTraits.find((trait) => trait.selected) ||
+        activeTraits[0] ||
         { name: "混合羁绊" };
       candidates.push({
         ...state,
+        evaluation,
         mode,
-        weighted,
         tierInfo: tier,
         mainCarry,
         mainTrait,
-        difficulty: syntheticDifficulty(state.team),
-        assignments: assignSyntheticEmblems(state.team, selected, mainCarry, state.evaluation),
+        difficulty: evaluation.difficulty || syntheticDifficultyLabel(evaluation.easeScore),
+        assignments: assignSyntheticEmblems(state.team, selected, mainCarry, evaluation),
       });
     };
 
-    modes.forEach((mode) => {
-      const evaluate = createSyntheticEvaluator(selected, mode.emblemFocus);
-      const heroPool = SYNTH_HERO_POOL;
-      carries.forEach((carry) => {
-        if (mode.noSeven && Number(carry.cost) === 7) return;
-        buildSyntheticTeamForCarry(carry, heroPool, evaluate).forEach((state) => addCandidate(state, mode.key));
-      });
+    const evaluate = createSyntheticEvaluator(selected, false);
+    carries.forEach((carry) => {
+      buildSyntheticTeamForCarry(carry, SYNTH_HERO_POOL, evaluate).forEach((state) =>
+        addCandidate(state, "max")
+      );
     });
 
     const focusEvaluate = createSyntheticEvaluator(selected, true);
     buildSyntheticEmblemFocusTeams(selected, SYNTH_HERO_POOL, focusEvaluate).forEach((state) => addCandidate(state, "focus"));
+
+    buildSyntheticVerticalTeams(selected, SYNTH_HERO_POOL, evaluate).forEach((state) =>
+      addCandidate(state, "vertical")
+    );
 
     const seen = new Set();
     const result = candidates
@@ -2030,15 +3584,33 @@
 
     const best = candidates[0];
     addPick(best, "综合最优");
-    const stable = candidates.find(
+    const stableThreshold = best.evaluation.score - 12;
+    const stableCandidates = candidates.filter((candidate) => !used.has(candidate));
+    const stablePool = stableCandidates.filter(
       (candidate) =>
-        !used.has(candidate) &&
-        candidate.mode === "stable" &&
-        candidate.evaluation.sevenCostCount === 0 &&
-        syntheticRosterOverlap(candidate, best) <= 5
-    ) || candidates.find(
-      (candidate) => !used.has(candidate) && candidate.mode === "stable" && candidate.evaluation.sevenCostCount === 0
+        candidate.evaluation.score >= stableThreshold &&
+        syntheticRosterOverlap(candidate, best) <= 6
     );
+    const easyPool = stablePool.filter((candidate) => candidate.evaluation.fiveCostCount <= 1);
+    const differentCarryPool = (easyPool.length ? easyPool : stablePool).filter(
+      (candidate) => String(candidate.mainCarry?.id || "") !== String(best.mainCarry?.id || "")
+    );
+    const stableSelectionPool = differentCarryPool.length
+      ? differentCarryPool
+      : easyPool.length
+        ? easyPool
+        : stablePool;
+    const stable =
+      stableSelectionPool
+        .slice()
+        .sort(
+          (a, b) =>
+            b.evaluation.easeScore - a.evaluation.easeScore ||
+            b.evaluation.balanceScore - a.evaluation.balanceScore ||
+            b.evaluation.score - a.evaluation.score
+        )[0] ||
+      stableCandidates.find((candidate) => syntheticRosterOverlap(candidate, best) <= 6) ||
+      stableCandidates[0];
     addPick(stable, "稳定成型");
 
     const bestSelectedTrait = best.mainTrait?.name;
@@ -2059,7 +3631,24 @@
         candidate.evaluation.emblemValueCount === 3 &&
         syntheticRosterOverlap(candidate, best) <= 6
     ) || focusCandidates.find((candidate) => candidate.evaluation.emblemValueCount === maxFocusValue);
-    addPick(emblemFocused, "自然跨档");
+
+    const highCeilingCandidates = candidates.filter(
+      (candidate) =>
+        !used.has(candidate) &&
+        candidate.evaluation.emblemValueCount === 3 &&
+        syntheticRosterOverlap(candidate, best) <= 6 &&
+        candidate.evaluation.score >= best.evaluation.score - 6 &&
+        candidate.evaluation.ceilingScore >= Math.max(88, best.evaluation.ceilingScore + 6)
+    );
+    const highCeiling = highCeilingCandidates
+      .slice()
+      .sort(
+        (a, b) =>
+          b.evaluation.ceilingScore - a.evaluation.ceilingScore ||
+          b.evaluation.score - a.evaluation.score
+      )[0];
+    if (highCeiling) addPick(highCeiling, "高上限拼阵");
+    else addPick(emblemFocused, "自然跨档");
 
     candidates.forEach((candidate) => {
       if (picks.length >= 3) return;
@@ -2087,15 +3676,14 @@
   }
 
   function emblemRosterUnit(hero, candidate) {
-    const hasHeroDetail = heroById.has(String(hero.id));
-    const isCarry = String(hero.id) === String(candidate.mainCarry.id);
+    const hasPageDetail = Boolean(heroById.has(String(hero.id)) || lineupHeroDatajId(hero));
+    const isCarry = String(hero.id) === String(candidate.mainCarry?.id || "");
     const isEmblemHolder = candidate.assignments.some((assignment) => String(assignment.holder?.id) === String(hero.id));
     const title = [
       hero.name,
       `${hero.cost}费`,
+      hero.role,
       isCarry ? "主 C" : "",
-      `前四 ${formatPercent(hero.stats?.top4)}`,
-      `登顶 ${formatPercent(hero.stats?.win)}`,
       isEmblemHolder ? "纹章携带者" : "",
     ].filter(Boolean).join(" · ");
     const inner = `
@@ -2103,19 +3691,22 @@
         ${hero.img ? `<img src="${escapeHtml(hero.img)}" alt="" loading="lazy">` : `<i>${escapeHtml(String(hero.name || "?").slice(0, 1))}</i>`}
       </span>
       <strong>${escapeHtml(hero.name)}</strong>
-      <small>${isCarry ? "主C · " : ""}前四 ${formatPercent(hero.stats?.top4)}</small>`;
+      ${isCarry ? "<small>主C</small>" : ""}`;
     const className = `emblem-roster-unit${isCarry ? " is-core" : ""}${isEmblemHolder ? " is-emblem-holder" : ""}`;
-    if (!hasHeroDetail) {
+    if (!hasPageDetail) {
       return `<div class="${className}" title="${escapeHtml(title)}">${inner}</div>`;
     }
-    return `<button class="${className}" type="button" data-hero-id="${escapeHtml(hero.id)}"
-      title="${escapeHtml(title)}" aria-label="查看${escapeHtml(hero.name)}">${inner}</button>`;
+    return `<a class="${className}" ${heroDetailAttrs(hero, `${title} · 查看详情页`)}>${inner}</a>`;
+  }
+
+  function formatSyntheticScore(value) {
+    return Number.isFinite(Number(value)) ? String(Math.round(Number(value))) : "--";
   }
 
   function emblemCompCard(candidate, index) {
-    const { team, evaluation, mainCarry, mainTrait, weighted, tierInfo, assignments } = candidate;
+    const { team, evaluation, mainCarry, mainTrait, tierInfo, assignments } = candidate;
     const tier = tierInfo.tier;
-    const traits = evaluation.activeTraits.slice(0, 4).map(lineupTraitBadge).join("");
+    const traits = evaluation.activeTraits.slice(0, 4).map(emblemTraitBadge).join("");
 
     return `
       <article class="emblem-result-card tier-${escapeHtml(tier)}" data-emblem-synth-id="${escapeHtml(team.map((hero) => hero.id).join("-"))}">
@@ -2124,15 +3715,15 @@
             <span class="emblem-result-rank">#${String(index + 1).padStart(2, "0")}</span>
             <span class="emblem-tier tier-${escapeHtml(tier)}">${escapeHtml(tier)}</span>
             <div>
-              <span class="emblem-result-kicker">${escapeHtml(candidate.variantLabel)} · 算法拼阵 · 成型难度 ${escapeHtml(candidate.difficulty)}</span>
+              <span class="emblem-result-kicker">${escapeHtml(candidate.variantLabel)} · 多维拼阵</span>
               <h3>${escapeHtml(`${mainTrait.name} · ${mainCarry.name}主C`)}</h3>
             </div>
           </div>
           <div class="emblem-result-stats">
-            <span><b>${formatPercent(weighted.top4)}</b><small>单卡加权前四</small></span>
-            <span><b>${formatPercent(weighted.win)}</b><small>单卡加权登顶</small></span>
-            <span><b>${formatPlace(weighted.place)}</b><small>单卡加权均名</small></span>
-            <span><b>${evaluation.emblemValueCount}/3</b><small>纹章跨档收益</small></span>
+            <span><b>${formatSyntheticScore(evaluation.totalScore)}</b><small>综合评分</small></span>
+            <span><b>${formatSyntheticScore(evaluation.synergyScore)}</b><small>羁绊质量</small></span>
+            <span><b>${escapeHtml(candidate.difficulty)}</b><small>成型难度</small></span>
+            <span><b>${evaluation.emblemValueCount}/3</b><small>纹章跨档</small></span>
           </div>
         </header>
 
@@ -2178,7 +3769,7 @@
         <div class="emblem-results-empty is-compact">
           <span>+</span>
           <h3>继续选择纹章</h3>
-          <p>选满 3 个后立即按单卡胜率搜索拼阵。</p>
+          <p>选满 3 个后立即按羁绊质量、阵容均衡与成型难度搜索拼阵。</p>
         </div>`;
       return;
     }
@@ -2186,12 +3777,12 @@
     const candidates = selectSyntheticVariants(buildSyntheticEmblemComps(selected));
     const best = candidates[0];
     const bestHitText = best
-      ? `算法最优 · ${escapeHtml(best.mainCarry.name)}主C · 纹章跨档 ${best.evaluation.emblemValueCount}/3`
+      ? `算法最优 · ${escapeHtml(best.mainCarry.name)}主C · 综合 ${formatSyntheticScore(best.evaluation.totalScore)} 分`
       : "暂无可用拼阵";
     els.emblemResults.innerHTML = `
       <section class="emblem-result-summary">
         <div class="emblem-summary-head">
-          <div><span>本局三纹章 · 胜率拼阵</span><h3>胜率驱动拼阵已生成</h3></div>
+          <div><span>本局三纹章 · 多维拼阵</span><h3>羁绊与成型度综合评估</h3></div>
           <strong class="emblem-best-hit">${bestHitText}</strong>
         </div>
         <div class="emblem-summary-chips">${summaryChips}</div>
@@ -2276,8 +3867,43 @@
     const datajSpecialByNorm = new Map(
       ((DATAJ && DATAJ.specialEquips) || []).map((item) => [normalize(item.name), item])
     );
+    const equipHeroBuildItems = (hero, currentItem) => {
+      const currentNameKeys = new Set(
+        [currentItem?.name, currentItem?.datajName, currentItem?.localName]
+          .filter(Boolean)
+          .map((value) => normalize(value))
+      );
+      const currentId = String(currentItem?.equipId || currentItem?.id || "");
+      const current = {
+        id: currentId,
+        key: currentItem?.key || `DJ_${currentId}`,
+        name: currentItem?.name || "",
+        icon: currentItem?.icon || currentItem?.picture || "",
+        top4: currentItem?.top4,
+        win: currentItem?.win,
+        count: currentItem?.count,
+        place: currentItem?.avg ?? currentItem?.place,
+        isCurrent: true,
+      };
+      const others = (hero.items || [])
+        .filter((item) => {
+          if (!item) return false;
+          if (currentNameKeys.has(normalize(item.name))) return false;
+          return !currentId || String(item.id || "") !== currentId;
+        })
+        .slice()
+        .sort(
+          (a, b) =>
+            (Number(b.win) || 0) - (Number(a.win) || 0) ||
+            (Number(b.top4) || 0) - (Number(a.top4) || 0) ||
+            (Number(b.count) || 0) - (Number(a.count) || 0)
+        )
+        .slice(0, 2)
+        .map((item) => ({ ...item, isCurrent: false }));
+      return [current, ...others].filter((item) => item.name);
+    };
 
-    return (equipFitSnapshot.items || [])
+    const snapshotItems = (equipFitSnapshot.items || [])
       .map((item) => {
         const djItem = datajItemByNorm.get(normalize(item.name)) || null;
         const djSpecial = datajSpecialByNorm.get(normalize(item.name)) || null;
@@ -2308,7 +3934,7 @@
                 id: hero.id,
                 key: hero.key,
                 hero,
-                recommendedItems: (hero.items || []).slice(0, 3),
+                recommendedItems: equipHeroBuildItems(hero, merged),
                 count: heroRef.count,
               };
             })
@@ -2320,11 +3946,7 @@
             .map((heroRef) => {
               const hero = heroById.get(String(heroRef.id)) || heroByKey.get(heroRef.key);
               if (!hero) return null;
-              const recommendedItems = (heroRef.items || [])
-                .map((key) => itemByKey.get(key) || equipFitItemByKey.get(key))
-                .filter(Boolean)
-                .slice(0, 3);
-              return { ...heroRef, hero, recommendedItems };
+              return { ...heroRef, hero, recommendedItems: equipHeroBuildItems(hero, merged) };
             })
             .filter(Boolean);
           heroesSource = "MetaTFT";
@@ -2348,17 +3970,76 @@
         }
 
         return { ...merged, heroes, heroesSource };
-      })
-      .sort(
-        (a, b) =>
-          (b.score || 0) - (a.score || 0) ||
-          (b.top4 || 0) - (a.top4 || 0) ||
-          (b.count || 0) - (a.count || 0)
-      );
+      });
+
+    const standardItems = Object.values(DATAJ?.items || {})
+      .filter((item) => item.type === "standard" && !EQUIP_COMPONENT_IDS.has(String(item.equipId || "")))
+      .map((item) => {
+        const displayName = item.name || item.datajName || item.localName || "";
+        const isRadiant = displayName.startsWith("光明版") || displayName.startsWith("光明");
+        const currentItem = {
+          key: `DJ_${item.equipId}`,
+          equipId: String(item.equipId),
+          name: displayName,
+          icon: item.icon || item.picture || "",
+          top4: item.top4,
+          win: item.win,
+          count: item.count,
+          avg: item.avg,
+          pick: item.pick,
+        };
+        const heroes = (item.recommendedHeroes || [])
+          .map((heroRef) => {
+            const hero = resolveDataJLocalHero({ datajHeroId: heroRef.datajHeroId, heroName: heroRef.name });
+            if (!hero) return null;
+            return {
+              id: hero.id,
+              key: hero.key,
+              hero,
+              recommendedItems: equipHeroBuildItems(hero, currentItem),
+              count: heroRef.count,
+            };
+          })
+          .filter(Boolean)
+          .slice(0, 5);
+        const score = equipFitScoreFor(item.top4, item.count);
+        const aliases = Array.from(new Set([item.localName, item.datajName, item.name].filter(Boolean)));
+        return {
+          ...currentItem,
+          aliases,
+          type: isRadiant ? "radiant" : "standard",
+          typeLabel: isRadiant ? "光明" : "基础",
+          effect: item.effect || "",
+          tip: "",
+          score,
+          rating: equipFitRatingFor(score),
+          source: "DataJ",
+          sourceUrl: DATAJ.urls?.equip || DATAJ.sourceUrl || "",
+          heroes,
+          heroesSource: heroes.length ? "DataJ" : "MetaTFT",
+        };
+      });
+
+    return snapshotItems.concat(standardItems).sort(
+      (a, b) =>
+        (b.score || 0) - (a.score || 0) ||
+        (b.top4 || 0) - (a.top4 || 0) ||
+        (b.count || 0) - (a.count || 0)
+    );
   }
 
   function equipFitTypeClass(type) {
-    return type === "artifact" ? "is-artifact" : "is-emblem";
+    if (type === "artifact") return "is-artifact";
+    if (type === "emblem") return "is-emblem";
+    if (type === "radiant") return "is-radiant";
+    return "is-standard";
+  }
+
+  function equipFitTypeBadge(type) {
+    if (type === "artifact") return "神";
+    if (type === "emblem") return "纹";
+    if (type === "radiant") return "光";
+    return "基";
   }
 
   function equipFitRatingBadge(rating) {
@@ -2407,21 +4088,34 @@
       if (state.equipFitType !== "all" && item.type !== state.equipFitType) return false;
       return !query || equipFitSearchText(item).includes(query);
     });
+    const direction = state.equipFitSortDir === "asc" ? 1 : -1;
     return list.sort((a, b) => {
+      if (state.equipFitSort === "name") {
+        return a.name.localeCompare(b.name, "zh-CN") * direction;
+      }
       if (state.equipFitSort === "pick") {
-        return (b.pick || 0) - (a.pick || 0) || (b.count || 0) - (a.count || 0);
+        return (
+          ((a.pick || 0) - (b.pick || 0)) * direction ||
+          (b.count || 0) - (a.count || 0)
+        );
       }
       if (state.equipFitSort === "avg") {
-        return (a.avg || 99) - (b.avg || 99) || (b.count || 0) - (a.count || 0);
+        return (
+          ((a.avg || 99) - (b.avg || 99)) * direction ||
+          (b.count || 0) - (a.count || 0)
+        );
       }
       if (state.equipFitSort === "top4") {
-        return (b.top4 || 0) - (a.top4 || 0) || (b.count || 0) - (a.count || 0);
+        return (
+          ((a.top4 || 0) - (b.top4 || 0)) * direction ||
+          (b.count || 0) - (a.count || 0)
+        );
       }
       if (state.equipFitSort === "win") {
-        return (b.win || 0) - (a.win || 0) || (b.count || 0) - (a.count || 0);
-      }
-      if (state.equipFitSort === "name") {
-        return a.name.localeCompare(b.name, "zh-CN");
+        return (
+          ((a.win || 0) - (b.win || 0)) * direction ||
+          (b.count || 0) - (a.count || 0)
+        );
       }
       return (
         (b.score || 0) - (a.score || 0) ||
@@ -2431,27 +4125,21 @@
     });
   }
 
-  function renderEquipFitTabs() {
-    if (!els.equipFitTypeTabs || !els.equipFitSortTabs) return;
+  function renderEquipFitTypeTabs() {
+    if (!els.equipFitTypeTabs) return;
     const counts = {
       all: equipFitItems.length,
+      standard: equipFitItems.filter((item) => item.type === "standard").length,
+      radiant: equipFitItems.filter((item) => item.type === "radiant").length,
       artifact: equipFitItems.filter((item) => item.type === "artifact").length,
       emblem: equipFitItems.filter((item) => item.type === "emblem").length,
     };
     els.equipFitTypeTabs.innerHTML = EQUIP_FIT_TYPE_TABS.map((tab) => {
       const isActive = state.equipFitType === tab.key;
       return `
-        <button class="equip-fit-option${isActive ? " active" : ""}" type="button" role="tab"
-          aria-selected="${isActive}" data-equip-fit-type="${tab.key}">
-          ${escapeHtml(tab.label)} <small>${counts[tab.key]}</small>
-        </button>`;
-    }).join("");
-    els.equipFitSortTabs.innerHTML = EQUIP_FIT_SORT_TABS.map((tab) => {
-      const isActive = state.equipFitSort === tab.key;
-      return `
-        <button class="equip-fit-option${isActive ? " active" : ""}" type="button"
-          aria-pressed="${isActive}" data-equip-fit-sort="${tab.key}">
-          ${escapeHtml(tab.label)}
+        <button class="equip-stats-type-option${isActive ? " active" : ""}" type="button"
+          aria-pressed="${isActive}" data-equip-fit-type="${tab.key}">
+          ${escapeHtml(tab.label)} <small>${counts[tab.key] || 0}</small>
         </button>`;
     }).join("");
   }
@@ -2473,24 +4161,43 @@
       </button>`;
   }
 
-  function equipFitHeroCard(entry, index) {
+  function equipFitHeroCard(entry, index, currentItem) {
     const { hero, recommendedItems } = entry;
     const costColor = COST_COLORS[hero.cost] || COST_COLORS[4];
+    const otherCount = Math.max(0, recommendedItems.length - 1);
+    const currentLabel =
+      currentItem?.type === "artifact"
+        ? "当前神器"
+        : currentItem?.type === "emblem"
+          ? "当前纹章"
+          : currentItem?.type === "radiant"
+            ? "当前光明装备"
+            : "当前装备";
+    const buildLabel = currentLabel;
+    const buildLabelTitle = otherCount ? `${currentLabel} + 另外 ${otherCount} 件高胜率装备` : currentLabel;
     const buildItems = recommendedItems.length
       ? recommendedItems
-          .map(
-            (item) => `
-              <span class="equip-fit-mini-item" title="${escapeHtml(item.name)}">
+          .map((item) => {
+            const metrics = [];
+            if (item.win !== null && item.win !== undefined && item.win !== "" && Number.isFinite(Number(item.win))) {
+              metrics.push(`登顶 ${formatPercent(item.win)}`);
+            }
+            if (item.top4 !== null && item.top4 !== undefined && item.top4 !== "" && Number.isFinite(Number(item.top4))) {
+              metrics.push(`前四 ${formatPercent(item.top4)}`);
+            }
+            const title = `${item.name}${item.isCurrent ? " · 当前装备" : ""}${metrics.length ? ` · ${metrics.join(" / ")}` : ""}`;
+            return `
+              <span class="equip-fit-mini-item${item.isCurrent ? " is-current" : ""}" title="${escapeHtml(title)}">
+                ${item.isCurrent ? '<span class="equip-fit-mini-tag">当前</span>' : ""}
                 <img src="${escapeHtml(item.icon)}" alt="" loading="lazy">
                 <small>${escapeHtml(item.name)}</small>
-              </span>`
-          )
+              </span>`;
+          })
           .join("")
       : '<span class="equip-fit-mini-empty">暂无匹配推荐</span>';
     return `
-      <button class="equip-fit-hero-card" type="button" data-hero-id="${escapeHtml(hero.id)}"
-        style="--cost-color: ${costColor}"
-        title="点击查看 ${escapeHtml(hero.name)} 完整资料">
+      <a class="equip-fit-hero-card" ${heroDetailAttrs(hero)}
+        style="--cost-color: ${costColor}">
         <span class="equip-fit-hero-head">
           <span class="equip-fit-hero-rank">#${index + 1}</span>
           <span class="equip-fit-hero-avatar">
@@ -2503,10 +4210,10 @@
           <span class="equip-fit-hero-arrow" aria-hidden="true">›</span>
         </span>
         <span class="equip-fit-hero-build">
-          <span class="equip-fit-hero-build-label">推荐三件套</span>
+          <span class="equip-fit-hero-build-label" title="${escapeHtml(buildLabelTitle)}">${escapeHtml(buildLabel)}</span>
           <span class="equip-fit-hero-build-items">${buildItems}</span>
         </span>
-      </button>`;
+      </a>`;
   }
 
   function equipFitCompCard(comp) {
@@ -2518,7 +4225,7 @@
     const carrierName = carrier?.name || carrierRef.heroName || lineup.carry?.name || "主 C";
     const carrierImg = carrier?.img || carrierRef.img || lineup.carry?.img || "";
     const carrierItems = (carrierRef.items?.length ? carrierRef.items : lineup.bestBuild?.items || []).slice(0, 3);
-    const carrierHasDetail = Boolean(carrier && heroById.has(String(carrier.id)));
+    const carrierHasDetail = Boolean(carrier && (heroById.has(String(carrier.id)) || lineupHeroDatajId(carrier)));
     const code = lineupCodeFor(lineup);
     const carrierInner = `
       <span class="equip-fit-comp-avatar">${carrierImg ? `<img src="${escapeHtml(carrierImg)}" alt="" loading="lazy">` : ""}</span>
@@ -2545,7 +4252,7 @@
           <span><b>${formatCount(comp.count)}</b>样本量</span>
         </div>
         ${carrierHasDetail
-          ? `<button class="equip-fit-comp-carrier" type="button" data-hero-id="${escapeHtml(carrier.id)}">${carrierInner}</button>`
+          ? `<a class="equip-fit-comp-carrier" ${heroDetailAttrs(carrier)}>${carrierInner}</a>`
           : `<div class="equip-fit-comp-carrier">${carrierInner}</div>`}
         <div class="equip-fit-comp-roster">${lineup.roster.map((hero) => lineupRosterUnit(lineup, hero)).join("")}</div>
         <footer class="equip-fit-comp-foot">
@@ -2563,16 +4270,16 @@
       return `
         <div class="starter-detail-empty">
           <span>⌕</span>
-          <h3>没有匹配的神器或纹章</h3>
+          <h3>没有匹配的装备</h3>
           <p>换一个装备名、别名或适配弈子关键词试试。</p>
         </div>`;
     }
     const alias = (item.aliases || []).join(" / ");
     const sampleThreshold = item.source === "DataJ" ? 500 : 5000;
     const sampleFlag = item.count < sampleThreshold ? '<span class="equip-fit-sample-flag">样本较少</span>' : "";
-    const heroCards = item.heroes.map(equipFitHeroCard).join("");
+    const heroCards = item.heroes.map((entry, index) => equipFitHeroCard(entry, index, item)).join("");
     const heroSourceText = item.heroesSource === "DataJ"
-      ? `按金铲铲 S19 该装备推荐弈子顺序展示前 ${item.heroes.length} 名，并附当前推荐三件套；点击弈子打开完整资料。`
+      ? `按金铲铲 S19 该装备推荐弈子顺序展示前 ${item.heroes.length} 名，按当前装备 + 另外 2 件高胜率装备展示；点击弈子打开完整资料。`
       : `暂无这件装备的适配弈子统计，按推荐顺序展示前 ${item.heroes.length} 名；点击弈子打开完整资料。`;
     const datajComps = item.datajComps || [];
     const datajCompsSection = datajComps.length
@@ -2639,10 +4346,10 @@
     const build = (entry.recommendedItems || []).map((item) => item.name).join(" / ");
     const title = [hero.name, `${hero.cost}费`, build ? `推荐三件套：${build}` : ""].filter(Boolean).join(" · ");
     return `
-      <button class="equip-stats-hero" type="button" data-hero-id="${escapeHtml(hero.id)}"
-        style="--hero-cost:${color}" title="${escapeHtml(title)}" aria-label="查看 ${escapeHtml(hero.name)} 资料">
+      <a class="equip-stats-hero" ${heroDetailAttrs(hero, `${title} · 查看详情页`)}
+        style="--hero-cost:${color}">
         <img src="${escapeHtml(hero.img)}" alt="" loading="lazy">
-      </button>`;
+      </a>`;
   }
 
   function equipStatsRow(item, index, rank) {
@@ -2654,7 +4361,7 @@
         <td class="equip-stats-equip-cell">
           <span class="equip-stats-item-icon ${equipFitTypeClass(item.type)}">
             <img src="${escapeHtml(item.icon)}" alt="" loading="lazy">
-            <i>${item.type === "artifact" ? "神" : "纹"}</i>
+            <i>${equipFitTypeBadge(item.type)}</i>
           </span>
           <span class="equip-stats-copy">
             <strong>${escapeHtml(item.name)}</strong>
@@ -2675,19 +4382,19 @@
   function renderEquipFitSortState() {
     document.querySelectorAll("[data-equip-fit-sort]").forEach((cell) => {
       const active = cell.dataset.equipFitSort === state.equipFitSort;
+      const ascending = state.equipFitSortDir === "asc";
       cell.classList.toggle("is-sorted", active);
-      cell.setAttribute("aria-sort", active ? (state.equipFitSort === "avg" || state.equipFitSort === "name" ? "ascending" : "descending") : "none");
+      cell.setAttribute("aria-sort", active ? (ascending ? "ascending" : "descending") : "none");
       const indicator = cell.querySelector("button span");
       if (indicator) {
-        indicator.textContent = active
-          ? state.equipFitSort === "avg" || state.equipFitSort === "name" ? "↑" : "↓"
-          : "↕";
+        indicator.textContent = active ? (ascending ? "↑" : "↓") : "↕";
       }
     });
   }
 
   function renderEquipFit() {
     if (!els.equipFitTableBody) return;
+    renderEquipFitTypeTabs();
     const items = filteredEquipFitItems();
     if (!items.some((item) => item.key === state.equipFitKey)) {
       state.equipFitKey = items[0]?.key || "";
@@ -2698,7 +4405,6 @@
     const table = els.equipFitTableBody.closest("table");
     if (table) table.hidden = items.length === 0;
     if (els.equipFitEmpty) els.equipFitEmpty.hidden = items.length !== 0;
-    if (els.equipFitTypeSelect) els.equipFitTypeSelect.value = state.equipFitType;
     renderEquipFitSortState();
   }
 
@@ -2722,15 +4428,17 @@
     const { comp, carry } = entry;
     const isActive = String(comp.clusterId) === state.matchupKey;
     return `
-      <button class="matchup-comp-item${isActive ? " active" : ""}" type="button"
+      <div class="matchup-comp-item${isActive ? " active" : ""}" role="button" tabindex="0"
         data-matchup-key="${escapeHtml(comp.clusterId)}" aria-pressed="${isActive}">
-        <span class="matchup-comp-portrait"><img src="${escapeHtml(carry.img)}" alt="" loading="lazy"></span>
+        <a class="matchup-comp-portrait" ${heroDetailAttrs(carry)}>
+          <img src="${escapeHtml(carry.img)}" alt="" loading="lazy">
+        </a>
         <span class="matchup-comp-copy">
           <strong>${escapeHtml(comp.mainTrait)}</strong>
           <small>${escapeHtml(carry.name)} · ${comp.roster.length} 人</small>
         </span>
         <span class="matchup-comp-score"><b>${formatPlace(comp.overallAvg)}</b><small>均名</small></span>
-      </button>`;
+      </div>`;
   }
 
   function matchupCounterCard(counter, tone) {
@@ -2738,10 +4446,9 @@
       .slice(0, 6)
       .map(
         (hero) => `
-          <button class="matchup-unit" type="button" data-hero-id="${escapeHtml(hero.id)}"
-            title="查看${escapeHtml(hero.name)}" aria-label="查看${escapeHtml(hero.name)}">
+          <a class="matchup-unit" ${heroDetailAttrs(hero)}>
             <img src="${escapeHtml(hero.img)}" alt="${escapeHtml(hero.name)}" loading="lazy">
-          </button>`
+          </a>`
       )
       .join("");
 
@@ -2749,7 +4456,9 @@
       <article class="matchup-card ${tone}">
         <div class="matchup-card-head">
           <div class="matchup-card-identity">
-            <img class="matchup-card-carry" src="${escapeHtml(counter.carry.img)}" alt="" loading="lazy">
+            <a class="matchup-card-carry-link" ${heroDetailAttrs(counter.carry)}>
+              <img class="matchup-card-carry" src="${escapeHtml(counter.carry.img)}" alt="" loading="lazy">
+            </a>
             <div>
               <strong>${escapeHtml(counter.mainTrait)}</strong>
               <small>主 C · ${escapeHtml(counter.carry.name)}</small>
@@ -2798,7 +4507,9 @@
     els.matchupDetail.innerHTML = `
       <header class="matchup-detail-head">
         <div class="matchup-current">
-          <img class="matchup-current-portrait" src="${escapeHtml(carry.img)}" alt="" loading="lazy">
+          <a class="matchup-current-portrait-link" ${heroDetailAttrs(carry)}>
+            <img class="matchup-current-portrait" src="${escapeHtml(carry.img)}" alt="" loading="lazy">
+          </a>
           <div class="matchup-current-copy">
             <span>当前阵容 · ${formatCount(comp.overallCount)} 场样本</span>
             <h3>${escapeHtml(comp.mainTrait)} · ${escapeHtml(carry.name)}</h3>
@@ -2853,8 +4564,7 @@
       .join("");
 
     return `
-      <article class="hero-card cost-${hero.cost}" tabindex="0" role="button" data-hero-id="${escapeHtml(hero.id)}"
-        aria-label="查看${escapeHtml(hero.name)}的推荐装备">
+      <a class="hero-card cost-${hero.cost}" ${heroDetailAttrs(hero)}>
         <div class="hero-identity">
           <div class="portrait-wrap">
             <img src="${escapeHtml(hero.img)}" alt="${escapeHtml(hero.name)}" loading="lazy">
@@ -2864,7 +4574,7 @@
         <div class="build-block">
           <div class="card-items">${items}</div>
         </div>
-      </article>`;
+      </a>`;
   }
 
   function renderHexTiers() {
@@ -3066,13 +4776,10 @@
   }
 
   function renderEquipViewMeta() {
-    const heroCount = Number(data.meta.heroCount) || data.heroes.length;
     const equipCount = equipFitItems.length;
-    if (els.heroEquipTabMeta) els.heroEquipTabMeta.textContent = `${heroCount} 位 · 5件推荐`;
-    if (els.equipFitTabMeta) els.equipFitTabMeta.textContent = `${equipCount} 件 · 推荐英雄`;
     if (els.heroNavCount) {
-      els.heroNavCount.textContent = heroCount + equipCount;
-      els.heroNavCount.title = `${heroCount} 位弈子 + ${equipCount} 件神器纹章`;
+      els.heroNavCount.textContent = equipCount;
+      els.heroNavCount.title = `${equipCount} 件装备`;
     }
   }
 
@@ -3131,7 +4838,7 @@
     els.drawerContent.innerHTML = `
       <div class="drawer-hero" style="--drawer-cost:${color};--drawer-glow:${glow}">
         <div class="drawer-ident">
-          <div class="drawer-portrait"><img src="${escapeHtml(hero.img)}" alt="${escapeHtml(hero.name)}"></div>
+          <a class="drawer-portrait" ${heroDetailAttrs(hero)}><img src="${escapeHtml(hero.img)}" alt="${escapeHtml(hero.name)}"></a>
           <div class="drawer-name-wrap">
             <span class="drawer-cost">${hero.cost}费 · ${escapeHtml(hero.role)}</span>
             <h2>${escapeHtml(hero.name)}</h2>
@@ -3227,13 +4934,43 @@
     renderHexes();
   }
 
+  function openHeroDetail(heroOrId) {
+    const hero = typeof heroOrId === "object" ? heroOrId : heroById.get(String(heroOrId || ""));
+    if (!hero) return;
+    window.location.href = lineupHeroHref(hero);
+  }
+
   function handleHeroActivate(event) {
     const card = event.target.closest("[data-hero-id]");
     if (!card) return;
-    openDrawer(card.dataset.heroId, card);
+    event.preventDefault();
+    openHeroDetail(card.dataset.heroId);
   }
 
   function bindEvents() {
+    if (els.versionUpdateModule) {
+      els.versionUpdateModule.addEventListener("click", (event) => {
+        const tab = event.target.closest("[data-version-tab]");
+        if (!tab) return;
+        activateVersionTab(tab.dataset.versionTab);
+      });
+      els.versionUpdateModule.addEventListener("keydown", (event) => {
+        const tab = event.target.closest("[data-version-tab]");
+        if (tab && ["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
+          const tabs = Array.from(els.versionUpdateModule.querySelectorAll("[data-version-tab]"));
+          const currentIndex = tabs.indexOf(tab);
+          if (currentIndex < 0) return;
+          let nextIndex = currentIndex;
+          if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+          if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % tabs.length;
+          if (event.key === "Home") nextIndex = 0;
+          if (event.key === "End") nextIndex = tabs.length - 1;
+          event.preventDefault();
+          activateVersionTab(tabs[nextIndex].dataset.versionTab, true);
+        }
+      });
+    }
+
     if (els.equipViewTabs) {
       els.equipViewTabs.addEventListener("click", (event) => {
         const button = event.target.closest("[data-equip-view]");
@@ -3326,9 +5063,11 @@
       });
     }
 
-    if (els.equipFitTypeSelect) {
-      els.equipFitTypeSelect.addEventListener("change", (event) => {
-        state.equipFitType = event.target.value;
+    if (els.equipFitTypeTabs) {
+      els.equipFitTypeTabs.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-equip-fit-type]");
+        if (!button) return;
+        state.equipFitType = button.dataset.equipFitType;
         renderEquipFit();
       });
     }
@@ -3338,7 +5077,13 @@
       equipStatsTable.addEventListener("click", (event) => {
         const sortCell = event.target.closest("[data-equip-fit-sort]");
         if (!sortCell) return;
-        state.equipFitSort = sortCell.dataset.equipFitSort;
+        const nextSort = sortCell.dataset.equipFitSort;
+        if (state.equipFitSort === nextSort) {
+          state.equipFitSortDir = state.equipFitSortDir === "asc" ? "desc" : "asc";
+        } else {
+          state.equipFitSort = nextSort;
+          state.equipFitSortDir = EQUIP_FIT_SORT_DEFAULT_DIR[nextSort] || "desc";
+        }
         renderEquipFit();
       });
     }
@@ -3359,6 +5104,7 @@
           copyLineupCode(copyButton.dataset.copyCode, copyButton);
           return;
         }
+        if (event.target.closest("a")) return;
         if (event.target.closest("[data-hero-id]")) {
           handleHeroActivate(event);
           return;
@@ -3372,6 +5118,7 @@
       });
       els.equipFitTableBody.addEventListener("keydown", (event) => {
         if (!["Enter", " "].includes(event.key)) return;
+        if (event.target.closest("a")) return;
         const row = event.target.closest("tr[data-equip-fit-key]");
         if (!row) return;
         event.preventDefault();
@@ -3451,6 +5198,7 @@
 
     if (els.matchupCompList) {
       els.matchupCompList.addEventListener("click", (event) => {
+        if (event.target.closest("a")) return;
         const button = event.target.closest("[data-matchup-key]");
         if (!button) return;
         state.matchupKey = button.dataset.matchupKey;
@@ -3461,6 +5209,14 @@
         });
         renderMatchupDetail();
       });
+      els.matchupCompList.addEventListener("keydown", (event) => {
+        if (!["Enter", " "].includes(event.key)) return;
+        if (event.target.closest("a")) return;
+        const item = event.target.closest("[data-matchup-key]");
+        if (!item) return;
+        event.preventDefault();
+        item.click();
+      });
     }
 
     els.heroGrid.addEventListener("click", handleHeroActivate);
@@ -3469,7 +5225,7 @@
         const card = event.target.closest("[data-hero-id]");
         if (card) {
           event.preventDefault();
-          openDrawer(card.dataset.heroId, card);
+          openHeroDetail(card.dataset.heroId);
         }
       }
     });
@@ -3597,6 +5353,7 @@
     renderSpotlight();
     renderEquipViewMeta();
     renderLineups();
+    renderVersionUpdate();
     renderEmblemModule();
     renderEquipFit();
     renderMatchups();

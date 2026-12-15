@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/jcc/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "泽铲图鉴",
+    "navigationBarBackgroundColor": "#090d19",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#070b14",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

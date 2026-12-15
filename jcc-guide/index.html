@@ -6,14 +6,31 @@
   <meta name="theme-color" content="#090d19">
   <meta name="description" content="金铲铲之战 S19 弈子推荐装备、装备统计、三纹章局推荐、海克斯评级与阵容克制速查；数据按金铲铲 S19 对局样本整理。">
   <title>泽铲装备图鉴 · S19</title>
+  <script>
+    (function () {
+      var mini = false;
+      try {
+        var params = new URLSearchParams(window.location.search);
+        mini = params.get("miniapp") === "1" || /miniprogram/i.test(navigator.userAgent);
+        if (mini) window.sessionStorage.setItem("jcc-miniapp-mode", "1");
+        else mini = window.sessionStorage.getItem("jcc-miniapp-mode") === "1";
+      } catch (error) {
+        mini = /[?&]miniapp=1(?:&|$)/.test(window.location.search) || /miniprogram/i.test(navigator.userAgent);
+      }
+      if (mini) document.documentElement.classList.add("is-miniapp");
+    })();
+  </script>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-crest-32.png">
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/images/favicon-crest.png">
+  <link rel="apple-touch-icon" href="assets/images/favicon-crest.png">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body class="rail-expanded">
   <div class="page-glow page-glow-a" aria-hidden="true"></div>
   <div class="page-glow page-glow-b" aria-hidden="true"></div>
 
   <aside class="side-rail" id="sideRail">
-    <button class="rail-toggle" id="railToggle" type="button" aria-label="展开侧栏" aria-expanded="false" title="展开侧栏">
+    <button class="rail-toggle" id="railToggle" type="button" aria-label="收起侧栏" aria-expanded="true" title="收起侧栏">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
     </button>
     <button class="mobile-nav-close" id="mobileNavClose" type="button" aria-label="关闭导航">×</button>
@@ -40,15 +57,15 @@
         海克斯评级
         <span class="nav-count" id="hexNavCount">309</span>
       </a>
-      <a class="nav-item" href="#heroes" data-nav-target="heroes" data-label="弈子装备" title="弈子装备">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>
-        弈子装备
-        <span class="nav-count" id="heroNavCount" title="94 位弈子 + 54 件神器纹章">148</span>
-      </a>
       <a class="nav-item" href="#lineups" data-nav-target="lineups" data-label="阵容评级与介绍" title="阵容评级与介绍">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V9m5 10V5m5 14v-7m5 7V7"/></svg>
         阵容评级
         <span class="nav-count" id="lineupNavCount">24</span>
+      </a>
+      <a class="nav-item" href="#heroes" data-nav-target="heroes" data-label="弈子装备" title="弈子装备">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>
+        弈子装备
+        <span class="nav-count" id="heroNavCount" title="146 件装备">146</span>
       </a>
       <a class="nav-item" href="#emblem-comps" data-nav-target="emblem-comps" data-label="三纹章局推荐" title="三纹章局推荐">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 7v6c0 4 3 6.5 7 8 4-1.5 7-4 7-8V7l-7-4Zm0 4v10"/></svg>
@@ -59,6 +76,11 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7l2 5 2-5h5M4 17h5l3-5 3 5h5M7 4v6M17 14v6"/></svg>
         阵容克制关系
         <span class="nav-count" id="matchupNavCount">55</span>
+      </a>
+      <a class="nav-item" href="#version-update" data-nav-target="version-update" data-label="版本更新" title="版本更新">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8M20 4v4h-4M20 12a8 8 0 0 1-13.7 5.6L4 16M4 20v-4h4"/></svg>
+        版本更新
+        <span class="nav-count">19.2</span>
       </a>
     </nav>
 
@@ -107,11 +129,12 @@
             <span class="live-dot">LIVE DATA</span>
           </div>
           <div class="spotlight-body">
-            <div class="spotlight-portrait">
+            <a class="spotlight-portrait" id="spotlightLink" href="hero-detail.html?hero=919497&amp;key=DA_Rakan19"
+              title="查看洛详情页" aria-label="查看洛详情页">
               <div class="portrait-ring"></div>
               <img id="spotlightImage" src="assets/heroes/919497.jpg" alt="焦点弈子">
               <span class="spotlight-cost" id="spotlightCost">7费</span>
-            </div>
+            </a>
             <div class="spotlight-info">
               <span class="spotlight-role" id="spotlightRole">魔法刺客</span>
               <h2 id="spotlightName">洛</h2>
@@ -167,6 +190,42 @@
         </div>
       </section>
 
+      <section class="lineup-section" id="lineups" aria-labelledby="lineups-title">
+        <div class="section-heading lineup-heading">
+          <div>
+            <span class="section-kicker">COMPS · TIER LIST &amp; FAVORITES</span>
+            <h2 id="lineups-title">阵容评级榜单</h2>
+          </div>
+          <p>按金铲铲 S19 版本 19.1a 的真实对局样本排列，采用 S/A/B/C/D 评级；默认展示推荐度更高的 S/A/B，点击阵容可查看详细数据、主 C 装备、站位与金铲铲阵容码。</p>
+        </div>
+
+        <div class="lineup-toolbar">
+          <div class="lineup-tier-filters" id="lineupTiers" role="group" aria-label="按阵容评级筛选"></div>
+          <label class="lineup-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+            <input id="lineupSearchInput" type="search" placeholder="搜索阵容名称、主 C 或羁绊" autocomplete="off">
+          </label>
+          <div class="lineup-toolbar-actions">
+            <span class="lineup-code-count" id="lineupCodeCount" title="可用的金铲铲 S19 阵容码"><i></i><b>24</b> 套可复制阵容码</span>
+            <span class="lineup-result"><b id="lineupResultCount">9</b> 套可见</span>
+            <button class="lineup-favorite-filter" id="lineupFavoriteFilter" type="button" aria-pressed="false" title="只看我收藏的阵容">
+              <span aria-hidden="true">☆</span> 我的收藏 <small id="lineupFavoriteCount">0</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="lineup-grid" id="lineupGrid" aria-live="polite"></div>
+        <div class="empty-state lineup-empty-state" id="lineupEmptyState" hidden>
+          <span>⌕</span>
+          <h3>没有匹配的阵容</h3>
+          <p>切换评级或清空收藏筛选试试。</p>
+        </div>
+
+        <p class="lineup-source">
+          <i></i>数据口径：2026-12-14 · 金铲铲 S19 版本 19.1a · 95,071 局样本；展示样本量 ≥ 50 的 24 套阵容（原始 30 套，过滤 6 套低样本）。评级按梯度分档，默认显示 S/A/B；阵容码随阵容数据直接提供；收藏保存在本机浏览器。
+        </p>
+      </section>
+
       <div class="content-layout">
         <section class="catalog equip-catalog" id="heroes" aria-labelledby="catalog-title">
           <div class="section-heading">
@@ -174,23 +233,10 @@
               <span class="section-kicker">CHAMPION &amp; EQUIPMENT LOADOUTS</span>
               <h2 id="catalog-title">弈子装备</h2>
             </div>
-            <p>热门弈子五件推荐与装备统计表合一；装备胜率、出场率与推荐英雄按对局样本整理，点击弈子可查看完整资料。</p>
+            <p>装备出场率、平均排名、前四率、登顶率与推荐英雄速查，点击弈子可查看完整资料。</p>
           </div>
 
-          <div class="equip-module-tabs" id="equipViewTabs" role="tablist" aria-label="弈子装备视图">
-            <button class="equip-module-tab active" id="heroEquipTab" type="button" role="tab"
-              aria-selected="true" aria-controls="heroViewPanel" data-equip-view="heroes" tabindex="0">
-              <span>热门弈子推荐装备</span>
-              <small id="heroEquipTabMeta">94 位 · 5件推荐</small>
-            </button>
-            <button class="equip-module-tab" id="equipFitTab" type="button" role="tab"
-              aria-selected="false" aria-controls="equipFitPanel" data-equip-view="items" tabindex="-1">
-              <span>装备统计</span>
-              <small id="equipFitTabMeta">54 件 · 推荐英雄</small>
-            </button>
-          </div>
-
-          <div class="equip-view-panel" id="heroViewPanel" role="tabpanel" aria-labelledby="heroEquipTab">
+          <div class="equip-view-panel" id="heroViewPanel" hidden>
             <div class="filter-panel">
               <div class="cost-filters" id="costFilters" role="group" aria-label="按费用筛选"></div>
               <div class="filter-tools">
@@ -232,7 +278,7 @@
             </div>
           </div>
 
-          <div class="equip-view-panel" id="equipFitPanel" role="tabpanel" aria-labelledby="equipFitTab" hidden>
+          <div class="equip-view-panel" id="equipFitPanel">
             <div class="equip-fit-module equip-stats-module" id="equip-fit" aria-labelledby="equipFitTitle">
               <div class="equip-stats-head">
                 <div>
@@ -254,19 +300,15 @@
                   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
                   <input id="equipFitSearchInput" type="search" placeholder="搜索装备名称或推荐英雄" autocomplete="off">
                 </label>
-                <label class="equip-stats-select equip-stats-type">
+                <div class="equip-stats-types" role="group" aria-label="装备类型">
                   <span>类型</span>
-                  <select id="equipFitTypeSelect" aria-label="装备类型">
-                    <option value="artifact" selected>神器装备</option>
-                    <option value="emblem">纹章装备</option>
-                    <option value="all">全部装备</option>
-                  </select>
-                </label>
+                  <div class="equip-stats-type-tabs" id="equipFitTypeTabs"></div>
+                </div>
               </div>
 
               <div class="equip-stats-result">
-                <span>共 <b id="equipFitCount">54</b> 件装备</span>
-                <span>点击表头排序 · 点击装备行查看详情</span>
+                <span>共 <b id="equipFitCount">32</b> 件装备</span>
+                <span>点击表头切换正序/倒序 · 点击装备行查看详情</span>
               </div>
 
               <div class="equip-stats-table-wrap">
@@ -307,42 +349,6 @@
           </div>
         </section>
       </div>
-
-      <section class="lineup-section" id="lineups" aria-labelledby="lineups-title">
-        <div class="section-heading lineup-heading">
-          <div>
-            <span class="section-kicker">COMPS · TIER LIST &amp; FAVORITES</span>
-            <h2 id="lineups-title">阵容评级榜单</h2>
-          </div>
-          <p>按金铲铲 S19 版本 19.1a 的真实对局样本排列，采用 S/A/B/C/D 评级；默认展示推荐度更高的 S/A/B，点击阵容可查看详细数据、主 C 装备、站位与金铲铲阵容码。</p>
-        </div>
-
-        <div class="lineup-toolbar">
-          <div class="lineup-tier-filters" id="lineupTiers" role="group" aria-label="按阵容评级筛选"></div>
-          <label class="lineup-search">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
-            <input id="lineupSearchInput" type="search" placeholder="搜索阵容名称、主 C 或羁绊" autocomplete="off">
-          </label>
-          <div class="lineup-toolbar-actions">
-            <span class="lineup-code-count" id="lineupCodeCount" title="可用的金铲铲 S19 阵容码"><i></i><b>24</b> 套可复制阵容码</span>
-            <span class="lineup-result"><b id="lineupResultCount">9</b> 套可见</span>
-            <button class="lineup-favorite-filter" id="lineupFavoriteFilter" type="button" aria-pressed="false" title="只看我收藏的阵容">
-              <span aria-hidden="true">☆</span> 我的收藏 <small id="lineupFavoriteCount">0</small>
-            </button>
-          </div>
-        </div>
-
-        <div class="lineup-grid" id="lineupGrid" aria-live="polite"></div>
-        <div class="empty-state lineup-empty-state" id="lineupEmptyState" hidden>
-          <span>⌕</span>
-          <h3>没有匹配的阵容</h3>
-          <p>切换评级或清空收藏筛选试试。</p>
-        </div>
-
-        <p class="lineup-source">
-          <i></i>数据口径：2026-12-14 · 金铲铲 S19 版本 19.1a · 95,071 局样本；展示样本量 ≥ 50 的 24 套阵容（原始 30 套，过滤 6 套低样本）。评级按梯度分档，默认显示 S/A/B；阵容码随阵容数据直接提供；收藏保存在本机浏览器。
-        </p>
-      </section>
 
       <section class="emblem-section" id="emblem-comps" aria-labelledby="emblem-title">
         <div class="section-heading emblem-heading">
@@ -404,6 +410,20 @@
           数据口径：聚类对位名次变化（2026-12-14 快照）。+0.10 表示该阵容面对对手时平均名次后退 0.10 名，数值越高越难打；负值表示平均名次提升、对位更有利。重合度代表双方阵容成员相似程度。
         </p>
       </section>
+
+      <section class="version-section" id="version-update" aria-labelledby="version-title">
+        <div class="section-heading version-heading">
+          <div>
+            <span class="section-kicker">PATCH 19.2 · BALANCE NOTES</span>
+            <h2 id="version-title">版本更新</h2>
+          </div>
+          <p>19.2 弈子、羁绊、装备与符文改动整理。</p>
+        </div>
+        <div class="version-module" id="versionUpdateModule" aria-live="polite"></div>
+        <p class="version-source">
+          版本说明：19.2 改动根据社区改动图整理，具体数值与上线时间以正式服更新为准。
+        </p>
+      </section>
     </main>
 
     <footer class="page-footer">
@@ -441,6 +461,7 @@
   <script src="assets/js/matchups.js"></script>
   <script src="assets/js/equip-fit-data.js"></script>
   <script src="assets/js/dataj-data.js"></script>
+  <script src="assets/js/version-update-data.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>
