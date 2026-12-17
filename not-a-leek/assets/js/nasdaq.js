@@ -692,7 +692,9 @@ function buildRetailSummary(sentiment) {
       : Number(putCall.value).toFixed(2);
     const rawValue = Number(putCall.rawValue);
     const rawPercentile = Number(putCall.rawPercentile);
-    const fallback = putCall.fallback ? " · CNN 分量" : "";
+    const fallback = putCall.fallback
+      ? ` · ${putCall.basis === "daily-page" ? "CBOE 每日页" : "CNN 分量"}`
+      : "";
     const rawDetail = Number.isFinite(rawValue)
       ? `原始比例 ${rawValue.toFixed(2)}${Number.isFinite(rawPercentile) ? ` / 分位 ${rawPercentile.toFixed(1)}%` : ""}`
       : "";
@@ -719,7 +721,9 @@ function renderMarketSourceMetric(valueElement, detailElement, source, digits = 
   const rawValue = Number(source.rawValue);
   const rawPercentile = Number(source.rawPercentile);
   const date = source.date ? ` · ${source.date}` : "";
-  const fallback = source.fallback ? " · CNN 分量" : "";
+  const fallback = source.fallback
+    ? ` · ${source.basis === "daily-page" ? "CBOE 每日页" : "CNN 分量"}`
+    : "";
   if (detailElement) {
     if (source.unit === "score" && Number.isFinite(rawValue)) {
       detailElement.textContent = `原始比例 ${rawValue.toFixed(2)}${Number.isFinite(rawPercentile) ? ` · 分位 ${rawPercentile.toFixed(1)}%` : ""}${date}${fallback}`;

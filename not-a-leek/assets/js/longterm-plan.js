@@ -87,6 +87,9 @@ function marketSnapshot(sentiment = {}) {
     putCallUnit: putCall?.unit || null,
     putCallPercentile: finite(putCall?.percentile ?? putCall?.rawPercentile),
     putCallFallback: Boolean(putCall?.fallback),
+    putCallFallbackLabel: putCall?.fallback
+      ? (putCall?.basis === "daily-page" ? "CBOE 每日页" : "CNN 分量")
+      : "",
     directionScore: finite(sentiment?.directionScore),
     directionLabel: sentiment?.directionLabel || "方向未知",
     attentionScore: finite(sentiment?.attentionScore),
@@ -137,7 +140,7 @@ function buildTriggers(market, metrics) {
       putCall === null ? "—" : market.putCallUnit === "score" ? `${Math.round(putCall)} 分` : putCall.toFixed(2),
       putCall === null
         ? "数据暂不可用"
-        : `≤25 防御升温 · ≥75 过度乐观${market.putCallPercentile === null ? "" : ` · 分位 ${market.putCallPercentile.toFixed(1)}%`}${market.putCallFallback ? " · CNN 分量" : ""}`,
+        : `≤25 防御升温 · ≥75 过度乐观${market.putCallPercentile === null ? "" : ` · 分位 ${market.putCallPercentile.toFixed(1)}%`}${market.putCallFallbackLabel ? ` · ${market.putCallFallbackLabel}` : ""}`,
       putCall !== null && putCall <= 25 ? "buy" : putCall !== null && putCall >= 75 ? "sell" : putCall !== null && putCall >= 65 ? "watch" : "none"
     ),
     trigger(
@@ -297,7 +300,7 @@ function buildSummary(plan, market, metrics) {
     : `VXN ${market.vxnValue.toFixed(2)}${market.vxnPercentile === null ? "" : `（分位 ${market.vxnPercentile.toFixed(1)}%）`}`;
   const putCallText = market.putCallScore === null
     ? "Put/Call 暂无"
-    : `Put/Call ${Math.round(market.putCallScore)} 分${market.putCallFallback ? "（CNN 分量）" : ""}`;
+    : `Put/Call ${Math.round(market.putCallScore)} 分${market.putCallFallbackLabel ? `（${market.putCallFallbackLabel}）` : ""}`;
   const vixText = market.vixValue === null ? "VIX 暂无" : `VIX ${market.vixValue.toFixed(2)}`;
   const return5Text = metrics.return5 === null ? "基金 5 日涨跌暂无" : `基金 5 日 ${signedPercent(metrics.return5)}`;
   const trendText = metrics.ma200Deviation === null
@@ -376,7 +379,7 @@ export function buildLongTermPlan({ sentiment = {}, kline = [], fund = DEFAULT_F
 
   const reasons = [
     `情绪数据质量：${market.qualityScore === null ? "未评估" : `${Math.round(market.qualityScore)}/100`}${market.qualityPublishable ? "" : `，未过门槛（${market.qualityReasons.join("；")}）`}。`,
-    `情绪方向：${market.cnnScore === null ? "CNN 暂无" : `CNN ${market.cnnScore.toFixed(1)}（${market.cnnLabel}）`}；${market.vxnValue === null ? "纳指 VXN 暂无" : `VXN ${market.vxnValue.toFixed(2)}（分位 ${market.vxnPercentile === null ? "—" : `${market.vxnPercentile.toFixed(1)}%`}）`}；${market.putCallScore === null ? "Put/Call 暂无" : `Put/Call ${Math.round(market.putCallScore)} 分${market.putCallFallback ? "（CNN 分量）" : ""}`}；${market.vixValue === null ? "VIX 暂无" : `VIX ${market.vixValue.toFixed(2)}`}；${market.attentionScore === null ? "Reddit 关注度暂无" : `Reddit 关注度 ${Math.round(market.attentionScore)}/100`}；${market.crowdingScore === null ? "拥挤度暂无" : `拥挤度 ${Math.round(market.crowdingScore)}/100`}。`,
+    `情绪方向：${market.cnnScore === null ? "CNN 暂无" : `CNN ${market.cnnScore.toFixed(1)}（${market.cnnLabel}）`}；${market.vxnValue === null ? "纳指 VXN 暂无" : `VXN ${market.vxnValue.toFixed(2)}（分位 ${market.vxnPercentile === null ? "—" : `${market.vxnPercentile.toFixed(1)}%`}）`}；${market.putCallScore === null ? "Put/Call 暂无" : `Put/Call ${Math.round(market.putCallScore)} 分${market.putCallFallbackLabel ? `（${market.putCallFallbackLabel}）` : ""}`}；${market.vixValue === null ? "VIX 暂无" : `VIX ${market.vixValue.toFixed(2)}`}；${market.attentionScore === null ? "Reddit 关注度暂无" : `Reddit 关注度 ${Math.round(market.attentionScore)}/100`}；${market.crowdingScore === null ? "拥挤度暂无" : `拥挤度 ${Math.round(market.crowdingScore)}/100`}。`,
     `基金净值位置：5 日 ${signedPercent(metrics.return5)}，20 日 ${signedPercent(metrics.return20)}，${metrics.ma200Deviation === null ? "MA200 样本不足" : `MA200 偏离 ${signedPercent(metrics.ma200Deviation)}`}。`,
     "执行原则：基础仓长期持有；逆向操作只使用计划增量资金，情绪极端时也只做小幅调整。"
   ];

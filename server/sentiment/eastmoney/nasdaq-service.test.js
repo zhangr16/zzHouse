@@ -155,3 +155,26 @@ test("东财个股东失败时回退纳斯达克官方行情", async () => {
   assert.equal(result.source, "nasdaq-official");
   assert.equal(result.kline[0].close, 352);
 });
+
+test("纳指指数东财失败后优先回退新浪并保持 IXIC 优先", async () => {
+  const sinaCalls = [];
+  const service = createNasdaqService({
+    client: { async fetchKline() { throw new Error("eastmoney offline"); } },
+    sinaFetcher: async ({ secid, name }) => {
+      sinaCalls.push(secid);
+      return {
+        secid,
+        code: "IXIC",
+        name,
+        market: "纳斯达克",
+        source: "sina-us",
+        kline: [{ date: "2026-12-15", open: 23000, close: 23106, high: 23200, low: 22900, volume: 1, amount: 0, changePercent: -0.87 }]
+      };
+    },
+    officialFetcher: async () => { throw new Error("official should not be called"); }
+  });
+  const result = await service.getIndexKline(240);
+  assert.deepEqual(sinaCalls, ["100.IXIC"]);
+  assert.equal(result.source, "sina-us");
+  assert.equal(result.kline.at(-1).date, "2026-12-15");
+});

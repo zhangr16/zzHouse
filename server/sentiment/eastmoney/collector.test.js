@@ -569,3 +569,55 @@ test("东方财富股吧被拦截时会使用备用股吧源", async () => {
     await fs.rm(root, { recursive: true, force: true });
   }
 });
+
+test("行情接口缺少指数价格时使用 K 线收盘价补齐", async () => {
+  const { root, dataRoot, stocksFile } = await makeFixture();
+  try {
+    const client = {
+      ...createFakeClient(),
+      async fetchMarketOverview() {
+        return {
+          data: {
+            f48: 0,
+            f58: "上证指数",
+            f104: 3000,
+            f105: 2000
+          }
+        };
+      },
+      async fetchGubaPage(stock) {
+        return {
+          re: [{
+            post_id: `${stock.code}-1`,
+            post_title: `${stock.name}看多加仓`,
+            post_content: "行情兜底回归样本",
+            post_publish_time: "2026-12-02 10:00:00",
+            stockbar_code: stock.code,
+            stockbar_name: stock.name
+          }]
+        };
+      }
+    };
+
+    const snapshot = await collectEastmoney({
+      dataRoot,
+      stocksFile,
+      client,
+      generatedAt: new Date("2026-12-02T07:30:00Z"),
+      tradeDate: "2026-12-02",
+      pageSize: 5,
+      pages: 1,
+      qualityGates: LOW_QUALITY_GATES,
+      failureCooldownMs: 0,
+      logger
+    });
+
+    assert.equal(snapshot.market.indexPrice, 3673.21);
+    assert.equal(snapshot.market.indexChange, 0.55);
+    assert.equal(snapshot.meta.marketTradeDate, "2026-12-02");
+    assert.equal(snapshot.meta.sentimentTradeDate, "2026-12-02");
+    assert.equal(snapshot.meta.marketUpdatedAt, "2026-12-02T07:30:00.000Z");
+  } finally {
+    await fs.rm(root, { recursive: true, force: true });
+  }
+});

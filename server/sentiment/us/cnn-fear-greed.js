@@ -1,5 +1,6 @@
 const CNN_URL = "https://production.dataviz.cnn.io/index/fearandgreed/graphdata";
 const DEFAULT_CACHE_TTL_MS = 5 * 60 * 1000;
+const DEFAULT_TIMEOUT_MS = 4500;
 const USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
 const RATING_LABELS = {
@@ -125,16 +126,20 @@ function normalizeFearGreed(payload) {
   };
 }
 
-async function fetchWithRetry(fetchImpl, url, options, attempts = 2) {
+async function fetchWithRetry(fetchImpl, url, options, attempts = 1, timeoutMs = DEFAULT_TIMEOUT_MS) {
   let lastError = null;
   for (let attempt = 0; attempt < attempts; attempt += 1) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), Math.max(1500, Number(timeoutMs) || DEFAULT_TIMEOUT_MS));
     try {
-      const response = await fetchImpl(url, options);
+      const response = await fetchImpl(url, { ...options, signal: controller.signal });
       if (!response.ok) throw new Error(`cnn fear&greed HTTP ${response.status}`);
       return await response.json();
     } catch (error) {
       lastError = error;
       if (attempt < attempts - 1) await new Promise(resolve => setTimeout(resolve, 800));
+    } finally {
+      clearTimeout(timer);
     }
   }
   throw lastError || new Error("cnn fear&greed unavailable");
@@ -143,20 +148,22 @@ async function fetchWithRetry(fetchImpl, url, options, attempts = 2) {
 function createCnnFearGreedService(options = {}) {
   const fetchImpl = options.fetchImpl || fetch;
   const cacheTtlMs = Math.max(60000, Number(options.cacheTtlMs || DEFAULT_CACHE_TTL_MS));
+  const timeoutMs = Math.max(1500, Number(options.timeoutMs || DEFAULT_TIMEOUT_MS));
+  const attempts = Math.max(1, Number(options.attempts || 1));
   const now = options.now || (() => new Date());
   const baseUrl = options.url || CNN_URL;
   let cache = null;
 
   async function getFearGreed() {
     if (cache && Date.now() - cache.at < cacheTtlMs) return cache.value;
-    const url = `${baseUrl}?ts=${Date.now()}`;
-    const payload = await fetchWithRetry(fetchImpl, url, {
+    const payload = await fetchWithRetry(fetchImpl, baseUrl, {
       headers: {
         "accept": "application/json",
         "user-agent": USER_AGENT,
+        "origin": "https://www.cnn.com",
         "referer": "https://www.cnn.com/markets/fear-and-greed"
       }
-    });
+    }, attempts, timeoutMs);
     const value = normalizeFearGreed(payload);
     cache = { at: Date.now(), value };
     return value;

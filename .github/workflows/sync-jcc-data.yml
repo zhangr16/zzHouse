@@ -1,0 +1,57 @@
+name: Sync JCC DataJ Data
+
+on:
+  schedule:
+    # 09:20 Asia/Shanghai every day
+    - cron: "20 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-jcc-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDBASE_ENV_ID: ${{ secrets.CLOUDBASE_ENV_ID }}
+      TENCENTCLOUD_SECRET_ID: ${{ secrets.TENCENTCLOUD_SECRET_ID }}
+      TENCENTCLOUD_SECRET_KEY: ${{ secrets.TENCENTCLOUD_SECRET_KEY }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Sync DataJ snapshot
+        run: npm run sync:jcc
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Commit updated data
+        id: commit
+        run: |
+          if git diff --quiet -- jcc-guide/assets/js/dataj-data.js jcc-guide/assets/js/lineup-data.js; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "DataJ data is unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add jcc-guide/assets/js/dataj-data.js jcc-guide/assets/js/lineup-data.js
+          git commit -m "chore: sync jcc DataJ data $(TZ=Asia/Shanghai date +%F)"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy to CloudBase
+        if: steps.commit.outputs.changed == 'true' && env.CLOUDBASE_ENV_ID != '' && env.TENCENTCLOUD_SECRET_ID != '' && env.TENCENTCLOUD_SECRET_KEY != ''
+        run: |
+          npx --yes --package @cloudbase/cli@3 tcb login --apiKeyId "$TENCENTCLOUD_SECRET_ID" --apiKey "$TENCENTCLOUD_SECRET_KEY"
+          npx --yes --package @cloudbase/cli@3 tcb hosting deploy ./dist -e "$CLOUDBASE_ENV_ID"

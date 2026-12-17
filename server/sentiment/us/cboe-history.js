@@ -88,6 +88,7 @@ function createCboeHistoryService(options = {}) {
   const fetchImpl = options.fetchImpl || fetch;
   const cacheTtlMs = Math.max(60000, Number(options.cacheTtlMs || DEFAULT_CACHE_TTL_MS));
   const timeoutMs = Math.max(1000, Number(options.timeoutMs || DEFAULT_TIMEOUT_MS));
+  const attempts = Math.max(1, Number(options.attempts || 1));
   const windowSize = Math.max(30, Number(options.windowSize || 252));
   const urls = (Array.isArray(options.urls) ? options.urls : [options.url]).filter(Boolean);
   if (!urls.length) throw new Error("CBOE history url is required");
@@ -108,7 +109,7 @@ function createCboeHistoryService(options = {}) {
             "user-agent": USER_AGENT,
             "referer": "https://www.cboe.com/"
           }
-        }, 2, timeoutMs);
+        }, attempts, timeoutMs);
         const value = {
           source,
           label,

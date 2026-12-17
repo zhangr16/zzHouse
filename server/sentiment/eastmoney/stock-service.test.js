@@ -94,3 +94,20 @@ test("个股 K 线请求失败时不回退缓存，直接返回 502", async () =
     error => error.statusCode === 502 && /offline/.test(error.message)
   );
 });
+
+test("东财个股 K 线失败时回退腾讯行情", async () => {
+  const service = createStockService({
+    client: { async fetchKline() { throw new Error("offline"); } },
+    tencentFetcher: async ({ secid, market }) => ({
+      secid,
+      code: "600519",
+      name: "贵州茅台",
+      market,
+      source: "tencent",
+      kline: [{ date: "2026-12-16", open: 1500, close: 1510, high: 1520, low: 1490, volume: 100, amount: 0, changePercent: 0.6 }]
+    })
+  });
+  const result = await service.getKline("1.600519", 90);
+  assert.equal(result.source, "tencent");
+  assert.equal(result.kline[0].close, 1510);
+});

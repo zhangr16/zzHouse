@@ -6,6 +6,7 @@ const { parseGubaPage, parseGubaHtml, parseMarketOverview, parseIndexKline, pars
 const { buildSnapshot, tradeDateNow, formatAmount } = require("./aggregate");
 const { evaluateSnapshotQuality, isPublishableSnapshot } = require("./quality");
 const { createGubaFallbackChain, createDefaultGubaFallbackSources } = require("../sources/guba-fallback");
+const { fetchTencentKline } = require("../tencent-kline");
 
 async function readStocks(file) {
   const raw = await fs.readFile(file, "utf8");
@@ -177,7 +178,40 @@ async function publishBackfillSnapshots(dataRoot, logger, options = {}) {
   return published;
 }
 
-async function fetchBackfillMarket(client, tradeDate, logger) {
+async function fetchIndexKlineRows(client, { limit = 90, fallbackFetcher = null, timeoutMs = 8000 } = {}) {
+  let primaryError = null;
+  if (typeof client?.fetchIndexKline === "function") {
+    try {
+      const kline = parseIndexKline(await client.fetchIndexKline(limit));
+      if (kline.length) return { kline, source: "eastmoney" };
+      primaryError = new Error("eastmoney index kline returned no rows");
+    } catch (error) {
+      primaryError = error;
+    }
+  } else {
+    primaryError = new Error("eastmoney index kline unavailable");
+  }
+
+  if (typeof fallbackFetcher === "function") {
+    try {
+      const fallback = await fallbackFetcher({
+        secid: "1.000001",
+        range: limit,
+        name: "上证指数",
+        market: "沪市",
+        timeoutMs
+      });
+      if (!fallback?.kline?.length) throw new Error("tencent index kline empty");
+      return { kline: fallback.kline, source: fallback.source || "tencent" };
+    } catch (error) {
+      throw new Error(`eastmoney: ${describeError(primaryError)}; tencent: ${describeError(error)}`);
+    }
+  }
+
+  throw primaryError || new Error("index kline unavailable");
+}
+
+async function fetchBackfillMarket(client, tradeDate, logger, fallbackFetcher = null) {
   const market = {
     indexName: "上证指数",
     indexPrice: null,
@@ -193,8 +227,7 @@ async function fetchBackfillMarket(client, tradeDate, logger) {
     kline: []
   };
   try {
-    const payload = await client.fetchIndexKline(240);
-    const kline = parseIndexKline(payload);
+    const { kline } = await fetchIndexKlineRows(client, { limit: 240, fallbackFetcher });
     const index = kline.findIndex(row => row.date === tradeDate);
     if (index < 0) {
       return { market, partial: true, error: `${tradeDate} 没有指数行情，可能不是交易日` };
@@ -335,11 +368,14 @@ async function collectEastmoneyBackfill(options = {}) {
     timeoutMs: options.timeoutMs || config.timeoutMs
   });
   const qualityGates = options.qualityGates || config.qualityGates;
+  const indexFallbackFetcher = options.tencentIndexFetcher !== undefined
+    ? options.tencentIndexFetcher
+    : (options.client ? null : fetchTencentKline);
   const results = [];
 
   for (const tradeDate of dates) {
     logger.log?.(`eastmoney backfill start: ${tradeDate}`);
-    const marketResult = await fetchBackfillMarket(client, tradeDate, logger);
+    const marketResult = await fetchBackfillMarket(client, tradeDate, logger, indexFallbackFetcher);
     const posts = [];
     let coveredStocks = 0;
     let failedStocks = 0;
@@ -590,6 +626,9 @@ async function collectEastmoneyOnce(options = {}) {
     rateLimitMs: options.rateLimitMs || config.rateLimitMs,
     timeoutMs: options.timeoutMs || config.timeoutMs
   });
+  const indexFallbackFetcher = options.tencentIndexFetcher !== undefined
+    ? options.tencentIndexFetcher
+    : (options.client ? null : fetchTencentKline);
   const qualityGates = options.qualityGates || config.qualityGates;
   const fallbackEnabled = options.gubaFallbackEnabled ?? config.gubaFallbackEnabled;
   const fallbackSources = options.gubaFallbackSources === undefined
@@ -689,8 +728,12 @@ async function collectEastmoneyOnce(options = {}) {
   const quoteTask = typeof client.fetchMarketOverview === "function"
     ? client.fetchMarketOverview()
     : client.fetchIndexQuote();
-  const klineTask = typeof client.fetchIndexKline === "function"
-    ? client.fetchIndexKline(90)
+  const klineTask = typeof client.fetchIndexKline === "function" || typeof indexFallbackFetcher === "function"
+    ? fetchIndexKlineRows(client, {
+      limit: 90,
+      fallbackFetcher: indexFallbackFetcher,
+      timeoutMs: options.timeoutMs || config.timeoutMs
+    })
     : Promise.resolve(null);
   const [quoteResult, marketResult, klineResult] = await Promise.allSettled([
     quoteTask,
@@ -733,27 +776,30 @@ async function collectEastmoneyOnce(options = {}) {
     marketError = [marketError, marketListError].filter(Boolean).join("; ");
     logger.warn?.(`eastmoney ${marketListError}`);
   }
-  if (typeof client.fetchIndexKline === "function") {
-    if (klineResult.status === "fulfilled") {
-      const kline = parseIndexKline(klineResult.value);
-      if (kline.length) {
-        market.kline = kline;
-        const last = kline[kline.length - 1];
-        market.tradeDate = last.date || tradeDate;
-        if (!Number.isFinite(Number(market.indexChange)) && Number.isFinite(Number(last.changePercent))) {
-          market.indexChange = last.changePercent;
-        }
-        if (!Number.isFinite(Number(market.indexPrice)) && Number.isFinite(Number(last.close))) {
-          market.indexPrice = last.close;
-        }
-        if (!Number.isFinite(Number(market.totalAmount)) || Number(market.totalAmount) <= 0) {
-          market.totalAmount = Number(last.amount) || 0;
-        }
+  if (klineResult.status === "fulfilled") {
+    const kline = klineResult.value?.kline || [];
+    if (kline.length) {
+      market.kline = kline;
+      const last = kline[kline.length - 1];
+      market.tradeDate = last.date || tradeDate;
+      const currentChange = Number(market.indexChange);
+      const lastChange = Number(last.changePercent);
+      if ((market.indexChange == null || !Number.isFinite(currentChange)) && Number.isFinite(lastChange)) {
+        market.indexChange = last.changePercent;
       }
-      else logger.warn?.("eastmoney index kline returned no rows");
+      const currentPrice = Number(market.indexPrice);
+      const lastClose = Number(last.close);
+      if ((market.indexPrice == null || !Number.isFinite(currentPrice) || currentPrice <= 0) && Number.isFinite(lastClose) && lastClose > 0) {
+        market.indexPrice = last.close;
+      }
+      if (!Number.isFinite(Number(market.totalAmount)) || Number(market.totalAmount) <= 0) {
+        market.totalAmount = Number(last.amount) || 0;
+      }
     } else {
-      logger.warn?.(`eastmoney index kline failed: ${describeError(klineResult.reason)}`);
+      logger.warn?.("index kline returned no rows");
     }
+  } else {
+    logger.warn?.(`index kline failed: ${describeError(klineResult.reason)}`);
   }
   if (!market.tradeDate) market.tradeDate = tradeDate;
 
@@ -795,6 +841,9 @@ async function collectEastmoneyOnce(options = {}) {
   snapshot.meta.failedStocks = failedStocks;
   snapshot.meta.coveredStocks = coveredStocks;
   snapshot.meta.rawSourceBreakdown = sourceCounts;
+  snapshot.meta.marketTradeDate = market.tradeDate || market.kline?.at(-1)?.date || null;
+  snapshot.meta.sentimentTradeDate = tradeDate;
+  snapshot.meta.marketUpdatedAt = generatedAt.toISOString();
   if (marketError) snapshot.meta.marketError = marketError;
   snapshot.meta.quality = evaluateSnapshotQuality(snapshot, { gates: qualityGates });
   snapshot.meta.published = snapshot.meta.quality.publishable;

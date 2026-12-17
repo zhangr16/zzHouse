@@ -8,7 +8,6 @@
   }
 
   const DATAJ = window.JCC_DATAJ_DATA || null;
-  const VERSION_UPDATE = window.JCC_VERSION_UPDATE || null;
   const SYNTH_ROSTER_SIZE = 8;
   const SYNTH_BEAM_WIDTH = 32;
   const SYNTH_CARRY_LIMIT = 10;
@@ -326,11 +325,57 @@
     C: "条件阵容",
     D: "低优先度",
   };
+  const LINEUP_TRAIT_ICONS = {
+    "8比特音乐": "assets/traits/s19_trait_icon_8_bit.png",
+    "安可": "assets/traits/s19_trait_icon_encore.png",
+    "编舞师": "assets/traits/s19_trait_icon_choreographer.png",
+    "唱片大亨": "assets/traits/s19_trait_icon_recordmogul.png",
+    "大触打击乐": "assets/traits/s19_trait_icon_illbeats.png",
+    "迪斯科": "assets/traits/s19_trait_icon_disco.png",
+    "电子舞曲": "assets/traits/s19_trait_icon_edm.png",
+    "独立音乐人": "assets/traits/s19_trait_icon_indie.png",
+    "法师": "assets/traits/s19_trait_icon_arcanist.png",
+    "非主流": "assets/traits/s19_trait_icon_renegade.png",
+    "高能流行": "assets/traits/s19_trait_icon_hyperpop.png",
+    "哥特": "assets/traits/s19_trait_icon_goth.png",
+    "古典乐": "assets/traits/s19_trait_icon_classical.png",
+    "国风": "assets/traits/s19_trait_icon_gufeng.png",
+    "海之歌": "assets/traits/s19_trait_icon_oceansong.png",
+    "合成器浪潮": "assets/traits/s19_trait_icon_synthwave.png",
+    "护卫": "assets/traits/s19_trait_icon_bodyguard.png",
+    "花式射手": "assets/traits/s19_trait_icon_trickshot.png",
+    "节奏大师": "assets/traits/s19_trait_icon_synchmancer.png",
+    "经纪人": "assets/traits/s19_trait_icon_manager.png",
+    "爵士乐": "assets/traits/s19_trait_icon_jazz.png",
+    "乐风仙子": "assets/traits/s19_trait_icon_windblessed.png",
+    "离子火花": "assets/traits/s19_trait_icon_ionicspark.png",
+    "灵罗吉他": "assets/traits/s19_trait_icon_melodicheart.png",
+    "马里亚奇": "assets/traits/s19_trait_icon_mariachi.png",
+    "气氛大王": "assets/traits/s19_trait_icon_hypeman.png",
+    "说唱女王": "assets/traits/s19_trait_icon_freestyle.png",
+    "探戈": "assets/traits/s19_trait_icon_tango.png",
+    "天才": "assets/traits/s19_trait_icon_tradigy.png",
+    "五杀乐队": "assets/traits/s19_trait_icon_pentakill.png",
+    "舞者": "assets/traits/s19_trait_icon_slayer.png",
+    "乡村音乐": "assets/traits/s19_trait_icon_country.png",
+    "心之钢": "assets/traits/s19_trait_icon_heartsteel.png",
+    "迅击鼓手": "assets/traits/s19_trait_icon_swiftstriker.png",
+    "摇滚恶魔": "assets/traits/s19_trait_icon_rock.png",
+    "一只怪乐团": "assets/traits/s19_trait_icon_onemonsterband.png",
+    "音乐制作人": "assets/traits/s19_trait_icon_hitmaker.png",
+    "音乐总监": "assets/traits/s19_trait_icon_producer.png",
+    "真实伤害": "assets/traits/s19_trait_icon_truedamage.png",
+    "主唱": "assets/traits/s19_trait_icon_frontman.png",
+    "主宰": "assets/traits/s19_trait_icon_juggernaut.png",
+    "作曲家": "assets/traits/s19_trait_icon_composer.png",
+    "K/DA": "assets/traits/s19_trait_icon_kda.png",
+    "R&B": "assets/traits/s19_trait_icon_r_b.png",
+  };
   const JCC_CODE_EXACT_ROSTER_THRESHOLD = 0.8;
   const JCC_CODE_CARRY_ROSTER_THRESHOLD = 0.5;
   const FAVORITE_COMPS_KEY = "jcc-favorite-lineups-v1";
   const DATAJ_WEB_API = "https://www.dataj.cc/api/web";
-  const DATAJ_API_QUERY = "setId=19&gameVersion=19.1a";
+  const DATAJ_API_QUERY = `setId=19&gameVersion=${encodeURIComponent(DATAJ?.gameVersion || "19.1a")}`;
   const POSITION_ROW_COUNT = 4;
   const POSITION_COL_COUNT = 7;
   const POSITION_MIN_SAMPLE = 20;
@@ -342,11 +387,11 @@
   ];
   const HEX_ROUNDS = ["all", "2-1", "3-2", "4-2"];
   const EQUIP_FIT_TYPE_TABS = [
+    { key: "all", label: "全部装备" },
     { key: "standard", label: "基础装备" },
     { key: "radiant", label: "光明装备" },
     { key: "artifact", label: "神器装备" },
     { key: "emblem", label: "纹章装备" },
-    { key: "all", label: "全部装备" },
   ];
   const EQUIP_FIT_SORT_DEFAULT_DIR = {
     name: "asc",
@@ -437,7 +482,6 @@
     resultCount: document.querySelector("#resultCount"),
     filterHint: document.querySelector("#filterHint"),
     hexNavCount: document.querySelector("#hexNavCount"),
-    emblemNavCount: document.querySelector("#emblemNavCount"),
     emblemSelectedCount: document.querySelector("#emblemSelectedCount"),
     emblemSlots: document.querySelector("#emblemSlots"),
     emblemReset: document.querySelector("#emblemReset"),
@@ -466,12 +510,6 @@
     lineupCodeCount: document.querySelector("#lineupCodeCount"),
     lineupGrid: document.querySelector("#lineupGrid"),
     lineupEmptyState: document.querySelector("#lineupEmptyState"),
-    versionUpdateModule: document.querySelector("#versionUpdateModule"),
-    matchupNavCount: document.querySelector("#matchupNavCount"),
-    matchupCount: document.querySelector("#matchupCount"),
-    matchupSearchInput: document.querySelector("#matchupSearchInput"),
-    matchupCompList: document.querySelector("#matchupCompList"),
-    matchupDetail: document.querySelector("#matchupDetail"),
     hexTiers: document.querySelector("#hexTiers"),
     hexRarityFilters: document.querySelector("#hexRarityFilters"),
     hexRoundFilters: document.querySelector("#hexRoundFilters"),
@@ -495,6 +533,10 @@
     sponsorModal: document.querySelector("#sponsorModal"),
     sponsorBackdrop: document.querySelector("#sponsorBackdrop"),
     sponsorClose: document.querySelector("#sponsorClose"),
+    emblemTrigger: document.querySelector("#emblemTrigger"),
+    emblemModal: document.querySelector("#emblemModal"),
+    emblemBackdrop: document.querySelector("#emblemBackdrop"),
+    emblemClose: document.querySelector("#emblemClose"),
     spotlightLink: document.querySelector("#spotlightLink"),
     spotlightImage: document.querySelector("#spotlightImage"),
     spotlightCost: document.querySelector("#spotlightCost"),
@@ -527,7 +569,7 @@
     emblemSlots: ["", "", ""],
     emblemActiveSlot: 0,
     equipView: "items",
-    equipFitType: "artifact",
+    equipFitType: "all",
     equipFitSort: "pick",
     equipFitSortDir: "desc",
     equipFitQuery: "",
@@ -537,8 +579,6 @@
     lineupQuery: "",
     lineupFavoritesOnly: false,
     expandedLineupId: "",
-    matchupQuery: "",
-    matchupKey: "",
     lastTrigger: null,
   };
 
@@ -570,12 +610,9 @@
       .map((hero) => String(hero.id))
   );
   const hexById = new Map((data.hexes || []).map((hex) => [String(hex.id), hex]));
-  const itemByKey = new Map(data.items.map((item) => [item.key, item]));
-  const compCatalog = buildCompCatalog();
   const lineupCatalog = buildLineupCatalog();
   const jccLineupCodeCatalog = buildJccLineupCodeCatalog();
   attachJccLineupCodes(lineupCatalog, jccLineupCodeCatalog);
-  const compByClusterId = new Map(compCatalog.map((comp) => [comp.clusterId, comp]));
   const equipFitSnapshot = window.JCC_EQUIP_FIT_DATA || { meta: {}, items: [] };
   const equipFitItemByKey = new Map((equipFitSnapshot.items || []).map((item) => [item.key, item]));
   const equipFitItems = buildEquipFitItems();
@@ -587,10 +624,8 @@
   );
   const syntheticHeroMetaCache = new Map();
   const syntheticCompCache = new Map();
-  const matchupCatalog = buildMatchupCatalog();
   state.emblemSlots = ["", "", ""];
   state.equipFitKey = equipFitItems[0]?.key || "";
-  state.matchupKey = String(matchupCatalog[0]?.comp.clusterId || "");
   const favoriteCompIds = loadFavoriteCompIds();
   const lineupPositionCache = new Map();
   const lineupPositionPending = new Map();
@@ -631,12 +666,48 @@
     return `${number > 0 ? "+" : ""}${number.toFixed(2)}`;
   }
 
-  function formatSimilarity(value) {
-    return Number.isFinite(Number(value)) ? `${Math.round(Number(value) * 100)}%` : "--";
-  }
-
   function formatCount(value) {
     return Number.isFinite(Number(value)) ? compactNumber.format(Number(value)) : "--";
+  }
+
+  function formatUpdatedDate(value) {
+    const match = String(value || "")
+      .trim()
+      .match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
+    if (!match) return String(value || "").trim();
+    return `${match[1]}.${match[2].padStart(2, "0")}.${match[3].padStart(2, "0")}`;
+  }
+
+  function renderDataFreshness() {
+    const updatedAt = String(data.meta?.updatedAt || "").trim();
+    const displayDate = formatUpdatedDate(updatedAt);
+    const updatePill = document.querySelector("#updatePill");
+    const updatePillDate = document.querySelector("#updatePillDate");
+    if (updatePillDate && displayDate) updatePillDate.textContent = displayDate;
+    if (updatePill) {
+      updatePill.title = displayDate ? `点击同步 DataJ 最新数据 · 当前为 ${displayDate} 数据` : "点击同步 DataJ 最新数据";
+    }
+
+    const lineup = window.JCC_LINEUP_DATA;
+    const lineupSourceNote = document.querySelector("#lineupSourceNote");
+    if (lineupSourceNote && lineup) {
+      const lineupDate = formatUpdatedDate(lineup.updatedAt || updatedAt);
+      const compCount = Number(lineup.compCount) || (lineup.comps || []).length;
+      const rawCount = Number(lineup.rawCompCount) || compCount;
+      const excluded = Number.isFinite(Number(lineup.excludedLowSample))
+        ? Number(lineup.excludedLowSample)
+        : Math.max(0, rawCount - compCount);
+      const minSample = Number.isFinite(Number(lineup.minSample)) ? Number(lineup.minSample) : 50;
+      const version = lineup.gameVersion || data.meta?.datajVersion || "19.1a";
+      lineupSourceNote.innerHTML = `<i></i>数据口径：${escapeHtml(lineupDate)} · 金铲铲 S19 版本 ${escapeHtml(version)} · ${escapeHtml(formatInteger(lineup.battleCount))} 局样本；展示样本量 ≥ ${escapeHtml(minSample)} 的 ${escapeHtml(compCount)} 套阵容（原始 ${escapeHtml(rawCount)} 套，过滤 ${escapeHtml(excluded)} 套低样本）。评级按梯度分档，默认显示 S/A/B；阵容码随阵容数据直接提供；收藏保存在本机浏览器。`;
+    }
+
+    const equipSourceNote = document.querySelector("#equipSourceNote");
+    if (equipSourceNote && DATAJ) {
+      const equipDate = String(DATAJ.updatedAt || updatedAt).replace(/[-/]/g, ".");
+      const version = DATAJ.gameVersion || data.meta?.datajVersion || "19.1a";
+      equipSourceNote.textContent = `数据口径：金铲铲 S19 版本 ${version}（${equipDate}，${formatInteger(DATAJ.battleCount)} 局）的装备与特殊装备统计；缺失的装备使用补充样本。出场率按每局平均携带件数展示（x/8），推荐英雄取同装备登场次数前 5 名；点击弈子可查看完整资料。`;
+    }
   }
 
   function normalize(value) {
@@ -683,6 +754,7 @@
   function openSponsorModal() {
     if (isMiniApp) return;
     if (!els.sponsorModal || !els.sponsorBackdrop) return;
+    if (document.body.classList.contains("emblem-open")) closeEmblemModal();
     els.sponsorModal.hidden = false;
     els.sponsorBackdrop.hidden = false;
     els.sponsorModal.setAttribute("aria-hidden", "false");
@@ -697,6 +769,28 @@
     els.sponsorModal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("sponsor-open");
     if (restoreFocus) els.sponsorTrigger?.focus();
+  }
+
+  function openEmblemModal() {
+    if (!els.emblemModal || !els.emblemBackdrop) return;
+    if (document.body.classList.contains("sponsor-open")) closeSponsorModal();
+    renderEmblemModule();
+    els.emblemModal.hidden = false;
+    els.emblemBackdrop.hidden = false;
+    els.emblemModal.setAttribute("aria-hidden", "false");
+    els.emblemTrigger?.setAttribute("aria-expanded", "true");
+    document.body.classList.add("emblem-open");
+    window.requestAnimationFrame(() => els.emblemSearchInput?.focus({ preventScroll: true }));
+  }
+
+  function closeEmblemModal(restoreFocus = false) {
+    if (!els.emblemModal || !els.emblemBackdrop) return;
+    els.emblemModal.hidden = true;
+    els.emblemBackdrop.hidden = true;
+    els.emblemModal.setAttribute("aria-hidden", "true");
+    els.emblemTrigger?.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("emblem-open");
+    if (restoreFocus) els.emblemTrigger?.focus({ preventScroll: true });
   }
 
   function hashNavTarget() {
@@ -715,8 +809,6 @@
       hexes: els.hexSearchInput,
       heroes: state.equipView === "items" ? els.equipFitSearchInput : els.searchInput,
       lineups: els.lineupSearchInput,
-      "emblem-comps": els.emblemSearchInput,
-      matchups: els.matchupSearchInput,
     };
     const input = inputByTarget[targetId];
     if (!input || input.disabled) return;
@@ -730,7 +822,7 @@
     const threshold = (topbar ? topbar.offsetHeight : 67) + 42;
     let activeTarget = "lineups";
 
-    ["hexes", "lineups", "heroes", "emblem-comps", "matchups", "version-update"].forEach((targetId) => {
+    ["lineups", "hexes", "heroes"].forEach((targetId) => {
       const section = navTargets.get(targetId);
       if (section && section.getBoundingClientRect().top <= threshold) {
         activeTarget = targetId;
@@ -738,113 +830,6 @@
     });
 
     setActiveNav(activeTarget);
-  }
-
-  function rosterTraits(roster) {
-    const traitCounts = new Map();
-    roster.forEach((hero) => {
-      (hero.traits || []).forEach((trait) => traitCounts.set(trait, (traitCounts.get(trait) || 0) + 1));
-    });
-    return Array.from(traitCounts.entries()).sort(
-      (a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh-CN")
-    );
-  }
-
-  function compPrimaryCarry(comp) {
-    return comp.builds
-      .slice()
-      .sort((a, b) => b.count - a.count || a.avg - b.avg)[0]?.carry || comp.roster[0];
-  }
-
-  function buildMatchupCatalog() {
-    const snapshot = window.JCC_MATCHUP_SNAPSHOT;
-    if (!snapshot || !Array.isArray(snapshot.clusters) || !Array.isArray(snapshot.comps)) return [];
-
-    const clusterById = new Map(
-      snapshot.clusters.map(([clusterId, heroIds, carryId]) => [
-        clusterId,
-        {
-          roster: heroIds.map((heroId) => heroById.get(String(heroId))).filter(Boolean),
-          carry: heroById.get(String(carryId)) || null,
-        },
-      ])
-    );
-    const countersByComp = new Map(snapshot.comps.map(([clusterId, rows]) => [clusterId, rows]));
-
-    return compCatalog
-      .map((comp) => {
-        const rows = countersByComp.get(comp.clusterId) || [];
-        const ownCarry = clusterById.get(comp.clusterId)?.carry || compPrimaryCarry(comp);
-        const counters = rows
-          .map(([againstId, placeChange, similarity]) => {
-            const opponent = compByClusterId.get(againstId);
-            const meta = clusterById.get(againstId);
-            const roster = opponent?.roster || meta?.roster || [];
-            const carry = meta?.carry || (opponent ? compPrimaryCarry(opponent) : roster[0]);
-            if (!roster.length || !carry) return null;
-            return {
-              clusterId: againstId,
-              placeChange,
-              similarity,
-              roster,
-              carry,
-              mainTrait: opponent?.mainTrait || rosterTraits(roster)[0]?.[0] || "混合阵容",
-              overallAvg: opponent?.overallAvg,
-              overallCount: opponent?.overallCount,
-            };
-          })
-          .filter(Boolean);
-
-        return {
-          comp,
-          carry: ownCarry,
-          counters,
-          weaknesses: counters
-            .filter((counter) => counter.placeChange > 0)
-            .sort((a, b) => b.placeChange - a.placeChange)
-            .slice(0, 6),
-          advantages: counters
-            .filter((counter) => counter.placeChange < 0)
-            .sort((a, b) => a.placeChange - b.placeChange)
-            .slice(0, 6),
-        };
-      })
-      .filter((entry) => entry.carry && entry.counters.length);
-  }
-
-  function buildCompCatalog() {
-    const snapshot = window.JCC_COMP_SNAPSHOT;
-    const rawComps = snapshot && Array.isArray(snapshot.comps) ? snapshot.comps : [];
-
-    return rawComps
-      .map(([clusterId, heroIds, overallCount, overallAvg, entries]) => {
-        const roster = heroIds.map((heroId) => heroById.get(String(heroId))).filter(Boolean);
-        if (!roster.length) return null;
-
-        const traits = rosterTraits(roster);
-
-        const builds = entries
-          .map(([itemKey, carryId, buildItemKeys, count, avg]) => ({
-            itemKey,
-            carry: heroById.get(String(carryId)),
-            items: buildItemKeys.map((key) => itemByKey.get(key)).filter(Boolean),
-            count,
-            avg,
-          }))
-          .filter((entry) => entry.carry && entry.items.length);
-
-        if (!builds.length) return null;
-        return {
-          clusterId,
-          roster,
-          traits,
-          mainTrait: traits[0]?.[0] || "混合阵容",
-          overallCount,
-          overallAvg,
-          builds,
-        };
-      })
-      .filter(Boolean);
   }
 
   function lineupTierFor(avg) {
@@ -1190,6 +1175,15 @@
       </span>`;
   }
 
+  function lineupTraitIcon(trait) {
+    const name = trait?.name || "羁绊";
+    const icon = LINEUP_TRAIT_ICONS[name];
+    if (icon) {
+      return `<img src="${escapeHtml(icon)}" alt="" loading="lazy">`;
+    }
+    return `<span class="lineup-tile-trait-fallback" aria-hidden="true">${escapeHtml(name.slice(0, 1))}</span>`;
+  }
+
   function lineupItemIcon(item, variant = "") {
     const name = item?.name || "装备";
     if (!item?.icon) {
@@ -1227,6 +1221,38 @@
         <strong>${escapeHtml(hero.name)}</strong>
         <span class="lineup-unit-items">${items}</span>
       </div>`;
+  }
+
+  function lineupDetailUnit(lineup, hero) {
+    const build = lineup.buildByUnit.get(hero.key);
+    const items = (build?.items || []).slice(0, 3);
+    const buildNames = items.map((item) => item.name).join(" / ");
+    const cost = Number(hero.cost) || 0;
+    const starLabel = Number(hero.star) === 3 ? "三星" : "";
+    const isCarry = hero.key === lineup.carry.key;
+    const title = [
+      hero.name,
+      cost > 0 ? `${cost}费` : "特殊单位",
+      starLabel,
+      isCarry ? "主 C" : "",
+      buildNames ? `装备：${buildNames}` : "",
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    const avatar = hero.img
+      ? `<img src="${escapeHtml(hero.img)}" alt="" loading="lazy">`
+      : `<span class="lineup-detail-unit-fallback" aria-hidden="true">${escapeHtml((hero.name || "?").slice(0, 1))}</span>`;
+    const itemMarkup = items.map((item) => lineupItemIcon(item, "detail")).join("");
+    const className = `lineup-detail-unit cost-${cost}${isCarry ? " is-carry" : ""}`;
+    const hasPageDetail = Boolean(heroById.has(String(hero.id)) || lineupHeroDatajId(hero));
+    const content = `
+      <span class="lineup-detail-unit-portrait">${avatar}</span>
+      <span class="lineup-detail-unit-name">${escapeHtml(hero.name)}</span>
+      <span class="lineup-detail-unit-items">${itemMarkup}</span>`;
+    if (hasPageDetail) {
+      return `<a class="${className}" ${heroDetailAttrs(hero, `${title} · 查看详情页`)} title="${escapeHtml(title)}">${content}</a>`;
+    }
+    return `<div class="${className}" title="${escapeHtml(title)}">${content}</div>`;
   }
 
   function lineupOperationGuides(lineup) {
@@ -1866,82 +1892,148 @@
 
   function hydrateExpandedLineupPositions() {
     if (!state.expandedLineupId) return;
+    const detail = els.lineupGrid?.querySelector(`[data-lineup-detail="${state.expandedLineupId}"]`);
+    if (!detail) return;
     const lineup = lineupCatalog.find((item) => String(item.clusterId) === state.expandedLineupId);
     if (lineup) ensureLineupPositionData(lineup);
   }
 
-  function lineupCard(lineup) {
+  function lineupTileTrait(lineup) {
+    const title = normalize(lineup.title || "");
+    let titleTrait = null;
+    let bestScore = 0;
+    if (title) {
+      (lineup.traits || []).forEach((trait) => {
+        const name = normalize(trait.name || "");
+        if (!name) return;
+        let score = 0;
+        if (title.includes(name)) {
+          score = name.length + 10;
+        } else {
+          const limit = Math.min(title.length, name.length);
+          let common = 0;
+          while (common < limit && title[common] === name[common]) common += 1;
+          if (common >= 2) score = common;
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          titleTrait = trait;
+        }
+      });
+    }
+    if (titleTrait) return titleTrait;
+    const mainName = normalizeTraitName(lineup.mainTrait || "");
+    return (
+      lineup.traits.find((trait) => normalizeTraitName(trait.name) === mainName) ||
+      lineup.traits[0] || { name: lineup.mainTrait || "混合阵容", count: 0, breakpoint: 0, style: 1 }
+    );
+  }
+
+  function lineupTile(lineup) {
     const isFavorite = favoriteCompIds.has(String(lineup.clusterId));
     const isExpanded = state.expandedLineupId === String(lineup.clusterId);
-    const traits = lineup.traits.map(lineupTraitBadge).join("");
+    const carry = lineup.carry || lineup.roster[0];
+    const tileTrait = lineupTileTrait(lineup);
+    const code = lineupCodeFor(lineup);
+    const cost = Number(carry?.cost) || 0;
+    const avatar = carry?.img
+      ? `<img src="${escapeHtml(carry.img)}" alt="${escapeHtml(carry.name || "主 C")}" loading="lazy">`
+      : `<span class="lineup-tile-fallback" aria-hidden="true">${escapeHtml((carry?.name || "?").slice(0, 1))}</span>`;
+    const traitRatio = tileTrait.breakpoint ? `${tileTrait.count}/${tileTrait.breakpoint}` : tileTrait.count || "";
+    const traitLabel = [tileTrait.name, traitRatio].filter(Boolean).join(" ");
+    return `
+      <article class="lineup-tile tier-${lineup.tier} cost-${cost}${isExpanded ? " is-expanded" : ""}${isFavorite ? " is-favorite" : ""}"
+        data-lineup-id="${escapeHtml(lineup.clusterId)}" data-lineup-name="${escapeHtml(lineup.title)}"
+        tabindex="0" role="button" aria-expanded="${isExpanded}"
+        aria-label="${escapeHtml(`${lineup.title}，主 C ${carry?.name || "未知"}，${lineup.tier} 级，点击查看完整阵容`)}">
+        <span class="lineup-tile-trait" title="${escapeHtml(traitLabel)}">${lineupTraitIcon(tileTrait)}</span>
+        <span class="lineup-tile-hex">${avatar}</span>
+        ${
+          code
+            ? `<button class="lineup-tile-code" type="button" data-copy-code="${escapeHtml(lineup.clusterId)}"
+                data-copy-label="码" data-copied-label="✓" aria-label="复制${escapeHtml(lineup.title)}阵容码" title="复制阵容码">码</button>`
+            : ""
+        }
+        ${isFavorite ? `<span class="lineup-tile-favorite" aria-hidden="true">★</span>` : ""}
+      </article>`;
+  }
+
+  function lineupDetailPanel(lineup) {
+    const isFavorite = favoriteCompIds.has(String(lineup.clusterId));
     const code = lineupCodeFor(lineup);
     const operations = lineupOperationGuides(lineup);
-
+    const traits = lineup.traits.map(lineupTraitBadge).join("");
+    const stats = [
+      ["平均名次", formatPlace(lineup.avg)],
+      ["前四率", formatPercent(lineup.top4)],
+      ["登顶率", formatPercent(lineup.win)],
+      ["出场率", formatLineupRate(lineup.pickRate)],
+      ["样本", formatInteger(lineup.count)],
+    ];
     return `
-      <article class="lineup-card tier-${lineup.tier}${isExpanded ? " is-expanded" : ""}" data-lineup-id="${lineup.clusterId}"
-        tabindex="0" role="button" aria-expanded="${isExpanded}" aria-label="${escapeHtml(lineup.title)}阵容，点击查看运营思路">
-        <div class="lineup-row">
-          <div class="lineup-tier-block" title="${lineup.tier} 级 · ${escapeHtml(LINEUP_TIER_LABELS[lineup.tier])}">
-            <strong>${lineup.tier}</strong>
-            <small>${escapeHtml(LINEUP_TIER_LABELS[lineup.tier])}</small>
-          </div>
-
-          <div class="lineup-identity">
-            <span class="lineup-rank">#${String(lineup.lineupRank).padStart(2, "0")}</span>
-            <h3>${escapeHtml(lineup.title)}</h3>
-            <div class="lineup-tags">
-              <span class="lineup-tag level">${escapeHtml(lineup.mainTrait || "混合阵容")}</span>
-              <span class="lineup-tag reroll">主 C ${escapeHtml(lineup.carry.name)}</span>
-              <span class="lineup-tag">${lineup.roster.length} 人</span>
+      <div class="lineup-tier-detail-wrap" data-lineup-detail="${escapeHtml(lineup.clusterId)}">
+        <section class="lineup-tier-detail tier-${lineup.tier}" aria-label="${escapeHtml(lineup.title)}详情">
+          <div class="lineup-detail-head">
+            <div class="lineup-detail-title">
+              <span class="lineup-detail-tier-badge">${lineup.tier}</span>
+              <div>
+                <h3>${escapeHtml(lineup.title)}</h3>
+                <p>${escapeHtml(lineup.mainTrait || "混合阵容")} · 主 C ${escapeHtml(lineup.carry.name)} · ${lineup.roster.length} 人</p>
+              </div>
+            </div>
+            <div class="lineup-detail-actions">
+              <div class="lineup-detail-stats">
+                ${stats.map(([label, value]) => `<span><small>${escapeHtml(label)}</small><b>${escapeHtml(String(value))}</b></span>`).join("")}
+              </div>
+              <button class="lineup-favorite${isFavorite ? " is-active" : ""}" type="button" data-favorite-comp="${escapeHtml(lineup.clusterId)}"
+                aria-pressed="${isFavorite}" aria-label="${isFavorite ? "取消收藏" : "收藏"}${escapeHtml(lineup.title)}阵容" title="${isFavorite ? "取消收藏" : "收藏阵容"}">
+                <span aria-hidden="true">${isFavorite ? "★" : "☆"}</span>
+              </button>
+              ${
+                code
+                  ? `<button class="lineup-copy-code" type="button" data-copy-code="${escapeHtml(lineup.clusterId)}"
+                      data-copy-label="复制阵容码" data-copied-label="已复制 ✓">复制阵容码</button>`
+                  : ""
+              }
+              <button class="lineup-detail-close" type="button" data-lineup-close="${escapeHtml(lineup.clusterId)}" aria-label="收起${escapeHtml(lineup.title)}详情" title="收起">×</button>
             </div>
           </div>
-
-          <div class="lineup-board${code ? " has-code" : ""}">
-            <div class="lineup-traits">${traits}</div>
-            <div class="lineup-roster">${lineup.roster.map((hero) => lineupRosterUnit(lineup, hero)).join("")}</div>
-            ${
-              code
-                ? `<button class="lineup-code-quick" type="button" data-copy-code="${escapeHtml(lineup.clusterId)}"
-                    title="直接复制 ${escapeHtml(lineup.title)} 的金铲铲阵容码">复制阵容码</button>`
-                : ""
-            }
+          <div class="lineup-detail-traits">${traits}</div>
+          <div class="lineup-detail-roster">${lineup.roster.map((hero) => lineupDetailUnit(lineup, hero)).join("")}</div>
+          <span class="lineup-code-status" role="status"></span>
+          <div class="lineup-detail-body">
+            <section class="lineup-detail-operation">
+              <h4>运营思路</h4>
+              <div class="lineup-operation-grid">
+                ${operations
+                  .map(
+                    (step) => `
+                      <article class="lineup-operation-step">
+                        <span>${escapeHtml(step.label)}</span>
+                        <p>${escapeHtml(step.text)}</p>
+                      </article>`
+                  )
+                  .join("")}
+              </div>
+            </section>
+            ${lineupTeamPositionCard(lineup)}
           </div>
+        </section>
+      </div>`;
+  }
 
-          <div class="lineup-stats">
-            <div><span>平均名次</span><strong>${formatPlace(lineup.avg)}</strong></div>
-            <div><span>出场率</span><strong>${formatLineupRate(lineup.pickRate)}</strong></div>
-            <div><span>登顶率</span><strong>${formatPercent(lineup.win)}</strong></div>
-            <div><span>前四率</span><strong>${formatPercent(lineup.top4)}</strong></div>
+  function lineupTierRow(tier, lineups) {
+    const expanded = lineups.find((lineup) => state.expandedLineupId === String(lineup.clusterId));
+    return `
+      <section class="lineup-tier-row tier-${tier}" data-lineup-tier-row="${tier}">
+        <div class="lineup-tier-main">
+          <div class="lineup-tier-band" title="${escapeHtml(`${tier} 级 · ${LINEUP_TIER_LABELS[tier]} · ${lineups.length} 套`)}">
+            <strong>${tier}</strong>
           </div>
-
-          <button class="lineup-favorite${isFavorite ? " is-active" : ""}" type="button" data-favorite-comp="${lineup.clusterId}"
-            aria-pressed="${isFavorite}" aria-label="${isFavorite ? "取消收藏" : "收藏"}${escapeHtml(lineup.title)}阵容" title="${isFavorite ? "取消收藏" : "收藏阵容"}">
-            <span aria-hidden="true">${isFavorite ? "★" : "☆"}</span>
-          </button>
+          <div class="lineup-tier-tiles">${lineups.map(lineupTile).join("")}</div>
         </div>
-
-        <div class="lineup-details" ${isExpanded ? "" : "hidden"}>
-          <div class="lineup-detail-copy">
-            <div class="lineup-detail-grid">
-              <section class="lineup-detail-wide lineup-operation-section">
-                <h4>运营思路</h4>
-                <div class="lineup-operation-grid">
-                  ${operations
-                    .map(
-                      (step) => `
-                        <article class="lineup-operation-step">
-                          <span>${escapeHtml(step.label)}</span>
-                          <p>${escapeHtml(step.text)}</p>
-                        </article>`
-                    )
-                    .join("")}
-                </div>
-              </section>
-            </div>
-          </div>
-          ${lineupTeamPositionCard(lineup)}
-        </div>
-      </article>`;
+        ${expanded ? lineupDetailPanel(expanded) : ""}
+      </section>`;
   }
 
   function renderLineupFilters() {
@@ -1979,7 +2071,11 @@
     const lineups = filteredLineups();
     renderLineupFilters();
     if (els.lineupResultCount) els.lineupResultCount.textContent = lineups.length;
-    els.lineupGrid.innerHTML = lineups.map(lineupCard).join("");
+    const groups = LINEUP_TIER_ORDER.map((tier) => ({
+      tier,
+      lineups: lineups.filter((lineup) => lineup.tier === tier),
+    })).filter((group) => group.lineups.length);
+    els.lineupGrid.innerHTML = groups.map((group) => lineupTierRow(group.tier, group.lineups)).join("");
     els.lineupGrid.hidden = lineups.length === 0;
     hydrateExpandedLineupPositions();
 
@@ -2003,316 +2099,6 @@
     }
   }
 
-  function versionHeroAvatar(hero, compact = false) {
-    if (!hero) return "";
-    const name = hero.name || "弈子";
-    const avatar = hero.img
-      ? `<img src="${escapeHtml(hero.img)}" alt="${escapeHtml(name)}" loading="lazy">`
-      : `<span class="version-hero-fallback" aria-hidden="true">${escapeHtml(name.slice(0, 1))}</span>`;
-    return `
-      <a class="version-hero${compact ? " is-compact" : ""}" ${heroDetailAttrs(hero, `查看${name}详情`)}>
-        ${avatar}
-        <span class="version-hero-name">${escapeHtml(name)}</span>
-      </a>`;
-  }
-
-  function versionHeroPortrait(hero) {
-    if (!hero) return "";
-    const name = hero.name || "弈子";
-    const image = hero.img
-      ? `<img src="${escapeHtml(hero.img)}" alt="${escapeHtml(name)}" loading="lazy">`
-      : `<span class="version-hero-fallback" aria-hidden="true">${escapeHtml(name.slice(0, 1))}</span>`;
-    return `<a class="version-hero-portrait" ${heroDetailAttrs(hero, `查看${name}详情`)}>${image}</a>`;
-  }
-
-  function versionHeroesFromKeys(keys) {
-    return (Array.isArray(keys) ? keys : [])
-      .map((key) => heroByKey.get(String(key)) || heroById.get(String(key)))
-      .filter(Boolean);
-  }
-
-  function versionDirectionMeta(direction) {
-    const key = ["buff", "nerf", "adjust"].includes(direction) ? direction : "buff";
-    const labels = { buff: "增强", nerf: "削弱", adjust: "调整" };
-    return { key, label: labels[key] };
-  }
-
-  function versionBalanceStat(change) {
-    const label = change?.label ? `<span>${escapeHtml(change.label)}</span>` : "";
-    const delta = change?.delta ? `<em>${escapeHtml(change.delta)}</em>` : "";
-    if (change?.text) {
-      return `
-        <div class="version-hero-stat is-text">
-          ${label}
-          <div class="version-hero-stat-value">
-            <strong>${escapeHtml(change.text)}</strong>
-            ${delta}
-          </div>
-        </div>`;
-    }
-    return `
-      <div class="version-hero-stat">
-        ${label}
-        <div class="version-hero-stat-value">
-          <del>${escapeHtml(change?.from || "")}</del>
-          <i>→</i>
-          <strong>${escapeHtml(change?.to || "")}</strong>
-          ${delta}
-        </div>
-      </div>`;
-  }
-
-  function versionBalanceIcon(entry) {
-    const hex = entry?.hexId ? hexById.get(String(entry.hexId)) : null;
-    const icon = entry?.icon || hex?.icon || "";
-    const name = entry?.name || "调整项";
-    return icon
-      ? `<img src="${escapeHtml(icon)}" alt="${escapeHtml(name)}" loading="lazy">`
-      : `<span class="version-hero-fallback" aria-hidden="true">${escapeHtml(name.slice(0, 1))}</span>`;
-  }
-
-  function versionHeroChangeCard(entry) {
-    const heroKey = String(entry?.heroKey || "");
-    const hero = heroByKey.get(heroKey) || heroById.get(heroKey);
-    if (!hero) return "";
-    const direction = versionDirectionMeta(entry?.direction);
-    const changes = Array.isArray(entry?.changes) ? entry.changes : [];
-    const summary = entry?.summary
-      ? `<p class="version-hero-change-summary">${escapeHtml(entry.summary)}</p>`
-      : "";
-    return `
-      <article class="version-hero-change is-${direction.key}">
-        <div class="version-hero-change-head">
-          ${versionHeroPortrait(hero)}
-          <div class="version-hero-change-title">
-            <strong>${escapeHtml(hero.name)}</strong>
-            <small>${escapeHtml(`${hero.cost || "?"}费 · ${hero.role || "弈子"}`)}</small>
-          </div>
-          <span class="version-hero-change-tag">${escapeHtml(entry?.directionLabel || direction.label)}</span>
-        </div>
-        ${summary}
-        <div class="version-hero-stat-list">
-          ${changes.map(versionBalanceStat).join("")}
-        </div>
-      </article>`;
-  }
-
-  function versionGenericChangeCard(entry) {
-    if (!entry) return "";
-    const direction = versionDirectionMeta(entry?.direction);
-    const changes = Array.isArray(entry?.changes) ? entry.changes : [];
-    const summary = entry?.summary
-      ? `<p class="version-hero-change-summary">${escapeHtml(entry.summary)}</p>`
-      : "";
-    return `
-      <article class="version-hero-change version-generic-change is-${direction.key}">
-        <div class="version-hero-change-head">
-          <span class="version-balance-icon">${versionBalanceIcon(entry)}</span>
-          <div class="version-hero-change-title">
-            <strong>${escapeHtml(entry?.name || "调整项")}</strong>
-            ${entry?.subtitle ? `<small>${escapeHtml(entry.subtitle)}</small>` : ""}
-          </div>
-          <span class="version-hero-change-tag">${escapeHtml(entry?.directionLabel || direction.label)}</span>
-        </div>
-        ${summary}
-        <div class="version-hero-stat-list">
-          ${changes.map(versionBalanceStat).join("")}
-        </div>
-      </article>`;
-  }
-
-  function versionDirectionSummary(entries) {
-    const counts = { buff: 0, nerf: 0, adjust: 0 };
-    (Array.isArray(entries) ? entries : []).forEach((entry) => {
-      counts[versionDirectionMeta(entry?.direction).key] += 1;
-    });
-    return [
-      counts.buff ? `增强 ${counts.buff}` : "",
-      counts.nerf ? `削弱 ${counts.nerf}` : "",
-      counts.adjust ? `调整 ${counts.adjust}` : "",
-    ]
-      .filter(Boolean)
-      .join(" · ");
-  }
-
-  function versionBalancePanel(heroChanges, traitChanges, equipChanges, augmentChanges) {
-    const groups = [
-      {
-        key: "heroes",
-        label: "弈子",
-        items: heroChanges,
-        render: versionHeroChangeCard,
-        empty: "暂无弈子改动数据。",
-      },
-      {
-        key: "traits",
-        label: "羁绊",
-        items: traitChanges,
-        render: versionGenericChangeCard,
-        empty: "暂无羁绊改动数据。",
-      },
-      {
-        key: "equips",
-        label: "装备",
-        items: equipChanges,
-        render: versionGenericChangeCard,
-        empty: "暂无装备改动数据。",
-      },
-      {
-        key: "augments",
-        label: "符文",
-        items: augmentChanges,
-        render: versionGenericChangeCard,
-        empty: "暂无符文改动数据。",
-      },
-    ].filter((group) => group.items.length > 0);
-    if (!groups.length) return "";
-
-    const total = groups.reduce((sum, group) => sum + group.items.length, 0);
-    const tabs = groups
-      .map(
-        (group, index) => `
-          <button class="version-balance-tab${index === 0 ? " is-active" : ""}" type="button" role="tab"
-            id="version-tab-${group.key}" aria-controls="version-panel-${group.key}"
-            aria-selected="${index === 0 ? "true" : "false"}" tabindex="${index === 0 ? "0" : "-1"}"
-            data-version-tab="${group.key}">
-            <span>${escapeHtml(group.label)}</span>
-            <b>${group.items.length}</b>
-          </button>`
-      )
-      .join("");
-    const panels = groups
-      .map(
-        (group, index) => `
-          <div class="version-balance-panel" id="version-panel-${group.key}" role="tabpanel"
-            aria-labelledby="version-tab-${group.key}" data-version-panel="${group.key}"${index === 0 ? "" : " hidden"}>
-            <div class="version-balance-panel-head">
-              <span>${escapeHtml(`${group.items.length} 项 · ${versionDirectionSummary(group.items)}`)}</span>
-              <div class="version-balance-legend" aria-label="颜色说明">
-                <i class="is-buff">增强</i>
-                <i class="is-nerf">削弱</i>
-                <i class="is-adjust">调整</i>
-              </div>
-            </div>
-            <div class="version-hero-change-grid">
-              ${group.items.map(group.render).join("") || `<p class="version-empty">${escapeHtml(group.empty)}</p>`}
-            </div>
-          </div>`
-      )
-      .join("");
-
-    return `
-      <section class="version-panel version-balance-panel-shell">
-        <div class="version-panel-head">
-          <div>
-            <span>PATCH 19.2 · CHANGE NOTES</span>
-            <h3>19.2 改动明细</h3>
-          </div>
-          <small>${total} 项真实改动整理</small>
-        </div>
-        <div class="version-balance-tabs" role="tablist" aria-label="19.2 改动分类">${tabs}</div>
-        ${panels}
-      </section>`;
-  }
-
-  function activateVersionTab(tabName, shouldFocus = false) {
-    const container = els.versionUpdateModule;
-    if (!container) return;
-    const tabs = Array.from(container.querySelectorAll("[data-version-tab]"));
-    if (!tabs.length) return;
-    const target = tabs.find((tab) => tab.dataset.versionTab === tabName) || tabs[0];
-    const activeName = target.dataset.versionTab;
-    tabs.forEach((tab) => {
-      const active = tab.dataset.versionTab === activeName;
-      tab.classList.toggle("is-active", active);
-      tab.setAttribute("aria-selected", String(active));
-      tab.tabIndex = active ? 0 : -1;
-    });
-    container.querySelectorAll("[data-version-panel]").forEach((panel) => {
-      panel.hidden = panel.dataset.versionPanel !== activeName;
-    });
-    if (shouldFocus) target.focus();
-  }
-
-  function versionUpdateChangeRow(change) {
-    const tone = ["up", "down", "watch"].includes(change?.tone) ? change.tone : "watch";
-    const evidence = Array.isArray(change?.evidence) ? change.evidence : [];
-    const heroes = versionHeroesFromKeys(change?.heroKeys);
-    return `
-      <article class="version-change tone-${tone}">
-        <div class="version-change-top">
-          <span class="version-change-category">${escapeHtml(change?.category || "观察")}</span>
-          <span class="version-change-impact">${escapeHtml(change?.impact || "持续观察")}</span>
-        </div>
-        <h4>${escapeHtml(change?.title || "")}</h4>
-        ${heroes.length ? `<div class="version-hero-strip">${heroes.map((hero) => versionHeroAvatar(hero)).join("")}</div>` : ""}
-        <p>${escapeHtml(change?.detail || "")}</p>
-        ${
-          evidence.length
-            ? `<div class="version-evidence">${evidence
-                .map((item) => `<span>${escapeHtml(item)}</span>`)
-                .join("")}</div>`
-            : ""
-        }
-      </article>`;
-  }
-
-  function renderVersionUpdate() {
-    const container = els.versionUpdateModule;
-    if (!container) return;
-    if (!VERSION_UPDATE) {
-      container.innerHTML = '<div class="version-empty">版本前瞻数据暂未加载。</div>';
-      return;
-    }
-
-    const changes = Array.isArray(VERSION_UPDATE.changes) ? VERSION_UPDATE.changes : [];
-    const heroChanges = Array.isArray(VERSION_UPDATE.heroChanges) ? VERSION_UPDATE.heroChanges : [];
-    const traitChanges = Array.isArray(VERSION_UPDATE.traitChanges) ? VERSION_UPDATE.traitChanges : [];
-    const equipChanges = Array.isArray(VERSION_UPDATE.equipChanges) ? VERSION_UPDATE.equipChanges : [];
-    const augmentChanges = Array.isArray(VERSION_UPDATE.augmentChanges) ? VERSION_UPDATE.augmentChanges : [];
-    const balancePanel = versionBalancePanel(heroChanges, traitChanges, equipChanges, augmentChanges);
-    const focusTags = (Array.isArray(VERSION_UPDATE.focusTags) ? VERSION_UPDATE.focusTags : [])
-      .map((tag) => `<span>${escapeHtml(tag)}</span>`)
-      .join("");
-
-    container.innerHTML = `
-      <div class="version-banner">
-        <div class="version-route" aria-label="版本过渡">
-          <div class="version-node is-current">
-            <span>当前版本</span>
-            <strong>${escapeHtml(VERSION_UPDATE.currentVersion || "19.1a")}</strong>
-            <small>${escapeHtml(`${VERSION_UPDATE.season || "S19"} · ${VERSION_UPDATE.sampleLabel || "当前对局样本"}`)}</small>
-          </div>
-          <span class="version-arrow" aria-hidden="true">→</span>
-          <div class="version-node is-next">
-            <span>下个版本</span>
-            <strong>${escapeHtml(VERSION_UPDATE.nextVersion || "待定")}</strong>
-            <small>${escapeHtml(VERSION_UPDATE.nextLabel || "版本前瞻 · 待确认")}</small>
-          </div>
-        </div>
-        <div class="version-copy">
-          <span class="version-badge"><i></i>${escapeHtml(VERSION_UPDATE.statusLabel || "版本前瞻")}</span>
-          <h3>${escapeHtml(VERSION_UPDATE.headline || "下个版本环境前瞻")}</h3>
-          <p>${escapeHtml(VERSION_UPDATE.summary || "")}</p>
-          ${focusTags ? `<div class="version-focus-tags">${focusTags}</div>` : ""}
-        </div>
-      </div>
-
-      ${balancePanel}
-
-      <section class="version-panel version-changes-panel">
-        <div class="version-panel-head">
-          <div>
-            <span>KEY IMPACT · PATCH 19.2</span>
-            <h3>重点改动影响</h3>
-          </div>
-          <small>${changes.length} 项重点</small>
-        </div>
-        <div class="version-change-list">
-          ${changes.map(versionUpdateChangeRow).join("") || '<p class="version-empty">暂无版本观察数据。</p>'}
-        </div>
-      </section>`;
-  }
 
   function legacyCopyText(text) {
     const textarea = document.createElement("textarea");
@@ -2416,17 +2202,19 @@
     const lineup = lineupCatalog.find((item) => String(item.clusterId) === String(clusterId));
     const code = lineupCodeFor(lineup);
     if (!code || !button) return;
-    const card = button.closest("[data-lineup-id]");
+    const card = button.closest("[data-lineup-id], [data-lineup-detail]");
     const status = card?.querySelector(".lineup-code-status");
+    const defaultLabel = button.dataset.copyLabel || "复制阵容码";
+    const copiedLabel = button.dataset.copiedLabel || "已复制 ✓";
 
     copyTextToClipboard(code)
       .then(() => {
-        button.textContent = "已复制 ✓";
+        button.textContent = copiedLabel;
         button.classList.add("is-copied");
         if (status) status.textContent = "阵容码已复制，可前往金铲铲阵容工具导入。";
         window.setTimeout(() => {
           if (!document.contains(button)) return;
-          button.textContent = "复制阵容码";
+          button.textContent = defaultLabel;
           button.classList.remove("is-copied");
           if (status) status.textContent = "";
         }, 1800);
@@ -2748,8 +2536,6 @@
     const items = filteredEmblems();
     if (els.emblemSelectedCount) els.emblemSelectedCount.textContent = `${selected.length}/3`;
     if (els.emblemPickerCount) els.emblemPickerCount.textContent = emblemCatalog.length;
-    if (els.emblemNavCount) els.emblemNavCount.textContent = emblemCatalog.length;
-
     els.emblemSlots.innerHTML = [0, 1, 2].map(emblemSlotMarkup).join("");
     els.emblemPickerList.innerHTML = items.length
       ? items
@@ -4418,149 +4204,6 @@
     renderEquipFitSortState();
   }
 
-  function filteredMatchups() {
-    const query = normalize(state.matchupQuery);
-    if (!query) return matchupCatalog;
-    return matchupCatalog.filter((entry) =>
-      normalize(
-        [
-          entry.comp.mainTrait,
-          entry.carry.name,
-          entry.comp.clusterId,
-          entry.comp.roster.map((hero) => hero.name).join(" "),
-          entry.comp.roster.flatMap((hero) => hero.traits || []).join(" "),
-        ].join(" ")
-      ).includes(query)
-    );
-  }
-
-  function matchupEntryButton(entry) {
-    const { comp, carry } = entry;
-    const isActive = String(comp.clusterId) === state.matchupKey;
-    return `
-      <div class="matchup-comp-item${isActive ? " active" : ""}" role="button" tabindex="0"
-        data-matchup-key="${escapeHtml(comp.clusterId)}" aria-pressed="${isActive}">
-        <a class="matchup-comp-portrait" ${heroDetailAttrs(carry)}>
-          <img src="${escapeHtml(carry.img)}" alt="" loading="lazy">
-        </a>
-        <span class="matchup-comp-copy">
-          <strong>${escapeHtml(comp.mainTrait)}</strong>
-          <small>${escapeHtml(carry.name)} · ${comp.roster.length} 人</small>
-        </span>
-        <span class="matchup-comp-score"><b>${formatPlace(comp.overallAvg)}</b><small>均名</small></span>
-      </div>`;
-  }
-
-  function matchupCounterCard(counter, tone) {
-    const units = counter.roster
-      .slice(0, 6)
-      .map(
-        (hero) => `
-          <a class="matchup-unit" ${heroDetailAttrs(hero)}>
-            <img src="${escapeHtml(hero.img)}" alt="${escapeHtml(hero.name)}" loading="lazy">
-          </a>`
-      )
-      .join("");
-
-    return `
-      <article class="matchup-card ${tone}">
-        <div class="matchup-card-head">
-          <div class="matchup-card-identity">
-            <a class="matchup-card-carry-link" ${heroDetailAttrs(counter.carry)}>
-              <img class="matchup-card-carry" src="${escapeHtml(counter.carry.img)}" alt="" loading="lazy">
-            </a>
-            <div>
-              <strong>${escapeHtml(counter.mainTrait)}</strong>
-              <small>主 C · ${escapeHtml(counter.carry.name)}</small>
-            </div>
-          </div>
-          <span class="matchup-delta">${formatDelta(counter.placeChange)}</span>
-        </div>
-        <div class="matchup-card-units">${units}</div>
-        <div class="matchup-card-foot">
-          <span>对位名次 ${formatDelta(counter.placeChange)}</span>
-          <span>重合度 ${formatSimilarity(counter.similarity)}</span>
-        </div>
-      </article>`;
-  }
-
-  function matchupColumn(title, subtitle, counters, tone) {
-    return `
-      <section class="matchup-column ${tone}">
-        <div class="matchup-column-head">
-          <div><span>${escapeHtml(subtitle)}</span><h4>${escapeHtml(title)}</h4></div>
-          <small>${counters.length} 套</small>
-        </div>
-        <div class="matchup-card-stack">
-          ${counters.length ? counters.map((counter) => matchupCounterCard(counter, tone)).join("") : '<p class="matchup-column-empty">暂无稳定对位数据。</p>'}
-        </div>
-      </section>`;
-  }
-
-  function renderMatchupDetail() {
-    const entry = matchupCatalog.find((item) => String(item.comp.clusterId) === state.matchupKey);
-    if (!entry) {
-      els.matchupDetail.innerHTML = `
-        <div class="matchup-detail-empty">
-          <span>⌁</span>
-          <h3>没有匹配的阵容</h3>
-          <p>换一个羁绊、主 C 或弈子关键词试试。</p>
-        </div>`;
-      return;
-    }
-
-    const { comp, carry, weaknesses, advantages } = entry;
-    const hardest = weaknesses[0];
-    const easiest = advantages[0];
-    const rosterNames = comp.roster.map((hero) => hero.name).join(" / ");
-
-    els.matchupDetail.innerHTML = `
-      <header class="matchup-detail-head">
-        <div class="matchup-current">
-          <a class="matchup-current-portrait-link" ${heroDetailAttrs(carry)}>
-            <img class="matchup-current-portrait" src="${escapeHtml(carry.img)}" alt="" loading="lazy">
-          </a>
-          <div class="matchup-current-copy">
-            <span>当前阵容 · ${formatCount(comp.overallCount)} 场样本</span>
-            <h3>${escapeHtml(comp.mainTrait)} · ${escapeHtml(carry.name)}</h3>
-            <p>${escapeHtml(rosterNames)}</p>
-          </div>
-        </div>
-        <div class="matchup-stats">
-          <span><b class="is-bad">${hardest ? formatDelta(hardest.placeChange) : "--"}</b><small>最难对位</small></span>
-          <span><b class="is-good">${easiest ? formatDelta(easiest.placeChange) : "--"}</b><small>最佳对位</small></span>
-          <span><b>${formatPlace(comp.overallAvg)}</b><small>阵容均名</small></span>
-        </div>
-      </header>
-
-      <div class="matchup-verdict">
-        <span class="matchup-verdict-label">核心判断</span>
-        <p>
-          ${hardest ? `面对 <strong>${escapeHtml(hardest.mainTrait)} · ${escapeHtml(hardest.carry.name)}</strong> 时平均名次变化 <b class="is-bad">${formatDelta(hardest.placeChange)}</b>；` : "暂无明显劣势对位；"}
-          ${easiest ? `遇到 <strong>${escapeHtml(easiest.mainTrait)} · ${escapeHtml(easiest.carry.name)}</strong> 时平均名次变化 <b class="is-good">${formatDelta(easiest.placeChange)}</b>。` : "暂无明显优势对位。"}
-        </p>
-      </div>
-
-      <div class="matchup-columns">
-        ${matchupColumn("更难打", "被克制", weaknesses, "is-bad")}
-        ${matchupColumn("更好打", "克制", advantages, "is-good")}
-      </div>
-    `;
-  }
-
-  function renderMatchups() {
-    if (!els.matchupCompList || !els.matchupDetail) return;
-    const entries = filteredMatchups();
-    els.matchupNavCount.textContent = matchupCatalog.length;
-    els.matchupCount.textContent = entries.length;
-    if (!entries.some((entry) => String(entry.comp.clusterId) === state.matchupKey)) {
-      state.matchupKey = String(entries[0]?.comp.clusterId || "");
-    }
-    els.matchupCompList.innerHTML = entries.length
-      ? entries.map(matchupEntryButton).join("")
-      : '<p class="matchup-list-empty">没有找到阵容。</p>';
-    renderMatchupDetail();
-  }
 
   function heroCard(hero) {
     const items = hero.items
@@ -4873,8 +4516,11 @@
     if (!els.drawer || !els.drawerContent) return;
     const heroRef = resolveHeroRef(heroOrRef);
     if (!heroRef) return;
+    const fromEmblemModal = Boolean(trigger && els.emblemModal?.contains(trigger));
+    const returnTrigger = fromEmblemModal ? els.emblemTrigger : trigger || document.activeElement;
+    if (document.body.classList.contains("emblem-open")) closeEmblemModal();
     const detailApi = window.JCC_HERO_DETAIL;
-    state.lastTrigger = trigger || document.activeElement;
+    state.lastTrigger = returnTrigger;
     els.drawerBackdrop.hidden = false;
     els.drawer.setAttribute("aria-hidden", "false");
     document.body.classList.add("drawer-open");
@@ -4973,29 +4619,6 @@
       },
       true
     );
-
-    if (els.versionUpdateModule) {
-      els.versionUpdateModule.addEventListener("click", (event) => {
-        const tab = event.target.closest("[data-version-tab]");
-        if (!tab) return;
-        activateVersionTab(tab.dataset.versionTab);
-      });
-      els.versionUpdateModule.addEventListener("keydown", (event) => {
-        const tab = event.target.closest("[data-version-tab]");
-        if (tab && ["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
-          const tabs = Array.from(els.versionUpdateModule.querySelectorAll("[data-version-tab]"));
-          const currentIndex = tabs.indexOf(tab);
-          if (currentIndex < 0) return;
-          let nextIndex = currentIndex;
-          if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
-          if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % tabs.length;
-          if (event.key === "Home") nextIndex = 0;
-          if (event.key === "End") nextIndex = tabs.length - 1;
-          event.preventDefault();
-          activateVersionTab(tabs[nextIndex].dataset.versionTab, true);
-        }
-      });
-    }
 
     if (els.equipViewTabs) {
       els.equipViewTabs.addEventListener("click", (event) => {
@@ -5180,6 +4803,14 @@
 
     if (els.lineupGrid) {
       els.lineupGrid.addEventListener("click", (event) => {
+        const closeButton = event.target.closest("[data-lineup-close]");
+        if (closeButton) {
+          event.preventDefault();
+          event.stopPropagation();
+          state.expandedLineupId = "";
+          renderLineups();
+          return;
+        }
         const copyButton = event.target.closest("[data-copy-code]");
         if (copyButton) {
           event.preventDefault();
@@ -5212,36 +4843,6 @@
         if (!card) return;
         event.preventDefault();
         toggleExpandedLineup(card.dataset.lineupId);
-      });
-    }
-
-    if (els.matchupSearchInput) {
-      els.matchupSearchInput.addEventListener("input", (event) => {
-        state.matchupQuery = event.target.value.trim();
-        renderMatchups();
-      });
-    }
-
-    if (els.matchupCompList) {
-      els.matchupCompList.addEventListener("click", (event) => {
-        if (event.target.closest("a")) return;
-        const button = event.target.closest("[data-matchup-key]");
-        if (!button) return;
-        state.matchupKey = button.dataset.matchupKey;
-        els.matchupCompList.querySelectorAll(".matchup-comp-item").forEach((item) => {
-          const isActive = item === button;
-          item.classList.toggle("active", isActive);
-          item.setAttribute("aria-pressed", String(isActive));
-        });
-        renderMatchupDetail();
-      });
-      els.matchupCompList.addEventListener("keydown", (event) => {
-        if (!["Enter", " "].includes(event.key)) return;
-        if (event.target.closest("a")) return;
-        const item = event.target.closest("[data-matchup-key]");
-        if (!item) return;
-        event.preventDefault();
-        item.click();
       });
     }
 
@@ -5314,7 +4915,6 @@
       window.addEventListener("resize", hideHexPreview);
     }
 
-    if (els.matchupDetail) els.matchupDetail.addEventListener("click", handleHeroActivate);
     els.drawerContent.addEventListener("click", handleHeroActivate);
     els.resetFilters.addEventListener("click", resetFilters);
     if (els.resetHexFilters) els.resetHexFilters.addEventListener("click", resetHexFilters);
@@ -5323,8 +4923,15 @@
     if (els.sponsorTrigger) els.sponsorTrigger.addEventListener("click", openSponsorModal);
     if (els.sponsorClose) els.sponsorClose.addEventListener("click", () => closeSponsorModal(true));
     if (els.sponsorBackdrop) els.sponsorBackdrop.addEventListener("click", () => closeSponsorModal(true));
+    if (els.emblemTrigger) els.emblemTrigger.addEventListener("click", openEmblemModal);
+    if (els.emblemClose) els.emblemClose.addEventListener("click", () => closeEmblemModal(true));
+    if (els.emblemBackdrop) els.emblemBackdrop.addEventListener("click", () => closeEmblemModal(true));
 
     document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && document.body.classList.contains("emblem-open")) {
+        closeEmblemModal(true);
+        return;
+      }
       if (event.key === "Escape" && document.body.classList.contains("sponsor-open")) {
         closeSponsorModal(true);
         return;
@@ -5375,14 +4982,13 @@
   }
 
   function init() {
+    renderDataFreshness();
     renderCostFilters();
     renderSpotlight();
     renderEquipViewMeta();
     renderLineups();
-    renderVersionUpdate();
     renderEmblemModule();
     renderEquipFit();
-    renderMatchups();
     renderHexTiers();
     renderHexPropertyFilters();
     renderHexes();

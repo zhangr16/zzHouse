@@ -1,8 +1,9 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { normalizeFearGreed } = require("./cnn-fear-greed");
-const { parseVixCsv, buildVixSnapshot } = require("./fred-vix");
+const { parseVixCsv, buildVixSnapshot, createFredVixService } = require("./fred-vix");
 const { parseCboeHistoryCsv, buildCboeSnapshot, createCboeHistoryService } = require("./cboe-history");
+const { createCboePutCallService, parseCboeDailyPutCallHtml, putCallRatioToSentimentScore } = require("./cboe-put-call");
 const { createUsSentimentService, buildComposite, computeMomentum } = require("./us-sentiment-service");
 
 test("解析 CNN Fear & Greed", () => {
@@ -77,6 +78,27 @@ test("解析 FRED VIX 并计算历史分位", () => {
   assert.equal(value.sentimentScore, 83.3);
 });
 
+test("VIX 主源失败时自动切换备用 CSV", async () => {
+  const service = createFredVixService({
+    urls: ["https://cboe.example/vix.csv", "https://fred.example/vix.csv"],
+    fetchImpl: async url => {
+      if (String(url).includes("cboe")) {
+        return { ok: false, status: 503, async text() { return ""; } };
+      }
+      return {
+        ok: true,
+        status: 200,
+        async text() {
+          return "observation_date,VIXCLS\n2026-12-14,20\n2026-12-15,21";
+        }
+      };
+    }
+  });
+  const value = await service.getVix();
+  assert.equal(value.source, "fred-vix");
+  assert.equal(value.value, 21);
+});
+
 test("解析 CBOE VXN 并计算反向情绪分", () => {
   const lines = ["DATE,OPEN,HIGH,LOW,CLOSE"];
   for (let index = 1; index <= 30; index += 1) {
@@ -124,6 +146,63 @@ test("CBOE 数据源失败时会尝试备用 URL", async () => {
   const value = await service.getSnapshot();
   assert.equal(value.value, 21);
   assert.equal(value.url, "https://good.example/vxn.csv");
+});
+
+test("CBOE Put/Call 历史文件失败时回退到每日统计页", async () => {
+  const html = '<script>{"ratios":[{"name":"TOTAL PUT/CALL RATIO","value":"1.01"}],"selectedDate":"2026-12-14"}</script>';
+  const parsed = parseCboeDailyPutCallHtml(html);
+  assert.equal(parsed.ratio, 1.01);
+  assert.equal(parsed.date, "2026-12-14");
+  assert.equal(parsed.sentimentScore, 15);
+  assert.equal(putCallRatioToSentimentScore(0.8), 50);
+
+  const service = createCboePutCallService({
+    urls: ["https://bad.example/cpc.csv"],
+    dailyPageUrl: "https://cboe.example/daily/",
+    fetchImpl: async url => {
+      if (String(url).includes("bad.example")) {
+        return { ok: false, status: 403, async text() { return ""; } };
+      }
+      return { ok: true, status: 200, async text() { return html; } };
+    }
+  });
+  const value = await service.getSnapshot();
+  assert.equal(value.fallback, true);
+  assert.equal(value.provider, "cboe-put-call");
+  assert.equal(value.basis, "daily-page");
+  assert.equal(value.value, 1.01);
+  assert.equal(value.sentimentScore, 15);
+  assert.equal(value.date, "2026-12-14");
+});
+
+test("CNN 缺失时 VIX、VXN 与 CBOE 每日 Put/Call 仍可通过质量门槛", () => {
+  const result = buildComposite({
+    cnn: null,
+    vix: { sentimentScore: 8.3, value: 25.4, date: "2026-12-15" },
+    vxn: { sentimentScore: 6.7, value: 32.04, date: "2026-12-15" },
+    putCall: {
+      source: "cboe-put-call",
+      provider: "cboe-put-call",
+      sentimentScore: 15,
+      value: 1.01,
+      date: "2026-12-14",
+      fallback: true,
+      basis: "daily-page"
+    },
+    attention: {
+      heatScore: 79.1,
+      heatLabel: "关注度升温",
+      generatedAt: "2026-12-16T03:00:00Z",
+      comparisonCoverage: 0.8,
+      top: []
+    },
+    now: () => new Date("2026-12-16T03:00:00Z")
+  });
+  assert.equal(result.quality.publishable, true);
+  assert.equal(result.quality.grade, "B");
+  assert.equal(result.quality.directionCoverage, 0.75);
+  assert.equal(result.quality.independentSources, 3);
+  assert.match(result.quality.warnings.join("；"), /CBOE 每日统计页/);
 });
 
 test("CNN、VIX、VXN 与 Put/Call 合成方向分数", () => {

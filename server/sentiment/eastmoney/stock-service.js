@@ -1,5 +1,6 @@
 const { createEastmoneyClient } = require("./client");
 const { parseIndexKline, stripHtml } = require("./parser");
+const { fetchTencentKline } = require("../tencent-kline");
 const localStocks = require("./stocks.json");
 
 const SEARCH_CACHE_TTL = 5 * 60 * 1000;
@@ -91,6 +92,9 @@ function localMatches(query) {
 function createStockService(options = {}) {
   const stockTimeoutMs = Math.max(2000, Number(options.timeoutMs || process.env.STOCK_KLINE_TIMEOUT_MS || 8000));
   const client = options.client || createEastmoneyClient({ timeoutMs: stockTimeoutMs });
+  const tencentFetcher = options.tencentFetcher !== undefined
+    ? options.tencentFetcher
+    : (options.client ? null : fetchTencentKline);
   const searchCache = new Map();
 
   async function lookupByCode(query) {
@@ -141,30 +145,47 @@ function createStockService(options = {}) {
     }
     const range = Math.max(30, Math.min(240, Math.floor(Number(rawRange) || 90)));
 
-    let payload;
+    let eastmoneyError = null;
     try {
-      payload = await client.fetchKline(secid, range, { retries: 0, timeoutMs: stockTimeoutMs });
+      const payload = await client.fetchKline(secid, range, { retries: 0, timeoutMs: stockTimeoutMs });
+      const data = payload?.data;
+      const kline = parseIndexKline(payload);
+      if (!kline.length) throw new Error("kline_unavailable");
+      return {
+        secid,
+        code: String(data?.code || secid.split(".")[1] || ""),
+        name: stripHtml(data?.name || ""),
+        market: marketLabel({}, secid),
+        source: "eastmoney",
+        range,
+        kline
+      };
     } catch (error) {
-      const wrapped = new Error(describeError(error));
-      wrapped.statusCode = 502;
-      throw wrapped;
-    }
-    const data = payload?.data;
-    const kline = parseIndexKline(payload);
-    if (!kline.length) {
-      const error = new Error("kline_unavailable");
-      error.statusCode = 502;
-      throw error;
+      eastmoneyError = error;
     }
 
-    const value = {
-      secid,
-      code: String(data?.code || secid.split(".")[1] || ""),
-      name: stripHtml(data?.name || ""),
-      market: marketLabel({}, secid),
-      kline
-    };
-    return { ...value, range };
+    let tencentError = null;
+    if (typeof tencentFetcher === "function") {
+      try {
+        const fallback = await tencentFetcher({
+          secid,
+          range,
+          market: marketLabel({}, secid),
+          timeoutMs: stockTimeoutMs
+        });
+        if (!fallback?.kline?.length) throw new Error("tencent kline empty");
+        return { ...fallback, secid, range };
+      } catch (error) {
+        tencentError = error;
+      }
+    }
+
+    const error = new Error([
+      `eastmoney: ${describeError(eastmoneyError)}`,
+      tencentError ? `tencent: ${describeError(tencentError)}` : null
+    ].filter(Boolean).join("; "));
+    error.statusCode = 502;
+    throw error;
   }
 
   return { searchStocks, getKline };

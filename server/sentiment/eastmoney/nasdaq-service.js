@@ -1,6 +1,7 @@
 const { createEastmoneyClient } = require("./client");
 const { parseIndexKline, stripHtml } = require("./parser");
 const { fetchNasdaqOfficialKline, INDEX_SYMBOLS } = require("../us/nasdaq-official");
+const { fetchSinaUsKline } = require("../sina-us-kline");
 
 const INDEX_SECIDS = ["100.IXIC", "100.NDX"];
 const SEARCH_CACHE_TTL = 5 * 60 * 1000;
@@ -98,28 +99,57 @@ function createNasdaqService(options = {}) {
   const indexTimeoutMs = Math.max(2000, Number(options.indexTimeoutMs || process.env.NASDAQ_INDEX_TIMEOUT_MS || DEFAULT_INDEX_TIMEOUT_MS));
   const client = options.client || createEastmoneyClient({ timeoutMs: indexTimeoutMs });
   const officialFetcher = options.officialFetcher || fetchNasdaqOfficialKline;
+  const sinaFetcher = options.sinaFetcher !== undefined
+    ? options.sinaFetcher
+    : (options.client ? null : fetchSinaUsKline);
   const searchCache = new Map();
   let lastIndexError = null;
   let lastIndexErrorAt = null;
 
   async function fetchIndexLive(range) {
-    const attempts = await Promise.allSettled(INDEX_SECIDS.map(async secid => {
-      const payload = await client.fetchKline(secid, range, { retries: 0, timeoutMs: indexTimeoutMs });
-      const kline = parseIndexKline(payload);
-      if (!kline.length) throw new Error(`${secid} kline empty`);
-      return {
-        secid,
-        code: String(payload?.data?.code || secid.split(".")[1] || ""),
-        name: indexDisplayName(secid, payload?.data?.name),
-        market: "纳斯达克",
-        source: "eastmoney",
-        kline
-      };
-    }));
-    const success = attempts.find(result => result.status === "fulfilled");
-    if (success) return success.value;
-    const failure = attempts.find(result => result.status === "rejected");
-    const eastmoneyError = describeError(failure?.reason || new Error("index_kline_unavailable"));
+    const errors = [];
+    for (const secid of INDEX_SECIDS) {
+      const config = INDEX_SYMBOLS[secid] || { name: indexDisplayName(secid, ""), market: "纳斯达克" };
+      try {
+        const payload = await client.fetchKline(secid, range, { retries: 0, timeoutMs: indexTimeoutMs });
+        const kline = parseIndexKline(payload);
+        if (!kline.length) throw new Error(`${secid} kline empty`);
+        return {
+          secid,
+          code: String(payload?.data?.code || secid.split(".")[1] || ""),
+          name: indexDisplayName(secid, payload?.data?.name),
+          market: "纳斯达克",
+          source: "eastmoney",
+          kline
+        };
+      } catch (error) {
+        errors.push(`eastmoney ${secid}: ${describeError(error)}`);
+      }
+
+      if (typeof sinaFetcher === "function") {
+        try {
+          const fallback = await sinaFetcher({
+            secid,
+            range,
+            name: config.name,
+            market: "纳斯达克",
+            timeoutMs: indexTimeoutMs
+          });
+          if (!fallback?.kline?.length) throw new Error(`${secid} sina kline empty`);
+          return {
+            ...fallback,
+            secid,
+            code: fallback.code || secid.split(".")[1] || "",
+            name: indexDisplayName(secid, fallback.name || config.name),
+            market: "纳斯达克",
+            source: fallback.source || "sina-us"
+          };
+        } catch (error) {
+          errors.push(`sina ${secid}: ${describeError(error)}`);
+        }
+      }
+    }
+
     const officialErrors = [];
     for (const secid of INDEX_SECIDS) {
       const config = INDEX_SYMBOLS[secid];
@@ -135,12 +165,15 @@ function createNasdaqService(options = {}) {
           timeoutMs: indexTimeoutMs
         });
         if (!official?.kline?.length) throw new Error("nasdaq official index kline empty");
-        return official;
+        return { ...official, secid, name: indexDisplayName(secid, official.name || config.name) };
       } catch (error) {
         officialErrors.push(`${secid}: ${describeError(error)}`);
       }
     }
-    throw new Error(`eastmoney: ${eastmoneyError}; nasdaq-official: ${officialErrors.join(" | ") || "unavailable"}`);
+    throw new Error([
+      ...errors,
+      `nasdaq-official: ${officialErrors.join(" | ") || "unavailable"}`
+    ].join("; "));
   }
 
   async function fetchOfficialStock(secid, range) {
@@ -223,6 +256,24 @@ function createNasdaqService(options = {}) {
       eastmoneyError = error;
     }
 
+    let sinaError = null;
+    if (typeof sinaFetcher === "function") {
+      const localName = LOCAL_STOCKS.find(stock => stock.secid === secid)?.name || secid.slice(4).toUpperCase();
+      try {
+        const fallback = await sinaFetcher({
+          secid,
+          range,
+          name: localName,
+          market: secid.startsWith("105.") ? "纳斯达克" : "美股",
+          timeoutMs: indexTimeoutMs
+        });
+        if (!fallback?.kline?.length) throw new Error("sina us stock kline empty");
+        return { ...fallback, secid, range, name: fallback.name || localName };
+      } catch (error) {
+        sinaError = error;
+      }
+    }
+
     let officialError = null;
     try {
       const official = await fetchOfficialStock(secid, range);
@@ -233,7 +284,11 @@ function createNasdaqService(options = {}) {
     }
 
     const error = new Error(
-      `eastmoney: ${describeError(eastmoneyError)}; nasdaq-official: ${describeError(officialError)}`
+      [
+        `eastmoney: ${describeError(eastmoneyError)}`,
+        sinaError ? `sina: ${describeError(sinaError)}` : null,
+        `nasdaq-official: ${describeError(officialError)}`
+      ].filter(Boolean).join("; ")
     );
     error.statusCode = 502;
     throw error;

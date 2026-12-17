@@ -16,7 +16,7 @@ const DIRECTION_SOURCE_DEFS = Object.freeze([
   { key: "cnn", label: "CNN Fear & Greed", provider: "cnn", weight: 0.25 },
   { key: "vxn", label: "CBOE VXN", provider: "cboe-vxn", weight: 0.4 },
   { key: "putCall", label: "CBOE Put/Call", provider: "cboe-put-call", weight: 0.25 },
-  { key: "vix", label: "FRED VIX", provider: "fred-vix", weight: 0.1 }
+  { key: "vix", label: "VIX", provider: "fred-vix", weight: 0.1 }
 ]);
 
 function clamp(value, min = 0, max = 100) {
@@ -136,8 +136,9 @@ function buildSentimentQuality({
   const sources = DIRECTION_SOURCE_DEFS.map(definition => {
     const value = values[definition.key];
     const fallback = definition.key === "putCall" && Boolean(value?.fallback);
-    const provider = fallback ? "cnn" : definition.provider;
-    const weight = fallback ? 0.1 : definition.weight;
+    const cnnFallback = fallback && (value?.source === "cnn-put-call" || value?.provider === "cnn");
+    const provider = cnnFallback ? "cnn" : (value?.provider || value?.source || definition.provider);
+    const weight = cnnFallback ? 0.1 : definition.weight;
     const date = definition.key === "cnn" ? value?.timestamp : value?.date;
     const sourceError = definition.key === "putCall"
       ? (value?.rawError || errors.putCallRaw || errors.putCall || null)
@@ -226,7 +227,12 @@ function buildSentimentQuality({
   if (score < gates.minScore) reasons.push(`质量分 ${score}，低于 ${gates.minScore}`);
 
   const warnings = [];
-  if (putCall?.fallback) warnings.push("CBOE 原始 Put/Call 不可用，当前使用 CNN 分量兜底");
+  if (putCall?.fallback) {
+    const cnnFallback = putCall.source === "cnn-put-call" || putCall.provider === "cnn";
+    warnings.push(cnnFallback
+      ? "CBOE 原始 Put/Call 不可用，当前使用 CNN 分量兜底"
+      : "CBOE Put/Call 历史文件不可用，当前使用 CBOE 每日统计页比例兜底");
+  }
   if (dateSpreadDays !== null && dateSpreadDays > gates.maxDateSpreadDays) {
     warnings.push(`方向源日期跨度 ${dateSpreadDays} 天`);
   }
@@ -386,21 +392,46 @@ function describeError(reason) {
   return String(reason?.message || reason || "unknown error");
 }
 
+function withTimeout(task, timeoutMs, label) {
+  let timer = null;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`${label} timeout`)), timeoutMs);
+  });
+  return Promise.race([Promise.resolve().then(task), timeout])
+    .finally(() => clearTimeout(timer));
+}
+
 function createUsSentimentService(options = {}) {
-  const cnnService = options.cnnService || createCnnFearGreedService(options.cnnOptions);
-  const vixService = options.vixService || createFredVixService(options.vixOptions);
-  const vxnService = options.vxnService || createCboeVxnService(options.vxnOptions);
-  const putCallService = options.putCallService || createCboePutCallService(options.putCallOptions);
-  const apeWisdomService = options.apeWisdomService || createApeWisdomService(options.apeWisdomOptions);
+  const sourceTimeoutMs = Math.max(1500, Number(options.sourceTimeoutMs || 8000));
+  const cnnService = options.cnnService || createCnnFearGreedService({
+    timeoutMs: Math.min(sourceTimeoutMs, 5000),
+    ...(options.cnnOptions || {})
+  });
+  const vixService = options.vixService || createFredVixService({
+    timeoutMs: sourceTimeoutMs,
+    ...(options.vixOptions || {})
+  });
+  const vxnService = options.vxnService || createCboeVxnService({
+    timeoutMs: sourceTimeoutMs,
+    ...(options.vxnOptions || {})
+  });
+  const putCallService = options.putCallService || createCboePutCallService({
+    timeoutMs: sourceTimeoutMs,
+    ...(options.putCallOptions || {})
+  });
+  const apeWisdomService = options.apeWisdomService || createApeWisdomService({
+    timeoutMs: sourceTimeoutMs,
+    ...(options.apeWisdomOptions || {})
+  });
   const now = options.now || (() => new Date());
 
   async function getSentiment({ kline = [] } = {}) {
     const [cnnResult, vixResult, vxnResult, putCallResult, apeResult] = await Promise.allSettled([
-      cnnService.getFearGreed(),
-      vixService.getVix(),
-      vxnService.getSnapshot(),
-      putCallService.getSnapshot(),
-      apeWisdomService.getAttention()
+      withTimeout(() => cnnService.getFearGreed(), sourceTimeoutMs, "cnn"),
+      withTimeout(() => vixService.getVix(), sourceTimeoutMs, "vix"),
+      withTimeout(() => vxnService.getSnapshot(), sourceTimeoutMs, "vxn"),
+      withTimeout(() => putCallService.getSnapshot(), sourceTimeoutMs, "putCall"),
+      withTimeout(() => apeWisdomService.getAttention(), sourceTimeoutMs, "apewisdom")
     ]);
     return buildComposite({
       cnn: cnnResult.status === "fulfilled" ? cnnResult.value : null,

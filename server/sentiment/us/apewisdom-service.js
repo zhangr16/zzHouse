@@ -1,6 +1,7 @@
 const APEWISDOM_URL = process.env.APEWISDOM_URL
   || "https://apewisdom.io/api/v1.0/filter/all-stocks/page/1";
 const DEFAULT_CACHE_TTL_MS = 10 * 60 * 1000;
+const DEFAULT_TIMEOUT_MS = 4500;
 const MIN_CHANGE_PREVIOUS_MENTIONS = 10;
 const USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
@@ -152,22 +153,30 @@ function buildSignal(attention, kline = []) {
 function createApeWisdomService(options = {}) {
   const fetchImpl = options.fetchImpl || fetch;
   const cacheTtlMs = Math.max(30000, Number(options.cacheTtlMs || DEFAULT_CACHE_TTL_MS));
+  const timeoutMs = Math.max(1500, Number(options.timeoutMs || DEFAULT_TIMEOUT_MS));
   const now = options.now || (() => new Date());
   const url = options.url || APEWISDOM_URL;
   let cache = null;
 
   async function fetchRows() {
-    const response = await fetchImpl(url, {
-      headers: {
-        "accept": "application/json",
-        "user-agent": USER_AGENT
-      }
-    });
-    if (!response.ok) throw new Error(`apewisdom HTTP ${response.status}`);
-    const data = await response.json();
-    const rows = Array.isArray(data?.results) ? data.results : [];
-    if (!rows.length) throw new Error("apewisdom returned no rows");
-    return rows;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const response = await fetchImpl(url, {
+        headers: {
+          "accept": "application/json",
+          "user-agent": USER_AGENT
+        },
+        signal: controller.signal
+      });
+      if (!response.ok) throw new Error(`apewisdom HTTP ${response.status}`);
+      const data = await response.json();
+      const rows = Array.isArray(data?.results) ? data.results : [];
+      if (!rows.length) throw new Error("apewisdom returned no rows");
+      return rows;
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
   async function getAttention() {

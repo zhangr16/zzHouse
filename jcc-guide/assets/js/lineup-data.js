@@ -1,14 +1,14 @@
 window.JCC_LINEUP_DATA = {
   "source": "DataJ 金铲铲大数据",
   "sourceUrl": "https://www.dataj.cc/comp",
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-16",
   "gameSet": "S19 · 棱彩音乐盛典",
   "gameVersion": "19.1a",
-  "battleCount": 95071,
+  "battleCount": 139848,
   "minSample": 50,
   "rawCompCount": 30,
-  "excludedLowSample": 6,
-  "compCount": 24,
+  "excludedLowSample": 5,
+  "compCount": 25,
   "comps": [
     {
       "clusterId": "138",
@@ -278,20 +278,20 @@ window.JCC_LINEUP_DATA = {
         }
       ],
       "conditions": [],
-      "count": 9733,
-      "avg": 4.23,
-      "pickRate": 0.82,
-      "win": 14.89,
-      "top4": 54.99,
+      "count": 12039,
+      "avg": 4.24,
+      "pickRate": 0.81,
+      "win": 14.88,
+      "top4": 54.88,
       "placementDistribution": [
-        1449,
-        1443,
-        1272,
-        1188,
-        1182,
-        1097,
-        1068,
-        1034
+        1792,
+        1778,
+        1560,
+        1477,
+        1433,
+        1370,
+        1337,
+        1292
       ],
       "gameCode": "【阵容码】#五杀摇滚#MjIwMDY3MzAyODc5ODA4NTYxNzk2ODk5Njk3NTIz",
       "datajUrl": "https://www.dataj.cc/comp/138"
@@ -593,20 +593,20 @@ window.JCC_LINEUP_DATA = {
         }
       ],
       "conditions": [],
-      "count": 8234,
-      "avg": 4.17,
-      "pickRate": 0.69,
-      "win": 20.56,
-      "top4": 55.51,
+      "count": 9904,
+      "avg": 4.19,
+      "pickRate": 0.67,
+      "win": 20.28,
+      "top4": 55.15,
       "placementDistribution": [
-        1693,
-        972,
-        932,
-        974,
-        877,
-        879,
-        943,
-        964
+        2009,
+        1156,
+        1113,
+        1184,
+        1073,
+        1062,
+        1137,
+        1170
       ],
       "gameCode": "【阵容码】#高能流行#MjIwMDY3MzAyODc5ODA4NTYxNzk2Mjk4Njk4NDE4",
       "datajUrl": "https://www.dataj.cc/comp/124"
@@ -623,7 +623,7 @@ window.JCC_LINEUP_DATA = {
           "key": "DA_Sona19",
           "id": "919037",
           "name": "娑娜",
-          "cost": 7,
+          "cost": 5,
           "img": "assets/heroes/919037.jpg",
           "local": true,
           "datajHeroId": "7553",
@@ -653,7 +653,7 @@ window.JCC_LINEUP_DATA = {
           "key": "DA_Smeech19",
           "id": "919958",
           "name": "史密奇",
-          "cost": 7,
+          "cost": 5,
           "img": "assets/heroes/919958.jpg",
           "local": true,
           "datajHeroId": "7552",
@@ -914,20 +914,20 @@ window.JCC_LINEUP_DATA = {
         }
       ],
       "conditions": [],
-      "count": 1567,
-      "avg": 4.05,
+      "count": 1896,
+      "avg": 4.01,
       "pickRate": 0.13,
-      "win": 37.78,
-      "top4": 55.84,
+      "win": 37.82,
+      "top4": 56.54,
       "placementDistribution": [
-        592,
-        141,
+        717,
+        175,
+        96,
+        84,
         76,
-        66,
-        60,
-        99,
-        182,
-        351
+        125,
+        208,
+        415
       ],
       "gameCode": "【阵容码】#琴女17#MjIwMDY3MzAyODc5ODA4NTYxNzk2Mjc1NDM3NDI5",
       "datajUrl": "https://www.dataj.cc/comp/150"
@@ -1141,20 +1141,20 @@ window.JCC_LINEUP_DATA = {
           "level": 1
         }
       ],
-      "count": 683,
-      "avg": 2.68,
+      "count": 893,
+      "avg": 2.63,
       "pickRate": 0.06,
-      "win": 42.17,
+      "win": 43.56,
       "top4": 81.41,
       "placementDistribution": [
-        288,
-        129,
-        87,
-        52,
-        36,
-        32,
-        28,
-        31
+        389,
+        170,
+        106,
+        62,
+        54,
+        40,
+        31,
+        41
       ],
       "gameCode": "【阵容码】#他是电 他是光#MjIwMDY3MzAyODc5ODA4NTYxNzk2ODk4NTk3ODkx",
       "datajUrl": "https://www.dataj.cc/comp/145"
@@ -1290,7 +1290,7 @@ window.JCC_LINEUP_DATA = {
         {
           "key": "dj-hero-8575",
           "id": "dj-8575",
-          "name": "地狱偶像",
+          "name": "炼狱偶像",
           "cost": 0,
           "img": "assets/heroes/dj-8575.png",
           "local": false,
@@ -1433,20 +1433,20 @@ window.JCC_LINEUP_DATA = {
         }
       ],
       "conditions": [],
-      "count": 15915,
-      "avg": 4.33,
-      "pickRate": 1.34,
-      "win": 11.76,
-      "top4": 53.48,
+      "count": 23961,
+      "avg": 4.37,
+      "pickRate": 1.37,
+      "win": 11.44,
+      "top4": 52.61,
       "placementDistribution": [
-        1871,
-        2085,
-        2324,
-        2231,
-        2132,
-        2005,
-        1831,
-        1436
+        2742,
+        3044,
+        3465,
+        3355,
+        3277,
+        3075,
+        2791,
+        2212
       ],
       "gameCode": "【阵容码】#爵士天使#MjIwMDY3MzAyODc5ODA4NTYxNzk2ODk3ODk2MDEz",
       "datajUrl": "https://www.dataj.cc/comp/153"
@@ -1733,20 +1733,20 @@ window.JCC_LINEUP_DATA = {
         }
       ],
       "conditions": [],
-      "count": 11832,
-      "avg": 4.36,
-      "pickRate": 0.99,
-      "win": 11.71,
-      "top4": 52.79,
+      "count": 15176,
+      "avg": 4.34,
+      "pickRate": 1.03,
+      "win": 11.96,
+      "top4": 53.24,
       "placementDistribution": [
-        1385,
-        1798,
-        1577,
-        1486,
-        1445,
-        1464,
-        1508,
-        1169
+        1815,
+        2324,
+        2047,
+        1894,
+        1854,
+        1840,
+        1900,
+        1502
       ],
       "gameCode": "【阵容码】#赌艾希#MjIwMDY3MzAyODc5ODA4NTYxNzk2OTE3NDk3NTM4",
       "datajUrl": "https://www.dataj.cc/comp/156"
@@ -1983,28 +1983,307 @@ window.JCC_LINEUP_DATA = {
         }
       ],
       "conditions": [],
-      "count": 6573,
-      "avg": 4.35,
-      "pickRate": 0.55,
-      "win": 13.89,
-      "top4": 53.69,
+      "count": 9106,
+      "avg": 4.37,
+      "pickRate": 0.62,
+      "win": 13.51,
+      "top4": 53.47,
       "placementDistribution": [
-        913,
-        1051,
-        848,
-        717,
-        678,
-        676,
-        792,
-        898
+        1230,
+        1463,
+        1173,
+        1003,
+        929,
+        950,
+        1103,
+        1255
       ],
       "gameCode": "【阵容码】#6护卫烈娜塔#MjIwMDY3MzAyODc5ODA4NTYxNzk2ODk5MTkyMjIw",
       "datajUrl": "https://www.dataj.cc/comp/126"
     },
     {
-      "clusterId": "149",
+      "clusterId": "139",
       "rank": 8,
-      "tier": "A",
+      "tier": "B",
+      "title": "离子火花",
+      "mainTrait": "离子火花",
+      "carryKey": "DA_Jinx19",
+      "units": [
+        {
+          "key": "DA_Jinx19",
+          "id": "919222",
+          "name": "金克丝",
+          "cost": 4,
+          "img": "assets/heroes/919222.jpg",
+          "local": true,
+          "datajHeroId": "4557",
+          "compHeroId": "2538",
+          "star": null,
+          "position": "4,1",
+          "isCarry": true,
+          "isSubCarry": false,
+          "isCore": true
+        },
+        {
+          "key": "DA_Aurora19",
+          "id": "919893",
+          "name": "阿萝拉",
+          "cost": 4,
+          "img": "assets/heroes/919893.jpg",
+          "local": true,
+          "datajHeroId": "4552",
+          "compHeroId": "2539",
+          "star": null,
+          "position": "3,1",
+          "isCarry": false,
+          "isSubCarry": true,
+          "isCore": true
+        },
+        {
+          "key": "DA_Gwen19",
+          "id": "919887",
+          "name": "格温",
+          "cost": 5,
+          "img": "assets/heroes/919887.jpg",
+          "local": true,
+          "datajHeroId": "5554",
+          "compHeroId": "2537",
+          "star": null,
+          "position": "3,2",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": true
+        },
+        {
+          "key": "DA_Shyvana19",
+          "id": "919102",
+          "name": "希瓦娜",
+          "cost": 4,
+          "img": "assets/heroes/919102.jpg",
+          "local": true,
+          "datajHeroId": "4562",
+          "compHeroId": "2536",
+          "star": null,
+          "position": "1,4",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": true
+        },
+        {
+          "key": "DA_MissFortune19",
+          "id": "919021",
+          "name": "厄运小姐",
+          "cost": 5,
+          "img": "assets/heroes/919021.jpg",
+          "local": true,
+          "datajHeroId": "5556",
+          "compHeroId": "2540",
+          "star": null,
+          "position": "4,2",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false
+        },
+        {
+          "key": "DA_Tibbers19",
+          "id": "919986",
+          "name": "提伯斯",
+          "cost": 3,
+          "img": "assets/heroes/919986.jpg",
+          "local": true,
+          "datajHeroId": "3565",
+          "compHeroId": "2535",
+          "star": null,
+          "position": "2,1",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false
+        },
+        {
+          "key": "DA_Annie19",
+          "id": "919001",
+          "name": "安妮",
+          "cost": 2,
+          "img": "assets/heroes/919001.jpg",
+          "local": true,
+          "datajHeroId": "2550",
+          "compHeroId": "2541",
+          "star": null,
+          "position": "2,2",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false
+        },
+        {
+          "key": "DA_Elise19",
+          "id": "919060",
+          "name": "伊莉丝",
+          "cost": 1,
+          "img": "assets/heroes/919060.jpg",
+          "local": true,
+          "datajHeroId": "1550",
+          "compHeroId": "2534",
+          "star": null,
+          "position": "3,3",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false
+        }
+      ],
+      "traits": [
+        {
+          "key": "85820103",
+          "name": "离子火花",
+          "style": 3,
+          "level": 3,
+          "numList": "3|5|7"
+        },
+        {
+          "key": "84740101",
+          "name": "音乐制作人",
+          "style": 1,
+          "level": 1,
+          "numList": "2|4"
+        },
+        {
+          "key": "85970101",
+          "name": "主唱",
+          "style": 1,
+          "level": 1,
+          "numList": "2|4|6"
+        },
+        {
+          "key": "84900101",
+          "name": "8比特音乐",
+          "style": 4,
+          "level": 1,
+          "numList": "1"
+        },
+        {
+          "key": "84690101",
+          "name": "灵罗吉他",
+          "style": 4,
+          "level": 1,
+          "numList": "1"
+        }
+      ],
+      "builds": [
+        {
+          "unitKey": "DA_Jinx19",
+          "items": [
+            {
+              "key": "DA_LastWhisper",
+              "name": "最后的轻语",
+              "icon": "assets/equips/551.png",
+              "datajEquipId": "2037"
+            },
+            {
+              "key": "DA_InfinityEdge",
+              "name": "无尽之刃",
+              "icon": "assets/equips/535.png",
+              "datajEquipId": "2001"
+            },
+            {
+              "key": "DA_GuinsoosRageblade",
+              "name": "鬼索的狂暴之刃",
+              "icon": "assets/equips/539.png",
+              "datajEquipId": "2010"
+            }
+          ]
+        },
+        {
+          "unitKey": "DA_Aurora19",
+          "items": [
+            {
+              "key": "DA_VoidStaff",
+              "name": "虚空之杖",
+              "icon": "assets/equips/31008.png",
+              "datajEquipId": "2011"
+            },
+            {
+              "key": "DA_SpearOfShojin",
+              "name": "朔极之矛",
+              "icon": "assets/equips/525.png",
+              "datajEquipId": "2004"
+            },
+            {
+              "key": "DA_Morellonomicon",
+              "name": "莫雷洛秘典",
+              "icon": "assets/equips/561.png",
+              "datajEquipId": "2020"
+            }
+          ]
+        },
+        {
+          "unitKey": "DA_Gwen19",
+          "items": [
+            {
+              "key": "DA_HandOfJustice",
+              "name": "正义之手",
+              "icon": "assets/equips/577.png",
+              "datajEquipId": "2039"
+            },
+            {
+              "key": "DA_JeweledGauntlet",
+              "name": "珠光护手",
+              "icon": "assets/equips/565.png",
+              "datajEquipId": "2038"
+            },
+            {
+              "key": "DA_RabadonsDeathcap",
+              "name": "班克斯的魔法帽",
+              "icon": "assets/equips/553.png",
+              "datajEquipId": "2016"
+            }
+          ]
+        },
+        {
+          "unitKey": "DA_Shyvana19",
+          "items": [
+            {
+              "key": "DA_SpiritVisage",
+              "name": "振奋盔甲",
+              "icon": "assets/equips/31012.png",
+              "datajEquipId": "2025"
+            },
+            {
+              "key": "DA_GargoyleStoneplate",
+              "name": "石像鬼石板甲",
+              "icon": "assets/equips/581.png",
+              "datajEquipId": "2028"
+            },
+            {
+              "key": "DA_WarmogsArmor",
+              "name": "狂徒铠甲",
+              "icon": "assets/equips/597.png",
+              "datajEquipId": "2034"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "count": 5383,
+      "avg": 4.43,
+      "pickRate": 0.36,
+      "win": 12.32,
+      "top4": 51.4,
+      "placementDistribution": [
+        663,
+        586,
+        711,
+        807,
+        721,
+        726,
+        663,
+        506
+      ],
+      "gameCode": "【阵容码】#离子火花#MjIwMDY3MzAyODc5ODA4NTYxNzk2ODk5NTYyNzk4",
+      "datajUrl": "https://www.dataj.cc/comp/139"
+    },
+    {
+      "clusterId": "149",
+      "rank": 9,
+      "tier": "B",
       "title": "国风95",
       "mainTrait": "国风",
       "carryKey": "DA_Xayah19",
@@ -2198,7 +2477,7 @@ window.JCC_LINEUP_DATA = {
         },
         {
           "key": "84900101",
-          "name": "8比特",
+          "name": "8比特音乐",
           "style": 4,
           "level": 1,
           "numList": "1"
@@ -2334,302 +2613,23 @@ window.JCC_LINEUP_DATA = {
         }
       ],
       "conditions": [],
-      "count": 797,
-      "avg": 4.3,
+      "count": 1019,
+      "avg": 4.41,
       "pickRate": 0.07,
-      "win": 14.05,
-      "top4": 54.2,
+      "win": 13.25,
+      "top4": 51.72,
       "placementDistribution": [
-        112,
-        89,
-        112,
-        119,
-        96,
-        99,
-        110,
-        60
+        135,
+        111,
+        141,
+        140,
+        128,
+        125,
+        150,
+        89
       ],
       "gameCode": "【阵容码】#国风95#MjIwMDY3MzAyODc5ODA4NTYxNzk2Mjk4NDY0NTIw",
       "datajUrl": "https://www.dataj.cc/comp/149"
-    },
-    {
-      "clusterId": "139",
-      "rank": 9,
-      "tier": "B",
-      "title": "离子火花",
-      "mainTrait": "离子火花",
-      "carryKey": "DA_Jinx19",
-      "units": [
-        {
-          "key": "DA_Jinx19",
-          "id": "919222",
-          "name": "金克丝",
-          "cost": 4,
-          "img": "assets/heroes/919222.jpg",
-          "local": true,
-          "datajHeroId": "4557",
-          "compHeroId": "2538",
-          "star": null,
-          "position": "4,1",
-          "isCarry": true,
-          "isSubCarry": false,
-          "isCore": true
-        },
-        {
-          "key": "DA_Aurora19",
-          "id": "919893",
-          "name": "阿萝拉",
-          "cost": 4,
-          "img": "assets/heroes/919893.jpg",
-          "local": true,
-          "datajHeroId": "4552",
-          "compHeroId": "2539",
-          "star": null,
-          "position": "3,1",
-          "isCarry": false,
-          "isSubCarry": true,
-          "isCore": true
-        },
-        {
-          "key": "DA_Gwen19",
-          "id": "919887",
-          "name": "格温",
-          "cost": 5,
-          "img": "assets/heroes/919887.jpg",
-          "local": true,
-          "datajHeroId": "5554",
-          "compHeroId": "2537",
-          "star": null,
-          "position": "3,2",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": true
-        },
-        {
-          "key": "DA_Shyvana19",
-          "id": "919102",
-          "name": "希瓦娜",
-          "cost": 4,
-          "img": "assets/heroes/919102.jpg",
-          "local": true,
-          "datajHeroId": "4562",
-          "compHeroId": "2536",
-          "star": null,
-          "position": "1,4",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": true
-        },
-        {
-          "key": "DA_MissFortune19",
-          "id": "919021",
-          "name": "厄运小姐",
-          "cost": 5,
-          "img": "assets/heroes/919021.jpg",
-          "local": true,
-          "datajHeroId": "5556",
-          "compHeroId": "2540",
-          "star": null,
-          "position": "4,2",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false
-        },
-        {
-          "key": "DA_Tibbers19",
-          "id": "919986",
-          "name": "提伯斯",
-          "cost": 3,
-          "img": "assets/heroes/919986.jpg",
-          "local": true,
-          "datajHeroId": "3565",
-          "compHeroId": "2535",
-          "star": null,
-          "position": "2,1",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false
-        },
-        {
-          "key": "DA_Annie19",
-          "id": "919001",
-          "name": "安妮",
-          "cost": 2,
-          "img": "assets/heroes/919001.jpg",
-          "local": true,
-          "datajHeroId": "2550",
-          "compHeroId": "2541",
-          "star": null,
-          "position": "2,2",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false
-        },
-        {
-          "key": "DA_Elise19",
-          "id": "919060",
-          "name": "伊莉丝",
-          "cost": 1,
-          "img": "assets/heroes/919060.jpg",
-          "local": true,
-          "datajHeroId": "1550",
-          "compHeroId": "2534",
-          "star": null,
-          "position": "3,3",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false
-        }
-      ],
-      "traits": [
-        {
-          "key": "85820103",
-          "name": "离子火花",
-          "style": 3,
-          "level": 3,
-          "numList": "3|5|7"
-        },
-        {
-          "key": "84740101",
-          "name": "制作人",
-          "style": 1,
-          "level": 1,
-          "numList": "2|4"
-        },
-        {
-          "key": "85970101",
-          "name": "主唱",
-          "style": 1,
-          "level": 1,
-          "numList": "2|4|6"
-        },
-        {
-          "key": "84900101",
-          "name": "8比特",
-          "style": 4,
-          "level": 1,
-          "numList": "1"
-        },
-        {
-          "key": "84690101",
-          "name": "灵罗吉他",
-          "style": 4,
-          "level": 1,
-          "numList": "1"
-        }
-      ],
-      "builds": [
-        {
-          "unitKey": "DA_Jinx19",
-          "items": [
-            {
-              "key": "DA_LastWhisper",
-              "name": "最后的轻语",
-              "icon": "assets/equips/551.png",
-              "datajEquipId": "2037"
-            },
-            {
-              "key": "DA_InfinityEdge",
-              "name": "无尽之刃",
-              "icon": "assets/equips/535.png",
-              "datajEquipId": "2001"
-            },
-            {
-              "key": "DA_GuinsoosRageblade",
-              "name": "鬼索的狂暴之刃",
-              "icon": "assets/equips/539.png",
-              "datajEquipId": "2010"
-            }
-          ]
-        },
-        {
-          "unitKey": "DA_Aurora19",
-          "items": [
-            {
-              "key": "DA_VoidStaff",
-              "name": "虚空之杖",
-              "icon": "assets/equips/31008.png",
-              "datajEquipId": "2011"
-            },
-            {
-              "key": "DA_SpearOfShojin",
-              "name": "朔极之矛",
-              "icon": "assets/equips/525.png",
-              "datajEquipId": "2004"
-            },
-            {
-              "key": "DA_Morellonomicon",
-              "name": "莫雷洛秘典",
-              "icon": "assets/equips/561.png",
-              "datajEquipId": "2020"
-            }
-          ]
-        },
-        {
-          "unitKey": "DA_Gwen19",
-          "items": [
-            {
-              "key": "DA_HandOfJustice",
-              "name": "正义之手",
-              "icon": "assets/equips/577.png",
-              "datajEquipId": "2039"
-            },
-            {
-              "key": "DA_JeweledGauntlet",
-              "name": "珠光护手",
-              "icon": "assets/equips/565.png",
-              "datajEquipId": "2038"
-            },
-            {
-              "key": "DA_RabadonsDeathcap",
-              "name": "班克斯的魔法帽",
-              "icon": "assets/equips/553.png",
-              "datajEquipId": "2016"
-            }
-          ]
-        },
-        {
-          "unitKey": "DA_Shyvana19",
-          "items": [
-            {
-              "key": "DA_SpiritVisage",
-              "name": "振奋盔甲",
-              "icon": "assets/equips/31012.png",
-              "datajEquipId": "2025"
-            },
-            {
-              "key": "DA_GargoyleStoneplate",
-              "name": "石像鬼石板甲",
-              "icon": "assets/equips/581.png",
-              "datajEquipId": "2028"
-            },
-            {
-              "key": "DA_WarmogsArmor",
-              "name": "狂徒铠甲",
-              "icon": "assets/equips/597.png",
-              "datajEquipId": "2034"
-            }
-          ]
-        }
-      ],
-      "conditions": [],
-      "count": 4162,
-      "avg": 4.44,
-      "pickRate": 0.35,
-      "win": 12.37,
-      "top4": 51.3,
-      "placementDistribution": [
-        515,
-        454,
-        547,
-        619,
-        546,
-        552,
-        515,
-        414
-      ],
-      "gameCode": "【阵容码】#离子火花#MjIwMDY3MzAyODc5ODA4NTYxNzk2ODk5NTYyNzk4",
-      "datajUrl": "https://www.dataj.cc/comp/139"
     },
     {
       "clusterId": "152",
@@ -2869,20 +2869,20 @@ window.JCC_LINEUP_DATA = {
         }
       ],
       "conditions": [],
-      "count": 9927,
-      "avg": 4.75,
-      "pickRate": 0.83,
-      "win": 7.13,
-      "top4": 45.14,
+      "count": 11936,
+      "avg": 4.77,
+      "pickRate": 0.81,
+      "win": 7.09,
+      "top4": 44.81,
       "placementDistribution": [
-        708,
-        1059,
-        1326,
-        1388,
-        1527,
-        1447,
-        1269,
-        1203
+        846,
+        1256,
+        1584,
+        1662,
+        1830,
+        1753,
+        1524,
+        1481
       ],
       "gameCode": "【阵容码】#主宰花射#MjIwMDY3MzAyODc5ODA4NTYxNzk2ODk3OTg1OTQ3",
       "datajUrl": "https://www.dataj.cc/comp/152"
@@ -2944,7 +2944,7 @@ window.JCC_LINEUP_DATA = {
           "key": "DA_Smeech19",
           "id": "919958",
           "name": "史密奇",
-          "cost": 7,
+          "cost": 5,
           "img": "assets/heroes/919958.jpg",
           "local": true,
           "datajHeroId": "7552",
@@ -3069,7 +3069,7 @@ window.JCC_LINEUP_DATA = {
         },
         {
           "key": "84740101",
-          "name": "制作人",
+          "name": "音乐制作人",
           "style": 1,
           "level": 1,
           "numList": "2|4"
@@ -3191,20 +3191,20 @@ window.JCC_LINEUP_DATA = {
         }
       ],
       "conditions": [],
-      "count": 4870,
-      "avg": 4.76,
-      "pickRate": 0.41,
-      "win": 7.97,
-      "top4": 44.85,
+      "count": 5769,
+      "avg": 4.77,
+      "pickRate": 0.39,
+      "win": 7.99,
+      "top4": 44.64,
       "placementDistribution": [
-        388,
-        459,
-        630,
-        707,
-        736,
-        729,
-        678,
-        543
+        461,
+        537,
+        750,
+        827,
+        874,
+        863,
+        805,
+        652
       ],
       "gameCode": "【阵容码】#爵士金克丝#MjIwMDY3MzAyODc5ODA4NTYxNzk2Mjk4ODA5MjQx",
       "datajUrl": "https://www.dataj.cc/comp/132"
@@ -3213,7 +3213,7 @@ window.JCC_LINEUP_DATA = {
       "clusterId": "134",
       "rank": 12,
       "tier": "D",
-      "title": "编舞师阿狸",
+      "title": "编舞永恩",
       "mainTrait": "编舞师",
       "carryKey": "DA_Ahri19",
       "units": [
@@ -3401,10 +3401,10 @@ window.JCC_LINEUP_DATA = {
           "unitKey": "DA_Ahri19",
           "items": [
             {
-              "key": "DA_VoidStaff",
-              "name": "虚空之杖",
-              "icon": "assets/equips/31008.png",
-              "datajEquipId": "2011"
+              "key": "DA_SpearOfShojin",
+              "name": "朔极之矛",
+              "icon": "assets/equips/525.png",
+              "datajEquipId": "2004"
             },
             {
               "key": "DA_Morellonomicon",
@@ -3413,10 +3413,10 @@ window.JCC_LINEUP_DATA = {
               "datajEquipId": "2020"
             },
             {
-              "key": "DA_SpearOfShojin",
-              "name": "朔极之矛",
-              "icon": "assets/equips/525.png",
-              "datajEquipId": "2004"
+              "key": "DA_VoidStaff",
+              "name": "虚空之杖",
+              "icon": "assets/equips/31008.png",
+              "datajEquipId": "2011"
             }
           ]
         },
@@ -3424,10 +3424,10 @@ window.JCC_LINEUP_DATA = {
           "unitKey": "DA_Yone19",
           "items": [
             {
-              "key": "DA_JeweledGauntlet",
-              "name": "珠光护手",
-              "icon": "assets/equips/565.png",
-              "datajEquipId": "2038"
+              "key": "DA_RabadonsDeathcap",
+              "name": "班克斯的魔法帽",
+              "icon": "assets/equips/553.png",
+              "datajEquipId": "2016"
             },
             {
               "key": "DA_HandOfJustice",
@@ -3436,10 +3436,10 @@ window.JCC_LINEUP_DATA = {
               "datajEquipId": "2039"
             },
             {
-              "key": "DA_RabadonsDeathcap",
-              "name": "班克斯的魔法帽",
-              "icon": "assets/equips/553.png",
-              "datajEquipId": "2016"
+              "key": "DA_JeweledGauntlet",
+              "name": "珠光护手",
+              "icon": "assets/equips/565.png",
+              "datajEquipId": "2038"
             }
           ]
         },
@@ -3447,10 +3447,10 @@ window.JCC_LINEUP_DATA = {
           "unitKey": "DA_Leona19",
           "items": [
             {
-              "key": "DA_WarmogsArmor",
-              "name": "狂徒铠甲",
-              "icon": "assets/equips/597.png",
-              "datajEquipId": "2034"
+              "key": "DA_SpiritVisage",
+              "name": "振奋盔甲",
+              "icon": "assets/equips/31012.png",
+              "datajEquipId": "2025"
             },
             {
               "key": "DA_GargoyleStoneplate",
@@ -3459,10 +3459,10 @@ window.JCC_LINEUP_DATA = {
               "datajEquipId": "2028"
             },
             {
-              "key": "DA_SpiritVisage",
-              "name": "振奋盔甲",
-              "icon": "assets/equips/31012.png",
-              "datajEquipId": "2025"
+              "key": "DA_WarmogsArmor",
+              "name": "狂徒铠甲",
+              "icon": "assets/equips/597.png",
+              "datajEquipId": "2034"
             }
           ]
         },
@@ -3470,10 +3470,10 @@ window.JCC_LINEUP_DATA = {
           "unitKey": "DA_Garen19",
           "items": [
             {
-              "key": "DA_GargoyleStoneplate",
-              "name": "石像鬼石板甲",
-              "icon": "assets/equips/581.png",
-              "datajEquipId": "2028"
+              "key": "DA_SteraksGage",
+              "name": "斯特拉克的挑战护手",
+              "icon": "assets/equips/618.png",
+              "datajEquipId": "2007"
             },
             {
               "key": "DA_WarmogsArmor",
@@ -3482,31 +3482,31 @@ window.JCC_LINEUP_DATA = {
               "datajEquipId": "2034"
             },
             {
-              "key": "DA_SteraksGage",
-              "name": "斯特拉克的挑战护手",
-              "icon": "assets/equips/618.png",
-              "datajEquipId": "2007"
+              "key": "DA_GargoyleStoneplate",
+              "name": "石像鬼石板甲",
+              "icon": "assets/equips/581.png",
+              "datajEquipId": "2028"
             }
           ]
         }
       ],
       "conditions": [],
-      "count": 5912,
-      "avg": 4.93,
-      "pickRate": 0.5,
-      "win": 9.88,
-      "top4": 42.02,
+      "count": 7914,
+      "avg": 4.96,
+      "pickRate": 0.45,
+      "win": 10.07,
+      "top4": 41.38,
       "placementDistribution": [
-        584,
-        501,
-        668,
-        731,
-        774,
-        804,
-        885,
-        965
+        797,
+        640,
+        855,
+        983,
+        1044,
+        1063,
+        1214,
+        1318
       ],
-      "gameCode": "【阵容码】#编舞师阿狸#MjIwMDY3MzAyODc5ODA4NTYxNzk2ODk5NDQzMTkz",
+      "gameCode": "【阵容码】#编舞永恩#MjIwMDY3MzAyODc5ODA4NTYxNzk2ODk5NDQzMTkz",
       "datajUrl": "https://www.dataj.cc/comp/134"
     },
     {
@@ -3581,7 +3581,7 @@ window.JCC_LINEUP_DATA = {
           "key": "DA_BaronNashor19",
           "id": "919981",
           "name": "纳什男爵",
-          "cost": 7,
+          "cost": 5,
           "img": "assets/heroes/919981.jpg",
           "local": true,
           "datajHeroId": "7550",
@@ -3755,27 +3755,337 @@ window.JCC_LINEUP_DATA = {
         }
       ],
       "conditions": [],
-      "count": 1680,
-      "avg": 5.05,
-      "pickRate": 0.14,
-      "win": 5.12,
-      "top4": 38.99,
+      "count": 1934,
+      "avg": 5.06,
+      "pickRate": 0.13,
+      "win": 5.22,
+      "top4": 38.78,
       "placementDistribution": [
-        86,
-        138,
-        206,
-        225,
-        270,
-        268,
-        249,
-        238
+        101,
+        156,
+        233,
+        260,
+        310,
+        312,
+        291,
+        271
       ],
       "gameCode": "【阵容码】#天才玛尔扎哈#MjIwMDY3MzAyODc5ODA4NTYxNzk2ODk5MDM5NTA1",
       "datajUrl": "https://www.dataj.cc/comp/130"
     },
     {
-      "clusterId": "131",
+      "clusterId": "151",
       "rank": 14,
+      "tier": "D",
+      "title": "真实伤害",
+      "mainTrait": "真实伤害",
+      "carryKey": "DA_Akali_TrueDamage19",
+      "units": [
+        {
+          "key": "DA_Akali_TrueDamage19",
+          "id": "919953",
+          "name": "阿卡丽",
+          "cost": 5,
+          "img": "assets/heroes/919953.jpg",
+          "local": true,
+          "datajHeroId": "5551",
+          "compHeroId": "2643",
+          "star": null,
+          "position": "1,5",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false
+        },
+        {
+          "key": "DA_DrMundo19",
+          "id": "919036",
+          "name": "蒙多医生",
+          "cost": 5,
+          "img": "assets/heroes/919036.jpg",
+          "local": true,
+          "datajHeroId": "5569",
+          "compHeroId": "2644",
+          "star": null,
+          "position": "1,6",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false
+        },
+        {
+          "key": "DA_MissFortune19",
+          "id": "919021",
+          "name": "厄运小姐",
+          "cost": 5,
+          "img": "assets/heroes/919021.jpg",
+          "local": true,
+          "datajHeroId": "5556",
+          "compHeroId": "2647",
+          "star": null,
+          "position": "4,7",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false
+        },
+        {
+          "key": "DA_Leona19",
+          "id": "919089",
+          "name": "蕾欧娜",
+          "cost": 4,
+          "img": "assets/heroes/919089.jpg",
+          "local": true,
+          "datajHeroId": "4559",
+          "compHeroId": "2640",
+          "star": null,
+          "position": "1,3",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false
+        },
+        {
+          "key": "DA_Yasuo19",
+          "id": "919157",
+          "name": "亚索",
+          "cost": 4,
+          "img": "assets/heroes/919157.jpg",
+          "local": true,
+          "datajHeroId": "4567",
+          "compHeroId": "2641",
+          "star": null,
+          "position": "3,1",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false
+        },
+        {
+          "key": "DA_Yone19",
+          "id": "919777",
+          "name": "永恩",
+          "cost": 4,
+          "img": "assets/heroes/919777.jpg",
+          "local": true,
+          "datajHeroId": "4568",
+          "compHeroId": "2648",
+          "star": null,
+          "position": "3,2",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false
+        },
+        {
+          "key": "DA_Ekko19",
+          "id": "919245",
+          "name": "艾克",
+          "cost": 3,
+          "img": "assets/heroes/919245.jpg",
+          "local": true,
+          "datajHeroId": "3555",
+          "compHeroId": "2642",
+          "star": null,
+          "position": "1,4",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false
+        },
+        {
+          "key": "DA_Senna19",
+          "id": "919235",
+          "name": "赛娜",
+          "cost": 3,
+          "img": "assets/heroes/919235.jpg",
+          "local": true,
+          "datajHeroId": "3561",
+          "compHeroId": "2646",
+          "star": null,
+          "position": "4,1",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false
+        },
+        {
+          "key": "DA_Kennen19",
+          "id": "919085",
+          "name": "凯南",
+          "cost": 1,
+          "img": "assets/heroes/919085.jpg",
+          "local": true,
+          "datajHeroId": "1554",
+          "compHeroId": "2645",
+          "star": null,
+          "position": "1,7",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false
+        }
+      ],
+      "traits": [
+        {
+          "key": "85120102",
+          "name": "真实伤害",
+          "style": 3,
+          "level": 2,
+          "numList": "3|5"
+        },
+        {
+          "key": "84770101",
+          "name": "护卫",
+          "style": 1,
+          "level": 1,
+          "numList": "2|4|6"
+        },
+        {
+          "key": "84750101",
+          "name": "经纪人",
+          "style": 1,
+          "level": 1,
+          "numList": "2|3|4"
+        },
+        {
+          "key": "86050101",
+          "name": "舞者",
+          "style": 1,
+          "level": 1,
+          "numList": "2|4|6"
+        },
+        {
+          "key": "84740101",
+          "name": "音乐制作人",
+          "style": 1,
+          "level": 1,
+          "numList": "2|4"
+        },
+        {
+          "key": "84900101",
+          "name": "8比特音乐",
+          "style": 4,
+          "level": 1,
+          "numList": "1"
+        },
+        {
+          "key": "85740101",
+          "name": "唱片大亨",
+          "style": 4,
+          "level": 1,
+          "numList": "1"
+        },
+        {
+          "key": "84680101",
+          "name": "说唱女王",
+          "style": 4,
+          "level": 1,
+          "numList": "1"
+        },
+        {
+          "key": "85000101",
+          "name": "心之钢",
+          "style": 1,
+          "level": 1,
+          "numList": "1|3|5|7"
+        }
+      ],
+      "builds": [
+        {
+          "unitKey": "DA_Akali_TrueDamage19",
+          "items": [
+            {
+              "key": "DA_EdgeOfNight",
+              "name": "夜之锋刃",
+              "icon": "assets/equips/615.png",
+              "datajEquipId": "2005"
+            },
+            {
+              "key": "DA_JeweledGauntlet",
+              "name": "珠光护手",
+              "icon": "assets/equips/565.png",
+              "datajEquipId": "2038"
+            },
+            {
+              "key": "DA_HandOfJustice",
+              "name": "正义之手",
+              "icon": "assets/equips/577.png",
+              "datajEquipId": "2039"
+            }
+          ]
+        },
+        {
+          "unitKey": "DA_Leona19",
+          "items": [
+            {
+              "key": "DA_Crownguard",
+              "name": "冕卫",
+              "icon": "assets/equips/620.png",
+              "datajEquipId": "2018"
+            },
+            {
+              "key": "DA_Evenshroud",
+              "name": "薄暮法袍",
+              "icon": "assets/equips/623.png",
+              "datajEquipId": "2032"
+            },
+            {
+              "key": "DA_SunfireCape",
+              "name": "日炎斗篷",
+              "icon": "assets/equips/583.png",
+              "datajEquipId": "2029"
+            }
+          ]
+        },
+        {
+          "unitKey": "DA_Yasuo19",
+          "items": [
+            {
+              "key": "DA_SteraksGage",
+              "name": "斯特拉克的挑战护手",
+              "icon": "assets/equips/618.png",
+              "datajEquipId": "2007"
+            },
+            {
+              "key": "DA_TitansResolve",
+              "name": "泰坦的坚决",
+              "icon": "assets/equips/613.png",
+              "datajEquipId": "2012"
+            },
+            {
+              "key": "DA_InfinityEdge",
+              "name": "无尽之刃",
+              "icon": "assets/equips/535.png",
+              "datajEquipId": "2001"
+            }
+          ]
+        },
+        {
+          "unitKey": "DA_Yone19",
+          "items": [
+            {
+              "key": "dj-equip-2044",
+              "name": "秘法手套",
+              "icon": "assets/equips/dj-2044.png",
+              "datajEquipId": "2044"
+            }
+          ]
+        }
+      ],
+      "conditions": [],
+      "count": 1026,
+      "avg": 5.37,
+      "pickRate": 0.07,
+      "win": 7.12,
+      "top4": 31.58,
+      "placementDistribution": [
+        73,
+        67,
+        77,
+        107,
+        158,
+        161,
+        180,
+        203
+      ],
+      "gameCode": "【阵容码】#真实伤害#MjIwMDY3MzAyODc5ODA4NTYxNzk2ODk4MDkxMjY0",
+      "datajUrl": "https://www.dataj.cc/comp/151"
+    },
+    {
+      "clusterId": "131",
+      "rank": 15,
       "tier": "D",
       "title": "古典乐烬",
       "mainTrait": "古典乐",
@@ -3830,7 +4140,7 @@ window.JCC_LINEUP_DATA = {
           "key": "DA_Smeech19",
           "id": "919958",
           "name": "史密奇",
-          "cost": 7,
+          "cost": 5,
           "img": "assets/heroes/919958.jpg",
           "local": true,
           "datajHeroId": "7552",
@@ -4047,333 +4357,23 @@ window.JCC_LINEUP_DATA = {
         }
       ],
       "conditions": [],
-      "count": 950,
-      "avg": 4.99,
-      "pickRate": 0.08,
-      "win": 11.47,
-      "top4": 39.68,
+      "count": 1030,
+      "avg": 5,
+      "pickRate": 0.07,
+      "win": 11.36,
+      "top4": 39.32,
       "placementDistribution": [
-        109,
-        80,
-        83,
-        105,
-        130,
-        129,
-        133,
-        181
+        117,
+        86,
+        89,
+        113,
+        142,
+        140,
+        149,
+        194
       ],
       "gameCode": "【阵容码】#古典乐烬#MjIwMDY3MzAyODc5ODA4NTYxNzk2Mjk5MDM5ODc1",
       "datajUrl": "https://www.dataj.cc/comp/131"
-    },
-    {
-      "clusterId": "151",
-      "rank": 15,
-      "tier": "D",
-      "title": "真实伤害",
-      "mainTrait": "真实伤害",
-      "carryKey": "DA_Akali_TrueDamage19",
-      "units": [
-        {
-          "key": "DA_Akali_TrueDamage19",
-          "id": "919953",
-          "name": "阿卡丽",
-          "cost": 5,
-          "img": "assets/heroes/919953.jpg",
-          "local": true,
-          "datajHeroId": "5551",
-          "compHeroId": "2643",
-          "star": null,
-          "position": "1,5",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false
-        },
-        {
-          "key": "DA_DrMundo19",
-          "id": "919036",
-          "name": "蒙多医生",
-          "cost": 5,
-          "img": "assets/heroes/919036.jpg",
-          "local": true,
-          "datajHeroId": "5569",
-          "compHeroId": "2644",
-          "star": null,
-          "position": "1,6",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false
-        },
-        {
-          "key": "DA_MissFortune19",
-          "id": "919021",
-          "name": "厄运小姐",
-          "cost": 5,
-          "img": "assets/heroes/919021.jpg",
-          "local": true,
-          "datajHeroId": "5556",
-          "compHeroId": "2647",
-          "star": null,
-          "position": "4,7",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false
-        },
-        {
-          "key": "DA_Leona19",
-          "id": "919089",
-          "name": "蕾欧娜",
-          "cost": 4,
-          "img": "assets/heroes/919089.jpg",
-          "local": true,
-          "datajHeroId": "4559",
-          "compHeroId": "2640",
-          "star": null,
-          "position": "1,3",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false
-        },
-        {
-          "key": "DA_Yasuo19",
-          "id": "919157",
-          "name": "亚索",
-          "cost": 4,
-          "img": "assets/heroes/919157.jpg",
-          "local": true,
-          "datajHeroId": "4567",
-          "compHeroId": "2641",
-          "star": null,
-          "position": "3,1",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false
-        },
-        {
-          "key": "DA_Yone19",
-          "id": "919777",
-          "name": "永恩",
-          "cost": 4,
-          "img": "assets/heroes/919777.jpg",
-          "local": true,
-          "datajHeroId": "4568",
-          "compHeroId": "2648",
-          "star": null,
-          "position": "3,2",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false
-        },
-        {
-          "key": "DA_Ekko19",
-          "id": "919245",
-          "name": "艾克",
-          "cost": 3,
-          "img": "assets/heroes/919245.jpg",
-          "local": true,
-          "datajHeroId": "3555",
-          "compHeroId": "2642",
-          "star": null,
-          "position": "1,4",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false
-        },
-        {
-          "key": "DA_Senna19",
-          "id": "919235",
-          "name": "赛娜",
-          "cost": 3,
-          "img": "assets/heroes/919235.jpg",
-          "local": true,
-          "datajHeroId": "3561",
-          "compHeroId": "2646",
-          "star": null,
-          "position": "4,1",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false
-        },
-        {
-          "key": "DA_Kennen19",
-          "id": "919085",
-          "name": "凯南",
-          "cost": 1,
-          "img": "assets/heroes/919085.jpg",
-          "local": true,
-          "datajHeroId": "1554",
-          "compHeroId": "2645",
-          "star": null,
-          "position": "1,7",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false
-        }
-      ],
-      "traits": [
-        {
-          "key": "85120102",
-          "name": "真实伤害",
-          "style": 3,
-          "level": 2,
-          "numList": "3|5"
-        },
-        {
-          "key": "84770101",
-          "name": "护卫",
-          "style": 1,
-          "level": 1,
-          "numList": "2|4|6"
-        },
-        {
-          "key": "84750101",
-          "name": "经纪人",
-          "style": 1,
-          "level": 1,
-          "numList": "2|3|4"
-        },
-        {
-          "key": "86050101",
-          "name": "舞者",
-          "style": 1,
-          "level": 1,
-          "numList": "2|4|6"
-        },
-        {
-          "key": "84740101",
-          "name": "音乐制作人",
-          "style": 1,
-          "level": 1,
-          "numList": "2|4"
-        },
-        {
-          "key": "84900101",
-          "name": "8比特",
-          "style": 4,
-          "level": 1,
-          "numList": "1"
-        },
-        {
-          "key": "85740101",
-          "name": "唱片大亨",
-          "style": 4,
-          "level": 1,
-          "numList": "1"
-        },
-        {
-          "key": "84680101",
-          "name": "说唱女王",
-          "style": 4,
-          "level": 1,
-          "numList": "1"
-        },
-        {
-          "key": "85000101",
-          "name": "心之钢",
-          "style": 1,
-          "level": 1,
-          "numList": "1|3|5|7"
-        }
-      ],
-      "builds": [
-        {
-          "unitKey": "DA_Akali_TrueDamage19",
-          "items": [
-            {
-              "key": "DA_EdgeOfNight",
-              "name": "夜之锋刃",
-              "icon": "assets/equips/615.png",
-              "datajEquipId": "2005"
-            },
-            {
-              "key": "DA_JeweledGauntlet",
-              "name": "珠光护手",
-              "icon": "assets/equips/565.png",
-              "datajEquipId": "2038"
-            },
-            {
-              "key": "DA_HandOfJustice",
-              "name": "正义之手",
-              "icon": "assets/equips/577.png",
-              "datajEquipId": "2039"
-            }
-          ]
-        },
-        {
-          "unitKey": "DA_Leona19",
-          "items": [
-            {
-              "key": "DA_Crownguard",
-              "name": "冕卫",
-              "icon": "assets/equips/620.png",
-              "datajEquipId": "2018"
-            },
-            {
-              "key": "DA_Evenshroud",
-              "name": "薄暮法袍",
-              "icon": "assets/equips/623.png",
-              "datajEquipId": "2032"
-            },
-            {
-              "key": "DA_SunfireCape",
-              "name": "日炎斗篷",
-              "icon": "assets/equips/583.png",
-              "datajEquipId": "2029"
-            }
-          ]
-        },
-        {
-          "unitKey": "DA_Yasuo19",
-          "items": [
-            {
-              "key": "DA_SteraksGage",
-              "name": "斯特拉克的挑战护手",
-              "icon": "assets/equips/618.png",
-              "datajEquipId": "2007"
-            },
-            {
-              "key": "DA_TitansResolve",
-              "name": "泰坦的坚决",
-              "icon": "assets/equips/613.png",
-              "datajEquipId": "2012"
-            },
-            {
-              "key": "DA_InfinityEdge",
-              "name": "无尽之刃",
-              "icon": "assets/equips/535.png",
-              "datajEquipId": "2001"
-            }
-          ]
-        },
-        {
-          "unitKey": "DA_Yone19",
-          "items": [
-            {
-              "key": "dj-equip-2044",
-              "name": "秘法手套",
-              "icon": "assets/equips/dj-2044.png",
-              "datajEquipId": "2044"
-            }
-          ]
-        }
-      ],
-      "conditions": [],
-      "count": 864,
-      "avg": 5.37,
-      "pickRate": 0.07,
-      "win": 7.41,
-      "top4": 31.48,
-      "placementDistribution": [
-        64,
-        55,
-        63,
-        90,
-        135,
-        132,
-        152,
-        173
-      ],
-      "gameCode": "【阵容码】#真实伤害#MjIwMDY3MzAyODc5ODA4NTYxNzk2ODk4MDkxMjY0",
-      "datajUrl": "https://www.dataj.cc/comp/151"
     },
     {
       "clusterId": "155",
@@ -4639,22 +4639,22 @@ window.JCC_LINEUP_DATA = {
         }
       ],
       "conditions": [],
-      "count": 560,
-      "avg": 5.25,
+      "count": 717,
+      "avg": 5.15,
       "pickRate": 0.05,
-      "win": 6.79,
-      "top4": 36.07,
+      "win": 7.67,
+      "top4": 37.38,
       "placementDistribution": [
-        38,
-        46,
-        54,
-        64,
-        68,
-        89,
-        88,
-        113
+        55,
+        67,
+        69,
+        77,
+        92,
+        109,
+        111,
+        137
       ],
-      "gameCode": "【阵容码】#心之钢#MjIwMDY3MzAyODc5ODA4NTYxNzk2ODQ2MTQ1ODg3",
+      "gameCode": "【阵容码】##MjIwMDY3MzAyODc5ODA4NTYxNzk2ODQ2MTQ1ODg3",
       "datajUrl": "https://www.dataj.cc/comp/155"
     },
     {
@@ -4910,20 +4910,20 @@ window.JCC_LINEUP_DATA = {
         }
       ],
       "conditions": [],
-      "count": 596,
-      "avg": 5.3,
+      "count": 687,
+      "avg": 5.33,
       "pickRate": 0.05,
-      "win": 5.2,
-      "top4": 33.89,
+      "win": 4.8,
+      "top4": 33.04,
       "placementDistribution": [
-        31,
-        51,
+        33,
         59,
-        61,
-        82,
-        100,
-        104,
-        108
+        66,
+        69,
+        92,
+        120,
+        126,
+        122
       ],
       "gameCode": "【阵容码】#赌妮蔻#MjIwMDY3MzAyODc5ODA4NTYxNzk2Mjk5NzEzMDYx",
       "datajUrl": "https://www.dataj.cc/comp/125"
@@ -5212,20 +5212,20 @@ window.JCC_LINEUP_DATA = {
         }
       ],
       "conditions": [],
-      "count": 264,
+      "count": 297,
       "avg": 5.11,
       "pickRate": 0.02,
-      "win": 6.44,
-      "top4": 37.5,
+      "win": 6.4,
+      "top4": 38.05,
       "placementDistribution": [
-        17,
-        25,
+        19,
+        28,
         24,
+        42,
+        38,
+        61,
         33,
-        33,
-        57,
-        29,
-        46
+        52
       ],
       "gameCode": "【阵容码】#摇滚VN#MjIwMDY3MzAyODc5ODA4NTYxNzk2Mjk4OTIwMzAx",
       "datajUrl": "https://www.dataj.cc/comp/136"
@@ -5363,7 +5363,7 @@ window.JCC_LINEUP_DATA = {
           "id": "dj-8583",
           "name": "沙滩流行乐器04-Bongos-邦戈鼓",
           "cost": 0,
-          "img": "",
+          "img": "https://img.dataj.cc/images/s19/hero/s19_head_beachpop_instrument04.png",
           "local": false,
           "datajHeroId": "8583",
           "compHeroId": "2597",
@@ -5378,7 +5378,7 @@ window.JCC_LINEUP_DATA = {
           "id": "dj-8581",
           "name": "沙滩流行乐器02-Ukelele-尤克里里",
           "cost": 0,
-          "img": "",
+          "img": "https://img.dataj.cc/images/s19/hero/s19_head_beachpop_instrument02.png",
           "local": false,
           "datajHeroId": "8581",
           "compHeroId": "2598",
@@ -5499,20 +5499,20 @@ window.JCC_LINEUP_DATA = {
           "level": 2
         }
       ],
-      "count": 201,
-      "avg": 5.39,
+      "count": 241,
+      "avg": 5.3,
       "pickRate": 0.02,
-      "win": 1.99,
-      "top4": 33.83,
+      "win": 2.49,
+      "top4": 35.27,
       "placementDistribution": [
-        4,
-        21,
-        20,
+        6,
+        28,
         23,
-        29,
-        26,
-        39,
-        39
+        28,
+        35,
+        31,
+        46,
+        44
       ],
       "gameCode": "【阵容码】#救生员值班中#MjIwMDY3MzAyODc5ODA4NTYxNzk2ODk4NDE2NjUx",
       "datajUrl": "https://www.dataj.cc/comp/146"
@@ -5544,7 +5544,7 @@ window.JCC_LINEUP_DATA = {
           "key": "DA_Smeech19",
           "id": "919958",
           "name": "史密奇",
-          "cost": 7,
+          "cost": 5,
           "img": "assets/heroes/919958.jpg",
           "local": true,
           "datajHeroId": "7552",
@@ -5817,34 +5817,23 @@ window.JCC_LINEUP_DATA = {
               "datajEquipId": "2044"
             }
           ]
-        },
-        {
-          "unitKey": "DA_Jax19",
-          "items": [
-            {
-              "key": "dj-equip-2044",
-              "name": "秘法手套",
-              "icon": "assets/equips/dj-2044.png",
-              "datajEquipId": "2044"
-            }
-          ]
         }
       ],
       "conditions": [],
-      "count": 205,
-      "avg": 5.35,
+      "count": 247,
+      "avg": 5.22,
       "pickRate": 0.02,
-      "win": 13.17,
-      "top4": 31.71,
+      "win": 13.36,
+      "top4": 33.6,
       "placementDistribution": [
-        27,
-        11,
-        12,
-        15,
-        27,
-        27,
-        34,
-        52
+        33,
+        14,
+        17,
+        19,
+        36,
+        30,
+        43,
+        55
       ],
       "gameCode": "【阵容码】#泽丽95#MjIwMDY3MzAyODc5ODA4NTYxNzk2Mjc1NTQzMjQw",
       "datajUrl": "https://www.dataj.cc/comp/141"
@@ -6087,20 +6076,20 @@ window.JCC_LINEUP_DATA = {
         }
       ],
       "conditions": [],
-      "count": 277,
-      "avg": 5.46,
+      "count": 313,
+      "avg": 5.43,
       "pickRate": 0.02,
-      "win": 3.61,
-      "top4": 31.05,
+      "win": 4.15,
+      "top4": 31.95,
       "placementDistribution": [
-        10,
-        25,
-        27,
-        24,
-        35,
-        49,
-        49,
-        58
+        13,
+        29,
+        32,
+        26,
+        36,
+        56,
+        56,
+        65
       ],
       "gameCode": "【阵容码】#赌德莱文#MjIwMDY3MzAyODc5ODA4NTYxNzk2Mjk5MTUyMjg3",
       "datajUrl": "https://www.dataj.cc/comp/128"
@@ -6374,20 +6363,20 @@ window.JCC_LINEUP_DATA = {
           "level": 2
         }
       ],
-      "count": 141,
-      "avg": 5.06,
+      "count": 170,
+      "avg": 5.09,
       "pickRate": 0.01,
-      "win": 4.26,
-      "top4": 39.72,
+      "win": 4.12,
+      "top4": 37.65,
       "placementDistribution": [
-        6,
-        8,
-        18,
-        24,
-        18,
-        33,
-        19,
-        15
+        7,
+        9,
+        22,
+        26,
+        22,
+        45,
+        22,
+        17
       ],
       "gameCode": "【阵容码】#举高点，提伯斯！我看不到舞台#MjIwMDY3MzAyODc5ODA4NTYxNzk2ODk4MTkxNDgx",
       "datajUrl": "https://www.dataj.cc/comp/148"
@@ -6631,20 +6620,20 @@ window.JCC_LINEUP_DATA = {
           "level": 1
         }
       ],
-      "count": 75,
-      "avg": 5.23,
+      "count": 89,
+      "avg": 5.16,
       "pickRate": 0.01,
-      "win": 1.33,
-      "top4": 34.67,
+      "win": 3.37,
+      "top4": 35.96,
       "placementDistribution": [
-        1,
-        5,
-        10,
-        10,
-        19,
+        3,
+        7,
+        11,
+        11,
+        22,
         8,
-        8,
-        14
+        9,
+        18
       ],
       "gameCode": "【阵容码】#狂斧渐强音#MjIwMDY3MzAyODc5ODA4NTYxNzk2ODk4NzQxNDA1",
       "datajUrl": "https://www.dataj.cc/comp/144"
@@ -6968,23 +6957,302 @@ window.JCC_LINEUP_DATA = {
         }
       ],
       "conditions": [],
-      "count": 94,
-      "avg": 5.48,
+      "count": 106,
+      "avg": 5.56,
       "pickRate": 0.01,
-      "win": 2.13,
-      "top4": 32.98,
+      "win": 2.83,
+      "top4": 30.19,
       "placementDistribution": [
-        2,
+        3,
         12,
         6,
         11,
-        13,
-        13,
-        12,
-        25
+        15,
+        16,
+        15,
+        28
       ],
       "gameCode": "【阵容码】#兔兔牛牛#MjIwMDY3MzAyODc5ODA4NTYxNzk2Mjk4NTc0MDk0",
       "datajUrl": "https://www.dataj.cc/comp/133"
+    },
+    {
+      "clusterId": "147",
+      "rank": 25,
+      "tier": "D",
+      "title": "齿痕",
+      "mainTrait": "离子火花",
+      "carryKey": "DA_Elise19",
+      "units": [
+        {
+          "key": "DA_Elise19",
+          "id": "919060",
+          "name": "伊莉丝",
+          "cost": 1,
+          "img": "assets/heroes/919060.jpg",
+          "local": true,
+          "datajHeroId": "1550",
+          "compHeroId": "2603",
+          "star": 3,
+          "position": "2,2",
+          "isCarry": true,
+          "isSubCarry": false,
+          "isCore": true
+        },
+        {
+          "key": "DA_Shyvana19",
+          "id": "919102",
+          "name": "希瓦娜",
+          "cost": 4,
+          "img": "assets/heroes/919102.jpg",
+          "local": true,
+          "datajHeroId": "4562",
+          "compHeroId": "2605",
+          "star": null,
+          "position": "1,3",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": true
+        },
+        {
+          "key": "DA_Aurora19",
+          "id": "919893",
+          "name": "阿萝拉",
+          "cost": 4,
+          "img": "assets/heroes/919893.jpg",
+          "local": true,
+          "datajHeroId": "4552",
+          "compHeroId": "2606",
+          "star": null,
+          "position": "4,2",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": true
+        },
+        {
+          "key": "DA_Gwen19",
+          "id": "919887",
+          "name": "格温",
+          "cost": 5,
+          "img": "assets/heroes/919887.jpg",
+          "local": true,
+          "datajHeroId": "5554",
+          "compHeroId": "2607",
+          "star": null,
+          "position": "2,3",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false
+        },
+        {
+          "key": "DA_Nunu19",
+          "id": "919020",
+          "name": "努努和威朗普",
+          "cost": 5,
+          "img": "assets/heroes/919020.jpg",
+          "local": true,
+          "datajHeroId": "5559",
+          "compHeroId": "2611",
+          "star": null,
+          "position": "3,3",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false
+        },
+        {
+          "key": "DA_Jinx19",
+          "id": "919222",
+          "name": "金克丝",
+          "cost": 4,
+          "img": "assets/heroes/919222.jpg",
+          "local": true,
+          "datajHeroId": "4557",
+          "compHeroId": "2604",
+          "star": null,
+          "position": "4,1",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false
+        },
+        {
+          "key": "DA_Tibbers19",
+          "id": "919986",
+          "name": "提伯斯",
+          "cost": 3,
+          "img": "assets/heroes/919986.jpg",
+          "local": true,
+          "datajHeroId": "3565",
+          "compHeroId": "2609",
+          "star": null,
+          "position": "1,4",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false
+        },
+        {
+          "key": "DA_Swain19",
+          "id": "919050",
+          "name": "斯维因",
+          "cost": 3,
+          "img": "assets/heroes/919050.jpg",
+          "local": true,
+          "datajHeroId": "3563",
+          "compHeroId": "2610",
+          "star": null,
+          "position": "2,4",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false
+        },
+        {
+          "key": "DA_Annie19",
+          "id": "919001",
+          "name": "安妮",
+          "cost": 2,
+          "img": "assets/heroes/919001.jpg",
+          "local": true,
+          "datajHeroId": "2550",
+          "compHeroId": "2608",
+          "star": null,
+          "position": "3,4",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false
+        }
+      ],
+      "traits": [
+        {
+          "key": "85820103",
+          "name": "离子火花",
+          "style": 3,
+          "level": 3,
+          "numList": "3|5|7"
+        },
+        {
+          "key": "85970102",
+          "name": "主唱",
+          "style": 2,
+          "level": 2,
+          "numList": "2|4|6"
+        },
+        {
+          "key": "85780101",
+          "name": "法师",
+          "style": 1,
+          "level": 1,
+          "numList": "2|4|6"
+        },
+        {
+          "key": "85900101",
+          "name": "迪斯科",
+          "style": 4,
+          "level": 1,
+          "numList": "1"
+        },
+        {
+          "key": "84690101",
+          "name": "灵罗吉他",
+          "style": 4,
+          "level": 1,
+          "numList": "1"
+        }
+      ],
+      "builds": [
+        {
+          "unitKey": "DA_Elise19",
+          "items": [
+            {
+              "key": "DA_HandOfJustice",
+              "name": "正义之手",
+              "icon": "assets/equips/577.png",
+              "datajEquipId": "2039"
+            },
+            {
+              "key": "DA_JeweledGauntlet",
+              "name": "珠光护手",
+              "icon": "assets/equips/565.png",
+              "datajEquipId": "2038"
+            },
+            {
+              "key": "DA_StrikersFlail",
+              "name": "强袭者的链枷",
+              "icon": "assets/equips/617.png",
+              "datajEquipId": "2042"
+            }
+          ]
+        },
+        {
+          "unitKey": "DA_Shyvana19",
+          "items": [
+            {
+              "key": "DA_WarmogsArmor",
+              "name": "狂徒铠甲",
+              "icon": "assets/equips/597.png",
+              "datajEquipId": "2034"
+            },
+            {
+              "key": "DA_GargoyleStoneplate",
+              "name": "石像鬼石板甲",
+              "icon": "assets/equips/581.png",
+              "datajEquipId": "2028"
+            },
+            {
+              "key": "DA_SpiritVisage",
+              "name": "振奋盔甲",
+              "icon": "assets/equips/31012.png",
+              "datajEquipId": "2025"
+            }
+          ]
+        },
+        {
+          "unitKey": "DA_Aurora19",
+          "items": [
+            {
+              "key": "DA_VoidStaff",
+              "name": "虚空之杖",
+              "icon": "assets/equips/31008.png",
+              "datajEquipId": "2011"
+            },
+            {
+              "key": "DA_SpearOfShojin",
+              "name": "朔极之矛",
+              "icon": "assets/equips/525.png",
+              "datajEquipId": "2004"
+            },
+            {
+              "key": "DA_Morellonomicon",
+              "name": "莫雷洛秘典",
+              "icon": "assets/equips/561.png",
+              "datajEquipId": "2020"
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "id": "10815",
+          "type": "hex",
+          "name": "齿痕",
+          "desc": "获得1个【伊莉丝】。你最强大的那个【伊莉丝】成为一个魔法刺客，且可以噬咬敌人1次。她在获得击杀后，可以再次噬咬低生命值的敌人。",
+          "level": 1
+        }
+      ],
+      "count": 43,
+      "avg": 6.05,
+      "pickRate": 0,
+      "win": 2.33,
+      "top4": 18.6,
+      "placementDistribution": [
+        1,
+        1,
+        3,
+        3,
+        8,
+        6,
+        8,
+        13
+      ],
+      "gameCode": "【阵容码】#齿痕#MjIwMDY3MzAyODc5ODA4NTYxNzk2ODk4Mjg3MDY1",
+      "datajUrl": "https://www.dataj.cc/comp/147"
     }
   ]
 };
