@@ -1,19 +1,19 @@
 {
-  "tradeDate": "2026-12-17",
-  "generatedAt": "2026-12-17T07:10:03.881Z",
+  "tradeDate": "2026-12-18",
+  "generatedAt": "2026-12-18T07:10:06.281Z",
   "mode": "live",
   "summary": {
-    "sentimentScore": 59.8,
+    "sentimentScore": 58.1,
     "temperature": "中性",
-    "percentile": 33,
-    "change": 1.1,
-    "bullish": 0.067,
-    "neutral": 0.881,
-    "bearish": 0.052,
-    "mentionCount": 1676,
-    "mentionChange": 0.046,
-    "crowding": 69,
-    "zScore": -0.56,
+    "percentile": 0,
+    "change": -1.7,
+    "bullish": 0.058,
+    "neutral": 0.887,
+    "bearish": 0.055,
+    "mentionCount": 1559,
+    "mentionChange": -0.07,
+    "crowding": 57,
+    "zScore": -1.98,
     "signal": {
       "level": "neutral",
       "label": "中性 · 观察",
@@ -24,28 +24,15 @@
   },
   "market": {
     "indexName": "上证指数",
-    "indexPrice": 3616.04,
-    "indexChange": -0.17,
+    "indexPrice": 3619.74,
+    "indexChange": 0.1,
     "turnover": "1.35 万亿",
     "limitUp": 10,
     "limitDown": null,
-    "advance": 2585,
-    "decline": 2479,
-    "breadth": 51,
+    "advance": 1607,
+    "decline": 3459,
+    "breadth": 31.7,
     "kline": [
-      {
-        "date": "2026-08-06",
-        "open": 3864.27,
-        "close": 3900.35,
-        "high": 3902.05,
-        "low": 3864.27,
-        "volume": 588555280,
-        "amount": 1166818677225.2,
-        "amplitude": 0.97,
-        "changePercent": 0.57,
-        "changeAmount": 21.92,
-        "turnover": 1.21
-      },
       {
         "date": "2026-08-07",
         "open": 3896.49,
@@ -265,7 +252,7 @@
         "amplitude": 1.51,
         "changePercent": 0.86,
         "changeAmount": 34.12,
-        "turnover": 1.19
+        "turnover": 1.18
       },
       {
         "date": "2026-09-01",
@@ -1202,6 +1189,19 @@
         "changePercent": -0.17,
         "changeAmount": -6.1,
         "turnover": 0.8
+      },
+      {
+        "date": "2026-12-18",
+        "open": 3625.95,
+        "close": 3619.74,
+        "high": 3641.24,
+        "low": 3603.73,
+        "volume": 423009350,
+        "amount": 620427172292.1,
+        "amplitude": 1.04,
+        "changePercent": 0.1,
+        "changeAmount": 3.7,
+        "turnover": 0.87
       }
     ]
   },
@@ -1210,35 +1210,35 @@
       "key": "guba",
       "name": "东方财富股吧",
       "weight": 0.65,
-      "score": 51,
-      "volume": 1167,
-      "change": 0.05,
+      "score": 50.2,
+      "volume": 1156,
+      "change": -0.07,
       "stance": {
-        "bullish": 0.067,
-        "neutral": 0.881,
-        "bearish": 0.052
+        "bullish": 0.058,
+        "neutral": 0.887,
+        "bearish": 0.055
       }
     },
     {
       "key": "popularity",
       "name": "东方财富人气",
       "weight": 0.25,
-      "score": 87.1,
-      "volume": 1676,
-      "change": 0.05,
+      "score": 86.8,
+      "volume": 1559,
+      "change": -0.07,
       "stance": {
-        "bullish": 0.067,
-        "neutral": 0.881,
-        "bearish": 0.052
+        "bullish": 0.058,
+        "neutral": 0.887,
+        "bearish": 0.055
       }
     },
     {
       "key": "market",
       "name": "东方财富行情",
       "weight": 0.1,
-      "score": 49.4,
+      "score": 38,
       "volume": 100,
-      "change": -0.002,
+      "change": 0.001,
       "stance": {
         "bullish": 0,
         "neutral": 1,
@@ -1250,7 +1250,7 @@
     {
       "key": "sentiment-z",
       "label": "情绪 Z-Score",
-      "value": "-0.56",
+      "value": "-1.98",
       "threshold": "≥ +2.00",
       "passed": false,
       "detail": "情绪温度显著高于近期均值"
@@ -1266,7 +1266,7 @@
     {
       "key": "crowding",
       "label": "交易拥挤度",
-      "value": "69 / 100",
+      "value": "57 / 100",
       "threshold": "≥ 75",
       "passed": false,
       "detail": "由市场宽度、成交额与涨跌停结构合成"
@@ -1315,6 +1315,11 @@
       "date": "2026-12-17",
       "score": 59.8,
       "volume": 1676
+    },
+    {
+      "date": "2026-12-18",
+      "score": 58.1,
+      "volume": 1559
     }
   ],
   "topics": [
@@ -1322,37 +1327,37 @@
       "name": "银行",
       "heat": 100,
       "change": 0,
-      "stance": "neutral"
-    },
-    {
-      "name": "AI 应用",
-      "heat": 37.2,
-      "change": -0.04,
       "stance": "bullish"
     },
     {
       "name": "医药",
-      "heat": 31.9,
-      "change": -0.09,
+      "heat": 32.3,
+      "change": 0,
+      "stance": "bullish"
+    },
+    {
+      "name": "AI 应用",
+      "heat": 32.2,
+      "change": -0.05,
       "stance": "bullish"
     },
     {
       "name": "机器人",
-      "heat": 26.1,
+      "heat": 25.8,
       "change": 0,
       "stance": "bullish"
     },
     {
       "name": "汽车",
-      "heat": 21.6,
-      "change": -0.02,
-      "stance": "bullish"
+      "heat": 22.5,
+      "change": 0.01,
+      "stance": "neutral"
     },
     {
       "name": "券商",
-      "heat": 20.9,
-      "change": -0.03,
-      "stance": "neutral"
+      "heat": 22.2,
+      "change": 0.01,
+      "stance": "bearish"
     }
   ],
   "items": [
@@ -1364,10 +1369,10 @@
       "url": "https://guba.sina.com.cn/?s=thread&tid=749135&bid=1660",
       "stockCode": "601766",
       "stockName": "中国中车",
-      "readCount": 550,
+      "readCount": 561,
       "commentCount": 43,
       "publishedAt": "2026-11-28T16:00:00.000Z",
-      "metrics": "阅读 550 · 评论 43",
+      "metrics": "阅读 561 · 评论 43",
       "time": "00:00",
       "stance": "neutral",
       "heat": 76
@@ -1380,10 +1385,10 @@
       "url": "https://guba.sina.com.cn/?s=thread&tid=514985&bid=1560",
       "stockCode": "601857",
       "stockName": "中国石油",
-      "readCount": 452,
+      "readCount": 545,
       "commentCount": 41,
       "publishedAt": "2026-12-10T16:00:00.000Z",
-      "metrics": "阅读 452 · 评论 41",
+      "metrics": "阅读 545 · 评论 41",
       "time": "00:00",
       "stance": "neutral",
       "heat": 76
@@ -1396,10 +1401,10 @@
       "url": "https://guba.sina.com.cn/?s=thread&tid=299531&bid=1626",
       "stockCode": "002241",
       "stockName": "歌尔股份",
-      "readCount": 412,
+      "readCount": 489,
       "commentCount": 15,
       "publishedAt": "2026-12-10T16:00:00.000Z",
-      "metrics": "阅读 412 · 评论 15",
+      "metrics": "阅读 489 · 评论 15",
       "time": "00:00",
       "stance": "neutral",
       "heat": 73
@@ -1412,65 +1417,65 @@
       "url": "https://guba.sina.com.cn/?s=thread&tid=326759&bid=335",
       "stockCode": "600900",
       "stockName": "长江电力",
-      "readCount": 136,
+      "readCount": 151,
       "commentCount": 13,
       "publishedAt": "2026-12-11T16:00:00.000Z",
-      "metrics": "阅读 136 · 评论 13",
+      "metrics": "阅读 151 · 评论 13",
       "time": "00:00",
       "stance": "neutral",
       "heat": 71
     },
     {
       "source": "新浪股吧",
-      "author": "纯价投",
+      "author": "所有散户绿猪力权",
+      "title": "65炒到1134，笑死我了",
+      "content": "",
+      "url": "https://guba.sina.com.cn/?s=thread&tid=194893&bid=10376",
+      "stockCode": "300308",
+      "stockName": "中际旭创",
+      "readCount": 905,
+      "commentCount": 3,
+      "publishedAt": "2026-07-13T16:00:00.000Z",
+      "metrics": "阅读 905 · 评论 3",
+      "time": "00:00",
+      "stance": "neutral",
+      "heat": 71
+    },
+    {
+      "source": "新浪股吧",
+      "author": "人生犹如价投",
       "title": "信达投资有限公司日前完成对中国信达资产管",
       "content": "",
       "url": "https://guba.sina.com.cn/?s=thread&tid=949512&bid=977",
       "stockCode": "600000",
       "stockName": "浦发银行",
-      "readCount": 790,
+      "readCount": 796,
       "commentCount": 3,
       "publishedAt": "2026-10-22T16:00:00.000Z",
-      "metrics": "阅读 790 · 评论 3",
+      "metrics": "阅读 796 · 评论 3",
       "time": "00:00",
       "stance": "neutral",
-      "heat": 70
-    },
-    {
-      "source": "新浪股吧",
-      "author": "代号boess",
-      "title": "浦发银行前三季度净利润同比增4.52%，存款总额突破6万亿大",
-      "content": "",
-      "url": "https://guba.sina.com.cn/?s=thread&tid=949524&bid=977",
-      "stockCode": "600000",
-      "stockName": "浦发银行",
-      "readCount": 4368,
-      "commentCount": 0,
-      "publishedAt": "2026-10-30T16:00:00.000Z",
-      "metrics": "阅读 4,368 · 评论 0",
-      "time": "00:00",
-      "stance": "bullish",
-      "heat": 70
+      "heat": 71
     }
   ],
-  "narrative": "东方财富股吧今日纳入 1167 条有效样本，看多占比 7%，看空占比 5%。讨论最集中的方向是银行，当前情绪温度为 59.8，处于中性区间。当前情绪没有形成明显极值，反向交易的价值有限。",
+  "narrative": "东方财富股吧今日纳入 1156 条有效样本，看多占比 6%，看空占比 6%。讨论最集中的方向是银行，当前情绪温度为 58.1，处于中性区间。当前情绪没有形成明显极值，反向交易的价值有限。",
   "disclaimer": "数据来自东方财富公开股吧与行情页面，仅用于市场情绪研究，不构成投资建议。请遵守数据服务条款并控制抓取频率。",
   "meta": {
     "provider": "eastmoney",
     "stocksCovered": 50,
     "requestedStocks": 50,
     "uniqueStocks": 50,
-    "uniqueAuthors": 682,
+    "uniqueAuthors": 648,
     "sourceBreakdown": {
-      "sina-guba": 1167
+      "sina-guba": 1156
     },
-    "postCount": 1167,
+    "postCount": 1156,
     "spamCount": 2,
-    "duplicateCount": 331,
-    "historyDays": 6,
+    "duplicateCount": 342,
+    "historyDays": 7,
     "quality": {
       "version": 1,
-      "score": 96.4,
+      "score": 96.8,
       "grade": "A",
       "publishable": true,
       "seedEligible": true,
@@ -1479,12 +1484,12 @@
       "requestedStocks": 50,
       "coveredStocks": 50,
       "stockCount": 50,
-      "postCount": 1167,
-      "uniqueAuthors": 682,
-      "duplicateRate": 0.221,
-      "neutralShare": 0.881,
-      "historyDays": 6,
-      "duplicateCount": 331,
+      "postCount": 1156,
+      "uniqueAuthors": 648,
+      "duplicateRate": 0.228,
+      "neutralShare": 0.887,
+      "historyDays": 7,
+      "duplicateCount": 342,
       "marketComplete": true,
       "gates": {
         "minCoverageRate": 0.7,
@@ -1494,7 +1499,7 @@
       },
       "reasons": [],
       "warnings": [
-        "重复或限流样本占 22%"
+        "重复或限流样本占 23%"
       ]
     },
     "partial": false,
@@ -1503,14 +1508,14 @@
     "rawSourceBreakdown": {
       "fallback:sina-guba": 1500
     },
-    "marketTradeDate": "2026-12-17",
-    "sentimentTradeDate": "2026-12-17",
-    "marketUpdatedAt": "2026-12-17T07:10:03.881Z",
+    "marketTradeDate": "2026-12-18",
+    "sentimentTradeDate": "2026-12-18",
+    "marketUpdatedAt": "2026-12-18T07:10:06.281Z",
     "published": true,
     "files": {
-      "rawPosts": "data/eastmoney/raw/2026-12-17/posts.jsonl",
-      "rawMarket": "data/eastmoney/raw/2026-12-17/market.json",
-      "daily": "data/eastmoney/daily/2026-12-17.json"
+      "rawPosts": "data/eastmoney/raw/2026-12-18/posts.jsonl",
+      "rawMarket": "data/eastmoney/raw/2026-12-18/market.json",
+      "daily": "data/eastmoney/daily/2026-12-18.json"
     }
   }
 }

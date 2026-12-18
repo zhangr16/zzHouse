@@ -26,6 +26,28 @@
     "9481",
   ]);
 
+  const EQUIP_COMPONENT_IDS = new Set([
+    "1001",
+    "1002",
+    "1003",
+    "1004",
+    "1005",
+    "1006",
+    "1007",
+    "1008",
+    "1009",
+    "1010",
+  ]);
+
+  const EQUIP_HERO_TIER_RANK = {
+    "S+": 6,
+    S: 5,
+    A: 4,
+    B: 3,
+    C: 2,
+    D: 1,
+  };
+
   const ITEM_NAME_ALIASES = new Map([
     [normalizeName("制作人纹章"), "音乐制作人纹章"],
     [normalizeName("音乐制作人纹章"), "制作人纹章"],
@@ -182,7 +204,7 @@
     return `${pathname}${separator}setId=${SET_ID}${versionQuery}`;
   }
 
-  async function mapLimit(items, limit, worker) {
+  async function mapLimit(items, limit, worker, delayMs = 120) {
     const results = new Array(items.length);
     let cursor = 0;
     const runners = Array.from({ length: Math.min(limit, items.length) }, async () => {
@@ -190,11 +212,77 @@
         const index = cursor;
         cursor += 1;
         results[index] = await worker(items[index], index);
-        await sleep(120);
+        if (delayMs > 0) await sleep(delayMs);
       }
     });
     await Promise.all(runners);
     return results;
+  }
+
+  function compactEquipHeroRows(rows) {
+    const sorted = (Array.isArray(rows) ? rows : [])
+      .slice()
+      .sort(
+        (a, b) =>
+          (EQUIP_HERO_TIER_RANK[String(b?.tier || "").toUpperCase()] || 0) -
+            (EQUIP_HERO_TIER_RANK[String(a?.tier || "").toUpperCase()] || 0) ||
+          finiteNumber(b?.top4Rate) - finiteNumber(a?.top4Rate) ||
+          finiteNumber(b?.sampleCount) - finiteNumber(a?.sampleCount)
+      );
+    const picked = [];
+    const seen = new Set();
+    const add = (row) => {
+      const heroId = String(row?.heroId || "");
+      if (!heroId || seen.has(heroId)) return;
+      seen.add(heroId);
+      picked.push([
+        heroId,
+        String(row.name || ""),
+        finiteNumber(row.price),
+        finiteNumber(row.sampleCount),
+        finiteNumber(row.top4Rate),
+        finiteNumber(row.topRate),
+        finiteNumber(row.avgPlacement),
+        String(row.tier || "").toUpperCase(),
+        Number.isFinite(Number(row.placementDelta)) ? Number(row.placementDelta) : null,
+      ]);
+    };
+    sorted.slice(0, 6).forEach(add);
+    [1, 2, 3, 4, 5, 7].forEach((cost) => {
+      sorted.filter((row) => finiteNumber(row?.price) === cost).slice(0, 4).forEach(add);
+    });
+    return picked;
+  }
+
+  async function fetchEquipHeroRankings(liveItems, gameVersion, options = {}) {
+    const equipIds = uniqueBy(
+      (liveItems || [])
+        .map((row) => String(row?.equipId || ""))
+        .filter((equipId) => equipId && !EQUIP_COMPONENT_IDS.has(equipId)),
+      (equipId) => equipId
+    );
+    const rows = await mapLimit(
+      equipIds,
+      6,
+      async (equipId) => {
+        try {
+          const data = await fetchJson(
+            datajPath(`/stats/equip/${encodeURIComponent(equipId)}/heroes`, gameVersion),
+            {
+              ...options,
+              timeoutMs: Math.min(options.timeoutMs || REQUEST_TIMEOUT_MS, 20000),
+              retries: Math.min(options.retries || REQUEST_RETRIES, 2),
+              label: `equip/${equipId}/heroes`,
+            }
+          );
+          return [equipId, compactEquipHeroRows(data)];
+        } catch (error) {
+          return [equipId, []];
+        }
+      },
+      40
+    );
+    return Object.fromEntries(rows.filter(([, list]) => list.length));
   }
 
   function buildOldItemContext(oldDataJ, oldLineup, localData, fitData) {
@@ -955,7 +1043,7 @@
     const oldVersion = String(oldDataJ.gameVersion || "");
 
     notify({ phase: "version", message: "读取 DataJ 当前版本…" });
-    let gameVersion = oldVersion || "19.1a";
+    let gameVersion = oldVersion || "19.2";
     let versionRows = [];
     try {
       versionRows = (await fetchJson(`/gamedata/gameVersion?setId=${SET_ID}`, {
@@ -995,6 +1083,8 @@
       fetchJson(datajPath("/comp/rank", gameVersion), { ...fetchOptions, label: "comp/rank" }),
     ]);
     const gameData = gameDataPromise ? await gameDataPromise : null;
+    notify({ phase: "equip-heroes", message: "读取装备适配弈子评级…" });
+    const equipHeroRankings = await fetchEquipHeroRankings(liveItems || [], gameVersion, fetchOptions);
 
     notify({ phase: "build", message: "整理弈子与装备数据…" });
     const battleCount =
@@ -1004,6 +1094,10 @@
     const updatedAt = shanghaiDate(summary?.dataUpdatedAt);
     const itemContext = buildOldItemContext(oldDataJ, oldLineup, localData, fitData || { items: [] });
     const { items, itemsById } = buildDataJItems(liveItems || [], itemContext, gameData);
+    Object.entries(equipHeroRankings).forEach(([equipId, rows]) => {
+      const item = itemsById.get(String(equipId));
+      if (item && rows.length) item.equipHeroes = rows;
+    });
     const heroes = buildDataJHeroes(localData, oldDataJ, liveHeroes || [], itemsById);
     const lookup = buildHeroLookup(localData, oldDataJ, oldLineup, gameData, liveHeroes || []);
     const specialEquips = buildSpecialEquips(liveSpecialEquips || [], itemContext, itemsById, lookup);
@@ -1080,6 +1174,7 @@
   return {
     syncSnapshots,
     fetchJson,
+    fetchEquipHeroRankings,
     shanghaiDate,
     normalizeName,
     SET_ID,

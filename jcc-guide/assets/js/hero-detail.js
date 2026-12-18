@@ -7,7 +7,7 @@
   let EQUIP_FIT = window.JCC_EQUIP_FIT_DATA || { items: [] };
 
   const API_BASE = "https://www.dataj.cc/api/web";
-  const API_QUERY = "setId=19&gameVersion=19.1a";
+  const API_QUERY = `setId=19&gameVersion=${encodeURIComponent(DATAJ.gameVersion || LINEUPS.gameVersion || "19.2")}`;
   const ROW_COUNT = 4;
   const COL_COUNT = 7;
   const MIN_POSITION_SAMPLE = 20;

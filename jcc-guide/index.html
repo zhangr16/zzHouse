@@ -153,7 +153,7 @@
             <span class="section-kicker">COMPS · TIER LIST &amp; FAVORITES</span>
             <h2 id="lineups-title">阵容评级榜单</h2>
           </div>
-          <p>按金铲铲 S19 版本 19.1a 的真实对局样本排列，采用 S/A/B/C/D 评级，默认展示全部阵容；点击核心弈子查看完整阵容、运营思路与站位，阵容码可直接复制。</p>
+          <p id="lineupDescription">按金铲铲 S19 版本 19.2 的真实对局样本排列，采用 S/A/B/C/D 评级，默认展示全部阵容；展开阵容可查看对局优劣势推演、完整阵容、运营思路与站位，阵容码可直接复制。</p>
         </div>
 
         <div class="lineup-toolbar">
@@ -227,7 +227,7 @@
               <span class="section-kicker">CHAMPION &amp; EQUIPMENT LOADOUTS</span>
               <h2 id="catalog-title">弈子装备</h2>
             </div>
-            <p>装备出场率、平均排名、前四率、登顶率与推荐英雄速查，点击弈子可查看完整资料。</p>
+            <p>按装备查看适配弈子与单装备评级，展开可看装备数据、适配弈子和推荐阵容；点击弈子头像查看完整资料。</p>
           </div>
 
           <div class="equip-view-panel" id="heroViewPanel" hidden>
@@ -276,68 +276,51 @@
             <div class="equip-fit-module equip-stats-module" id="equip-fit" aria-labelledby="equipFitTitle">
               <div class="equip-stats-head">
                 <div>
-                  <span class="section-kicker">EQUIPMENT STATS</span>
-                  <h3 id="equipFitTitle">装备统计</h3>
-                  <p>按版本查看装备出场率、平均排名、前四率、登顶率与推荐携带英雄。</p>
+                  <span class="section-kicker">PERFECT EQUIPMENT</span>
+                  <h3 id="equipFitTitle">完美装备</h3>
+                  <p>按装备查看适配弈子，评级取自该装备下的金铲铲对局表现。</p>
                 </div>
-                <span class="equip-stats-version"><b>19.1a</b><small>95,071 局</small></span>
+                <span class="equip-stats-version"><b id="equipStatsVersion">19.2</b><small id="equipStatsBattleCount">18,456 局</small></span>
               </div>
 
-              <div class="equip-stats-toolbar">
-                <label class="equip-stats-select">
-                  <span>版本</span>
-                  <select id="equipFitVersion" aria-label="数据版本">
-                    <option>19.1a（95,071 局）</option>
-                  </select>
-                </label>
-                <label class="search-box equip-stats-search">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
-                  <input id="equipFitSearchInput" type="search" placeholder="搜索装备名称或推荐英雄" autocomplete="off">
-                </label>
-                <div class="equip-stats-types" role="group" aria-label="装备类型">
-                  <span>类型</span>
-                  <div class="equip-stats-type-tabs" id="equipFitTypeTabs"></div>
+              <div class="equip-best-toolbar">
+                <div class="equip-best-toolbar-top">
+                  <label class="search-box equip-stats-search equip-best-search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+                    <input id="equipFitSearchInput" type="search" placeholder="搜索装备、弈子或羁绊" autocomplete="off">
+                  </label>
+                  <div class="equip-best-sort" role="group" aria-label="排序方式">
+                    <span>排序依据</span>
+                    <div class="equip-best-sort-tabs" id="equipFitSortTabs">
+                      <button class="equip-best-option active" type="button" data-equip-fit-sort-option="score" aria-pressed="true">评级</button>
+                      <button class="equip-best-option" type="button" data-equip-fit-sort-option="pick" aria-pressed="false">出场率</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="equip-best-filter-row">
+                  <span class="equip-best-filter-label">弈子</span>
+                  <div class="equip-best-option-group" id="equipFitCostTabs" role="group" aria-label="按弈子费用筛选"></div>
+                </div>
+                <div class="equip-best-filter-row">
+                  <span class="equip-best-filter-label">装备</span>
+                  <div class="equip-best-option-group" id="equipFitTypeTabs" role="group" aria-label="装备类型"></div>
                 </div>
               </div>
 
               <div class="equip-stats-result">
                 <span>共 <b id="equipFitCount">32</b> 件装备</span>
-                <span>点击表头切换正序/倒序 · 点击装备行查看详情</span>
+                <span>点击装备卡展开详情 · 点击弈子头像查看完整资料</span>
               </div>
 
-              <div class="equip-stats-table-wrap">
-                <table class="equip-stats-table">
-                  <thead>
-                    <tr>
-                      <th scope="col" class="equip-stats-equip-col" data-equip-fit-sort="name">
-                        <button type="button">装备 <span aria-hidden="true">↕</span></button>
-                      </th>
-                      <th scope="col" data-equip-fit-sort="pick">
-                        <button type="button">出场率 <span aria-hidden="true">↕</span></button>
-                      </th>
-                      <th scope="col" data-equip-fit-sort="avg">
-                        <button type="button">平均排名 <span aria-hidden="true">↕</span></button>
-                      </th>
-                      <th scope="col" data-equip-fit-sort="top4">
-                        <button type="button">前四率 <span aria-hidden="true">↕</span></button>
-                      </th>
-                      <th scope="col" data-equip-fit-sort="win">
-                        <button type="button">登顶率 <span aria-hidden="true">↕</span></button>
-                      </th>
-                      <th scope="col">推荐英雄</th>
-                    </tr>
-                  </thead>
-                  <tbody id="equipFitTableBody"></tbody>
-                </table>
-              </div>
+              <div class="equip-best-grid" id="equipFitGrid" aria-live="polite"></div>
               <div class="equip-stats-empty" id="equipFitEmpty" hidden>
                 <span>⌕</span>
                 <h3>没有匹配的装备</h3>
-                <p>换一个装备名、别名或推荐英雄关键词试试。</p>
+                <p>换一个装备名、弈子或费用条件试试。</p>
               </div>
 
               <p class="starter-source" id="equipSourceNote">
-                数据口径：金铲铲 S19 装备与特殊装备统计，页面加载时读取最新同步快照；缺失的装备使用补充样本。
+                数据口径：金铲铲 S19 装备适配弈子统计，页面加载时读取最新同步快照。
               </p>
             </div>
           </div>
