@@ -9683,6 +9683,7 @@ body.sponsor-open {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   align-items: start;
+  grid-auto-flow: dense;
 }
 
 .equip-best-card {
@@ -9702,6 +9703,7 @@ body.sponsor-open {
 }
 
 .equip-best-card.is-expanded {
+  grid-column: 1 / -1;
   background:
     linear-gradient(135deg, rgba(139, 92, 246, 0.13), rgba(255, 255, 255, 0.018)),
     rgba(10, 15, 28, 0.82);
@@ -10746,28 +10748,14 @@ body.copy-fallback-open {
 
 .lineup-detail-body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 330px;
-  gap: 13px;
+  grid-template-columns: minmax(0, 1fr);
   margin-top: 12px;
-}
-
-.lineup-detail-operation {
-  min-width: 0;
-  padding: 11px 12px;
-  background: rgba(255, 255, 255, 0.022);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 9px;
-}
-
-.lineup-detail-operation h4 {
-  margin: 0;
-  color: color-mix(in srgb, var(--tier-color) 64%, #eef2fa);
-  font-size: 11.5px;
-  font-weight: 800;
 }
 
 .lineup-detail-body .lineup-team-position {
   align-self: start;
+  width: 100%;
+  max-width: none;
 }
 
 @media (max-width: 1100px) {

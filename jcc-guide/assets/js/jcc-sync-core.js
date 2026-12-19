@@ -230,11 +230,14 @@
           finiteNumber(b?.sampleCount) - finiteNumber(a?.sampleCount)
       );
     const picked = [];
-    const seen = new Set();
+    const seenHeroIds = new Set();
+    const seenHeroNames = new Set();
     const add = (row) => {
       const heroId = String(row?.heroId || "");
-      if (!heroId || seen.has(heroId)) return;
-      seen.add(heroId);
+      const nameKey = normalizeName(row?.name);
+      if (!heroId || seenHeroIds.has(heroId) || (nameKey && seenHeroNames.has(nameKey))) return;
+      seenHeroIds.add(heroId);
+      if (nameKey) seenHeroNames.add(nameKey);
       picked.push([
         heroId,
         String(row.name || ""),
@@ -252,6 +255,20 @@
       sorted.filter((row) => finiteNumber(row?.price) === cost).slice(0, 4).forEach(add);
     });
     return picked;
+  }
+
+  function dedupeHeroRows(rows) {
+    const seenHeroIds = new Set();
+    const seenHeroNames = new Set();
+    return (Array.isArray(rows) ? rows : []).filter((hero) => {
+      const heroId = String(hero?.heroId || "");
+      const nameKey = normalizeName(hero?.name);
+      if (!heroId && !nameKey) return false;
+      if ((heroId && seenHeroIds.has(heroId)) || (nameKey && seenHeroNames.has(nameKey))) return false;
+      if (heroId) seenHeroIds.add(heroId);
+      if (nameKey) seenHeroNames.add(nameKey);
+      return true;
+    });
   }
 
   async function fetchEquipHeroRankings(liveItems, gameVersion, options = {}) {
@@ -395,7 +412,7 @@
         avg: finiteNumber(row.avgPlacement),
         top4: finiteNumber(row.top4Rate),
         win: finiteNumber(row.topRate),
-        recommendedHeroes: (row.recommendedHeroes || []).map((hero) => ({
+        recommendedHeroes: dedupeHeroRows(row.recommendedHeroes).map((hero) => ({
           datajHeroId: String(hero.heroId),
           name: hero.name,
           count: finiteNumber(hero.sampleCount),
@@ -884,7 +901,7 @@
 
     const builds = [];
     units.forEach((unit) => {
-      const ids = uniqueBy(groups.get(String(unit.compHeroId || "")) || [], (id) => id).slice(0, 3);
+      const ids = (groups.get(String(unit.compHeroId || "")) || []).slice(0, 3);
       if (!ids.length) return;
       builds.push({
         unitKey: unit.key,

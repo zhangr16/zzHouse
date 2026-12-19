@@ -147,17 +147,11 @@
         threeStarPlacement: djHero.threeStarPlacement,
         source: "DataJ",
       };
-      const seen = new Set();
       const datajItems = (djHero.equips || [])
         .map((equip) => djEquipById.get(String(equip.equipId)))
         .filter(Boolean)
-        .map(datajItemObject)
-        .filter((item) => {
-          const key = normalize(item.name);
-          if (seen.has(key)) return false;
-          seen.add(key);
-          return true;
-        });
+        .map(datajItemObject);
+      const seen = new Set(datajItems.map((item) => normalize(item.name)));
       const fallbackItems = (hero.items || []).filter((item) => !seen.has(normalize(item.name)));
       hero.items = datajItems.concat(fallbackItems).slice(0, 5);
       hero.itemsSource = datajItems.length ? "DataJ" : "MetaTFT";
@@ -759,7 +753,7 @@
     const lineupDescription = document.querySelector("#lineupDescription");
     if (lineupDescription) {
       const version = lineup?.gameVersion || DATAJ?.gameVersion || data.meta?.datajVersion || "19.2";
-      lineupDescription.textContent = `按金铲铲 S19 版本 ${version} 的真实对局样本排列，采用 S/A/B/C/D 评级，默认展示全部阵容；展开阵容可查看对局优劣势推演、完整阵容、运营思路与站位，阵容码可直接复制。`;
+      lineupDescription.textContent = `按金铲铲 S19 版本 ${version} 的真实对局样本排列，采用 S/A/B/C/D 评级，默认展示全部阵容；展开阵容可查看完整阵容与站位图，阵容码可直接复制。`;
     }
 
     const equipSourceNote = document.querySelector("#equipSourceNote");
@@ -2401,7 +2395,6 @@
   function lineupDetailPanel(lineup) {
     const isFavorite = favoriteCompIds.has(String(lineup.clusterId));
     const code = lineupCodeFor(lineup);
-    const operations = lineupOperationGuides(lineup);
     const traits = lineup.traits.map(lineupTraitBadge).join("");
     const stats = [
       ["平均名次", formatPlace(lineup.avg)],
@@ -2442,21 +2435,6 @@
           <div class="lineup-detail-roster">${lineup.roster.map((hero) => lineupDetailUnit(lineup, hero)).join("")}</div>
           <span class="lineup-code-status" role="status"></span>
           <div class="lineup-detail-body">
-            ${lineupMatchupDetail(lineup)}
-            <section class="lineup-detail-operation">
-              <h4>运营思路</h4>
-              <div class="lineup-operation-grid">
-                ${operations
-                  .map(
-                    (step) => `
-                      <article class="lineup-operation-step">
-                        <span>${escapeHtml(step.label)}</span>
-                        <p>${escapeHtml(step.text)}</p>
-                      </article>`
-                  )
-                  .join("")}
-              </div>
-            </section>
             ${lineupTeamPositionCard(lineup)}
           </div>
         </section>
@@ -2922,12 +2900,44 @@
     return catalog;
   }
 
+  function isEmblemEquipment(item) {
+    if (!item) return false;
+    if (item.type === "emblem") return true;
+    return /纹章|转职/.test([item.name, item.datajName, item.localName].filter(Boolean).join(" "));
+  }
+
   function buildEmblemCatalog() {
-    if (!DATAJ || !Array.isArray(DATAJ.specialEquips)) return [];
-    return DATAJ.specialEquips
-      .filter((item) => item.type === "emblem")
-      .map((item) => ({ ...item, key: String(item.equipId), datajComps: item.datajComps || [] }))
-      .sort((a, b) => (b.top4 || 0) - (a.top4 || 0) || (b.count || 0) - (a.count || 0));
+    if (!DATAJ) return [];
+    const catalog = new Map();
+    Object.values(DATAJ.items || {}).forEach((item) => {
+      if (!isEmblemEquipment(item)) return;
+      const key = String(item.equipId || item.id || "");
+      if (!key) return;
+      catalog.set(key, {
+        ...item,
+        key,
+        type: "emblem",
+        typeLabel: "纹章",
+        datajComps: [],
+      });
+    });
+    (DATAJ.specialEquips || []).forEach((item) => {
+      if (!isEmblemEquipment(item)) return;
+      const key = String(item.equipId || item.id || "");
+      if (!key) return;
+      const existing = catalog.get(key) || {};
+      catalog.set(key, {
+        ...existing,
+        ...item,
+        key,
+        type: "emblem",
+        typeLabel: "纹章",
+        datajComps: Array.isArray(item.datajComps) ? item.datajComps : existing.datajComps || [],
+      });
+    });
+    return Array.from(catalog.values()).sort(
+      (a, b) => (b.top4 || 0) - (a.top4 || 0) || (b.count || 0) - (a.count || 0)
+    );
   }
 
   function emblemTraitName(emblem) {
@@ -4104,13 +4114,56 @@
     const datajSpecialByNorm = new Map(
       ((DATAJ && DATAJ.specialEquips) || []).map((item) => [normalize(item.name), item])
     );
-    const equipHeroBuildItems = (hero, currentItem) => {
+    const localItemByKey = new Map((data.items || []).map((item) => [String(item.key || ""), item]));
+    const EQUIP_FIT_TIER_RANK = { "S+": 6, S: 5, A: 4, B: 3, C: 2, D: 1 };
+    const heroLineupBuilds = new Map();
+    lineupCatalog.forEach((lineup) => {
+      (lineup.builds || []).forEach((build) => {
+        if (!build.unitKey || !Array.isArray(build.items) || !build.items.length) return;
+        if (!heroLineupBuilds.has(String(build.unitKey))) heroLineupBuilds.set(String(build.unitKey), []);
+        heroLineupBuilds.get(String(build.unitKey)).push({ build, lineup });
+      });
+    });
+
+    const itemMatchesCurrent = (item, currentItem) => {
+      if (!item) return false;
+      const currentId = String(
+        currentItem?.equipId || currentItem?.datajEquipId || currentItem?.id || ""
+      );
+      const itemId = String(item.datajEquipId || item.equipId || item.id || "");
+      if (currentId && itemId && currentId === itemId) return true;
+      const currentNames = [currentItem?.name, currentItem?.datajName, currentItem?.localName]
+        .filter(Boolean)
+        .map((value) => normalize(value));
+      const itemNames = [item.name, item.localName, item.datajName]
+        .filter(Boolean)
+        .map((value) => normalize(value));
+      return currentNames.some((name) => itemNames.includes(name));
+    };
+
+    const findHeroLineupBuildItems = (hero, currentItem) => {
+      const candidates = (heroLineupBuilds.get(String(hero?.key || "")) || []).filter(({ build }) =>
+        build.items.some((item) => itemMatchesCurrent(item, currentItem))
+      );
+      if (!candidates.length) return null;
+      candidates.sort(
+        (a, b) =>
+          (EQUIP_FIT_TIER_RANK[String(b.lineup.tier || "").toUpperCase()] || 0) -
+            (EQUIP_FIT_TIER_RANK[String(a.lineup.tier || "").toUpperCase()] || 0) ||
+          Number(b.lineup.count || 0) - Number(a.lineup.count || 0) ||
+          Number(b.build.items.length || 0) - Number(a.build.items.length || 0) ||
+          Number(a.lineup.lineupRank || 999) - Number(b.lineup.lineupRank || 999)
+      );
+      return candidates[0].build.items;
+    };
+
+    const equipHeroBuildItems = (hero, currentItem, buildItems = null) => {
       const currentNameKeys = new Set(
         [currentItem?.name, currentItem?.datajName, currentItem?.localName]
           .filter(Boolean)
           .map((value) => normalize(value))
       );
-      const currentId = String(currentItem?.equipId || currentItem?.id || "");
+      const currentId = String(currentItem?.equipId || currentItem?.datajEquipId || currentItem?.id || "");
       const current = {
         id: currentId,
         key: currentItem?.key || `DJ_${currentId}`,
@@ -4122,11 +4175,36 @@
         place: currentItem?.avg ?? currentItem?.place,
         isCurrent: true,
       };
+      const resolvedBuild = (Array.isArray(buildItems) ? buildItems : [])
+        .filter((item) => item && (item.name || item.localName || item.datajName))
+        .map((item) => ({
+          ...item,
+          id: String(item.datajEquipId || item.equipId || item.id || ""),
+          name: item.name || item.localName || item.datajName || "",
+          icon: item.icon || item.picture || "",
+        }));
+      if (resolvedBuild.length) {
+        let currentMarked = false;
+        const merged = resolvedBuild.map((item) => {
+          const isCurrent = !currentMarked && itemMatchesCurrent(item, currentItem);
+          if (isCurrent) currentMarked = true;
+          return { ...item, isCurrent };
+        });
+        if (!currentMarked) merged.unshift({ ...current, isCurrent: true });
+        return merged.slice(0, 3);
+      }
+      let skippedCurrent = false;
       const others = (hero.items || [])
         .filter((item) => {
-          if (!item) return false;
-          if (currentNameKeys.has(normalize(item.name))) return false;
-          return !currentId || String(item.id || "") !== currentId;
+          if (!item || !item.name) return false;
+          const matchesCurrent =
+            (currentId && String(item.id || "") === currentId) ||
+            currentNameKeys.has(normalize(item.name));
+          if (matchesCurrent && !skippedCurrent) {
+            skippedCurrent = true;
+            return false;
+          }
+          return true;
         })
         .slice()
         .sort(
@@ -4140,55 +4218,191 @@
       return [current, ...others].filter((item) => item.name);
     };
 
+    const dedupeHeroEntries = (entries) => {
+      const seen = new Set();
+      return entries.filter((entry) => {
+        if (!entry) return false;
+        const key = String(entry.key || entry.id || normalize(entry.hero?.name || ""));
+        if (!key || seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    };
+
     const buildEquipHeroEntries = (djItem, currentItem) => {
       if (!djItem || !Array.isArray(djItem.equipHeroes)) return [];
-      return djItem.equipHeroes
-        .map((row) => {
-          if (!Array.isArray(row) || !row.length) return null;
-          const hero = resolveDataJLocalHero({ datajHeroId: String(row[0]), heroName: row[1] });
-          if (!hero) return null;
-          const count = Number(row[3]) || 0;
-          const top4 = Number(row[4]);
-          const win = Number(row[5]);
-          const place = Number(row[6]);
-          return {
-            id: hero.id,
-            key: hero.key,
-            hero,
-            cost: Number(hero.cost) || Number(row[2]),
-            count,
-            rating: String(row[7] || "").toUpperCase(),
-            placementDelta: row[8],
-            stats: {
+      return dedupeHeroEntries(
+        djItem.equipHeroes
+          .map((row) => {
+            if (!Array.isArray(row) || !row.length) return null;
+            const hero = resolveDataJLocalHero({ datajHeroId: String(row[0]), heroName: row[1] });
+            if (!hero) return null;
+            const count = Number(row[3]) || 0;
+            const top4 = Number(row[4]);
+            const win = Number(row[5]);
+            const place = Number(row[6]);
+            return {
+              id: hero.id,
+              key: hero.key,
+              hero,
+              cost: Number(hero.cost) || Number(row[2]),
               count,
-              top4: Number.isFinite(top4) ? top4 : null,
-              win: Number.isFinite(win) ? win : null,
-              place: Number.isFinite(place) ? place : null,
-            },
-            recommendedItems: equipHeroBuildItems(hero, currentItem),
-          };
-        })
-        .filter(Boolean);
+              rating: String(row[7] || "").toUpperCase(),
+              placementDelta: row[8],
+              stats: {
+                count,
+                top4: Number.isFinite(top4) ? top4 : null,
+                win: Number.isFinite(win) ? win : null,
+                place: Number.isFinite(place) ? place : null,
+              },
+              recommendedItems: equipHeroBuildItems(
+                hero,
+                currentItem,
+                findHeroLineupBuildItems(hero, currentItem)
+              ),
+            };
+          })
+          .filter(Boolean)
+      );
     };
 
     const buildFallbackHeroEntries = (heroRefs, currentItem, limit = 5) =>
-      (heroRefs || [])
-        .map((heroRef) => {
-          const hero = resolveDataJLocalHero({ datajHeroId: heroRef.datajHeroId, heroName: heroRef.name });
-          if (!hero) return null;
+      dedupeHeroEntries(
+        (heroRefs || [])
+          .map((heroRef) => {
+            const hero = resolveDataJLocalHero({ datajHeroId: heroRef.datajHeroId, heroName: heroRef.name });
+            if (!hero) return null;
+            return {
+              id: hero.id,
+              key: hero.key,
+              hero,
+              cost: hero.cost,
+              count: Number(heroRef.count) || 0,
+              rating: "",
+              stats: { count: Number(heroRef.count) || 0, top4: hero.stats?.top4, win: hero.stats?.win, place: hero.stats?.place },
+              recommendedItems: equipHeroBuildItems(
+                hero,
+                currentItem,
+                findHeroLineupBuildItems(hero, currentItem)
+              ),
+            };
+          })
+          .filter(Boolean)
+      )
+        .slice(0, limit);
+
+    const ARTIFACT_COMP_LIMIT = 4;
+    const ARTIFACT_TIER_SCORE = { S: 5, A: 4, B: 3, C: 2, D: 1 };
+    const ARTIFACT_MATCH_SCORE = { carry: 3, core: 2, roster: 1 };
+
+    const buildArtifactLineupComps = (heroes, officialComps = []) => {
+      const official = [];
+      const seenCompIds = new Set();
+      (officialComps || []).forEach((comp) => {
+        const compId = String(comp?.compId || comp?.lineup?.clusterId || "");
+        if (!compId || seenCompIds.has(compId)) return;
+        seenCompIds.add(compId);
+        official.push(comp);
+      });
+      if (official.length >= ARTIFACT_COMP_LIMIT) return official.slice(0, ARTIFACT_COMP_LIMIT);
+
+      const adaptedHeroRank = new Map();
+      const ratedHeroes = (heroes || []).filter((entry) => String(entry?.rating || "").trim());
+      const adaptedPool = ratedHeroes.length >= 2 ? ratedHeroes : heroes || [];
+      adaptedPool.forEach((entry) => {
+        const key = String(entry?.key || entry?.hero?.key || "");
+        if (!key || adaptedHeroRank.has(key) || adaptedHeroRank.size >= 6) return;
+        adaptedHeroRank.set(key, adaptedHeroRank.size);
+      });
+      if (!adaptedHeroRank.size) return official;
+
+      const candidates = lineupCatalog
+        .map((lineup) => {
+          const clusterId = String(lineup?.clusterId || "");
+          if (!clusterId || seenCompIds.has(clusterId)) return null;
+          const carryKey = String(lineup.carry?.key || "");
+          let match = null;
+          if (adaptedHeroRank.has(carryKey)) {
+            match = {
+              heroKey: carryKey,
+              heroRank: adaptedHeroRank.get(carryKey),
+              matchType: "carry",
+              priority: 0,
+            };
+          } else {
+            (lineup.roster || []).forEach((hero) => {
+              const heroKey = String(hero.key || "");
+              if (!adaptedHeroRank.has(heroKey)) return;
+              const isCore = Boolean(hero.isCore || hero.isSubCarry);
+              const candidate = {
+                heroKey,
+                heroRank: adaptedHeroRank.get(heroKey),
+                matchType: isCore ? "core" : "roster",
+                priority: isCore ? 1 : 2,
+              };
+              if (
+                !match ||
+                candidate.priority < match.priority ||
+                (candidate.priority === match.priority && candidate.heroRank < match.heroRank)
+              ) {
+                match = candidate;
+              }
+            });
+          }
+          if (!match) return null;
+
+          const matchedHero = (lineup.roster || []).find((hero) => String(hero.key || "") === match.heroKey);
+          if (!matchedHero) return null;
+          const matchedBuild = (lineup.builds || []).find((build) => String(build.unitKey || "") === match.heroKey);
+          const tier = String(lineup.tier || "D").toUpperCase();
+          const matchLabel = match.matchType === "carry" ? "主 C" : match.matchType === "core" ? "核心适配" : "阵中适配";
+          const score =
+            (ARTIFACT_TIER_SCORE[tier] || 0) * 2 +
+            (ARTIFACT_MATCH_SCORE[match.matchType] || 0) +
+            Math.max(0, 6 - match.heroRank) * 0.2;
+
           return {
-            id: hero.id,
-            key: hero.key,
-            hero,
-            cost: hero.cost,
-            count: Number(heroRef.count) || 0,
-            rating: "",
-            stats: { count: Number(heroRef.count) || 0, top4: hero.stats?.top4, win: hero.stats?.win, place: hero.stats?.place },
-            recommendedItems: equipHeroBuildItems(hero, currentItem),
+            score,
+            priority: match.priority,
+            heroRank: match.heroRank,
+            comp: {
+              compId: clusterId,
+              name: lineup.title,
+              tier,
+              count: lineup.count,
+              pick: null,
+              avg: lineup.avg,
+              top4: lineup.top4,
+              win: lineup.win,
+              delta: null,
+              derived: true,
+              matchType: match.matchType,
+              matchLabel,
+              lineup,
+              carrier: {
+                hero: matchedHero,
+                matchLabel,
+                items: (matchedBuild?.items || lineup.bestBuild?.items || []).slice(0, 3),
+              },
+            },
           };
         })
-        .filter(Boolean)
-        .slice(0, limit);
+        .filter(Boolean);
+      const sortCandidates = (entries) =>
+        entries
+          .sort(
+            (a, b) =>
+              b.score - a.score ||
+              a.priority - b.priority ||
+              a.heroRank - b.heroRank ||
+              Number(a.comp.lineup?.lineupRank || 999) - Number(b.comp.lineup?.lineupRank || 999)
+          )
+          .map((entry) => entry.comp);
+      const strong = sortCandidates(candidates.filter((entry) => entry.priority < 2));
+      const fallback = sortCandidates(candidates.filter((entry) => entry.priority === 2));
+
+      return official.concat(strong, fallback).slice(0, ARTIFACT_COMP_LIMIT);
+    };
 
     const snapshotItems = (equipFitSnapshot.items || [])
       .map((item) => {
@@ -4238,7 +4452,11 @@
                   win: hero.stats?.win,
                   place: hero.stats?.place,
                 },
-                recommendedItems: equipHeroBuildItems(hero, merged),
+                recommendedItems: equipHeroBuildItems(
+                  hero,
+                  merged,
+                  (heroRef.items || []).map((key) => localItemByKey.get(String(key))).filter(Boolean)
+                ),
               };
             })
             .filter(Boolean);
@@ -4259,6 +4477,9 @@
               };
             })
             .filter(Boolean);
+        }
+        if (merged.type === "artifact") {
+          merged.datajComps = buildArtifactLineupComps(heroes, merged.datajComps || []);
         }
 
         return { ...merged, heroes, heroesSource };
@@ -4399,12 +4620,21 @@
       } else {
         heroes = costHeroes.slice(0, 6);
       }
-      list.push({ ...item, heroes });
+      const sCount = costHeroes.filter((entry) => /^S/i.test(String(entry.rating || "").trim())).length;
+      list.push({ ...item, heroes, sCount });
     });
     return list.sort((a, b) => {
       if (state.equipFitSort === "pick") {
         return (
           (b.pick || 0) - (a.pick || 0) ||
+          (b.count || 0) - (a.count || 0)
+        );
+      }
+      if (state.equipFitType === "artifact") {
+        return (
+          (b.sCount || 0) - (a.sCount || 0) ||
+          (b.score || 0) - (a.score || 0) ||
+          (b.top4 || 0) - (a.top4 || 0) ||
           (b.count || 0) - (a.count || 0)
         );
       }
@@ -4473,7 +4703,7 @@
             ? "当前光明装备"
             : "当前装备";
     const buildLabel = currentLabel;
-    const buildLabelTitle = otherCount ? `${currentLabel} + 另外 ${otherCount} 件高胜率装备` : currentLabel;
+    const buildLabelTitle = otherCount ? `${currentLabel} + 另外 ${otherCount} 件推荐装备` : currentLabel;
     const buildItems = recommendedItems.length
       ? recommendedItems
           .map((item) => {
@@ -4519,18 +4749,21 @@
     const lineup = comp.lineup;
     if (!lineup) return "";
     const tier = String(comp.tier || lineup.tier || "C").toUpperCase();
+    const derived = Boolean(comp.derived);
+    const matchLabel = comp.matchLabel || comp.carrier?.matchLabel || "阵中适配";
     const carrier = comp.carrier?.hero || resolveDataJLocalHero(comp.carrier) || lineup.carry;
     const carrierRef = comp.carrier || {};
     const carrierName = carrier?.name || carrierRef.heroName || lineup.carry?.name || "主 C";
     const carrierImg = carrier?.img || carrierRef.img || lineup.carry?.img || "";
     const carrierItems = (carrierRef.items?.length ? carrierRef.items : lineup.bestBuild?.items || []).slice(0, 3);
     const carrierHasDetail = Boolean(carrier && (heroById.has(String(carrier.id)) || lineupHeroDatajId(carrier)));
+    const carrierRoleLabel = derived ? matchLabel : comp.carrier ? "携带者" : "主 C";
     const code = lineupCodeFor(lineup);
     const carrierInner = `
       <span class="equip-fit-comp-avatar">${carrierImg ? `<img src="${escapeHtml(carrierImg)}" alt="" loading="lazy">` : ""}</span>
       <span class="equip-fit-comp-carry-copy">
         <strong>${escapeHtml(carrierName)}</strong>
-        <small>主 C${carrier?.cost ? ` · ${carrier.cost}费` : ""}</small>
+        <small>${escapeHtml(carrierRoleLabel)}${carrier?.cost ? ` · ${carrier.cost}费` : ""}</small>
       </span>
       <span class="equip-fit-comp-items">${carrierItems.map((item) => lineupItemIcon(item, "mini")).join("")}</span>`;
 
@@ -4542,7 +4775,7 @@
             <strong>${escapeHtml(lineup.title)}</strong>
             <small>${escapeHtml(lineup.mainTrait || comp.name || "阵容")} · ${formatPercent(comp.top4)} 前四 · ${formatCount(comp.count)} 场</small>
           </div>
-          <span class="equip-fit-comp-pick">携带率 ${formatLineupRate(comp.pick)}</span>
+          <span class="equip-fit-comp-pick">${derived ? "定阵参考" : `携带率 ${formatLineupRate(comp.pick)}`}</span>
         </header>
         <div class="equip-fit-comp-stats">
           <span><b>${formatPercent(comp.top4)}</b>前四率</span>
@@ -4555,7 +4788,7 @@
           : `<div class="equip-fit-comp-carrier">${carrierInner}</div>`}
         <div class="equip-fit-comp-roster">${lineup.roster.map((hero) => lineupRosterUnit(lineup, hero)).join("")}</div>
         <footer class="equip-fit-comp-foot">
-          <span>阵容评级 ${escapeHtml(tier)} · 均名变化 ${formatDelta(comp.delta)}</span>
+          <span>${derived ? `神器定阵 · ${escapeHtml(matchLabel)}` : `阵容评级 ${escapeHtml(tier)} · 均名变化 ${formatDelta(comp.delta)}`}</span>
           <div class="equip-fit-comp-actions">
             ${code ? `<button class="lineup-copy-code" type="button" data-copy-code="${escapeHtml(lineup.clusterId)}">复制阵容码</button>` : ""}
             <span class="lineup-code-status" aria-live="polite"></span>
@@ -4578,18 +4811,24 @@
     const sampleFlag = item.count < sampleThreshold ? '<span class="equip-fit-sample-flag">样本较少</span>' : "";
     const heroCards = item.heroes.map((entry, index) => equipFitHeroCard(entry, index, item)).join("");
     const heroSourceText = item.heroesSource === "DataJ"
-      ? `按金铲铲 S19 该装备适配弈子表现展示前 ${item.heroes.length} 名，按当前装备 + 另外 2 件高胜率装备展示；点击弈子打开完整资料。`
+      ? `按金铲铲 S19 该装备适配弈子表现展示前 ${item.heroes.length} 名，优先展示实战三件套，同件装备可重复；点击弈子打开完整资料。`
       : `暂无这件装备的适配弈子统计，按推荐顺序展示前 ${item.heroes.length} 名；点击弈子打开完整资料。`;
     const datajComps = item.datajComps || [];
+    const isArtifact = item.type === "artifact";
+    const compsTitle = isArtifact ? "神器定阵" : "推荐阵容";
+    const compsKicker = isArtifact ? "ARTIFACT LINEUPS" : "COMPS";
+    const compsIntro = isArtifact
+      ? `结合「${escapeHtml(item.name)}」的适配弈子与阵容强度匹配；带“携带率”的为 DataJ 实战样本，其余为定阵参考。`
+      : `携带「${escapeHtml(item.name)}」的高胜率阵容，展示主 C 三件套、完整成员与金铲铲阵容码。`;
     const datajCompsSection = datajComps.length
       ? `
-      <section class="equip-fit-comps" aria-label="推荐阵容">
+      <section class="equip-fit-comps" aria-label="${escapeHtml(compsTitle)}">
         <div class="equip-fit-block-head">
           <div>
-            <span class="starter-route-label">COMPS</span>
-            <h4>推荐阵容</h4>
+            <span class="starter-route-label">${escapeHtml(compsKicker)}</span>
+            <h4>${escapeHtml(compsTitle)}</h4>
           </div>
-          <p>携带「${escapeHtml(item.name)}」的高胜率阵容，展示主 C 三件套、完整成员与金铲铲阵容码。</p>
+          <p>${compsIntro}</p>
         </div>
         <div class="equip-fit-comp-list">${datajComps.slice(0, 4).map(equipFitCompCard).join("")}</div>
       </section>` : "";
@@ -4619,6 +4858,7 @@
         </div>
       </header>
 
+      ${isArtifact ? datajCompsSection : ""}
       <section class="equip-fit-heroes" aria-label="适配弈子">
         <div class="equip-fit-block-head">
           <div>
@@ -4631,7 +4871,7 @@
           ${heroCards || '<p class="equip-fit-hero-empty">暂无可对应的适配弈子数据。</p>'}
         </div>
       </section>
-      ${datajCompsSection}`;
+      ${isArtifact ? "" : datajCompsSection}`;
   }
 
   function equipBestHeroChip(entry) {
