@@ -26,12 +26,33 @@
     C: "#bffe7f",
     D: "#7dd3fc",
   };
+  const BUILD_FILTER_TABS = [
+    { key: "all", label: "全部" },
+    { key: "standard", label: "常规" },
+    { key: "artifact", label: "含神器" },
+    { key: "emblem", label: "含纹章" },
+  ];
+  const BUILD_TIER_RANK = { S: 5, A: 4, B: 3, C: 2, D: 1 };
+  const BUILD_SORT_DEFAULT_DIR = {
+    tier: "desc",
+    avgPlacement: "asc",
+    placementDelta: "asc",
+    topRate: "desc",
+    frequency: "desc",
+  };
+  const EQUIP_TYPE_LABELS = {
+    artifact: "神器",
+    emblem: "纹章",
+    radiant: "光明",
+  };
+  const SPECIAL_EQUIP_TYPES = new Set(Object.keys(EQUIP_TYPE_LABELS));
 
   let root = null;
   let backBtn = null;
   let hero = null;
   let heroVisuals = new Map();
   let itemCatalog = { byId: new Map(), byName: new Map() };
+  let specialEquipTypeByNorm = new Map();
   let state = null;
   let activeSession = 0;
   const activeControllers = new Set();
@@ -83,6 +104,62 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  function skillValueClasses(raw, start, end) {
+    const direct = raw.slice(end, end + 32).match(/^\s*[（(]?\s*((?:【(?:AD|AP|HP|ARMOR|MR)】)+)/);
+    let tags = direct ? direct[1] : "";
+    if (!tags) {
+      const before = raw.slice(Math.max(0, start - 3), start);
+      if (/[\[［]\s*$/.test(before)) {
+        const bracketPos = Math.max(raw.lastIndexOf("[", start), raw.lastIndexOf("［", start));
+        const prefix = raw.slice(0, bracketPos);
+        const boundary = Math.max(
+          prefix.lastIndexOf("。"),
+          prefix.lastIndexOf("；"),
+          prefix.lastIndexOf(";"),
+          prefix.lastIndexOf("]"),
+          prefix.lastIndexOf("］")
+        );
+        tags = prefix.slice(boundary + 1);
+      }
+    }
+    const hasAd = tags.includes("【AD】");
+    const hasAp = tags.includes("【AP】");
+    const hasHp = tags.includes("【HP】");
+    const types = [];
+    if (hasAd) types.push("ad");
+    if (hasAp) types.push("ap");
+    if (hasHp) types.push("hp");
+    if (!types.length) return "";
+    if (types.length === 1) return `is-${types[0]}`;
+    return `is-mixed is-${types.join("-")}`;
+  }
+
+  function highlightSkillValues(value) {
+    const raw = String(value == null ? "" : value);
+    const pattern = /【(?:AD|AP|HP)】|\d+(?:\.\d+)?%?(?:\s*[\/／]\s*\d+(?:\.\d+)?%?)+/g;
+    let html = "";
+    let lastIndex = 0;
+    let match;
+    while ((match = pattern.exec(raw))) {
+      html += escapeHtml(raw.slice(lastIndex, match.index));
+      const token = match[0];
+      if (token === "【AD】") {
+        html += '<span class="hd-skill-tag is-ad">【AD】</span>';
+      } else if (token === "【AP】") {
+        html += '<span class="hd-skill-tag is-ap">【AP】</span>';
+      } else if (token === "【HP】") {
+        html += '<span class="hd-skill-tag is-hp">【HP】</span>';
+      } else {
+        const valueClasses = skillValueClasses(raw, match.index, match.index + token.length);
+        html += valueClasses
+          ? `<span class="hd-skill-value ${valueClasses}">${escapeHtml(token)}</span>`
+          : escapeHtml(token);
+      }
+      lastIndex = match.index + match[0].length;
+    }
+    return html + escapeHtml(raw.slice(lastIndex));
   }
 
   function normalize(value) {
@@ -210,9 +287,26 @@
     Object.values(DATAJ.items || {}).forEach((item) =>
       assignItem({ ...item, id: item.equipId, icon: item.icon || item.picture })
     );
+    (DATAJ.specialEquips || []).forEach((item) =>
+      assignItem({ ...item, id: item.equipId, icon: item.icon || item.picture })
+    );
     (EQUIP_FIT.items || []).forEach((item) => assignItem({ ...item, id: item.equipId }));
     (DATA.items || []).forEach((item) => assignItem({ ...item, id: item.datajEquipId || item.id }));
     return { byId, byName };
+  }
+
+  function buildSpecialEquipTypeMap() {
+    const map = new Map();
+    const assign = (item) => {
+      const type = String(item?.type || "").toLowerCase();
+      if (!SPECIAL_EQUIP_TYPES.has(type)) return;
+      [item?.name, item?.datajName, item?.localName]
+        .filter(Boolean)
+        .forEach((name) => map.set(normalize(name), type));
+    };
+    (DATAJ.specialEquips || []).forEach(assign);
+    (EQUIP_FIT.items || []).forEach(assign);
+    return map;
   }
 
   function refreshDataSources() {
@@ -221,6 +315,7 @@
     DATAJ = window.JCC_DATAJ_DATA || { heroes: {}, items: {} };
     EQUIP_FIT = window.JCC_EQUIP_FIT_DATA || { items: [] };
     heroVisuals = buildHeroVisualMap();
+    specialEquipTypeByNorm = buildSpecialEquipTypeMap();
     itemCatalog = buildItemCatalog();
   }
 
@@ -374,6 +469,10 @@
       positionCompCount: 0,
       positionError: "",
       expandedComboId: "",
+      comboFilter: "all",
+      comboQuery: "",
+      comboSortKey: "tier",
+      comboSortDir: "desc",
       loading: true,
     };
   }
@@ -446,15 +545,38 @@
     if (indicator) indicator.hidden = !loading;
   }
 
+  function resolveEquipType(types, names) {
+    for (const rawType of types) {
+      const type = String(rawType || "").toLowerCase();
+      if (SPECIAL_EQUIP_TYPES.has(type)) return type;
+    }
+    for (const name of names) {
+      if (!name) continue;
+      const knownType = specialEquipTypeByNorm.get(normalize(name));
+      if (knownType) return knownType;
+    }
+    const name = names.find(Boolean) || "";
+    if (/纹章$/.test(name)) return "emblem";
+    if (/^光明/.test(name)) return "radiant";
+    return "standard";
+  }
+
   function resolveEquip(equip) {
     const id = String(equip?.id ?? equip?.equipId ?? "");
     const rawName = equip?.name || equip?.localName || equip?.datajName || "";
     const local = itemCatalog.byId.get(id) || itemCatalog.byName.get(normalize(rawName)) || {};
+    const name = rawName || local.name || "装备";
+    const type = resolveEquipType(
+      [equip?.type, local.type],
+      [rawName, local.name, local.datajName, local.localName]
+    );
     return {
       id,
-      name: rawName || local.name || "装备",
+      name,
       icon: local.icon || equip?.icon || equip?.picture || "",
       effect: local.effect || equip?.effect || "装备效果以游戏内说明为准。",
+      type,
+      typeLabel: EQUIP_TYPE_LABELS[type] || "",
     };
   }
 
@@ -477,7 +599,7 @@
       .map((trait) => `<span class="hd-trait">${escapeHtml(trait)}</span>`)
       .join("");
     const skills = hero.skill
-      ? `<p class="hd-skill" title="${escapeHtml(hero.skill)}"><b>${escapeHtml(hero.skillName || "技能")}</b>${escapeHtml(hero.skill)}</p>`
+      ? `<p class="hd-skill" title="${escapeHtml(hero.skill)}"><b>${escapeHtml(hero.skillName || "技能")}</b>${highlightSkillValues(hero.skill)}</p>`
       : "";
     const metrics = [
       { label: "前四率", value: formatPercent(stats.top4), accent: true },
@@ -595,101 +717,264 @@
     return `<span class="hd-equip-fallback${className ? ` ${className}` : ""}">${escapeHtml(equip.name.slice(0, 1))}</span>`;
   }
 
-  function comboEquipChip(equip) {
-    return `
-      <span class="hd-combo-equip" title="${escapeHtml(equip.name)}">
-        ${equipImageHtml(equip)}
-        <b>${escapeHtml(equip.name)}</b>
-      </span>`;
-  }
-
   function comboEquipDetail(equip) {
     return `
-      <article class="hd-equip-detail">
+      <article class="hd-equip-detail${equip.type !== "standard" ? ` is-${equip.type}` : ""}">
         ${equipImageHtml(equip)}
         <div>
-          <strong>${escapeHtml(equip.name)}</strong>
+          <strong>${escapeHtml(equip.name)}${equip.typeLabel ? `<em>${escapeHtml(equip.typeLabel)}</em>` : ""}</strong>
           <p>${escapeHtml(equip.effect)}</p>
         </div>
       </article>`;
   }
 
-  function renderComboCard(combo, index, interactive) {
-    const id = String(combo?.id || index);
-    const tier = String(combo?.tier || "C").toUpperCase();
-    const color = TIER_COLORS[tier] || "#b69cff";
+  function buildEquipMarkup(equip) {
+    const typeClass = equip.type !== "standard" ? ` is-${equip.type}` : "";
+    const heading = [equip.typeLabel, equip.name].filter(Boolean).join(" · ");
+    const title = [heading, equip.effect].filter(Boolean).join("\n");
+    const icon = equip.icon
+      ? `<img src="${escapeHtml(equip.icon)}" alt="${escapeHtml(equip.name)}" loading="lazy">`
+      : `<i>${escapeHtml(equip.name.slice(0, 1))}</i>`;
+    return `<span class="hd-build-equip${typeClass}" title="${escapeHtml(title)}">${icon}</span>`;
+  }
+
+  function decorateBuildCombo(combo, index) {
     const equips = (combo?.equips || []).map(resolveEquip);
+    const id = String(combo?.id || index);
+    const tier = String(combo?.tier || "").toUpperCase();
+    const searchText = normalize(
+      [id, tier, ...equips.flatMap((equip) => [equip.name, equip.typeLabel, equip.id])].join(" ")
+    );
+    return { combo, equips, id, tier, index, searchText };
+  }
+
+  function buildFilterFlags(entry) {
+    const types = new Set(entry.equips.map((equip) => equip.type));
+    return {
+      hasArtifact: types.has("artifact"),
+      hasEmblem: types.has("emblem"),
+    };
+  }
+
+  function buildFilterCounts(entries) {
+    const counts = { all: entries.length, standard: 0, artifact: 0, emblem: 0 };
+    entries.forEach((entry) => {
+      const { hasArtifact, hasEmblem } = buildFilterFlags(entry);
+      if (!hasArtifact && !hasEmblem) counts.standard += 1;
+      if (hasArtifact) counts.artifact += 1;
+      if (hasEmblem) counts.emblem += 1;
+    });
+    return counts;
+  }
+
+  function filteredBuildEntries(entries) {
+    const query = normalize(state.comboQuery);
+    return entries.filter((entry) => {
+      const { hasArtifact, hasEmblem } = buildFilterFlags(entry);
+      if (state.comboFilter === "standard" && (hasArtifact || hasEmblem)) return false;
+      if (state.comboFilter === "artifact" && !hasArtifact) return false;
+      if (state.comboFilter === "emblem" && !hasEmblem) return false;
+      if (query && !entry.searchText.includes(query)) return false;
+      return true;
+    });
+  }
+
+  function buildSortValue(entry, key) {
+    const combo = entry.combo;
+    if (key === "tier") return BUILD_TIER_RANK[entry.tier] ?? null;
+    if (key === "avgPlacement") return finiteNumber(combo?.avgPlacement);
+    if (key === "placementDelta") return finiteNumber(combo?.placementDelta);
+    if (key === "topRate") return finiteNumber(combo?.topRate);
+    if (key === "frequency") return finiteNumber(combo?.playRate);
+    return null;
+  }
+
+  function compareBuildEntries(a, b) {
+    const key = state.comboSortKey;
+    const aValue = buildSortValue(a, key);
+    const bValue = buildSortValue(b, key);
+    if (aValue === null && bValue !== null) return 1;
+    if (aValue !== null && bValue === null) return -1;
+    if (aValue !== null && bValue !== null && aValue !== bValue) {
+      const difference = state.comboSortDir === "asc" ? aValue - bValue : bValue - aValue;
+      if (difference) return difference;
+    }
+    const sampleDifference =
+      (finiteNumber(b.combo?.sampleCount) || 0) - (finiteNumber(a.combo?.sampleCount) || 0);
+    if (sampleDifference) return sampleDifference;
+    const placeDifference =
+      (finiteNumber(a.combo?.avgPlacement) ?? 99) - (finiteNumber(b.combo?.avgPlacement) ?? 99);
+    if (placeDifference) return placeDifference;
+    return a.index - b.index;
+  }
+
+  function buildSortHeader(key, label, className = "") {
+    const active = state.comboSortKey === key;
+    const arrow = active ? (state.comboSortDir === "asc" ? "↑" : "↓") : "↕";
+    const ariaSort = active ? (state.comboSortDir === "asc" ? "ascending" : "descending") : "none";
+    return `
+      <th scope="col" class="${className}" aria-sort="${ariaSort}">
+        <button class="hd-build-sort${active ? " is-active" : ""}" type="button" data-build-sort="${key}">
+          <span>${escapeHtml(label)}</span><i aria-hidden="true">${arrow}</i>
+        </button>
+      </th>`;
+  }
+
+  function buildPlaceTone(value) {
+    const place = finiteNumber(value);
+    if (place === null) return "neutral";
+    if (place <= 3.6) return "great";
+    if (place <= 4.1) return "good";
+    if (place <= 4.6) return "mid";
+    if (place <= 5.1) return "poor";
+    return "bad";
+  }
+
+  function renderBuildRow(entry) {
+    const combo = entry.combo;
+    const equips = entry.equips;
+    const expanded = state.expandedComboId === entry.id;
+    const tier = entry.tier;
+    const tierColor = TIER_COLORS[tier] || "#7b8499";
+    const tierMarkup = tier
+      ? `<span class="hd-build-tier" style="--tier-color:${tierColor}">${escapeHtml(tier)}</span>`
+      : '<span class="hd-build-muted">--</span>';
+    const place = finiteNumber(combo?.avgPlacement);
     const delta = finiteNumber(combo?.placementDelta);
     const deltaClass = delta === null ? "neutral" : delta < 0 ? "good" : delta > 0 ? "bad" : "neutral";
-    const expanded = interactive && state.expandedComboId === id;
-    const rowContent = `
-      <span class="hd-tier-badge">${escapeHtml(tier)}</span>
-      <span class="hd-combo-equips">${equips.map(comboEquipChip).join("")}</span>
-      <span class="hd-combo-stats">
-        <span><b>${formatPercent(combo?.top4Rate)}</b>前四</span>
-        <span><b>${formatPercent(combo?.topRate)}</b>登顶</span>
-        <span><b>${formatPlace(combo?.avgPlacement)}</b>均名</span>
-        <span><b>${formatCount(combo?.sampleCount)}</b>样本</span>
-      </span>
-      <span class="hd-combo-delta ${deltaClass}" title="相对该弈子平均名次的变化，负值更好">${formatDelta(delta)}</span>`;
-    const row = interactive
-      ? `<button class="hd-combo-row" type="button" data-combo-toggle="${escapeHtml(id)}" aria-expanded="${expanded}">${rowContent}</button>`
-      : `<div class="hd-combo-row is-static">${rowContent}</div>`;
-    const detail = interactive
-      ? `<div class="hd-combo-detail">
-          <p class="hd-combo-detail-note">出场率 ${formatPercent(combo?.playRate)} · 样本 ${formatInteger(combo?.sampleCount)}</p>
-          ${equips.map(comboEquipDetail).join("")}
-        </div>`
-      : "";
-    return `
-      <article class="hd-combo-card${expanded ? " is-expanded" : ""}" data-combo-id="${escapeHtml(id)}" style="--tier-color:${color}">
-        ${row}${detail}
-      </article>`;
+    const buildNames = equips.map((equip) => equip.name).join(" + ");
+    const row = `
+      <tr class="hd-build-row${expanded ? " is-expanded" : ""}" data-build-row="${escapeHtml(entry.id)}">
+        <td class="hd-build-items-cell">
+          <button class="hd-build-stack" type="button" data-build-toggle="${escapeHtml(entry.id)}"
+            aria-expanded="${expanded}" aria-label="查看 ${escapeHtml(buildNames)} 装备效果">
+            ${equips.map(buildEquipMarkup).join("")}
+          </button>
+        </td>
+        <td class="hd-build-tier-cell">${tierMarkup}</td>
+        <td class="hd-build-place hd-build-place-${buildPlaceTone(place)}">${formatPlace(place)}</td>
+        <td class="hd-build-delta ${deltaClass}" title="相对该弈子平均名次的变化，负值更好">${formatDelta(delta)}</td>
+        <td class="hd-build-win">${formatPercent(combo?.topRate)}</td>
+        <td class="hd-build-frequency">
+          <b>${formatInteger(combo?.sampleCount)}</b>
+          <small>${formatPercent(combo?.playRate)}</small>
+        </td>
+      </tr>`;
+    if (!expanded) return row;
+    return `${row}
+      <tr class="hd-build-detail-row">
+        <td colspan="6">
+          <div class="hd-build-detail">
+            <div class="hd-build-detail-head">
+              <strong>${escapeHtml(buildNames)}</strong>
+              <small>前四率 ${formatPercent(combo?.top4Rate)} · 登顶率 ${formatPercent(combo?.topRate)} · 出场率 ${formatPercent(combo?.playRate)}</small>
+            </div>
+            <div class="hd-build-detail-grid">${equips.map(comboEquipDetail).join("")}</div>
+          </div>
+        </td>
+      </tr>`;
+  }
+
+  function renderBuildSection() {
+    const body = root?.querySelector("#hdBuildBody");
+    if (!body || !state) return;
+    const entries = (Array.isArray(state.combos) ? state.combos : []).map(decorateBuildCombo);
+    const filterHost = root.querySelector("#hdBuildFilters");
+    if (filterHost) {
+      const counts = buildFilterCounts(entries);
+      filterHost.innerHTML = BUILD_FILTER_TABS.map((tab) => {
+        const active = state.comboFilter === tab.key;
+        return `
+          <button class="hd-build-filter${active ? " is-active" : ""}" type="button"
+            data-build-filter="${tab.key}" aria-pressed="${active}">
+            <span>${escapeHtml(tab.label)}</span><small>${counts[tab.key] || 0}</small>
+          </button>`;
+      }).join("");
+    }
+    const filtered = filteredBuildEntries(entries).sort(compareBuildEntries);
+    body.innerHTML = filtered.map(renderBuildRow).join("");
+    const tableWrap = root.querySelector("#hdBuildTableWrap");
+    const empty = root.querySelector("#hdBuildEmpty");
+    if (tableWrap) tableWrap.hidden = filtered.length === 0;
+    if (empty) empty.hidden = filtered.length !== 0;
+    const summary = root.querySelector("#hdBuildSummary");
+    if (summary) {
+      const isFiltered = state.comboFilter !== "all" || Boolean(state.comboQuery);
+      summary.textContent = isFiltered
+        ? `筛出 ${filtered.length} / ${entries.length} 组`
+        : `${entries.length} 组构筑`;
+    }
   }
 
   function renderItemsPanel() {
     const panel = root?.querySelector("#panel-items");
     if (!panel) return;
     const allCombos = Array.isArray(state.combos) ? state.combos : [];
-    const combos = allCombos.slice().sort(
-      (a, b) =>
-        (finiteNumber(b?.playRate) || 0) - (finiteNumber(a?.playRate) || 0) ||
-        (finiteNumber(b?.sampleCount) || 0) - (finiteNumber(a?.sampleCount) || 0) ||
-        (finiteNumber(b?.top4Rate) || 0) - (finiteNumber(a?.top4Rate) || 0)
-    );
-    const visibleCombos = combos.slice(0, 6);
-    let listHtml;
-    if (visibleCombos.length) {
-      listHtml = `<div class="hd-combo-list">${visibleCombos
-        .map((combo, index) => renderComboCard(combo, index, true))
-        .join("")}</div>`;
+    const hasBuilds = state.combosLoaded && allCombos.length > 0;
+    let summaryLabel = "暂无";
+    let sectionBody;
+    if (hasBuilds) {
+      summaryLabel = `${allCombos.length} 组构筑`;
+      sectionBody = `
+        <div class="hd-build-toolbar">
+          <div class="hd-build-filters" id="hdBuildFilters" role="group" aria-label="按装备类型筛选"></div>
+          <label class="search-box hd-build-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+            <input id="hdBuildSearch" type="search" value="${escapeHtml(state.comboQuery)}"
+              placeholder="筛选装备，如 无尽 / 纹章 / 神器" autocomplete="off">
+          </label>
+        </div>
+        <div class="hd-build-table-wrap" id="hdBuildTableWrap">
+          <table class="hd-build-table">
+            <colgroup>
+              <col class="hd-build-col-items">
+              <col class="hd-build-col-tier">
+              <col class="hd-build-col-place">
+              <col class="hd-build-col-delta">
+              <col class="hd-build-col-win">
+              <col class="hd-build-col-frequency">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col" class="hd-build-items-head">Build</th>
+                ${buildSortHeader("tier", "段位", "hd-build-tier-head")}
+                ${buildSortHeader("avgPlacement", "平均名次", "hd-build-place-head")}
+                ${buildSortHeader("placementDelta", "名次变化", "hd-build-delta-head")}
+                ${buildSortHeader("topRate", "胜率", "hd-build-win-head")}
+                ${buildSortHeader("frequency", "频率", "hd-build-frequency-head")}
+              </tr>
+            </thead>
+            <tbody id="hdBuildBody"></tbody>
+          </table>
+        </div>
+        <div class="hd-build-empty" id="hdBuildEmpty" hidden>
+          <strong>没有匹配的构筑</strong>
+          <p>换个关键词，或切换装备类型筛选。</p>
+          <button type="button" data-build-reset>清空筛选</button>
+        </div>
+        <p class="hd-build-note">已包含纹章、神器与光明装备构筑；点击任意 Build 可展开查看装备效果，点击表头可排序。</p>`;
     } else if (!state.combosLoaded && hero.datajHeroId) {
-      listHtml = `<div class="hd-skeleton"><span></span><span></span><span></span><span></span></div>`;
+      summaryLabel = "读取中";
+      sectionBody = `<div class="hd-skeleton"><span></span><span></span><span></span><span></span></div>`;
     } else {
       const emptyNote = state.combosError
         ? "可以稍后刷新重试，或先参考右侧棋子站位。"
-        : allCombos.length
-          ? "当前没有可展示的三件套组合。"
-          : "当前版本还没有足够的对局样本。";
-      listHtml = `<div class="hd-empty"><strong>${state.combosError ? "装备数据加载失败" : "暂无三件套组合"}</strong>${emptyNote}</div>`;
+        : "当前版本还没有足够的对局样本。";
+      sectionBody = `<div class="hd-empty"><strong>${state.combosError ? "装备数据加载失败" : "暂无三件套构筑"}</strong>${emptyNote}</div>`;
     }
-    const comboCountLabel = visibleCombos.length
-      ? combos.length > visibleCombos.length
-        ? `前 ${visibleCombos.length} 组 / 共 ${combos.length} 组`
-        : `${visibleCombos.length} 组搭配`
-      : "点击展开装备效果";
 
     panel.innerHTML = `
       <div class="hd-items-layout">
-        <section class="hd-combo-section">
+        <section class="hd-build-section">
           <div class="hd-section-head">
-            <div><span class="hd-kicker">ITEM COMBOS</span><h2>三件套胜率排行</h2></div>
-            <span>${comboCountLabel}</span>
+            <div><span class="hd-kicker">BUILDS</span><h2>最佳出装</h2></div>
+            <span id="hdBuildSummary">${escapeHtml(summaryLabel)}</span>
           </div>
-          ${listHtml}
+          ${sectionBody}
         </section>
         <div class="hd-position-column" id="panel-position" aria-label="${escapeHtml(hero.name)}棋子站位"></div>
       </div>`;
+    if (hasBuilds) renderBuildSection();
     renderPositionPanel();
   }
 
@@ -1236,12 +1521,26 @@
 
   function toggleCombo(id) {
     state.expandedComboId = state.expandedComboId === id ? "" : id;
-    root?.querySelectorAll(".hd-combo-card[data-combo-id]").forEach((card) => {
-      const active = card.dataset.comboId === state.expandedComboId;
-      card.classList.toggle("is-expanded", active);
-      const button = card.querySelector("[data-combo-toggle]");
-      if (button) button.setAttribute("aria-expanded", String(active));
-    });
+    renderBuildSection();
+  }
+
+  function setBuildSort(key) {
+    if (!Object.prototype.hasOwnProperty.call(BUILD_SORT_DEFAULT_DIR, key)) return;
+    if (state.comboSortKey === key) {
+      state.comboSortDir = state.comboSortDir === "asc" ? "desc" : "asc";
+    } else {
+      state.comboSortKey = key;
+      state.comboSortDir = BUILD_SORT_DEFAULT_DIR[key];
+    }
+    renderBuildSection();
+  }
+
+  function resetBuildFilters() {
+    state.comboFilter = "all";
+    state.comboQuery = "";
+    const input = root?.querySelector("#hdBuildSearch");
+    if (input) input.value = "";
+    renderBuildSection();
   }
 
   function setPositionGroup(key) {
@@ -1268,9 +1567,29 @@
     root.dataset.heroDetailEvents = "1";
     root.addEventListener("click", (event) => {
       if (!state || !root) return;
-      const comboButton = event.target.closest?.("[data-combo-toggle]");
-      if (comboButton) {
-        toggleCombo(comboButton.dataset.comboToggle);
+      const filterButton = event.target.closest?.("[data-build-filter]");
+      if (filterButton) {
+        state.comboFilter = filterButton.dataset.buildFilter || "all";
+        renderBuildSection();
+        return;
+      }
+      const sortButton = event.target.closest?.("[data-build-sort]");
+      if (sortButton) {
+        setBuildSort(sortButton.dataset.buildSort);
+        return;
+      }
+      if (event.target.closest?.("[data-build-reset]")) {
+        resetBuildFilters();
+        return;
+      }
+      const buildButton = event.target.closest?.("[data-build-toggle]");
+      if (buildButton) {
+        toggleCombo(buildButton.dataset.buildToggle);
+        return;
+      }
+      const buildRow = event.target.closest?.("[data-build-row]");
+      if (buildRow) {
+        toggleCombo(buildRow.dataset.buildRow);
         return;
       }
       const groupButton = event.target.closest?.("[data-pos-group]");
@@ -1280,6 +1599,13 @@
       }
       const cell = event.target.closest?.("[data-pos-key]");
       if (cell) updatePositionFocus(cell.dataset.posKey, true);
+    });
+
+    root.addEventListener("input", (event) => {
+      if (!state || !root) return;
+      if (event.target?.id !== "hdBuildSearch") return;
+      state.comboQuery = event.target.value.trim();
+      renderBuildSection();
     });
 
     root.addEventListener("pointerover", (event) => {
@@ -1314,7 +1640,7 @@
         if (session !== activeSession) return;
         renderHeader();
       });
-    const combosPromise = fetchApi(`${base}/three-equip-combos?${API_QUERY}`)
+    const combosPromise = fetchApi(`${base}/three-equip-combos?${API_QUERY}&limit=30`)
       .then((payload) => {
         if (session !== activeSession) return;
         state.combos = Array.isArray(payload?.data) ? payload.data : [];

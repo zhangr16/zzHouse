@@ -970,8 +970,12 @@
         const bTier = String(b.comp.tier || lineupTierFor(b.comp.avgPlacement)).toUpperCase();
         const tierDiff = (tierOrder[aTier] ?? 9) - (tierOrder[bTier] ?? 9);
         if (tierDiff) return tierDiff;
+        const top4Diff = finiteNumber(b.comp.top4Rate) - finiteNumber(a.comp.top4Rate);
+        if (top4Diff) return top4Diff;
         const pickDiff = finiteNumber(b.comp.pickRate) - finiteNumber(a.comp.pickRate);
         if (pickDiff) return pickDiff;
+        const countDiff = finiteNumber(b.comp.sampleCount) - finiteNumber(a.comp.sampleCount);
+        if (countDiff) return countDiff;
         return a.index - b.index;
       });
 

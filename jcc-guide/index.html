@@ -68,6 +68,16 @@
         弈子装备
         <span class="nav-count" id="heroNavCount" title="146 件装备">146</span>
       </a>
+      <a class="nav-item" href="#notes" data-nav-target="notes" data-label="上分理解笔记" title="上分理解笔记" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h9l3 3v13H6z"/><path d="M9 10h6M9 14h5"/></svg>
+        上分理解笔记
+        <span class="nav-count" id="notesNavCount">9</span>
+      </a>
+      <a class="nav-item" href="#hero-rank" data-nav-target="hero-rank" data-label="弈子强度榜" title="弈子强度榜">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V9m5 10V5m5 14v-7m5 7V7"/><path d="M3 19h18"/></svg>
+        弈子强度榜
+        <span class="nav-count" id="heroRankNavCount">94</span>
+      </a>
     </nav>
 
     <div class="rail-note" data-label="数据说明" title="数据说明">
@@ -108,6 +118,7 @@
           <p>弈子装备、神器纹章、三纹章局、海克斯评级与阵容评级均按金铲铲 S19 对局样本整理，缺失项使用本地资料补齐。</p>
           <div class="hero-actions">
             <a class="primary-btn" href="#heroes">浏览全部弈子 <span>↓</span></a>
+            <a class="ghost-btn" href="#notes" hidden>看上分笔记 <span>↗</span></a>
             <a class="ghost-btn" href="#hexes">查看海克斯评级 <span>↗</span></a>
           </div>
           <div class="hero-meta">
@@ -153,7 +164,7 @@
             <span class="section-kicker">COMPS · TIER LIST &amp; FAVORITES</span>
             <h2 id="lineups-title">阵容评级榜单</h2>
           </div>
-          <p id="lineupDescription">按金铲铲 S19 版本 19.2 的真实对局样本排列，采用 S/A/B/C/D 评级，默认展示全部阵容；展开阵容可查看完整阵容与站位图，阵容码可直接复制。</p>
+          <p id="lineupDescription">按金铲铲 S19 版本 19.2 的真实对局样本前四率从高到低排列，采用 S/A/B/C/D 评级分组展示；展开阵容可查看完整阵容与站位图，阵容码可直接复制。</p>
         </div>
 
         <div class="lineup-toolbar">
@@ -179,7 +190,7 @@
         </div>
 
         <p class="lineup-source" id="lineupSourceNote">
-          <i></i>数据每日自动同步；评级按梯度分档，默认展示全部阵容；阵容码随阵容数据直接提供；收藏保存在本机浏览器。
+          <i></i>数据每日自动同步；评级按梯度分档，默认展示全部阵容并按前四率排序；阵容码随阵容数据直接提供；收藏保存在本机浏览器。
         </p>
       </section>
 
@@ -318,6 +329,94 @@
         </section>
       </div>
 
+      <section class="notes-section" id="notes" aria-labelledby="notes-title" hidden>
+        <div class="section-heading notes-heading">
+          <div>
+            <span class="section-kicker">RANKED NOTES · FIELD NOTES</span>
+            <h2 id="notes-title">上分理解笔记</h2>
+          </div>
+          <p>记录连败转阵、阵容定阵、运营节奏与站位细节；当前为通用思路示例，后续可继续补充具体主播复盘来源。</p>
+        </div>
+
+        <div class="notes-toolbar">
+          <div class="notes-tabs" id="notesCategoryTabs" role="group" aria-label="按笔记分类筛选"></div>
+          <div class="notes-toolbar-right">
+            <span class="notes-result"><b id="notesResultCount">9</b> 条可见</span>
+            <label class="search-box notes-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+              <input id="notesSearchInput" type="search" placeholder="搜索连败、舞者、阿狸、猫咪、站位" autocomplete="off">
+            </label>
+          </div>
+        </div>
+
+        <div class="notes-grid" id="notesGrid" aria-live="polite"></div>
+        <div class="empty-state notes-empty" id="notesEmptyState" hidden>
+          <span>⌕</span>
+          <h3>没有找到这条上分笔记</h3>
+          <p>换个关键词，或切回全部笔记。</p>
+          <button type="button" id="resetNoteFilters">清空筛选</button>
+        </div>
+
+        <p class="notes-source"><i></i>当前内容为基于常见对局思路整理的示例笔记，不代表具体主播或官方结论；具体对局仍需结合装备、来牌与血量灵活判断。</p>
+      </section>
+
+      <section class="hero-rank-section" id="hero-rank" aria-labelledby="hero-rank-title">
+        <div class="section-heading hero-rank-heading">
+          <div>
+            <span class="section-kicker">CHAMPION TIER BOARD · S19</span>
+            <h2 id="hero-rank-title">弈子强度榜</h2>
+          </div>
+          <p>按金铲铲 S19 对局统计展示弈子段位、平均名次、胜率、频率与热门装备；包含纹章、神器等特殊装备，点击弈子可查看完整详情与出装。</p>
+        </div>
+
+        <div class="hero-rank-toolbar">
+          <div class="lineup-tier-filters hero-rank-tier-filters" id="heroRankTiers" role="group" aria-label="按弈子段位筛选"></div>
+          <div class="hero-rank-toolbar-right">
+            <div class="equip-best-option-group hero-rank-costs" id="heroRankCosts" role="group" aria-label="按费用筛选"></div>
+            <label class="search-box hero-rank-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+              <input id="heroRankSearchInput" type="search" placeholder="搜索弈子、羁绊或热门装备" autocomplete="off">
+            </label>
+          </div>
+        </div>
+
+        <div class="hero-rank-result">
+          <span>共 <b id="heroRankResultCount">94</b> 位弈子</span>
+          <span>段位按平均名次分档 · 频率为弈子样本占全部弈子样本的比例</span>
+        </div>
+
+        <div class="hero-rank-table-wrap">
+          <table class="hero-rank-table">
+            <colgroup>
+              <col class="hero-rank-col-unit">
+              <col class="hero-rank-col-tier">
+              <col class="hero-rank-col-place">
+              <col class="hero-rank-col-win">
+              <col class="hero-rank-col-frequency">
+              <col class="hero-rank-col-items">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">单位</th>
+                <th scope="col">段位</th>
+                <th scope="col">平均名次</th>
+                <th scope="col">胜率</th>
+                <th scope="col">频率</th>
+                <th scope="col">热门装备</th>
+              </tr>
+            </thead>
+            <tbody id="heroRankBody"></tbody>
+          </table>
+        </div>
+
+        <div class="empty-state hero-rank-empty" id="heroRankEmpty" hidden>
+          <span>⌕</span>
+          <h3>没有匹配的弈子</h3>
+          <p>换一个段位、费用或关键词试试。</p>
+          <button type="button" id="resetHeroRankFilters">清空筛选</button>
+        </div>
+      </section>
+
     </main>
 
     <footer class="page-footer">
@@ -388,6 +487,7 @@
   <script src="assets/js/jcc-lineup-codes.js"></script>
   <script src="assets/js/equip-fit-data.js"></script>
   <script src="assets/js/dataj-data.js"></script>
+  <script src="assets/js/notes-data.js"></script>
   <script src="assets/js/jcc-sync-core.js"></script>
   <script src="assets/js/data-sync.js"></script>
   <script src="assets/js/hero-detail.js"></script>

@@ -8,6 +8,20 @@
   }
 
   const DATAJ = window.JCC_DATAJ_DATA || null;
+  const NOTES_DATA = window.JCC_NOTES_DATA || { categories: [], notes: [] };
+  const NOTE_CATEGORIES = (Array.isArray(NOTES_DATA.categories) ? NOTES_DATA.categories : []).filter(
+    (category) => category && category.key && category.label
+  );
+  const NOTE_CATEGORY_LABELS = new Map(
+    NOTE_CATEGORIES.map((category) => [String(category.key), String(category.label)])
+  );
+  const NOTE_ITEMS = (Array.isArray(NOTES_DATA.notes) ? NOTES_DATA.notes : [])
+    .filter((note) => note && note.title)
+    .map((note, index) => ({
+      ...note,
+      _order: index + 1,
+      _categoryLabel: NOTE_CATEGORY_LABELS.get(String(note.category || "")) || "上分理解",
+    }));
   const SYNTH_ROSTER_SIZE = 8;
   const SYNTH_BEAM_WIDTH = 32;
   const SYNTH_CARRY_LIMIT = 10;
@@ -308,6 +322,15 @@
 
   const HEX_TIER_ORDER = ["S", "A", "B", "C", "D"];
   const LINEUP_TIER_ORDER = ["S", "A", "B", "C", "D"];
+  const HERO_RANK_TIER_ORDER = ["S", "A", "B", "C", "D"];
+  const HERO_RANK_COST_TABS = [
+    { key: "all", label: "全部" },
+    { key: "1", label: "1费" },
+    { key: "2", label: "2费" },
+    { key: "3", label: "3费" },
+    { key: "4", label: "4费" },
+    { key: "5-7", label: "5–7费" },
+  ];
   const LINEUP_RECOMMENDED_TIERS = new Set(["S", "A", "B"]);
   const DEFAULT_HERO_COST_FILTER = "popular";
   const HIGH_COST_FILTER = new Set([5, 6, 7]);
@@ -440,7 +463,6 @@
     { key: "3", label: "3费" },
     { key: "4", label: "4费" },
     { key: "5", label: "5费" },
-    { key: "7", label: "7费" },
   ];
   const EQUIP_COMPONENT_IDS = new Set([
     "1001",
@@ -545,6 +567,22 @@
     equipFitCount: document.querySelector("#equipFitCount"),
     equipFitGrid: document.querySelector("#equipFitGrid"),
     equipFitEmpty: document.querySelector("#equipFitEmpty"),
+    notesNavCount: document.querySelector("#notesNavCount"),
+    notesCategoryTabs: document.querySelector("#notesCategoryTabs"),
+    notesSearchInput: document.querySelector("#notesSearchInput"),
+    notesResultCount: document.querySelector("#notesResultCount"),
+    notesGrid: document.querySelector("#notesGrid"),
+    notesEmptyState: document.querySelector("#notesEmptyState"),
+    resetNoteFilters: document.querySelector("#resetNoteFilters"),
+    heroRankNavCount: document.querySelector("#heroRankNavCount"),
+    heroRankTiers: document.querySelector("#heroRankTiers"),
+    heroRankCosts: document.querySelector("#heroRankCosts"),
+    heroRankSearchInput: document.querySelector("#heroRankSearchInput"),
+    heroRankResultCount: document.querySelector("#heroRankResultCount"),
+    heroRankTableWrap: document.querySelector(".hero-rank-table-wrap"),
+    heroRankBody: document.querySelector("#heroRankBody"),
+    heroRankEmpty: document.querySelector("#heroRankEmpty"),
+    resetHeroRankFilters: document.querySelector("#resetHeroRankFilters"),
     lineupNavCount: document.querySelector("#lineupNavCount"),
     lineupTiers: document.querySelector("#lineupTiers"),
     lineupSearchInput: document.querySelector("#lineupSearchInput"),
@@ -600,6 +638,13 @@
   );
   let navLockedTarget = "";
   let navScrollFrame = 0;
+  let navActiveTarget = "";
+  let navTopbarThreshold = 109;
+  let navSmoothFrame = 0;
+  let navSmoothStart = 0;
+  let navSmoothFrom = 0;
+  let navSmoothTo = 0;
+  let navSmoothDuration = 0;
 
   const state = {
     cost: DEFAULT_HERO_COST_FILTER,
@@ -609,6 +654,11 @@
     hexRarity: "all",
     hexRound: "all",
     hexQuery: "",
+    noteCategory: "all",
+    noteQuery: "",
+    heroRankTier: "all",
+    heroRankCost: "all",
+    heroRankQuery: "",
     emblemQuery: "",
     emblemSlots: ["", "", ""],
     emblemActiveSlot: 0,
@@ -664,6 +714,16 @@
   const equipFitSnapshot = window.JCC_EQUIP_FIT_DATA || { meta: {}, items: [] };
   const equipFitItemByKey = new Map((equipFitSnapshot.items || []).map((item) => [item.key, item]));
   const equipFitItems = buildEquipFitItems();
+  const specialEquipTypeByNorm = new Map();
+  ((DATAJ && DATAJ.specialEquips) || []).forEach((item) => {
+    if (!item?.name || !item.type) return;
+    specialEquipTypeByNorm.set(normalize(item.name), item.type);
+  });
+  (equipFitSnapshot.items || []).forEach((item) => {
+    if (!item?.name || !item.type) return;
+    specialEquipTypeByNorm.set(normalize(item.name), item.type);
+  });
+  const heroRankItems = buildHeroRankItems();
   const emblemCatalog = buildEmblemCatalog();
   const emblemByKey = new Map(emblemCatalog.map((item) => [item.key, item]));
   const synthTraitCatalog = buildSyntheticTraitCatalog();
@@ -747,13 +807,13 @@
         : Math.max(0, rawCount - compCount);
       const minSample = Number.isFinite(Number(lineup.minSample)) ? Number(lineup.minSample) : 50;
       const version = lineup.gameVersion || data.meta?.datajVersion || "19.2";
-      lineupSourceNote.innerHTML = `<i></i>数据口径：${escapeHtml(lineupDate)} · 金铲铲 S19 版本 ${escapeHtml(version)} · ${escapeHtml(formatInteger(lineup.battleCount))} 局样本；展示样本量 ≥ ${escapeHtml(minSample)} 的 ${escapeHtml(compCount)} 套阵容（原始 ${escapeHtml(rawCount)} 套，过滤 ${escapeHtml(excluded)} 套低样本）。评级按梯度分档，默认显示 S/A/B；阵容码随阵容数据直接提供；收藏保存在本机浏览器。`;
+      lineupSourceNote.innerHTML = `<i></i>数据口径：${escapeHtml(lineupDate)} · 金铲铲 S19 版本 ${escapeHtml(version)} · ${escapeHtml(formatInteger(lineup.battleCount))} 局样本；展示样本量 ≥ ${escapeHtml(minSample)} 的 ${escapeHtml(compCount)} 套阵容（原始 ${escapeHtml(rawCount)} 套，过滤 ${escapeHtml(excluded)} 套低样本）。评级按梯度分档，默认展示全部阵容并按前四率排序；阵容码随阵容数据直接提供；收藏保存在本机浏览器。`;
     }
 
     const lineupDescription = document.querySelector("#lineupDescription");
     if (lineupDescription) {
       const version = lineup?.gameVersion || DATAJ?.gameVersion || data.meta?.datajVersion || "19.2";
-      lineupDescription.textContent = `按金铲铲 S19 版本 ${version} 的真实对局样本排列，采用 S/A/B/C/D 评级，默认展示全部阵容；展开阵容可查看完整阵容与站位图，阵容码可直接复制。`;
+      lineupDescription.textContent = `按金铲铲 S19 版本 ${version} 的真实对局样本前四率从高到低排列，采用 S/A/B/C/D 评级分组展示；展开阵容可查看完整阵容与站位图，阵容码可直接复制。`;
     }
 
     const equipSourceNote = document.querySelector("#equipSourceNote");
@@ -776,6 +836,8 @@
   }
 
   function setActiveNav(targetId) {
+    if (navActiveTarget === targetId) return;
+    navActiveTarget = targetId;
     navLinks.forEach((link) => {
       const isActive = link.dataset.navTarget === targetId;
       link.classList.toggle("active", isActive);
@@ -854,7 +916,8 @@
 
   function hashNavTarget() {
     const targetId = window.location.hash.replace(/^#/, "");
-    return navTargets.has(targetId) ? targetId : "";
+    const target = navTargets.get(targetId);
+    return target && !target.hidden ? targetId : "";
   }
 
   function selectNavTarget(targetId) {
@@ -865,6 +928,8 @@
 
   function focusNavSearchInput(targetId) {
     const inputByTarget = {
+      notes: els.notesSearchInput,
+      "hero-rank": els.heroRankSearchInput,
       hexes: els.hexSearchInput,
       heroes: state.equipView === "items" ? els.equipFitSearchInput : els.searchInput,
       lineups: els.lineupSearchInput,
@@ -877,13 +942,11 @@
   function updateActiveNav() {
     navScrollFrame = 0;
     if (navLockedTarget) return;
-    const topbar = document.querySelector(".topbar");
-    const threshold = (topbar ? topbar.offsetHeight : 67) + 42;
     let activeTarget = "lineups";
 
-    ["lineups", "hexes", "heroes"].forEach((targetId) => {
+    ["lineups", "hexes", "heroes", "notes", "hero-rank"].forEach((targetId) => {
       const section = navTargets.get(targetId);
-      if (section && section.getBoundingClientRect().top <= threshold) {
+      if (section && !section.hidden && section.getBoundingClientRect().top <= navTopbarThreshold) {
         activeTarget = targetId;
       }
     });
@@ -1164,26 +1227,34 @@
 
   function filteredLineups() {
     const query = normalize(state.lineupQuery);
-    return lineupCatalog.filter((lineup) => {
-      if (state.lineupTier === "recommended" && !LINEUP_RECOMMENDED_TIERS.has(lineup.tier)) return false;
-      if (!["all", "recommended"].includes(state.lineupTier) && lineup.tier !== state.lineupTier) return false;
-      if (state.lineupFavoritesOnly && !favoriteCompIds.has(String(lineup.clusterId))) return false;
-      if (query) {
-        const searchText = normalize(
-          [
-            lineup.title,
-            lineup.mainTrait,
-            lineup.carry?.name,
-            ...lineup.roster.map((hero) => hero.name),
-            ...lineup.traits.map((trait) => trait.name),
-            ...lineup.conditions.map((condition) => condition.name),
-            lineup.gameCode,
-          ].join(" ")
-        );
-        if (!searchText.includes(query)) return false;
-      }
-      return true;
-    });
+    return lineupCatalog
+      .filter((lineup) => {
+        if (state.lineupTier === "recommended" && !LINEUP_RECOMMENDED_TIERS.has(lineup.tier)) return false;
+        if (!["all", "recommended"].includes(state.lineupTier) && lineup.tier !== state.lineupTier) return false;
+        if (state.lineupFavoritesOnly && !favoriteCompIds.has(String(lineup.clusterId))) return false;
+        if (query) {
+          const searchText = normalize(
+            [
+              lineup.title,
+              lineup.mainTrait,
+              lineup.carry?.name,
+              ...lineup.roster.map((hero) => hero.name),
+              ...lineup.traits.map((trait) => trait.name),
+              ...lineup.conditions.map((condition) => condition.name),
+              lineup.gameCode,
+            ].join(" ")
+          );
+          if (!searchText.includes(query)) return false;
+        }
+        return true;
+      })
+      .sort(
+        (a, b) =>
+          (Number(b.top4) || 0) - (Number(a.top4) || 0) ||
+          (Number(b.pickRate) || 0) - (Number(a.pickRate) || 0) ||
+          (Number(b.count) || 0) - (Number(a.count) || 0) ||
+          (Number(a.avg) || 99) - (Number(b.avg) || 99)
+      );
   }
 
   function lineupTierFilterButton(tier, count) {
@@ -2455,6 +2526,124 @@
       </section>`;
   }
 
+  function noteCategoryCount(key) {
+    if (key === "all") return NOTE_ITEMS.length;
+    return NOTE_ITEMS.filter((note) => String(note.category || "") === key).length;
+  }
+
+  function renderNoteCategories() {
+    if (!els.notesCategoryTabs) return;
+    const categories = [{ key: "all", label: "全部" }, ...NOTE_CATEGORIES];
+    els.notesCategoryTabs.innerHTML = categories
+      .map((category) => {
+        const key = String(category.key);
+        const active = state.noteCategory === key;
+        return `<button class="notes-tab${active ? " active" : ""}" type="button" data-note-category="${escapeHtml(key)}" aria-pressed="${active}">${escapeHtml(category.label)}<small>${noteCategoryCount(key)}</small></button>`;
+      })
+      .join("");
+  }
+
+  function syncNoteCategoryTabs() {
+    if (!els.notesCategoryTabs) return;
+    els.notesCategoryTabs.querySelectorAll("[data-note-category]").forEach((button) => {
+      const active = button.dataset.noteCategory === state.noteCategory;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+  }
+
+  function filteredNotes() {
+    const query = normalize(state.noteQuery);
+    return NOTE_ITEMS.filter((note) => {
+      if (state.noteCategory !== "all" && String(note.category || "") !== state.noteCategory) return false;
+      if (!query) return true;
+      const searchText = normalize(
+        [
+          note.title,
+          note.summary,
+          note._categoryLabel,
+          note.source,
+          ...(Array.isArray(note.points) ? note.points : []),
+          ...(Array.isArray(note.tags) ? note.tags : []),
+          ...(Array.isArray(note.related)
+            ? note.related.flatMap((item) => [item?.label, item?.query]).filter(Boolean)
+            : []),
+        ]
+          .filter(Boolean)
+          .join(" ")
+      );
+      return searchText.includes(query);
+    });
+  }
+
+  function noteCardHTML(note) {
+    const category = String(note.category || "pace");
+    const points = (Array.isArray(note.points) ? note.points : []).filter(Boolean);
+    const tags = (Array.isArray(note.tags) ? note.tags : []).filter(Boolean);
+    const related = (Array.isArray(note.related) ? note.related : []).filter((item) => item && item.query);
+    const titleId = `note-title-${escapeHtml(note.id || note._order)}`;
+    const relatedMarkup = related.length
+      ? `<div class="note-card-links">${related
+          .map((item) => {
+            const label = item.label || item.query;
+            return `<button class="note-lineup-link" type="button" data-note-lineup-search="${escapeHtml(item.query)}" aria-label="在阵容榜中查看${escapeHtml(label)}">${escapeHtml(label)} <span>→</span></button>`;
+          })
+          .join("")}</div>`
+      : "";
+    return `
+      <article class="note-card${note.featured ? " is-featured" : ""}" data-note-category="${escapeHtml(category)}" aria-labelledby="${titleId}">
+        <div class="note-card-head">
+          <span class="note-card-number">${String(note._order).padStart(2, "0")}</span>
+          <span class="note-card-category">${escapeHtml(note._categoryLabel)}</span>
+          ${note.source ? `<span class="note-card-source">${escapeHtml(note.source)}</span>` : ""}
+        </div>
+        <h3 id="${titleId}">${escapeHtml(note.title)}</h3>
+        ${note.summary ? `<p class="note-card-summary">${escapeHtml(note.summary)}</p>` : ""}
+        ${
+          points.length
+            ? `<ul class="note-card-points">${points.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}</ul>`
+            : ""
+        }
+        <footer class="note-card-foot">
+          <div class="note-card-tags">${tags.map((tag) => `<span>#${escapeHtml(tag)}</span>`).join("")}</div>
+          ${relatedMarkup}
+        </footer>
+      </article>`;
+  }
+
+  function renderNotes() {
+    if (!els.notesGrid) return;
+    syncNoteCategoryTabs();
+    const notes = filteredNotes();
+    if (els.notesNavCount) els.notesNavCount.textContent = NOTE_ITEMS.length;
+    if (els.notesResultCount) els.notesResultCount.textContent = notes.length;
+    els.notesGrid.innerHTML = notes.map(noteCardHTML).join("");
+    els.notesGrid.hidden = notes.length === 0;
+    els.notesGrid.classList.toggle("is-single", notes.length === 1);
+    if (els.notesEmptyState) els.notesEmptyState.hidden = notes.length !== 0;
+  }
+
+  function resetNoteFilters() {
+    state.noteCategory = "all";
+    state.noteQuery = "";
+    if (els.notesSearchInput) els.notesSearchInput.value = "";
+    renderNotes();
+  }
+
+  function openLineupFromNote(query) {
+    const keyword = String(query || "").trim();
+    if (!keyword) return;
+    state.lineupTier = "all";
+    state.lineupFavoritesOnly = false;
+    state.lineupQuery = keyword;
+    state.expandedLineupId = "";
+    if (els.lineupSearchInput) els.lineupSearchInput.value = keyword;
+    renderLineups();
+    navLockedTarget = "";
+    setActiveNav("lineups");
+    document.getElementById("lineups")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   function renderLineupFilters() {
     if (!els.lineupTiers) return;
     const counts = {
@@ -2645,12 +2834,98 @@
   }
 
   function scheduleActiveNavUpdate() {
-    if (navScrollFrame) return;
+    if (navScrollFrame || navLockedTarget) return;
     const raf = window.requestAnimationFrame || ((callback) => window.setTimeout(callback, 16));
     navScrollFrame = raf(updateActiveNav);
   }
 
+  function navNow() {
+    return window.performance && typeof window.performance.now === "function"
+      ? window.performance.now()
+      : Date.now();
+  }
+
+  function requestNavFrame(callback) {
+    if (typeof window.requestAnimationFrame === "function") {
+      return window.requestAnimationFrame(callback);
+    }
+    return window.setTimeout(() => callback(navNow()), 16);
+  }
+
+  function cancelNavFrame(frame) {
+    if (!frame) return;
+    if (typeof window.cancelAnimationFrame === "function") {
+      window.cancelAnimationFrame(frame);
+    } else {
+      window.clearTimeout(frame);
+    }
+  }
+
+  function cancelNavScroll() {
+    if (navSmoothFrame) {
+      cancelNavFrame(navSmoothFrame);
+      navSmoothFrame = 0;
+    }
+    document.documentElement.classList.remove("is-nav-scrolling");
+  }
+
+  function measureNavThreshold() {
+    const topbar = document.querySelector(".topbar");
+    navTopbarThreshold = (topbar ? topbar.offsetHeight : 67) + 42;
+  }
+
+  function scrollToNavTarget(targetId) {
+    const target = navTargets.get(targetId);
+    if (!target || target.hidden) return;
+    cancelNavScroll();
+
+    if (window.history && typeof window.history.pushState === "function" && window.location.hash !== `#${targetId}`) {
+      try {
+        window.history.pushState(null, "", `#${targetId}`);
+      } catch (error) {
+        // Keep the current URL when history updates are unavailable.
+      }
+    }
+
+    const root = document.scrollingElement || document.documentElement;
+    const scrollMargin = Number.parseFloat(window.getComputedStyle(target).scrollMarginTop) || 84;
+    const maxScroll = Math.max(0, root.scrollHeight - window.innerHeight);
+    const from = window.scrollY || window.pageYOffset || 0;
+    const to = Math.max(0, Math.min(maxScroll, target.getBoundingClientRect().top + from - scrollMargin));
+    const distance = Math.abs(to - from);
+    const reduceMotion =
+      typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduceMotion || distance < 2) {
+      window.scrollTo({ top: to, left: 0, behavior: "auto" });
+      return;
+    }
+
+    navSmoothFrom = from;
+    navSmoothTo = to;
+    navSmoothStart = navNow();
+    navSmoothDuration = Math.min(620, Math.max(340, 280 + Math.sqrt(distance) * 4.2));
+    document.documentElement.classList.add("is-nav-scrolling");
+
+    const step = (frameTime) => {
+      const now = typeof frameTime === "number" ? frameTime : navNow();
+      const progress = Math.min(1, Math.max(0, (now - navSmoothStart) / navSmoothDuration));
+      const eased = progress < 0.5 ? 4 * progress * progress * progress : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+      window.scrollTo(0, navSmoothFrom + (navSmoothTo - navSmoothFrom) * eased);
+      if (progress >= 1) {
+        navSmoothFrame = 0;
+        document.documentElement.classList.remove("is-nav-scrolling");
+        window.scrollTo(0, navSmoothTo);
+        return;
+      }
+      navSmoothFrame = requestNavFrame(step);
+    };
+
+    navSmoothFrame = requestNavFrame(step);
+  }
+
   function releaseNavLock() {
+    cancelNavScroll();
     if (!navLockedTarget) return;
     navLockedTarget = "";
     scheduleActiveNavUpdate();
@@ -2658,16 +2933,22 @@
 
   function initNavHighlight() {
     navLinks.forEach((link) => {
-      link.addEventListener("click", () => {
+      link.addEventListener("click", (event) => {
         const targetId = link.dataset.navTarget;
+        const target = navTargets.get(targetId);
+        if (!target || target.hidden) return;
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
         const mobileOpen = document.body.classList.contains("mobile-nav-open");
         selectNavTarget(targetId);
         if (mobileOpen) setMobileNavOpen(false, false);
+        scrollToNavTarget(targetId);
         window.requestAnimationFrame(() => focusNavSearchInput(targetId));
         if (mobileOpen) window.setTimeout(() => focusNavSearchInput(targetId), 260);
       });
     });
 
+    measureNavThreshold();
     const initialTarget = hashNavTarget();
     if (initialTarget) {
       selectNavTarget(initialTarget);
@@ -2680,7 +2961,10 @@
       if (targetId) selectNavTarget(targetId);
     });
     window.addEventListener("scroll", scheduleActiveNavUpdate, { passive: true });
-    window.addEventListener("resize", scheduleActiveNavUpdate);
+    window.addEventListener("resize", () => {
+      measureNavThreshold();
+      scheduleActiveNavUpdate();
+    });
     window.addEventListener("wheel", releaseNavLock, { passive: true });
     window.addEventListener("touchmove", releaseNavLock, { passive: true });
     window.addEventListener("pointerdown", releaseNavLock, { passive: true });
@@ -4595,16 +4879,52 @@
     );
   }
 
+  const EQUIP_FIT_WIN_BASELINE = 16;
+  const EQUIP_FIT_WIN_PRIOR = 200;
+
+  function equipFitHeroStat(entry, key) {
+    return [entry?.stats?.[key], entry?.[key], entry?.hero?.stats?.[key]]
+      .filter((value) => value !== null && value !== undefined && value !== "")
+      .map(Number)
+      .find((value) => Number.isFinite(value) && (key !== "count" || value > 0));
+  }
+
+  function equipFitHeroCompositeScore(entry) {
+    const count = equipFitHeroStat(entry, "count") || 0;
+    const win = equipFitHeroStat(entry, "win") || 0;
+    if (!count) return 0;
+    return (
+      (win * count + EQUIP_FIT_WIN_BASELINE * EQUIP_FIT_WIN_PRIOR) /
+      (count + EQUIP_FIT_WIN_PRIOR)
+    );
+  }
+
+  function compareEquipFitHeroEntries(a, b) {
+    return (
+      equipFitHeroCompositeScore(b) - equipFitHeroCompositeScore(a) ||
+      (equipFitHeroStat(b, "count") || 0) - (equipFitHeroStat(a, "count") || 0) ||
+      (equipFitHeroStat(b, "win") || 0) - (equipFitHeroStat(a, "win") || 0) ||
+      (equipFitHeroStat(b, "top4") || 0) - (equipFitHeroStat(a, "top4") || 0) ||
+      String(a?.hero?.name || "").localeCompare(String(b?.hero?.name || ""), "zh-CN")
+    );
+  }
+
   function filteredEquipFitItems() {
     const query = normalize(state.equipFitQuery);
-    const selectedCost = state.equipFitCost;
+    const selectedCost = state.equipFitCost === "7" ? "all" : state.equipFitCost;
     const list = [];
     equipFitItems.forEach((item) => {
       if (state.equipFitType !== "all" && item.type !== state.equipFitType) return;
-      const costHeroes =
+      const availableHeroes = (item.heroes || []).filter(
+        (entry) => Number(entry?.cost ?? entry?.hero?.cost) !== 7
+      );
+      const costHeroes = (
         selectedCost === "all"
-          ? item.heroes || []
-          : (item.heroes || []).filter((entry) => String(entry.cost) === selectedCost);
+          ? availableHeroes
+          : availableHeroes.filter((entry) => String(entry.cost) === selectedCost)
+      )
+        .slice()
+        .sort(compareEquipFitHeroEntries);
       if (selectedCost !== "all" && !costHeroes.length) return;
       const itemText = equipFitItemSearchText(item);
       const itemMatches = Boolean(query && itemText.includes(query));
@@ -4686,63 +5006,83 @@
     });
   }
 
-  function equipFitHeroCard(entry, index, currentItem) {
-    const { hero, recommendedItems } = entry;
-    const costColor = COST_COLORS[hero.cost] || COST_COLORS[4];
-    const top4 = entry.stats?.top4 ?? hero.stats?.top4;
-    const count = entry.stats?.count ?? hero.stats?.count;
-    const rating = String(entry.rating || "").toUpperCase();
-    const hasTop4 = top4 !== null && top4 !== undefined && top4 !== "" && Number.isFinite(Number(top4));
-    const otherCount = Math.max(0, recommendedItems.length - 1);
-    const currentLabel =
-      currentItem?.type === "artifact"
-        ? "当前神器"
-        : currentItem?.type === "emblem"
-          ? "当前纹章"
-          : currentItem?.type === "radiant"
-            ? "当前光明装备"
-            : "当前装备";
-    const buildLabel = currentLabel;
-    const buildLabelTitle = otherCount ? `${currentLabel} + 另外 ${otherCount} 件推荐装备` : currentLabel;
-    const buildItems = recommendedItems.length
-      ? recommendedItems
-          .map((item) => {
-            const metrics = [];
-            if (item.win !== null && item.win !== undefined && item.win !== "" && Number.isFinite(Number(item.win))) {
-              metrics.push(`登顶 ${formatPercent(item.win)}`);
-            }
-            if (item.top4 !== null && item.top4 !== undefined && item.top4 !== "" && Number.isFinite(Number(item.top4))) {
-              metrics.push(`前四 ${formatPercent(item.top4)}`);
-            }
-            const title = `${item.name}${item.isCurrent ? " · 当前装备" : ""}${metrics.length ? ` · ${metrics.join(" / ")}` : ""}`;
-            return `
-              <span class="equip-fit-mini-item${item.isCurrent ? " is-current" : ""}" title="${escapeHtml(title)}">
-                ${item.isCurrent ? '<span class="equip-fit-mini-tag">当前</span>' : ""}
-                <img src="${escapeHtml(item.icon)}" alt="" loading="lazy">
-                <small>${escapeHtml(item.name)}</small>
-              </span>`;
-          })
-          .join("")
-      : '<span class="equip-fit-mini-empty">暂无匹配推荐</span>';
+  function equipFitNumericValue(value) {
+    if (value === null || value === undefined || value === "") return null;
+    const number = Number(value);
+    return Number.isFinite(number) ? number : null;
+  }
+
+  function equipFitHeroRow(entry, currentItem) {
+    const { hero } = entry;
+    const cost = Number(entry.cost) || Number(hero.cost) || 0;
+    const costColor = COST_COLORS[cost] || COST_COLORS[4];
+    const rating = String(entry.rating || "").trim().toUpperCase();
+    const place = equipFitNumericValue(entry.stats?.place ?? hero.stats?.place);
+    const win = equipFitNumericValue(entry.stats?.win ?? hero.stats?.win);
+    const count = equipFitNumericValue(entry.stats?.count ?? entry.count ?? hero.stats?.count);
+    const itemCount = equipFitNumericValue(currentItem?.count);
+    const placementDelta = equipFitNumericValue(entry.placementDelta);
+    const hasFrequency = count !== null && count > 0 && itemCount !== null && itemCount > 0;
+    const frequency = hasFrequency ? (count / itemCount) * 100 : null;
+    const frequencyText =
+      frequency !== null ? formatPercent(frequency) : count !== null && count > 0 ? formatCount(count) : "--";
+    const frequencyTitle = hasFrequency
+      ? `携带样本 ${formatInteger(count)}，占装备样本 ${formatInteger(itemCount)}`
+      : count !== null && count > 0
+        ? `携带样本 ${formatInteger(count)}`
+        : "暂无频率数据";
+    const deltaClass =
+      placementDelta === null
+        ? ""
+        : placementDelta < 0
+          ? "equip-fit-delta-better"
+          : placementDelta > 0
+            ? "equip-fit-delta-worse"
+            : "";
+    const ratingMarkup = rating
+      ? `<span class="equip-fit-rating" data-rating="${escapeHtml(rating)}">${escapeHtml(rating)}</span>`
+      : '<span class="equip-fit-table-empty">--</span>';
     return `
-      <a class="equip-fit-hero-card" ${heroDetailAttrs(hero)}
-        style="--cost-color: ${costColor}">
-        <span class="equip-fit-hero-head">
-          <span class="equip-fit-hero-rank">#${index + 1}</span>
-          <span class="equip-fit-hero-avatar">
-            <img src="${escapeHtml(hero.img)}" alt="" loading="lazy">
-          </span>
-          <span class="equip-fit-hero-copy">
-            <strong>${escapeHtml(hero.name)}<em>${entry.cost || hero.cost}费</em>${rating ? `<span class="equip-fit-rating" data-rating="${escapeHtml(rating)}">${escapeHtml(rating)}</span>` : ""}</strong>
-            <small>前四 ${hasTop4 ? formatPercent(top4) : "--"} · 登场 ${formatCount(count)}</small>
-          </span>
-          <span class="equip-fit-hero-arrow" aria-hidden="true">›</span>
-        </span>
-        <span class="equip-fit-hero-build">
-          <span class="equip-fit-hero-build-label" title="${escapeHtml(buildLabelTitle)}">${escapeHtml(buildLabel)}</span>
-          <span class="equip-fit-hero-build-items">${buildItems}</span>
-        </span>
-      </a>`;
+      <tr class="equip-fit-hero-row">
+        <td class="equip-fit-hero-unit-cell">
+          <a class="equip-fit-hero-unit" ${heroDetailAttrs(hero)}>
+            <span class="equip-fit-hero-avatar" style="--cost-color: ${costColor}">
+              <img src="${escapeHtml(hero.img)}" alt="" loading="lazy">
+            </span>
+            <span class="equip-fit-hero-copy">
+              <strong>${escapeHtml(hero.name)}</strong>
+              <small>${cost ? `${cost}费` : "费用未知"}</small>
+            </span>
+          </a>
+        </td>
+        <td class="equip-fit-hero-rating-cell">${ratingMarkup}</td>
+        <td>${place !== null ? formatPlace(place) : "--"}</td>
+        <td class="${deltaClass}">${placementDelta !== null ? formatDelta(placementDelta) : "--"}</td>
+        <td>${win !== null ? formatPercent(win) : "--"}</td>
+        <td title="${escapeHtml(frequencyTitle)}">${escapeHtml(frequencyText)}</td>
+      </tr>`;
+  }
+
+  function equipFitHeroTable(entries, currentItem) {
+    if (!entries.length) {
+      return '<p class="equip-fit-hero-empty">暂无可对应的适配弈子数据。</p>';
+    }
+    return `
+      <table class="equip-fit-hero-table">
+        <thead>
+          <tr>
+            <th scope="col">单位</th>
+            <th scope="col">段位</th>
+            <th scope="col">平均名次</th>
+            <th scope="col">名次变化</th>
+            <th scope="col">胜率</th>
+            <th scope="col">频率</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${entries.map((entry) => equipFitHeroRow(entry, currentItem)).join("")}
+        </tbody>
+      </table>`;
   }
 
   function equipFitCompCard(comp) {
@@ -4809,10 +5149,10 @@
     const alias = (item.aliases || []).join(" / ");
     const sampleThreshold = item.source === "DataJ" ? 500 : 5000;
     const sampleFlag = item.count < sampleThreshold ? '<span class="equip-fit-sample-flag">样本较少</span>' : "";
-    const heroCards = item.heroes.map((entry, index) => equipFitHeroCard(entry, index, item)).join("");
+    const heroTable = equipFitHeroTable(item.heroes, item);
     const heroSourceText = item.heroesSource === "DataJ"
-      ? `按金铲铲 S19 该装备适配弈子表现展示前 ${item.heroes.length} 名，优先展示实战三件套，同件装备可重复；点击弈子打开完整资料。`
-      : `暂无这件装备的适配弈子统计，按推荐顺序展示前 ${item.heroes.length} 名；点击弈子打开完整资料。`;
+      ? `按样本量与胜率综合排序展示前 ${item.heroes.length} 名，小样本按基准胜率平滑；频率按携带样本占装备样本计算，点击弈子打开完整资料。`
+      : `按样本量与胜率综合排序展示前 ${item.heroes.length} 名；点击弈子打开完整资料。`;
     const datajComps = item.datajComps || [];
     const isArtifact = item.type === "artifact";
     const compsTitle = isArtifact ? "神器定阵" : "推荐阵容";
@@ -4868,7 +5208,7 @@
           <p>${escapeHtml(heroSourceText)}</p>
         </div>
         <div class="equip-fit-hero-grid">
-          ${heroCards || '<p class="equip-fit-hero-empty">暂无可对应的适配弈子数据。</p>'}
+          ${heroTable}
         </div>
       </section>
       ${isArtifact ? "" : datajCompsSection}`;
@@ -5108,7 +5448,7 @@
   }
 
   function hideHexPreview() {
-    if (!els.hexHoverPreview) return;
+    if (!els.hexHoverPreview || els.hexHoverPreview.hidden) return;
     els.hexHoverPreview.hidden = true;
     els.hexHoverPreview.innerHTML = "";
   }
@@ -5166,6 +5506,198 @@
     els.heroGrid.innerHTML = heroes.map(heroCard).join("");
     els.heroGrid.hidden = heroes.length === 0;
     els.emptyState.hidden = heroes.length !== 0;
+  }
+
+  function heroRankTierFor(place) {
+    const value = finiteNumber(place);
+    if (value === null) return "";
+    if (value <= 4.05) return "S";
+    if (value <= 4.25) return "A";
+    if (value <= 4.5) return "B";
+    if (value <= 4.8) return "C";
+    return "D";
+  }
+
+  function heroRankItemType(item) {
+    const name = String(item?.name || "");
+    const knownType = specialEquipTypeByNorm.get(normalize(name));
+    if (knownType === "artifact" || knownType === "emblem" || knownType === "radiant") return knownType;
+    if (/纹章$/.test(name)) return "emblem";
+    if (/^光明/.test(name)) return "radiant";
+    return "standard";
+  }
+
+  function buildHeroRankItems() {
+    const totalCount = data.heroes.reduce(
+      (sum, hero) => sum + (finiteNumber(hero?.stats?.count) || 0),
+      0
+    );
+    return data.heroes.map((hero) => {
+      const place = finiteNumber(hero?.stats?.place);
+      const count = finiteNumber(hero?.stats?.count);
+      return {
+        hero,
+        place,
+        count,
+        frequency: totalCount > 0 && count !== null ? (count / totalCount) * 100 : null,
+        tier: heroRankTierFor(place),
+        items: (hero.items || []).slice(0, 5),
+      };
+    });
+  }
+
+  function heroRankSearchText(entry) {
+    const hero = entry.hero;
+    return normalize(
+      [
+        hero.name,
+        hero.nickname,
+        hero.title,
+        hero.role,
+        ...(hero.traits || []),
+        entry.tier,
+        ...(entry.items || []).map((item) => item.name),
+      ].join(" ")
+    );
+  }
+
+  function filteredHeroRankItems() {
+    const query = normalize(state.heroRankQuery);
+    return heroRankItems
+      .filter((entry) => {
+        if (state.heroRankTier !== "all" && entry.tier !== state.heroRankTier) return false;
+        const cost = Number(entry.hero.cost) || 0;
+        if (state.heroRankCost === "5-7" && !HIGH_COST_FILTER.has(cost)) return false;
+        if (
+          !["all", "5-7"].includes(state.heroRankCost) &&
+          String(cost) !== String(state.heroRankCost)
+        ) {
+          return false;
+        }
+        return !query || heroRankSearchText(entry).includes(query);
+      })
+      .sort(
+        (a, b) =>
+          (a.place === null ? 99 : a.place) - (b.place === null ? 99 : b.place) ||
+          (b.hero.stats?.top4 || 0) - (a.hero.stats?.top4 || 0) ||
+          (b.count || 0) - (a.count || 0) ||
+          a.hero.name.localeCompare(b.hero.name, "zh-CN")
+      );
+  }
+
+  function renderHeroRankTiers() {
+    if (!els.heroRankTiers) return;
+    const counts = { all: heroRankItems.length, S: 0, A: 0, B: 0, C: 0, D: 0 };
+    heroRankItems.forEach((entry) => {
+      if (entry.tier && counts[entry.tier] !== undefined) counts[entry.tier] += 1;
+    });
+    els.heroRankTiers.innerHTML = ["all", ...HERO_RANK_TIER_ORDER]
+      .map((tier) => {
+        const active = state.heroRankTier === tier;
+        const label = tier === "all" ? "全部" : tier;
+        const title = tier === "all" ? "全部弈子" : `${tier} 段 · 按平均名次分档`;
+        return `
+          <button class="lineup-tier-filter${active ? " active" : ""}" type="button"
+            data-hero-rank-tier="${tier}" aria-pressed="${active}" title="${escapeHtml(title)}">
+            ${escapeHtml(label)}<small>${counts[tier] || 0}</small>
+          </button>`;
+      })
+      .join("");
+  }
+
+  function renderHeroRankCosts() {
+    if (!els.heroRankCosts) return;
+    els.heroRankCosts.innerHTML = HERO_RANK_COST_TABS.map((tab) => {
+      const active = state.heroRankCost === tab.key;
+      return `
+        <button class="equip-best-option${active ? " active" : ""}" type="button"
+          data-hero-rank-cost="${tab.key}" aria-pressed="${active}">
+          ${escapeHtml(tab.label)}
+        </button>`;
+    }).join("");
+  }
+
+  function syncHeroRankFilterUI() {
+    els.heroRankTiers?.querySelectorAll("[data-hero-rank-tier]").forEach((button) => {
+      const active = button.dataset.heroRankTier === state.heroRankTier;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    els.heroRankCosts?.querySelectorAll("[data-hero-rank-cost]").forEach((button) => {
+      const active = button.dataset.heroRankCost === state.heroRankCost;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+  }
+
+  function heroRankItemMarkup(item) {
+    const type = heroRankItemType(item);
+    const className = `hero-rank-item${type === "standard" ? "" : ` is-${type}`}`;
+    const title = [
+      item.name,
+      item.top4 !== null && item.top4 !== undefined ? `前四 ${formatPercent(item.top4)}` : "",
+      item.win !== null && item.win !== undefined ? `登顶 ${formatPercent(item.win)}` : "",
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    const inner = item.icon
+      ? `<img src="${escapeHtml(item.icon)}" alt="${escapeHtml(item.name)}" loading="lazy">`
+      : `<i aria-hidden="true">${escapeHtml(String(item.name || "?").slice(0, 1))}</i>`;
+    return `<span class="${className}" title="${escapeHtml(title)}">${inner}</span>`;
+  }
+
+  function heroRankRow(entry) {
+    const hero = entry.hero;
+    const cost = Number(hero.cost) || 0;
+    const costColor = COST_COLORS[cost] || COST_COLORS[4];
+    const tier = entry.tier;
+    const tierMarkup = tier
+      ? `<span class="hero-rank-tier" data-tier="${escapeHtml(tier)}">${escapeHtml(tier)}</span>`
+      : '<span class="hero-rank-muted">--</span>';
+    const win = finiteNumber(hero.stats?.win);
+    const countText = entry.count !== null ? formatInteger(entry.count) : "--";
+    const frequencyText = entry.frequency !== null ? formatPercent(entry.frequency) : "--";
+    const items = entry.items.length
+      ? entry.items.map(heroRankItemMarkup).join("")
+      : '<span class="hero-rank-muted">暂无</span>';
+    return `
+      <tr class="hero-rank-table-row">
+        <td class="hero-rank-unit-cell">
+          <a class="hero-rank-unit" ${heroDetailAttrs(hero, `查看${hero.name}详情与出装`)}>
+            <span class="hero-rank-avatar" style="--cost-color: ${costColor}">
+              ${hero.img ? `<img src="${escapeHtml(hero.img)}" alt="" loading="lazy">` : `<i>${escapeHtml(String(hero.name || "?").slice(0, 1))}</i>`}
+            </span>
+            <span class="hero-rank-unit-copy">
+              <strong>${escapeHtml(hero.name)}</strong>
+              <small>${cost ? `${cost}费` : "费用未知"}${hero.role ? ` · ${escapeHtml(hero.role)}` : ""}</small>
+            </span>
+          </a>
+        </td>
+        <td class="hero-rank-tier-cell">${tierMarkup}</td>
+        <td class="hero-rank-place${tier === "S" ? " is-top" : ""}">${entry.place !== null ? formatPlace(entry.place) : "--"}</td>
+        <td class="hero-rank-win${tier === "S" ? " is-top" : ""}">${win !== null ? formatPercent(win) : "--"}</td>
+        <td class="hero-rank-frequency"><b>${escapeHtml(countText)}</b><small>${escapeHtml(frequencyText)}</small></td>
+        <td class="hero-rank-items-cell"><span class="hero-rank-items">${items}</span></td>
+      </tr>`;
+  }
+
+  function renderHeroRank() {
+    if (!els.heroRankBody) return;
+    syncHeroRankFilterUI();
+    const entries = filteredHeroRankItems();
+    els.heroRankBody.innerHTML = entries.map(heroRankRow).join("");
+    if (els.heroRankTableWrap) els.heroRankTableWrap.hidden = entries.length === 0;
+    if (els.heroRankEmpty) els.heroRankEmpty.hidden = entries.length !== 0;
+    if (els.heroRankResultCount) els.heroRankResultCount.textContent = entries.length;
+    if (els.heroRankNavCount) els.heroRankNavCount.textContent = heroRankItems.length;
+  }
+
+  function resetHeroRankFilters() {
+    state.heroRankTier = "all";
+    state.heroRankCost = "all";
+    state.heroRankQuery = "";
+    if (els.heroRankSearchInput) els.heroRankSearchInput.value = "";
+    renderHeroRank();
   }
 
   function renderEquipViewMeta() {
@@ -5406,6 +5938,59 @@
         renderHexes();
       });
     }
+
+    if (els.notesCategoryTabs) {
+      els.notesCategoryTabs.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-note-category]");
+        if (!button) return;
+        state.noteCategory = button.dataset.noteCategory || "all";
+        renderNotes();
+      });
+    }
+
+    if (els.notesSearchInput) {
+      els.notesSearchInput.addEventListener("input", (event) => {
+        state.noteQuery = event.target.value.trim();
+        renderNotes();
+      });
+    }
+
+    if (els.notesGrid) {
+      els.notesGrid.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-note-lineup-search]");
+        if (!button) return;
+        openLineupFromNote(button.dataset.noteLineupSearch);
+      });
+    }
+
+    if (els.resetNoteFilters) els.resetNoteFilters.addEventListener("click", resetNoteFilters);
+
+    if (els.heroRankTiers) {
+      els.heroRankTiers.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-hero-rank-tier]");
+        if (!button) return;
+        state.heroRankTier = button.dataset.heroRankTier || "all";
+        renderHeroRank();
+      });
+    }
+
+    if (els.heroRankCosts) {
+      els.heroRankCosts.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-hero-rank-cost]");
+        if (!button) return;
+        state.heroRankCost = button.dataset.heroRankCost || "all";
+        renderHeroRank();
+      });
+    }
+
+    if (els.heroRankSearchInput) {
+      els.heroRankSearchInput.addEventListener("input", (event) => {
+        state.heroRankQuery = event.target.value.trim();
+        renderHeroRank();
+      });
+    }
+
+    if (els.resetHeroRankFilters) els.resetHeroRankFilters.addEventListener("click", resetHeroRankFilters);
 
     if (els.emblemSlots) {
       els.emblemSlots.addEventListener("click", (event) => {
@@ -5715,6 +6300,8 @@
     renderCostFilters();
     renderSpotlight();
     renderEquipViewMeta();
+    renderNoteCategories();
+    renderNotes();
     renderLineups();
     renderEmblemModule();
     renderEquipFit();
@@ -5722,6 +6309,9 @@
     renderHexPropertyFilters();
     renderHexes();
     renderHeroes();
+    renderHeroRankTiers();
+    renderHeroRankCosts();
+    renderHeroRank();
     setEquipView(state.equipView, false);
     bindEvents();
     initNavHighlight();
