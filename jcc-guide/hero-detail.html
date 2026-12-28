@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090d19">
-  <meta name="description" content="金铲铲 S19 弈子装备与站位胜率详情页。">
+  <meta name="description" content="金铲铲 S19 弈子 MaomiTFT 装备组合与站位统计详情页。">
   <title>弈子详情 · 泽铲图鉴</title>
   <script>
     (function () {
@@ -40,7 +40,9 @@
     </a>
     <nav class="hd-topnav" aria-label="页面导航">
       <a href="index.html#lineups">阵容评级</a>
-      <a href="index.html#heroes">弈子装备</a>
+      <a href="index.html#hexes">海克斯评级</a>
+      <a href="heroes.html">弈子装备</a>
+      <a href="ranking.html">强度排行</a>
     </nav>
     <button class="hd-back" id="heroBackBtn" type="button">← 返回</button>
   </header>
@@ -49,14 +51,14 @@
     <div class="hd-page-loading" aria-live="polite">
       <span></span>
       <strong>正在读取棋子数据…</strong>
-      <p>加载装备组合与真实站位样本。</p>
+      <p>加载 MaomiTFT 装备组合与真实站位样本。</p>
     </div>
   </main>
 
   <script src="assets/js/data.js"></script>
+  <script src="assets/js/maomi-data.js"></script>
   <script src="assets/js/lineup-data.js"></script>
-  <script src="assets/js/equip-fit-data.js"></script>
-  <script src="assets/js/dataj-data.js"></script>
+  <script src="assets/js/data-sync.js"></script>
   <script src="assets/js/hero-detail.js"></script>
 </body>
 </html>

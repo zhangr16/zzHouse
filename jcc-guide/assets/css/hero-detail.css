@@ -497,12 +497,12 @@ body.hero-detail-page {
   border-spacing: 0;
 }
 
-.hd-build-col-items { width: 18%; }
-.hd-build-col-tier { width: 11%; }
+.hd-build-col-items { width: 24%; }
+.hd-build-col-tier { width: 10%; }
 .hd-build-col-place,
-.hd-build-col-delta { width: 15.5%; }
-.hd-build-col-win { width: 14%; }
-.hd-build-col-frequency { width: 26%; }
+.hd-build-col-delta { width: 16%; }
+.hd-build-col-win { width: 15%; }
+.hd-build-col-frequency { width: 19%; }
 
 .hd-build-table th,
 .hd-build-table td {

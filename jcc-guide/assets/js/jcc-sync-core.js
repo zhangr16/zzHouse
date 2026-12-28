@@ -9,58 +9,37 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  const API_BASE = "https://www.dataj.cc/api/web";
-  const SET_ID = 19;
-  const MIN_COMP_SAMPLE = 50;
+  const SITE_BASE = "https://maomitft.com";
+  const LIVE_BASE = "https://api.maomitft.com/live/jcc";
+  const TEAM_CODES_BASE = "https://api.maomitft.com/api/jcc/team-codes";
+  const DEFAULT_HEADERS = {
+    accept: "application/json, text/plain, */*",
+    referer: "https://maomitft.com/jcc/comp/index.html",
+    "user-agent":
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+  };
   const REQUEST_TIMEOUT_MS = 45000;
   const REQUEST_RETRIES = 3;
-  const DETAIL_CONCURRENCY = 4;
-
-  const SUPPORT_SPECIAL_IDS = new Set([
-    "6019",
-    "6020",
-    "6021",
-    "6022",
-    "9474",
-    "9475",
-    "9481",
-  ]);
-
-  const EQUIP_COMPONENT_IDS = new Set([
-    "1001",
-    "1002",
-    "1003",
-    "1004",
-    "1005",
-    "1006",
-    "1007",
-    "1008",
-    "1009",
-    "1010",
-  ]);
-
-  const EQUIP_HERO_TIER_RANK = {
-    "S+": 6,
-    S: 5,
-    A: 4,
-    B: 3,
-    C: 2,
-    D: 1,
-  };
-
-  const ITEM_NAME_ALIASES = new Map([
-    [normalizeName("制作人纹章"), "音乐制作人纹章"],
-    [normalizeName("音乐制作人纹章"), "制作人纹章"],
-    [normalizeName("死亡之蔑"), "死亡蔑视"],
-    [normalizeName("死亡蔑视"), "死亡之蔑"],
-    [normalizeName("巨人捕手"), "巨人杀手"],
-    [normalizeName("巨人杀手"), "巨人捕手"],
-  ]);
 
   const HERO_NAME_ALIASES = new Map([
     [normalizeName("塔莉娅"), "塔莉垭"],
     [normalizeName("塔莉垭"), "塔莉娅"],
   ]);
+
+  const ITEM_NAME_ALIASES = new Map([
+    [normalizeName("巨人捕手"), "巨人杀手"],
+    [normalizeName("巨人杀手"), "巨人捕手"],
+    [normalizeName("制作人纹章"), "音乐制作人纹章"],
+    [normalizeName("音乐制作人纹章"), "制作人纹章"],
+  ]);
+
+  const TIER_MAP = {
+    T0: "S",
+    T1: "A",
+    T2: "B",
+    T3: "C",
+    Trap: "D",
+  };
 
   function normalizeName(value) {
     return String(value == null ? "" : value)
@@ -71,50 +50,15 @@
       .toLowerCase();
   }
 
-  function splitHeroName(value) {
-    const full = String(value == null ? "" : value).trim();
-    const match = full.match(/^(.+?)[(（]([^)）]+)[)）]$/);
-    if (!match) return { base: full, tag: "", full };
-    return { base: match[1].trim(), tag: match[2].trim(), full };
-  }
-
-  function expandedItemNames(value) {
-    const names = [];
-    const seen = new Set();
-    const add = (name) => {
-      const normalized = normalizeName(name);
-      if (!normalized || seen.has(normalized)) return;
-      seen.add(normalized);
-      names.push(String(name));
-    };
-    add(value);
-    let cursor = value;
-    for (let depth = 0; depth < 2; depth += 1) {
-      const alias = ITEM_NAME_ALIASES.get(normalizeName(cursor));
-      if (!alias) break;
-      add(alias);
-      cursor = alias;
-    }
-    return names;
-  }
-
-  function addNameToMap(map, name, value) {
-    const normalized = normalizeName(name);
-    if (!normalized) return;
-    if (!map.has(normalized)) map.set(normalized, value);
-  }
-
-  function lookupByNames(map, names) {
-    for (const name of names) {
-      const normalized = normalizeName(name);
-      if (normalized && map.has(normalized)) return map.get(normalized);
-    }
-    return null;
-  }
-
   function finiteNumber(value, fallback = 0) {
     const number = Number(value);
     return Number.isFinite(number) ? number : fallback;
+  }
+
+  function roundNumber(value, digits = 4) {
+    const number = finiteNumber(value);
+    const factor = 10 ** digits;
+    return Math.round(number * factor) / factor;
   }
 
   function sleep(ms) {
@@ -122,7 +66,8 @@
   }
 
   function shanghaiDate(input) {
-    const date = input ? new Date(input) : new Date();
+    const raw = typeof input === "number" && input < 1e12 ? input * 1000 : input;
+    const date = raw ? new Date(raw) : new Date();
     if (Number.isNaN(date.getTime())) return shanghaiDate();
     const parts = new Intl.DateTimeFormat("en-US", {
       timeZone: "Asia/Shanghai",
@@ -134,60 +79,51 @@
     return `${get("year")}-${get("month")}-${get("day")}`;
   }
 
-  function lineupTierFor(avg) {
-    const number = finiteNumber(avg, 9);
-    if (number < 4.25) return "S";
-    if (number < 4.5) return "A";
-    if (number < 4.75) return "B";
-    if (number < 5) return "C";
-    return "D";
+  function absoluteAsset(value) {
+    const raw = String(value || "").trim();
+    if (!raw) return "";
+    if (/^https?:\/\//i.test(raw)) return raw;
+    return `${SITE_BASE}${raw.startsWith("/") ? "" : "/"}${raw}`;
   }
 
-  function uniqueBy(items, keyFn) {
-    const seen = new Set();
-    return items.filter((item) => {
-      const key = keyFn(item);
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
-  }
-
-  function buildNameMap(entries) {
-    const map = new Map();
-    for (const { names, value } of entries) {
-      for (const name of names) addNameToMap(map, name, value);
+  function hashString(input) {
+    let hash = 2166136261;
+    const text = String(input || "");
+    for (let index = 0; index < text.length; index += 1) {
+      hash ^= text.charCodeAt(index);
+      hash = Math.imul(hash, 16777619);
     }
-    return map;
+    return (hash >>> 0).toString(36);
   }
 
-  async function fetchJson(pathname, options = {}) {
+  function itemAliasName(name) {
+    return ITEM_NAME_ALIASES.get(normalizeName(name)) || name;
+  }
+
+  function heroAliasName(name) {
+    return HERO_NAME_ALIASES.get(normalizeName(name)) || name;
+  }
+
+  async function fetchJson(url, options = {}) {
     const {
       timeoutMs = REQUEST_TIMEOUT_MS,
       retries = REQUEST_RETRIES,
       retryDelayMs = 1200,
-      label = pathname,
       fetchImpl = globalThis.fetch,
+      label = url,
     } = options;
-    if (typeof fetchImpl !== "function") {
-      throw new Error("当前环境不支持网络请求");
-    }
-    const url = pathname.startsWith("http") ? pathname : `${API_BASE}${pathname}`;
+    if (typeof fetchImpl !== "function") throw new Error("当前环境不支持网络请求");
     let lastError = null;
     for (let attempt = 1; attempt <= retries; attempt += 1) {
       const controller = typeof AbortController === "function" ? new AbortController() : null;
       const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : 0;
       try {
         const response = await fetchImpl(url, {
-          headers: { accept: "application/json" },
+          headers: DEFAULT_HEADERS,
           ...(controller ? { signal: controller.signal } : {}),
         });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const payload = await response.json();
-        if (payload && payload.success === false) {
-          throw new Error(payload.message || "DataJ 返回失败");
-        }
-        return payload && Object.prototype.hasOwnProperty.call(payload, "data") ? payload.data : payload;
+        return await response.json();
       } catch (error) {
         lastError = error && error.name === "AbortError" ? new Error("请求超时") : error;
         if (attempt < retries) await sleep(retryDelayMs * attempt);
@@ -195,999 +131,679 @@
         if (timer) clearTimeout(timer);
       }
     }
-    throw new Error(`请求 DataJ 失败（${label}）：${lastError ? lastError.message : "unknown error"}`);
+    throw new Error(`请求 MaomiTFT 失败（${label}）：${lastError ? lastError.message : "unknown error"}`);
   }
 
-  function datajPath(pathname, gameVersion) {
-    const separator = pathname.includes("?") ? "&" : "?";
-    const versionQuery = gameVersion ? `&gameVersion=${encodeURIComponent(gameVersion)}` : "";
-    return `${pathname}${separator}setId=${SET_ID}${versionQuery}`;
+  function catalogEntries(catalog, key) {
+    const value = catalog?.[key];
+    if (Array.isArray(value)) return value;
+    if (value && typeof value === "object") return Object.values(value);
+    return [];
   }
 
-  async function mapLimit(items, limit, worker, delayMs = 120) {
-    const results = new Array(items.length);
-    let cursor = 0;
-    const runners = Array.from({ length: Math.min(limit, items.length) }, async () => {
-      while (cursor < items.length) {
-        const index = cursor;
-        cursor += 1;
-        results[index] = await worker(items[index], index);
-        if (delayMs > 0) await sleep(delayMs);
-      }
-    });
-    await Promise.all(runners);
-    return results;
-  }
-
-  function compactEquipHeroRows(rows) {
-    const sorted = (Array.isArray(rows) ? rows : [])
-      .slice()
-      .sort(
-        (a, b) =>
-          (EQUIP_HERO_TIER_RANK[String(b?.tier || "").toUpperCase()] || 0) -
-            (EQUIP_HERO_TIER_RANK[String(a?.tier || "").toUpperCase()] || 0) ||
-          finiteNumber(b?.top4Rate) - finiteNumber(a?.top4Rate) ||
-          finiteNumber(b?.sampleCount) - finiteNumber(a?.sampleCount)
-      );
-    const picked = [];
-    const seenHeroIds = new Set();
-    const seenHeroNames = new Set();
-    const add = (row) => {
-      const heroId = String(row?.heroId || "");
-      const nameKey = normalizeName(row?.name);
-      if (!heroId || seenHeroIds.has(heroId) || (nameKey && seenHeroNames.has(nameKey))) return;
-      seenHeroIds.add(heroId);
-      if (nameKey) seenHeroNames.add(nameKey);
-      picked.push([
-        heroId,
-        String(row.name || ""),
-        finiteNumber(row.price),
-        finiteNumber(row.sampleCount),
-        finiteNumber(row.top4Rate),
-        finiteNumber(row.topRate),
-        finiteNumber(row.avgPlacement),
-        String(row.tier || "").toUpperCase(),
-        Number.isFinite(Number(row.placementDelta)) ? Number(row.placementDelta) : null,
-      ]);
-    };
-    sorted.slice(0, 6).forEach(add);
-    [1, 2, 3, 4, 5, 7].forEach((cost) => {
-      sorted.filter((row) => finiteNumber(row?.price) === cost).slice(0, 4).forEach(add);
-    });
-    return picked;
-  }
-
-  function dedupeHeroRows(rows) {
-    const seenHeroIds = new Set();
-    const seenHeroNames = new Set();
-    return (Array.isArray(rows) ? rows : []).filter((hero) => {
-      const heroId = String(hero?.heroId || "");
-      const nameKey = normalizeName(hero?.name);
-      if (!heroId && !nameKey) return false;
-      if ((heroId && seenHeroIds.has(heroId)) || (nameKey && seenHeroNames.has(nameKey))) return false;
-      if (heroId) seenHeroIds.add(heroId);
-      if (nameKey) seenHeroNames.add(nameKey);
-      return true;
-    });
-  }
-
-  async function fetchEquipHeroRankings(liveItems, gameVersion, options = {}) {
-    const equipIds = uniqueBy(
-      (liveItems || [])
-        .map((row) => String(row?.equipId || ""))
-        .filter((equipId) => equipId && !EQUIP_COMPONENT_IDS.has(equipId)),
-      (equipId) => equipId
-    );
-    const rows = await mapLimit(
-      equipIds,
-      6,
-      async (equipId) => {
-        try {
-          const data = await fetchJson(
-            datajPath(`/stats/equip/${encodeURIComponent(equipId)}/heroes`, gameVersion),
-            {
-              ...options,
-              timeoutMs: Math.min(options.timeoutMs || REQUEST_TIMEOUT_MS, 20000),
-              retries: Math.min(options.retries || REQUEST_RETRIES, 2),
-              label: `equip/${equipId}/heroes`,
-            }
-          );
-          return [equipId, compactEquipHeroRows(data)];
-        } catch (error) {
-          return [equipId, []];
-        }
-      },
-      40
-    );
-    return Object.fromEntries(rows.filter(([, list]) => list.length));
-  }
-
-  function buildOldItemContext(oldDataJ, oldLineup, localData, fitData) {
-    const oldItemById = new Map();
-    const oldSpecialById = new Map();
-    const oldBuildItemById = new Map();
-    const oldHeroEquipById = new Map();
-    const localItemEntries = [];
-    const fitItemEntries = [];
-
-    Object.values(oldDataJ.items || {}).forEach((item) => {
-      oldItemById.set(String(item.equipId), item);
-      localItemEntries.push({
-        names: [item.name, item.localName, item.datajName].filter(Boolean),
-        value: item,
-      });
-    });
-    (oldDataJ.specialEquips || []).forEach((item) => {
-      oldSpecialById.set(String(item.equipId), item);
-      localItemEntries.push({
-        names: [item.name, item.localName, item.datajName].filter(Boolean),
-        value: item,
-      });
-    });
-    Object.values(oldDataJ.heroes || {}).forEach((hero) => {
-      (hero.equips || []).forEach((item) => {
-        const id = String(item.equipId);
-        if (!oldHeroEquipById.has(id)) oldHeroEquipById.set(id, item);
-      });
-    });
-    (oldLineup.comps || []).forEach((comp) => {
-      (comp.builds || []).forEach((build) => {
-        (build.items || []).forEach((item) => {
-          const id = String(item.datajEquipId || item.equipId || "");
-          if (!id) return;
-          if (!oldBuildItemById.has(id)) oldBuildItemById.set(id, item);
-          localItemEntries.push({ names: [item.name, item.key].filter(Boolean), value: item });
-        });
-      });
-    });
-    (localData.items || []).forEach((item) => {
-      localItemEntries.push({
-        names: [item.name, item.baseName, item.key].filter(Boolean),
-        value: item,
-      });
-    });
-    (fitData.items || []).forEach((item) => {
-      fitItemEntries.push({
-        names: [item.name, ...(item.aliases || [])].filter(Boolean),
-        value: item,
-      });
-    });
-
-    return {
-      oldItemById,
-      oldSpecialById,
-      oldBuildItemById,
-      oldHeroEquipById,
-      localItemByNorm: buildNameMap(localItemEntries),
-      fitItemByNorm: buildNameMap(fitItemEntries),
-    };
-  }
-
-  function findItemMetadata(itemContext, equipId, datajName, oldItem) {
-    const old = oldItem || itemContext.oldItemById.get(equipId) || itemContext.oldSpecialById.get(equipId);
-    const names = uniqueBy(
-      [
-        old?.name,
-        old?.localName,
-        old?.datajName,
-        datajName,
-        ...expandedItemNames(old?.name),
-        ...expandedItemNames(datajName),
-      ].filter(Boolean),
-      (value) => normalizeName(value)
-    );
-    return {
-      old,
-      fit: lookupByNames(itemContext.fitItemByNorm, names),
-      local: lookupByNames(itemContext.localItemByNorm, names),
-      names,
-    };
-  }
-
-  function buildDataJItems(liveItems, itemContext, gameData) {
-    const gdEquipById = new Map((gameData?.equip || []).map((item) => [String(item.id), item]));
-    const items = {};
-    const itemsById = new Map();
-
-    liveItems.forEach((row) => {
-      const equipId = String(row.equipId);
-      const { old, fit, local } = findItemMetadata(itemContext, equipId, row.name);
-      let type = old?.type;
-      if (!type) {
-        const gdEquip = gdEquipById.get(equipId);
-        const gdType = String(gdEquip?.type || "");
-        type = !SUPPORT_SPECIAL_IDS.has(equipId) && /神器|转职|特殊/.test(gdType) ? "special" : "standard";
-      }
-      const item = {
-        equipId: row.equipId,
-        name: old?.name || fit?.name || local?.name || row.name,
-        datajName: row.name,
-        localName: old?.localName || old?.name || fit?.name || local?.name || row.name,
-        icon: old?.icon || fit?.icon || local?.icon || row.picture || "",
-        picture: row.picture || "",
-        effect: old?.effect || fit?.effect || local?.effect || "",
-        type,
-        count: finiteNumber(row.sampleCount),
-        pick: finiteNumber(row.playRate),
-        avg: finiteNumber(row.avgPlacement),
-        top4: finiteNumber(row.top4Rate),
-        win: finiteNumber(row.topRate),
-        recommendedHeroes: dedupeHeroRows(row.recommendedHeroes).map((hero) => ({
-          datajHeroId: String(hero.heroId),
-          name: hero.name,
-          count: finiteNumber(hero.sampleCount),
-        })),
-      };
-      items[equipId] = item;
-      itemsById.set(equipId, item);
-    });
-
-    return { items, itemsById };
-  }
-
-  function buildDataJHeroes(localData, oldDataJ, liveHeroes, itemsById) {
-    const liveById = new Map(liveHeroes.map((hero) => [String(hero.heroId), hero]));
-    const liveByNormName = new Map();
-    liveHeroes.forEach((hero) => {
-      const key = normalizeName(hero.name);
-      if (!liveByNormName.has(key)) liveByNormName.set(key, []);
-      liveByNormName.get(key).push(hero);
-    });
-    const oldHeroByKey = oldDataJ.heroes || {};
-
-    function findLiveHero(localHero) {
-      const old = oldHeroByKey[localHero.key];
-      if (old?.datajHeroId) {
-        const exact = liveById.get(String(old.datajHeroId));
-        if (exact) return exact;
-      }
-      const { base, tag } = splitHeroName(localHero.name);
-      const aliasedBase = HERO_NAME_ALIASES.get(normalizeName(base)) || base;
-      const direct = liveByNormName.get(normalizeName(localHero.name)) || [];
-      if (direct.length === 1) return direct[0];
-      if (direct.length > 1) {
-        return (
-          direct.find((row) => {
-            const parsed = splitHeroName(row.name);
-            return tag && normalizeName(parsed.tag) === normalizeName(tag);
-          }) || direct[0]
-        );
-      }
-      const byBase = liveByNormName.get(normalizeName(aliasedBase)) || [];
-      if (byBase.length === 1) return byBase[0];
-      if (byBase.length > 1) {
-        const matched = byBase.find((row) => {
-          const parsed = splitHeroName(row.name);
-          if (parsed.tag) {
-            return (localHero.traits || []).some(
-              (trait) => normalizeName(trait) === normalizeName(parsed.tag)
-            );
-          }
-          return false;
-        });
-        if (matched) return matched;
-        const sameCost = byBase.filter((row) => finiteNumber(row.price, -1) === finiteNumber(localHero.cost, -2));
-        if (sameCost.length) {
-          sameCost.sort((a, b) => finiteNumber(b.sampleCount) - finiteNumber(a.sampleCount));
-          return sameCost[0];
-        }
-        return byBase[0];
-      }
-      return null;
-    }
-
-    const heroes = {};
-    localData.heroes.forEach((localHero) => {
-      const row = findLiveHero(localHero);
-      if (!row) return;
-      heroes[localHero.key] = {
-        datajHeroId: String(row.heroId),
-        datajName: row.name,
-        datajPicture: row.picture || "",
-        count: finiteNumber(row.sampleCount),
-        pick: finiteNumber(row.playRate),
-        avg: finiteNumber(row.avgPlacement),
-        top4: finiteNumber(row.top4Rate),
-        win: finiteNumber(row.topRate),
-        threeStarRate: finiteNumber(row.threeStarRate),
-        threeStarPlacement: finiteNumber(row.threeStarPlacement),
-        equips: (row.recommendedEquips || []).map((equip) => {
-          const equipId = String(equip.equipId);
-          const item = itemsById.get(equipId);
-          return {
-            equipId: equip.equipId,
-            name: item?.name || equip.name,
-            datajName: equip.name,
-            localName: item?.localName || item?.name || equip.name,
-            icon: item?.icon || equip.picture || "",
-            count: finiteNumber(equip.sampleCount),
-            playRate: finiteNumber(equip.playRate),
-          };
-        }),
-      };
-    });
-    return heroes;
-  }
-
-  function buildHeroLookup(localData, oldDataJ, oldLineup, gameData, liveHeroes) {
-    const localHeroByKey = new Map(localData.heroes.map((hero) => [hero.key, hero]));
-    const localHeroById = new Map(localData.heroes.map((hero) => [String(hero.id), hero]));
-    const localHeroesByName = new Map();
-    localData.heroes.forEach((hero) => {
-      const key = normalizeName(hero.name);
-      if (!localHeroesByName.has(key)) localHeroesByName.set(key, []);
-      localHeroesByName.get(key).push(hero);
-    });
-
-    const oldUnitByDatajHeroId = new Map();
-    const oldUnitByName = new Map();
-    const oldUnitByNameAmbiguous = new Set();
-    (oldLineup.comps || []).forEach((comp) => {
-      (comp.units || []).forEach((unit) => {
-        const id = String(unit.datajHeroId || "");
-        if (id && !oldUnitByDatajHeroId.has(id)) oldUnitByDatajHeroId.set(id, unit);
-        const nameKey = normalizeName(unit.name);
-        if (!nameKey) return;
-        const existing = oldUnitByName.get(nameKey);
-        if (!existing) oldUnitByName.set(nameKey, unit);
-        else if (existing.key !== unit.key) oldUnitByNameAmbiguous.add(nameKey);
-      });
-    });
-    oldUnitByNameAmbiguous.forEach((key) => oldUnitByName.delete(key));
-
-    const localKeyByDatajHeroId = new Map();
-    Object.entries(oldDataJ.heroes || {}).forEach(([localKey, hero]) => {
-      if (hero?.datajHeroId) localKeyByDatajHeroId.set(String(hero.datajHeroId), localKey);
-    });
-
-    const liveHeroById = new Map(liveHeroes.map((hero) => [String(hero.heroId), hero]));
-    const gdHeroByBaseId = new Map();
-    (gameData?.hero || []).forEach((hero) => {
-      const baseId = String(Number(hero.id) % 10000);
-      if (baseId && !gdHeroByBaseId.has(baseId)) gdHeroByBaseId.set(baseId, hero);
-    });
-
-    function resolveLocalHeroByName(name, traits = []) {
-      const { base, tag } = splitHeroName(name);
-      const aliasedBase = HERO_NAME_ALIASES.get(normalizeName(base)) || base;
-      const candidates = localHeroesByName.get(normalizeName(aliasedBase)) || [];
-      if (!candidates.length) return null;
-      if (candidates.length === 1) return candidates[0];
-      if (tag) {
-        const tagKey = normalizeName(tag);
-        const matched = candidates.find((hero) =>
-          (hero.traits || []).some((trait) => normalizeName(trait) === tagKey)
-        );
-        if (matched) return matched;
-      }
-      if (traits.length) {
-        const traitSet = new Set(traits.map(normalizeName));
-        const matched = candidates.find((hero) =>
-          (hero.traits || []).some((trait) => traitSet.has(normalizeName(trait)))
-        );
-        if (matched) return matched;
-      }
-      return candidates[0];
-    }
-
-    function localHeroFromOldUnit(oldUnit) {
-      if (!oldUnit) return null;
-      return localHeroByKey.get(oldUnit.key) || localHeroById.get(String(oldUnit.id)) || null;
-    }
-
-    return {
-      localHeroByKey,
-      localHeroById,
-      oldUnitByDatajHeroId,
-      oldUnitByName,
-      localKeyByDatajHeroId,
-      liveHeroById,
-      gdHeroByBaseId,
-      resolveLocalHeroByName,
-      localHeroFromOldUnit,
-    };
-  }
-
-  function resolveCompUnit(unit, lookup) {
-    const heroId = String(unit.heroId);
-    const oldUnit = lookup.oldUnitByDatajHeroId.get(heroId);
-    const oldLocalHero = lookup.localHeroFromOldUnit(oldUnit);
-    const gdHero = lookup.gdHeroByBaseId.get(String(Number(heroId) % 10000));
-    const liveHero = lookup.liveHeroById.get(heroId);
-    const fallbackImg = gdHero?.picture || liveHero?.picture || "";
-    if (oldUnit && oldLocalHero) {
-      return {
-        key: oldLocalHero.key,
-        id: oldLocalHero.id,
-        name: oldLocalHero.name,
-        cost: finiteNumber(unit.price, finiteNumber(oldLocalHero.cost)),
-        img: oldLocalHero.img || oldUnit.img || fallbackImg,
-        local: true,
-        datajHeroId: heroId,
-        compHeroId: String(unit.id || oldUnit.compHeroId || ""),
-        star: unit.heroStarNum == null ? null : finiteNumber(unit.heroStarNum, null),
-        position: unit.position || oldUnit.position || "",
-        isCarry: Boolean(unit.isCarry),
-        isSubCarry: Boolean(unit.isSubCarry),
-        isCore: Boolean(unit.isCore),
-      };
-    }
-    if (oldUnit) {
-      return {
-        ...oldUnit,
-        cost: finiteNumber(unit.price, finiteNumber(oldUnit.cost)),
-        img: oldUnit.img || fallbackImg,
-        datajHeroId: heroId,
-        compHeroId: String(unit.id || oldUnit.compHeroId || ""),
-        star: unit.heroStarNum == null ? null : finiteNumber(unit.heroStarNum, null),
-        position: unit.position || oldUnit.position || "",
-        isCarry: Boolean(unit.isCarry),
-        isSubCarry: Boolean(unit.isSubCarry),
-        isCore: Boolean(unit.isCore),
-      };
-    }
-
-    const localKey = lookup.localKeyByDatajHeroId.get(heroId);
-    let localHero = localKey ? lookup.localHeroByKey.get(localKey) : null;
-    if (!localHero) localHero = lookup.resolveLocalHeroByName(unit.heroName);
-    if (localHero) {
-      return {
-        key: localHero.key,
-        id: localHero.id,
-        name: localHero.name,
-        cost: finiteNumber(unit.price, finiteNumber(localHero.cost)),
-        img: localHero.img || "",
-        local: true,
-        datajHeroId: heroId,
-        compHeroId: String(unit.id || ""),
-        star: unit.heroStarNum == null ? null : finiteNumber(unit.heroStarNum, null),
-        position: unit.position || "",
-        isCarry: Boolean(unit.isCarry),
-        isSubCarry: Boolean(unit.isSubCarry),
-        isCore: Boolean(unit.isCore),
-      };
-    }
-
-    const oldByName = lookup.oldUnitByName.get(normalizeName(unit.heroName));
-    if (oldByName) {
-      return {
-        ...oldByName,
-        cost: finiteNumber(unit.price, finiteNumber(oldByName.cost)),
-        datajHeroId: heroId,
-        compHeroId: String(unit.id || oldByName.compHeroId || ""),
-        star: unit.heroStarNum == null ? null : finiteNumber(unit.heroStarNum, null),
-        position: unit.position || oldByName.position || "",
-        isCarry: Boolean(unit.isCarry),
-        isSubCarry: Boolean(unit.isSubCarry),
-        isCore: Boolean(unit.isCore),
-      };
-    }
-
-    return {
-      key: `dj-hero-${heroId}`,
-      id: `dj-${heroId}`,
-      name: unit.heroName || gdHero?.name || `单位 ${heroId}`,
-      cost: finiteNumber(unit.price),
-      img: fallbackImg,
-      local: false,
-      datajHeroId: heroId,
-      compHeroId: String(unit.id || ""),
-      star: unit.heroStarNum == null ? null : finiteNumber(unit.heroStarNum, null),
-      position: unit.position || "",
-      isCarry: Boolean(unit.isCarry),
-      isSubCarry: Boolean(unit.isSubCarry),
-      isCore: Boolean(unit.isCore),
-    };
-  }
-
-  function resolveCarrierHero(carrier, lookup) {
-    if (!carrier) return null;
-    const heroId = String(carrier.heroId || "");
-    const localKey = lookup.localKeyByDatajHeroId.get(heroId);
-    const oldUnit = lookup.oldUnitByDatajHeroId.get(heroId);
-    const localHero =
-      (localKey && lookup.localHeroByKey.get(localKey)) ||
-      lookup.localHeroFromOldUnit(oldUnit) ||
-      lookup.resolveLocalHeroByName(carrier.heroName);
-    if (localHero) {
-      return {
-        datajHeroId: heroId,
-        heroName: carrier.heroName || localHero.name,
-        localHeroKey: localHero.key,
-        localHeroId: localHero.id,
-        img: localHero.img || "",
-        cost: finiteNumber(localHero.cost),
-      };
-    }
-    if (oldUnit) {
-      return {
-        datajHeroId: heroId,
-        heroName: carrier.heroName || oldUnit.name,
-        localHeroKey: oldUnit.key,
-        localHeroId: oldUnit.id,
-        img: oldUnit.img || "",
-        cost: finiteNumber(oldUnit.cost),
-      };
-    }
-    return {
-      datajHeroId: heroId,
-      heroName: carrier.heroName || `单位 ${heroId}`,
-      localHeroKey: "",
-      localHeroId: "",
-      img: "",
-      cost: 0,
-    };
-  }
-
-  function buildSpecialEquips(liveSpecialEquips, itemContext, itemsById, lookup) {
-    const oldSpecialByNorm = new Map();
-    (itemContext.oldSpecialById || new Map()).forEach((item) => {
-      addNameToMap(oldSpecialByNorm, item.name, item);
-      addNameToMap(oldSpecialByNorm, item.datajName, item);
-    });
-
-    return liveSpecialEquips.map((row) => {
-      const equipId = String(row.equipId);
-      const old = itemContext.oldSpecialById.get(equipId) || lookupByNames(oldSpecialByNorm, [row.name]);
-      const item = itemsById.get(equipId);
-      const { fit } = findItemMetadata(itemContext, equipId, row.name, old);
-      const carrierItems = (comp) =>
-        (comp?.carrier?.equipIds || []).map((rawId) => {
-          const id = String(rawId);
-          const equip = itemsById.get(id);
-          const numericId = Number(rawId);
-          return {
-            equipId: Number.isFinite(numericId) ? numericId : id,
-            name: equip?.name || `装备 ${id}`,
-            localName: equip?.localName || equip?.name || `装备 ${id}`,
-            icon: equip?.icon || "",
-          };
-        });
-
-      return {
-        equipId: row.equipId,
-        name: old?.name || fit?.name || item?.name || row.name,
-        datajName: row.name,
-        localName: old?.localName || old?.name || fit?.name || item?.localName || row.name,
-        type: row.type === "转职纹章" ? "emblem" : "artifact",
-        typeLabel: row.type === "转职纹章" ? "纹章" : "神器",
-        icon: old?.icon || fit?.icon || item?.icon || "",
-        effect: old?.effect || fit?.effect || item?.effect || "",
-        count: finiteNumber(row.sampleCount),
-        pick: finiteNumber(row.playRate),
-        avg: finiteNumber(row.avgPlacement),
-        top4: finiteNumber(row.top4Rate),
-        win: finiteNumber(row.topRate),
-        datajComps: (row.comps || []).map((comp) => ({
-          compId: String(comp.compId),
-          name: comp.name,
-          tier: comp.tier || "",
-          count: finiteNumber(comp.sampleCount),
-          pick: finiteNumber(comp.playRate),
-          avg: finiteNumber(comp.avgPlacement),
-          top4: finiteNumber(comp.top4Rate),
-          win: finiteNumber(comp.topRate),
-          delta: finiteNumber(comp.placementDelta),
-          carrier: comp.carrier
-            ? {
-                ...resolveCarrierHero(comp.carrier, lookup),
-                count: finiteNumber(comp.carrier.sampleCount),
-                avg: finiteNumber(comp.carrier.avgPlacement),
-                top4: finiteNumber(comp.carrier.top4Rate),
-                win: finiteNumber(comp.carrier.topRate),
-                items: carrierItems(comp),
-              }
-            : null,
-        })),
-      };
-    });
-  }
-
-  function buildDataJHexes(liveHexes) {
-    return liveHexes.map((row) => ({
-      name: row.name,
-      count: finiteNumber(row.sampleCount),
-      pick: finiteNumber(row.playRate),
-      avg: finiteNumber(row.avgPlacement),
-      top4: finiteNumber(row.top4Rate),
-      win: finiteNumber(row.topRate),
-      rounds: Array.isArray(row.rounds) ? row.rounds.slice() : [],
-      roundStats: (row.roundStats || []).map((round) => ({
-        round: finiteNumber(round.round),
-        roundLabel: round.roundLabel || "",
-        count: finiteNumber(round.sampleCount),
-        pick: finiteNumber(round.playRate),
-        avg: finiteNumber(round.avgPlacement),
-        top4: finiteNumber(round.top4Rate),
-        win: finiteNumber(round.topRate),
-      })),
+  function normalizeCatalog(raw) {
+    const units = catalogEntries(raw, "units").map((unit) => ({
+      ...unit,
+      id: String(unit.id || ""),
+      name: String(unit.name || ""),
+      cost: finiteNumber(unit.cost),
+      icon: absoluteAsset(unit.icon),
+      traits: Array.isArray(unit.traits) ? unit.traits.slice() : [],
+      skillName: String(unit.skillName || ""),
+      skillDesc: String(unit.skillDesc || ""),
+      skillIcon: absoluteAsset(unit.skillIcon),
     }));
-  }
-
-  function buildTraitLookup(gameData, oldLineup) {
-    const byId = new Map();
-    const byNormName = new Map();
-    (gameData?.trait || []).forEach((trait) => {
-      byId.set(String(trait.id), trait);
-      addNameToMap(byNormName, trait.name, trait);
-    });
-    (oldLineup.comps || []).forEach((comp) => {
-      (comp.traits || []).forEach((trait) => {
-        if (trait.key && !byId.has(String(trait.key))) byId.set(String(trait.key), trait);
-        addNameToMap(byNormName, trait.name, trait);
-      });
-    });
-    return { byId, byNormName };
-  }
-
-  function enrichCompTraits(rawTraits, traitLookup) {
-    return (rawTraits || []).map((trait) => {
-      const key = String(trait.id || "");
-      const gd = traitLookup.byId.get(key) || traitLookup.byNormName.get(normalizeName(trait.name));
-      const numList = String(gd?.numList ?? gd?.valuesText ?? "").trim();
-      const rawColor = finiteNumber(gd?.color ?? gd?.style, 1);
-      const style = Math.max(1, Math.min(4, rawColor));
-      const level = finiteNumber(gd?.level, 1);
-      return {
-        key: key || String(gd?.id || trait.name),
-        name: gd?.name || trait.name,
-        style,
-        level,
-        numList,
-      };
-    });
-  }
-
-  function buildConditionLookup(gameData, oldLineup) {
-    const hexById = new Map();
-    (gameData?.hex || []).forEach((hex) => hexById.set(String(hex.id), hex));
-    const oldById = new Map();
-    const oldByName = new Map();
-    (oldLineup.comps || []).forEach((comp) => {
-      (comp.conditions || []).forEach((condition) => {
-        if (condition.id) oldById.set(String(condition.id), condition);
-        if (condition.name) addNameToMap(oldByName, condition.name, condition);
-      });
-    });
-    return { hexById, oldById, oldByName };
-  }
-
-  function enrichCompConditions(rawConditions, conditionLookup) {
-    return (rawConditions || []).map((condition) => {
-      const value = String(condition.value || condition.id || "");
-      const old = conditionLookup.oldById.get(value) || conditionLookup.oldById.get(String(condition.id || ""));
-      if (condition.type === "hex") {
-        const hex = conditionLookup.hexById.get(value);
-        return {
-          id: value,
-          type: "hex",
-          name: hex?.name || old?.name || `海克斯 ${value}`,
-          desc: String(hex?.descText || old?.desc || "").replace(/\s+/g, " ").trim(),
-          level: finiteNumber(hex?.level, finiteNumber(old?.level, 1)),
-        };
-      }
-      return {
-        id: value,
-        type: condition.type || "condition",
-        name: old?.name || condition.name || condition.type || "条件",
-        desc: old?.desc || "",
-        level: finiteNumber(old?.level, 1),
-      };
-    });
-  }
-
-  function resolveBuildItem(equipId, itemContext, itemsById) {
-    const id = String(equipId);
-    const item = itemsById.get(id);
-    const oldBuildItem = itemContext.oldBuildItemById.get(id);
-    const oldHeroItem = itemContext.oldHeroEquipById.get(id);
-    const { fit, local } = findItemMetadata(itemContext, id, item?.datajName || item?.name || "", oldBuildItem || oldHeroItem);
+    const items = catalogEntries(raw, "items").map((item) => ({
+      ...item,
+      id: String(item.id || ""),
+      name: String(item.name || ""),
+      icon: absoluteAsset(item.icon),
+      type: String(item.type || ""),
+      category: String(item.category || "combined"),
+      role: String(item.role || ""),
+      desc: String(item.desc || ""),
+      synthesis: Array.isArray(item.synthesis) ? item.synthesis.map(String) : [],
+    }));
+    const traits = catalogEntries(raw, "traits").map((trait) => ({
+      ...trait,
+      id: String(trait.id || ""),
+      name: String(trait.name || ""),
+      kind: String(trait.kind || ""),
+      breakpoints: Array.isArray(trait.breakpoints) ? trait.breakpoints.map(Number).filter(Number.isFinite) : [],
+      colors: Array.isArray(trait.colors) ? trait.colors.map(Number).filter(Number.isFinite) : [],
+      icon: absoluteAsset(trait.icon),
+      prefix: String(trait.prefix || ""),
+      desc: String(trait.desc || ""),
+    }));
+    const augments = catalogEntries(raw, "augments").map((augment) => ({
+      ...augment,
+      id: String(augment.id || ""),
+      name: String(augment.name || ""),
+      level: finiteNumber(augment.level),
+      rarity: String(augment.rarity || "gold"),
+      desc: String(augment.desc || ""),
+      icon: absoluteAsset(augment.icon),
+    }));
     return {
-      key: oldBuildItem?.key || local?.key || `DJ_${id}`,
-      name: oldBuildItem?.name || local?.name || fit?.name || item?.localName || item?.name || `装备 ${id}`,
-      icon: oldBuildItem?.icon || local?.icon || fit?.icon || item?.icon || "",
-      datajEquipId: id,
-    };
-  }
-
-  function buildLineupBuilds(detail, units, itemContext, itemsById) {
-    const groups = new Map();
-    (detail.equips || []).forEach((equip) => {
-      const compHeroId = String(equip.compHeroId || "");
-      if (!compHeroId) return;
-      if (!groups.has(compHeroId)) groups.set(compHeroId, []);
-      groups.get(compHeroId).push(String(equip.equipId));
-    });
-
-    const builds = [];
-    units.forEach((unit) => {
-      const ids = (groups.get(String(unit.compHeroId || "")) || []).slice(0, 3);
-      if (!ids.length) return;
-      builds.push({
-        unitKey: unit.key,
-        items: ids.map((id) => resolveBuildItem(id, itemContext, itemsById)),
-      });
-    });
-    return builds;
-  }
-
-  function buildPlacementDistribution(detail) {
-    const rows = Array.isArray(detail?.placementDistribution) ? detail.placementDistribution.slice() : [];
-    rows.sort((a, b) => finiteNumber(a.ranking) - finiteNumber(b.ranking));
-    return rows.map((row) => finiteNumber(row.count));
-  }
-
-  function buildLineupComp(rawComp, detail, rank, itemContext, itemsById, lookup, traitLookup, conditionLookup, oldComp) {
-    const units = (detail.heroes || rawComp.heroes || []).map((unit) => resolveCompUnit(unit, lookup));
-    const carry = units.find((unit) => unit.isCarry) || units.find((unit) => unit.isCore) || units[0] || null;
-    const traits = enrichCompTraits(detail.traits || rawComp.traits, traitLookup);
-    const builds = buildLineupBuilds(detail, units, itemContext, itemsById);
-    const tier = String(rawComp.tier || detail.tier || "").toUpperCase() || lineupTierFor(rawComp.avgPlacement ?? detail.avgPlacement);
-
-    return {
-      clusterId: String(rawComp.compId || detail.compId),
-      rank,
-      tier,
-      title: detail.name || rawComp.name,
-      mainTrait: traits[0]?.name || "混合阵容",
-      carryKey: carry?.key || "",
+      raw,
       units,
-      traits,
-      builds,
-      conditions: enrichCompConditions(detail.conditions || rawComp.conditions, conditionLookup),
-      count: finiteNumber(detail.sampleCount, finiteNumber(rawComp.sampleCount)),
-      avg: finiteNumber(detail.avgPlacement, finiteNumber(rawComp.avgPlacement)),
-      pickRate: finiteNumber(detail.pickRate, finiteNumber(rawComp.pickRate)),
-      win: finiteNumber(detail.topRate, finiteNumber(rawComp.topRate)),
-      top4: finiteNumber(detail.top4Rate, finiteNumber(rawComp.top4Rate)),
-      placementDistribution: buildPlacementDistribution(detail),
-      gameCode: String(detail.gameCode || oldComp?.gameCode || "").trim(),
-      datajUrl: `https://www.dataj.cc/comp/${String(rawComp.compId || detail.compId)}`,
-    };
-  }
-
-  async function buildLineupData({
-    oldLineup,
-    rawComps,
-    gameVersion,
-    battleCount,
-    updatedAt,
-    itemContext,
-    itemsById,
-    lookup,
-    traitLookup,
-    conditionLookup,
-    fetchOptions = {},
-    detailConcurrency = DETAIL_CONCURRENCY,
-    onProgress = () => {},
-  }) {
-    const tierOrder = { S: 0, A: 1, B: 2, C: 3, D: 4 };
-    const candidates = rawComps
-      .map((comp, index) => ({ comp, index }))
-      .filter(({ comp }) => finiteNumber(comp.sampleCount) >= MIN_COMP_SAMPLE)
-      .sort((a, b) => {
-        const aTier = String(a.comp.tier || lineupTierFor(a.comp.avgPlacement)).toUpperCase();
-        const bTier = String(b.comp.tier || lineupTierFor(b.comp.avgPlacement)).toUpperCase();
-        const tierDiff = (tierOrder[aTier] ?? 9) - (tierOrder[bTier] ?? 9);
-        if (tierDiff) return tierDiff;
-        const top4Diff = finiteNumber(b.comp.top4Rate) - finiteNumber(a.comp.top4Rate);
-        if (top4Diff) return top4Diff;
-        const pickDiff = finiteNumber(b.comp.pickRate) - finiteNumber(a.comp.pickRate);
-        if (pickDiff) return pickDiff;
-        const countDiff = finiteNumber(b.comp.sampleCount) - finiteNumber(a.comp.sampleCount);
-        if (countDiff) return countDiff;
-        return a.index - b.index;
-      });
-
-    const total = candidates.length;
-    let completed = 0;
-    onProgress({
-      phase: "lineups",
-      message: `同步阵容详情 0/${total}`,
-      current: 0,
-      total,
-    });
-    const detailed = await mapLimit(candidates, detailConcurrency, async ({ comp }) => {
-      const compId = String(comp.compId);
-      const detail = await fetchJson(
-        datajPath(`/comp/${encodeURIComponent(compId)}`, gameVersion),
-        { ...fetchOptions, label: `comp/${compId}` }
-      );
-      completed += 1;
-      onProgress({
-        phase: "lineups",
-        message: `同步阵容详情 ${completed}/${total}`,
-        current: completed,
-        total,
-      });
-      return { comp, detail };
-    });
-
-    const oldCompById = new Map((oldLineup.comps || []).map((comp) => [String(comp.clusterId), comp]));
-    const comps = detailed.map(({ comp, detail }, index) => {
-      const oldComp = oldCompById.get(String(comp.compId));
-      return buildLineupComp(
-        comp,
-        detail || {},
-        index + 1,
-        itemContext,
-        itemsById,
-        lookup,
-        traitLookup,
-        conditionLookup,
-        oldComp
-      );
-    });
-
-    const rawCompCount = rawComps.length;
-    return {
-      source: "DataJ 金铲铲大数据",
-      sourceUrl: "https://www.dataj.cc/comp",
-      updatedAt,
-      gameSet: oldLineup.gameSet || "S19 · 棱彩音乐盛典",
-      gameVersion,
-      battleCount,
-      minSample: MIN_COMP_SAMPLE,
-      rawCompCount,
-      excludedLowSample: Math.max(0, rawCompCount - comps.length),
-      compCount: comps.length,
-      comps,
-    };
-  }
-
-  async function syncSnapshots({
-    localData,
-    oldDataJ,
-    oldLineup,
-    fitData,
-    loadGameData = true,
-    onProgress = () => {},
-    fetchImpl,
-    timeoutMs = REQUEST_TIMEOUT_MS,
-    gameDataTimeoutMs = 90000,
-    retries = REQUEST_RETRIES,
-    retryDelayMs = 1200,
-    detailConcurrency = DETAIL_CONCURRENCY,
-  }) {
-    if (!localData || !oldDataJ || !oldLineup) {
-      throw new Error("缺少本地快照，无法同步 DataJ 数据");
-    }
-    const notify = (progress) => {
-      try {
-        onProgress(progress);
-      } catch (error) {
-        // Progress callbacks must not interrupt synchronization.
-      }
-    };
-    const warnings = [];
-    const fetchOptions = { fetchImpl, timeoutMs, retries, retryDelayMs };
-    const oldVersion = String(oldDataJ.gameVersion || "");
-
-    notify({ phase: "version", message: "读取 DataJ 当前版本…" });
-    let gameVersion = oldVersion || "19.2";
-    let versionRows = [];
-    try {
-      versionRows = (await fetchJson(`/gamedata/gameVersion?setId=${SET_ID}`, {
-        ...fetchOptions,
-        label: "gameVersion",
-      })) || [];
-      if (Array.isArray(versionRows) && versionRows[0]?.gameVersion) {
-        gameVersion = String(versionRows[0].gameVersion);
-      }
-    } catch (error) {
-      warnings.push(`版本列表读取失败，沿用 ${gameVersion}：${error.message}`);
-    }
-
-    const shouldFetchGameData =
-      loadGameData === "auto" ? gameVersion !== oldVersion : loadGameData !== false;
-    let gameDataPromise = null;
-    if (shouldFetchGameData) {
-      notify({ phase: "gamedata", message: "读取羁绊与海克斯基础资料…" });
-      gameDataPromise = fetchJson(`/gamedata?setId=${SET_ID}`, {
-        ...fetchOptions,
-        timeoutMs: gameDataTimeoutMs,
-        retries: loadGameData === "auto" ? 1 : retries,
-        label: "gamedata",
-      }).catch((error) => {
-        warnings.push(`gamedata 读取失败，将沿用本地羁绊/海克斯资料：${error.message}`);
-        return null;
-      });
-    }
-
-    notify({ phase: "stats", message: `拉取 ${gameVersion} 对局统计…` });
-    const [summary, liveHeroes, liveItems, liveSpecialEquips, liveHexes, rawComps] = await Promise.all([
-      fetchJson(datajPath("/stats/summary", gameVersion), { ...fetchOptions, label: "stats/summary" }),
-      fetchJson(datajPath("/stats/hero", gameVersion), { ...fetchOptions, label: "stats/hero" }),
-      fetchJson(datajPath("/stats/equip", gameVersion), { ...fetchOptions, label: "stats/equip" }),
-      fetchJson(datajPath("/stats/special-equip", gameVersion), { ...fetchOptions, label: "stats/special-equip" }),
-      fetchJson(datajPath("/stats/hex", gameVersion), { ...fetchOptions, label: "stats/hex" }),
-      fetchJson(datajPath("/comp/rank", gameVersion), { ...fetchOptions, label: "comp/rank" }),
-    ]);
-    const gameData = gameDataPromise ? await gameDataPromise : null;
-    notify({ phase: "equip-heroes", message: "读取装备适配弈子评级…" });
-    const equipHeroRankings = await fetchEquipHeroRankings(liveItems || [], gameVersion, fetchOptions);
-
-    notify({ phase: "build", message: "整理弈子与装备数据…" });
-    const battleCount =
-      finiteNumber(summary?.gamesAnalyzed) ||
-      finiteNumber(versionRows?.[0]?.battleCount) ||
-      finiteNumber(oldDataJ.battleCount);
-    const updatedAt = shanghaiDate(summary?.dataUpdatedAt);
-    const itemContext = buildOldItemContext(oldDataJ, oldLineup, localData, fitData || { items: [] });
-    const { items, itemsById } = buildDataJItems(liveItems || [], itemContext, gameData);
-    Object.entries(equipHeroRankings).forEach(([equipId, rows]) => {
-      const item = itemsById.get(String(equipId));
-      if (item && rows.length) item.equipHeroes = rows;
-    });
-    const heroes = buildDataJHeroes(localData, oldDataJ, liveHeroes || [], itemsById);
-    const lookup = buildHeroLookup(localData, oldDataJ, oldLineup, gameData, liveHeroes || []);
-    const specialEquips = buildSpecialEquips(liveSpecialEquips || [], itemContext, itemsById, lookup);
-    const hexes = buildDataJHexes(liveHexes || []);
-    const traitLookup = buildTraitLookup(gameData, oldLineup);
-    const conditionLookup = buildConditionLookup(gameData, oldLineup);
-
-    const datajData = {
-      source: oldDataJ.source || "DataJ 金铲铲大数据",
-      sourceUrl: oldDataJ.sourceUrl || "https://www.dataj.cc/",
-      updatedAt,
-      gameSet: oldDataJ.gameSet || "S19 · 棱彩音乐盛典",
-      gameVersion,
-      battleCount,
-      urls: oldDataJ.urls || {
-        comp: "https://www.dataj.cc/comp",
-        hero: "https://www.dataj.cc/hero",
-        equip: "https://www.dataj.cc/equip",
-        specialEquip: "https://www.dataj.cc/special-equip",
-        hex: "https://www.dataj.cc/hex",
-      },
-      meta: {
-        heroRows: (liveHeroes || []).length,
-        heroMatched: Object.keys(heroes).length,
-        equipRows: (liveItems || []).length,
-        specialRows: specialEquips.length,
-        specialEmblems: specialEquips.filter((item) => item.type === "emblem").length,
-        specialArtifacts: specialEquips.filter((item) => item.type === "artifact").length,
-        hexRows: hexes.length,
-      },
       items,
-      heroes,
-      specialEquips,
-      hexes,
+      traits,
+      augments,
+      unitById: new Map(units.map((unit) => [unit.id, unit])),
+      unitByName: new Map(units.map((unit) => [normalizeName(unit.name), unit])),
+      itemById: new Map(items.map((item) => [item.id, item])),
+      itemByName: new Map(items.map((item) => [normalizeName(item.name), item])),
+      traitByName: new Map(traits.map((trait) => [normalizeName(trait.name), trait])),
+      augmentByName: new Map(augments.map((augment) => [normalizeName(augment.name), augment])),
     };
+  }
 
-    const lineupData = await buildLineupData({
-      oldLineup,
-      rawComps: rawComps || [],
-      gameVersion,
-      battleCount,
-      updatedAt,
-      itemContext,
-      itemsById,
-      lookup,
-      traitLookup,
-      conditionLookup,
-      fetchOptions,
-      detailConcurrency,
-      onProgress: notify,
+  function normalizeStats(raw, catalog) {
+    const entities = raw?.entities || {};
+    const units = (Array.isArray(entities.units) ? entities.units : []).map((entry) => {
+      const { by_rank: byRank, ...rest } = entry;
+      return rest;
     });
+    const items = (Array.isArray(entities.items) ? entities.items : []).map((entry) => {
+      const { by_rank: byRank, ...rest } = entry;
+      return rest;
+    });
+    const traits = (Array.isArray(entities.traits) ? entities.traits : []).map((entry) => {
+      const { by_rank: byRank, ...rest } = entry;
+      return rest;
+    });
+    const augments = (Array.isArray(raw?.augments) ? raw.augments : []).map((entry) => ({
+      name: String(entry.name || ""),
+      round: String(entry.round || "all"),
+      level: finiteNumber(entry.level),
+      rarity: String(entry.rarity || catalog.augmentByName.get(normalizeName(entry.name))?.rarity || "gold"),
+      samples: finiteNumber(entry.samples),
+      avg_placement: finiteNumber(entry.avg_placement),
+      top4_rate: finiteNumber(entry.top4_rate),
+      win_rate: finiteNumber(entry.win_rate),
+      play_rate: finiteNumber(entry.play_rate),
+      strength: finiteNumber(entry.strength),
+      rated: Boolean(entry.rated),
+      tier: String(entry.tier || ""),
+    }));
+    return {
+      units,
+      items,
+      traits,
+      augments,
+    };
+  }
 
-    if (!lineupData.comps.length) throw new Error("DataJ 阵容数据为空，已中止同步");
-    if (lineupData.comps.some((comp) => !comp.units.length || !comp.traits.length)) {
-      throw new Error("DataJ 阵容数据结构不完整，已中止同步");
+  function resolveLocalHero(localData, name, traits = []) {
+    const requested = heroAliasName(name);
+    const normalized = normalizeName(requested);
+    const matches = (localData?.heroes || []).filter(
+      (hero) => normalizeName(hero.name) === normalized || normalizeName(heroAliasName(hero.name)) === normalized
+    );
+    if (!matches.length) return null;
+    if (matches.length === 1) return matches[0];
+    const traitSet = new Set((traits || []).map(normalizeName).filter(Boolean));
+    return (
+      matches
+        .slice()
+        .sort((a, b) => {
+          const aOverlap = (a.traits || []).filter((trait) => traitSet.has(normalizeName(trait))).length;
+          const bOverlap = (b.traits || []).filter((trait) => traitSet.has(normalizeName(trait))).length;
+          return bOverlap - aOverlap;
+        })[0] || matches[0]
+    );
+  }
+
+  function localItemResolver(localData) {
+    const byName = new Map();
+    (localData?.items || []).forEach((item) => {
+      [item.name, item.baseName, item.localName].filter(Boolean).forEach((name) => {
+        const key = normalizeName(name);
+        if (key && !byName.has(key)) byName.set(key, item);
+      });
+    });
+    return (name) => {
+      const alias = itemAliasName(name);
+      return byName.get(normalizeName(name)) || byName.get(normalizeName(alias)) || null;
+    };
+  }
+
+  function resolveItem(catalog, localItem, id, name) {
+    const catalogItem =
+      catalog.itemById.get(String(id || "")) ||
+      catalog.itemByName.get(normalizeName(name || "")) ||
+      null;
+    const local = localItem ? localItem(name || catalogItem?.name || "") : null;
+    const finalName = catalogItem?.name || name || local?.name || "装备";
+    const category = catalogItem?.category || "combined";
+    const type =
+      category === "combined"
+        ? "standard"
+        : category === "radiant"
+          ? "radiant"
+          : category === "artifact"
+            ? "artifact"
+            : category === "emblem"
+              ? "emblem"
+              : "special";
+    return {
+      id: String(id || catalogItem?.id || local?.id || ""),
+      key: local?.key || (catalogItem ? `MAOMI_${catalogItem.id}` : `MAOMI_${hashString(finalName)}`),
+      name: finalName,
+      icon: local?.icon || catalogItem?.icon || "",
+      effect: catalogItem?.desc || local?.effect || "装备效果以游戏内说明为准。",
+      category,
+      type,
+      typeLabel: catalogItem?.type || "",
+    };
+  }
+
+  function transformInsight(rawComp, catalog) {
+    if (!rawComp || typeof rawComp !== "object") return null;
+    const board = (Array.isArray(rawComp.board) ? rawComp.board : []).map((entry) => ({
+      ...entry,
+      icon: absoluteAsset(entry.icon),
+      heat: entry.heat && typeof entry.heat === "object" ? { ...entry.heat } : {},
+    }));
+    const transitions = {};
+    Object.entries(rawComp.transitions || {}).forEach(([round, transition]) => {
+      transitions[round] = {
+        ...transition,
+        units: (Array.isArray(transition?.units) ? transition.units : []).map((unit) => ({
+          ...unit,
+          icon: absoluteAsset(unit.icon),
+        })),
+        holders: (Array.isArray(transition?.holders) ? transition.holders : []).map((holder) => ({
+          ...holder,
+          icon: absoluteAsset(holder.icon),
+          items: (Array.isArray(holder.items) ? holder.items : []).map((item) => ({
+            ...item,
+            icon: absoluteAsset(item.icon),
+          })),
+        })),
+      };
+    });
+    const augments = {};
+    Object.entries(rawComp.augments || {}).forEach(([round, entries]) => {
+      augments[round] = (Array.isArray(entries) ? entries : []).map((augment) => {
+        const meta = catalog.augmentByName.get(normalizeName(augment.name));
+        return {
+          ...augment,
+          icon: absoluteAsset(augment.icon || meta?.icon || ""),
+          rarity: String(augment.tier || meta?.rarity || "gold"),
+          desc: String(augment.desc || meta?.desc || ""),
+        };
+      });
+    });
+    const equip = {};
+    Object.entries(rawComp.equip || {}).forEach(([unitName, entries]) => {
+      equip[unitName] = (Array.isArray(entries) ? entries : []).map((item) => ({
+        id: String(item.id || ""),
+        name: String(item.name || ""),
+        play: finiteNumber(item.play),
+        avg: finiteNumber(item.avg),
+        delta: item.delta === null || item.delta === undefined ? null : finiteNumber(item.delta),
+      }));
+    });
+    return {
+      ...rawComp,
+      board,
+      transitions,
+      augments,
+      equip,
+    };
+  }
+
+  function matchInsight(row, insightsRoot) {
+    const namespace = insightsRoot?.jcc?.comps ? insightsRoot.jcc : insightsRoot?.comps ? insightsRoot : null;
+    if (!namespace?.comps) return null;
+    const aliases = namespace.aliases || {};
+    const names = [row?.name, row?.display_name, row?.display_trait_name]
+      .map((value) => String(value || "").trim())
+      .filter(Boolean);
+    for (const rawName of names) {
+      const stripped = rawName.replace(/样本少$/, "").trim();
+      const candidates = Array.from(new Set([rawName, stripped].filter(Boolean)));
+      for (const name of candidates) {
+        const key = aliases[name] || name;
+        if (namespace.comps[key]) return { key, comp: namespace.comps[key] };
+      }
+    }
+    const unitNames = new Set(
+      (Array.isArray(row?.units) ? row.units : [])
+        .map((unit) => String(unit?.name || unit?.api_name || "").replace(/\s*[（(][^)）]+[)）]\s*$/, "").trim())
+        .filter(Boolean)
+    );
+    if (!unitNames.size) return null;
+    let bestKey = "";
+    let bestComp = null;
+    let bestOverlap = 0;
+    Object.entries(namespace.comps).forEach(([key, entry]) => {
+      const core = (Array.isArray(entry?.core) ? entry.core : []).map(String).filter(Boolean);
+      if (core.length && !core.every((unit) => unitNames.has(unit))) return;
+      const set = new Set((Array.isArray(entry?.units) ? entry.units : []).map(String).filter(Boolean));
+      let overlap = 0;
+      unitNames.forEach((unit) => {
+        if (set.has(unit)) overlap += 1;
+      });
+      if (overlap > bestOverlap) {
+        bestOverlap = overlap;
+        bestKey = key;
+        bestComp = entry;
+      }
+    });
+    return bestOverlap >= 5 && bestComp ? { key: bestKey, comp: bestComp } : null;
+  }
+
+  function lineupNameVariants(value) {
+    const raw = String(value || "").trim();
+    if (!raw) return [];
+    return Array.from(
+      new Set([normalizeName(raw), normalizeName(raw.replace(/^\d+/, ""))].filter(Boolean))
+    );
+  }
+
+  function isValidJccLineupCode(value) {
+    return /^【阵容码】#[^#]+#[A-Za-z0-9+/=_-]{16,}$/.test(String(value || "").trim());
+  }
+
+  function normalizeTeamCodeEntries(raw) {
+    const entries = Array.isArray(raw?.entries) ? raw.entries : [];
+    return entries
+      .map((entry) => ({
+        name: String(entry?.name || "").trim(),
+        compKey: String(entry?.comp_key || "").trim(),
+        aliases: Array.isArray(entry?.aliases) ? entry.aliases.map(String).filter(Boolean) : [],
+        carries: Array.isArray(entry?.carries) ? entry.carries.map(String).filter(Boolean) : [],
+        units: Array.isArray(entry?.units) ? entry.units.map(String).filter(Boolean) : [],
+        code: String(entry?.code || "").trim(),
+      }))
+      .filter((entry) => entry.code && isValidJccLineupCode(entry.code));
+  }
+
+  function lineupCarryNames(comp) {
+    const fromUnits = (Array.isArray(comp?.units) ? comp.units : [])
+      .filter((unit) => unit?.isCarry || unit?.isSubCarry)
+      .map((unit) => unit.name)
+      .filter(Boolean);
+    if (fromUnits.length) return fromUnits;
+    const title = String(comp?.title || "");
+    const suffix = title.includes("·") ? title.split("·").slice(1).join("·") : "";
+    return suffix.split("&").map((part) => part.trim()).filter(Boolean);
+  }
+
+  function matchTeamCodeForComp(comp, entries) {
+    const titleKeys = new Set([
+      ...lineupNameVariants(comp?.title),
+      ...lineupNameVariants(comp?.name),
+    ]);
+    for (const entry of entries) {
+      const entryKeys = new Set([
+        ...lineupNameVariants(entry.name),
+        ...lineupNameVariants(entry.compKey),
+        ...entry.aliases.flatMap(lineupNameVariants),
+      ]);
+      if (Array.from(entryKeys).some((key) => titleKeys.has(key))) return entry;
     }
 
-    notify({
-      phase: "done",
-      message: `同步完成 · ${updatedAt} · ${lineupData.comps.length} 套阵容`,
-      current: lineupData.comps.length,
-      total: lineupData.comps.length,
-    });
+    const compCarries = new Set(lineupCarryNames(comp).map(normalizeName).filter(Boolean));
+    const roster = new Set(
+      (Array.isArray(comp?.units) ? comp.units : [])
+        .map((unit) => normalizeName(unit?.name))
+        .filter(Boolean)
+    );
+    if (!compCarries.size || !roster.size) return null;
 
+    let best = null;
+    for (const entry of entries) {
+      const entryCarries = new Set(entry.carries.map(normalizeName).filter(Boolean));
+      if (
+        !entryCarries.size ||
+        entryCarries.size !== compCarries.size ||
+        !Array.from(entryCarries).every((name) => compCarries.has(name))
+      ) {
+        continue;
+      }
+      const entryUnits = new Set(entry.units.map(normalizeName).filter(Boolean));
+      const overlap = Array.from(entryUnits).filter((name) => roster.has(name)).length;
+      const similarity = overlap / roster.size;
+      if (similarity < 0.8) continue;
+      if (!best || similarity > best.similarity) best = { entry, similarity };
+    }
+    return best?.entry || null;
+  }
+
+  function tierForMaomi(rawTier) {
+    return TIER_MAP[String(rawTier || "").trim()] || "D";
+  }
+
+  function bestBoardPosition(insight, unitName) {
+    const boardEntry = (insight?.board || []).find((entry) => normalizeName(entry.unit) === normalizeName(unitName));
+    if (!boardEntry) return null;
+    const heatEntries = Object.entries(boardEntry.heat || {}).map(([key, value]) => {
+      const match = key.match(/^(\d+),(\d+)$/);
+      if (!match) return null;
+      const x = Number(match[1]);
+      const y = Number(match[2]);
+      if (x < 0 || x > 6 || y < 0 || y > 3) return null;
+      return { key: `${y + 1},${x + 1}`, rate: finiteNumber(value) };
+    }).filter(Boolean);
+    if (heatEntries.length) {
+      heatEntries.sort((a, b) => b.rate - a.rate);
+      return { key: heatEntries[0].key, rate: heatEntries[0].rate };
+    }
+    const x = finiteNumber(boardEntry.x, -1);
+    const y = finiteNumber(boardEntry.y, -1);
+    if (x >= 0 && x <= 6 && y >= 0 && y <= 3) return { key: `${y + 1},${x + 1}`, rate: finiteNumber(boardEntry.conf) };
+    return null;
+  }
+
+  function fallbackPosition(index, unit, usedPositions) {
+    const carry = Boolean(unit.isCarry);
+    const tank = Boolean(unit.isTank);
+    const rowOrder = carry ? [4, 3] : tank ? [1, 2] : [2, 1, 3, 4];
+    for (const row of rowOrder) {
+      for (let col = 1; col <= 7; col += 1) {
+        const key = `${row},${col}`;
+        if (!usedPositions.has(key)) {
+          usedPositions.add(key);
+          return key;
+        }
+      }
+    }
+    const row = (Math.floor(index / 7) % 4) + 1;
+    const col = (index % 7) + 1;
+    usedPositions.add(`${row},${col}`);
+    return `${row},${col}`;
+  }
+
+  function buildTraitEntries(effectiveTraits, catalog) {
+    return Object.entries(effectiveTraits || {})
+      .map(([name, count]) => {
+        const meta = catalog.traitByName.get(normalizeName(name)) || null;
+        const breakpoints = Array.isArray(meta?.breakpoints) ? meta.breakpoints : [];
+        const numericCount = finiteNumber(count);
+        let activeIndex = -1;
+        breakpoints.forEach((breakpoint, index) => {
+          if (numericCount >= breakpoint) activeIndex = index;
+        });
+        const nextIndex = activeIndex >= 0 ? activeIndex : 0;
+        const breakpoint = breakpoints[nextIndex] || numericCount || 0;
+        const style = meta?.colors?.[nextIndex] || 1;
+        return {
+          key: String(meta?.id || meta?.name || name),
+          name,
+          count: numericCount,
+          breakpoint,
+          level: nextIndex + 1,
+          numList: breakpoints.join("|"),
+          style,
+          icon: meta?.icon || "",
+          desc: meta?.desc || "",
+        };
+      })
+      .filter((trait) => trait.name && trait.count > 0)
+      .sort((a, b) => (b.style || 0) - (a.style || 0) || b.count - a.count || a.name.localeCompare(b.name, "zh-CN"));
+  }
+
+  function buildBuilds(row, insight, catalog, localItem) {
+    return (Array.isArray(row?.units) ? row.units : [])
+      .map((unit) => {
+        const localHero = resolveLocalHero({ heroes: [] }, unit.name || unit.api_name, unit.traits || []);
+        const unitKey = localHero?.key || `MAOMI_${unit.id || hashString(unit.name)}`;
+        const items = Object.entries(unit.items || {})
+          .map(([id, item]) => {
+            const resolved = resolveItem(catalog, localItem, item.id || id, item.name);
+            const detail = Object.values(insight?.equip || {}).length
+              ? (insight.equip?.[unit.name] || []).find((entry) => String(entry.id) === String(resolved.id))
+              : null;
+            return {
+              ...resolved,
+              playRate: finiteNumber(detail?.play ?? item.play_rate) * 100,
+              avgPlacement: finiteNumber(detail?.avg ?? item.avg_rank),
+              placementDelta: finiteNumber(detail?.delta ?? item.delta),
+              rawPlayRate: finiteNumber(item.play_rate),
+              rawAvgRank: finiteNumber(item.avg_rank),
+              rawDelta: finiteNumber(item.delta),
+            };
+          })
+          .sort((a, b) => (b.playRate || 0) - (a.playRate || 0))
+          .slice(0, 8);
+        return {
+          unitKey,
+          unitName: unit.name || unit.api_name || "",
+          items,
+          freq: finiteNumber(unit.freq),
+          avgTier: finiteNumber(unit.avg_tier),
+          isCarry: Boolean(unit.is_mc),
+          isTank: Boolean(unit.is_tank),
+        };
+      })
+      .filter((build) => build.items.length);
+  }
+
+  function buildLineupData({ preview, insightsRoot, teamCodes, catalog, localData, meta, patchDisplay }) {
+    const rows = Array.isArray(preview?.rows) ? preview.rows : [];
+    const ratedRows = rows.filter((row) => row.sample_rated !== false);
+    const selectedRows = ratedRows.length ? ratedRows : rows;
+    const localItem = localItemResolver(localData);
+    const teamCodeEntries = normalizeTeamCodeEntries(teamCodes);
+    const insights = {};
+    const comps = selectedRows.map((row, index) => {
+      const clusterId = `maomi_${hashString(row.name || row.display_name || index)}`;
+      const matched = matchInsight(row, insightsRoot);
+      const insight = matched ? transformInsight(matched.comp, catalog) : null;
+      if (insight) insights[clusterId] = insight;
+      const units = Array.isArray(row.units) ? row.units : [];
+      const primaryName = String(row.carry_signature?.[0] || units.find((unit) => unit.is_mc)?.name || units[0]?.name || "");
+      const secondaryName = String(row.carry_signature?.[1] || units.filter((unit) => unit.is_mc)[1]?.name || "");
+      const carryLocal = resolveLocalHero(localData, primaryName, units.find((unit) => unit.name === primaryName)?.traits || []);
+      const carryKey = carryLocal?.key || `MAOMI_${units.find((unit) => unit.name === primaryName)?.id || hashString(primaryName)}`;
+      const usedPositions = new Set();
+      units.forEach((unit) => {
+        const boardPosition = bestBoardPosition(insight, unit.name || unit.api_name)?.key;
+        if (boardPosition) usedPositions.add(boardPosition);
+      });
+      const roster = units.map((unit, unitIndex) => {
+        const localHero = resolveLocalHero(localData, unit.name || unit.api_name, unit.traits || []);
+        const key = localHero?.key || `MAOMI_${unit.id || hashString(unit.name)}`;
+        const position = bestBoardPosition(insight, unit.name || unit.api_name)?.key || fallbackPosition(unitIndex, {
+          isCarry: unit.is_mc,
+          isTank: unit.is_tank,
+        }, usedPositions);
+        const name = localHero?.name || unit.name || unit.api_name || "棋子";
+        return {
+          key,
+          id: String(localHero?.id || unit.id || key),
+          name,
+          cost: finiteNumber(unit.cost, localHero?.cost),
+          img: localHero?.img || absoluteAsset(unit.avatar),
+          traits: Array.isArray(unit.traits) ? unit.traits.slice() : Array.isArray(localHero?.traits) ? localHero.traits.slice() : [],
+          star: unit.needs_3star ? 3 : null,
+          position,
+          isCarry: normalizeName(name) === normalizeName(primaryName) || Boolean(unit.is_mc && !secondaryName),
+          isSubCarry: normalizeName(name) === normalizeName(secondaryName),
+          isCore: Boolean(unit.is_mc) || (insight?.core || []).some((coreName) => normalizeName(coreName) === normalizeName(unit.name)),
+          isTank: Boolean(unit.is_tank),
+          freq: finiteNumber(unit.freq),
+          avgTier: finiteNumber(unit.avg_tier),
+          avgItems: finiteNumber(unit.avg_items),
+        };
+      });
+      const builds = buildBuilds(row, insight, catalog, localItem).map((build) => ({
+        ...build,
+        unitKey: roster.find((unit) => normalizeName(unit.name) === normalizeName(build.unitName))?.key || build.unitKey,
+      }));
+      const traits = buildTraitEntries(row.effective_traits || {}, catalog);
+      const topAugments = (Array.isArray(row.top_augments) ? row.top_augments : []).map((name) => {
+        const metaAug = catalog.augmentByName.get(normalizeName(name)) || null;
+        return {
+          name,
+          rarity: metaAug?.rarity || "gold",
+          icon: metaAug?.icon || "",
+          desc: metaAug?.desc || "",
+        };
+      });
+      const comp = {
+        clusterId,
+        rank: index + 1,
+        tier: tierForMaomi(row.tier),
+        rawTier: row.tier || "",
+        title: row.display_name || row.name || `阵容 ${index + 1}`,
+        mainTrait: row.main_trait_name || row.display_trait_name || traits[0]?.name || "混合阵容",
+        carryKey,
+        units: roster,
+        builds,
+        traits,
+        topAugments,
+        conditions: [],
+        placementDistribution: [],
+        count: finiteNumber(row.count),
+        avg: roundNumber(row.avgRank, 3),
+        pickRate: roundNumber(row.play ?? finiteNumber(row.playRate) * 100, 2),
+        win: roundNumber(finiteNumber(row.top1Rate) * 100, 2),
+        top4: roundNumber(finiteNumber(row.top4Rate) * 100, 2),
+        playRate: roundNumber(row.playRate, 6),
+        score: finiteNumber(row.score),
+        sampleRated: row.sample_rated !== false,
+        insightKey: insight ? clusterId : "",
+        latestPatchStats: row.latest_patch_stats || null,
+        detailEarlyBoards: Array.isArray(row.detail_early_boards) ? row.detail_early_boards : [],
+        gameVersion: patchDisplay,
+      };
+      const matchedCode = matchTeamCodeForComp(comp, teamCodeEntries);
+      if (matchedCode) comp.gameCode = matchedCode.code;
+      return comp;
+    });
+    const lineupCodeCount = comps.filter((comp) => Boolean(comp.gameCode)).length;
+    const season = meta.setNumber ? `s${meta.setNumber}` : "s19";
     return {
-      datajData,
+      source: "MaomiTFT 金铲铲大数据",
+      sourceUrl: "https://maomitft.com/index.html",
+      updatedAt: meta.updatedAt,
+      gameSet: meta.setNumber ? `S${meta.setNumber} · ${meta.setName || ""}` : "S19",
+      gameVersion: patchDisplay,
+      battleCount: meta.recordCount,
+      matchCount: meta.matchCount,
+      recordCount: meta.recordCount,
+      minSample: finiteNumber(preview?.source_meta?.rating_min_samples, 300),
+      rawCompCount: rows.length,
+      excludedLowSample: Math.max(0, rows.length - comps.length),
+      compCount: comps.length,
+      lineupCodeSource: "MaomiTFT 金铲铲游戏内阵容码",
+      lineupCodeSourceUrl: `${TEAM_CODES_BASE}?season=${season}`,
+      lineupCodeUpdatedAt: teamCodes?.updated_at ? shanghaiDate(teamCodes.updated_at) : meta.updatedAt,
+      lineupCodeCount,
+      comps,
+      insights,
+    };
+  }
+
+  async function syncSnapshots(options = {}) {
+    const {
+      localData = { heroes: [], items: [] },
+      fetchImpl = globalThis.fetch,
+      onProgress = () => {},
+      minRatedOnly = true,
+    } = options;
+    onProgress({ phase: "start", message: "读取 MaomiTFT 当前数据世代…" });
+    const current = await fetchJson(`${LIVE_BASE}/current.json`, { fetchImpl, label: "current" });
+    const generation = String(current?.generation || "").trim();
+    if (!generation) throw new Error("MaomiTFT current.json 缺少 generation");
+    const generationBase = `${LIVE_BASE}/generations/${encodeURIComponent(generation)}`;
+    onProgress({ phase: "fetch", message: `抓取 ${generation} 静态目录与统计快照…` });
+    const [rawCatalog, preview, rawStats, rawUnitEquip] = await Promise.all([
+      fetchJson(`${generationBase}/jcc_static_catalog.json`, { fetchImpl, label: "static catalog" }),
+      fetchJson(`${generationBase}/jcc_preview_generation.json`, { fetchImpl, label: "preview" }),
+      fetchJson(`${generationBase}/jcc_stats_snapshot.json`, { fetchImpl, label: "stats snapshot" }),
+      fetchJson(`${generationBase}/unit_equip.json`, { fetchImpl, label: "unit equip" }),
+    ]);
+    const catalog = normalizeCatalog(rawCatalog);
+    const stats = normalizeStats(rawStats, catalog);
+    const setNumber = finiteNumber(preview?.source_meta?.set_number, 19);
+    const patchDisplay = String(
+      preview?.source_meta?.patch_display || rawStats?.patch_display || String(rawStats?.patch || "").split(".").slice(-1)[0] || "19.2"
+    );
+    const generatedAt = finiteNumber(preview?.source_meta?.generated_at, finiteNumber(rawStats?.generated_at, finiteNumber(current?.updated_at)));
+    const updatedAt = shanghaiDate(generatedAt);
+    const meta = {
+      source: "MaomiTFT 金铲铲大数据",
+      sourceUrl: "https://maomitft.com/index.html",
+      updatedAt,
+      gameVersion: patchDisplay,
+      patch: String(preview?.source_meta?.patch || rawStats?.patch || ""),
+      generation,
+      recordCount: finiteNumber(rawStats?.record_count, finiteNumber(preview?.source_meta?.total_samples, finiteNumber(current?.record_count))),
+      matchCount: finiteNumber(rawStats?.match_count, finiteNumber(preview?.source_meta?.total_matches)),
+      sampleCount: finiteNumber(rawStats?.record_count, finiteNumber(preview?.source_meta?.total_samples, finiteNumber(current?.record_count))),
+      rank: String(rawStats?.rank || preview?.source_meta?.rank || "高分玩家社群"),
+      windowDays: finiteNumber(rawStats?.window_days, finiteNumber(preview?.source_meta?.window_days, 7)),
+      setNumber,
+      setName: String(preview?.source_meta?.set_name || rawCatalog?.set_name || ""),
+      ratingMinSamples: finiteNumber(preview?.source_meta?.rating_min_samples, 300),
+      minCompSamples: finiteNumber(preview?.source_meta?.min_comp_samples, finiteNumber(rawStats?.rating_min_samples, 150)),
+    };
+    onProgress({ phase: "fetch", message: `抓取 S${setNumber} 阵容洞察与阵容码数据…` });
+    let insightsRoot = null;
+    let teamCodesRoot = null;
+    const warnings = [];
+    const [insightsResult, teamCodesResult] = await Promise.allSettled([
+      fetchJson(`${SITE_BASE}/data/s${setNumber}/comp_insights_v4.json`, {
+        fetchImpl,
+        label: "comp insights",
+      }),
+      fetchJson(`${TEAM_CODES_BASE}?season=s${setNumber}`, {
+        fetchImpl,
+        label: "team codes",
+      }),
+    ]);
+    if (insightsResult.status === "fulfilled") insightsRoot = insightsResult.value;
+    else warnings.push(`阵容洞察抓取失败：${insightsResult.reason?.message || String(insightsResult.reason || "")}`);
+    if (teamCodesResult.status === "fulfilled") teamCodesRoot = teamCodesResult.value;
+    else warnings.push(`阵容码抓取失败：${teamCodesResult.reason?.message || String(teamCodesResult.reason || "")}`);
+    if (minRatedOnly === false) {
+      preview.rows = Array.isArray(preview.rows) ? preview.rows : [];
+    }
+    const builtLineup = buildLineupData({
+      preview,
+      insightsRoot,
+      teamCodes: teamCodesRoot,
+      catalog,
+      localData,
+      meta,
+      patchDisplay,
+    });
+    const { insights, ...lineupData } = builtLineup;
+    const unitEquip = {
+      items: Array.isArray(rawUnitEquip?.items) ? rawUnitEquip.items.map(String) : [],
+      units: rawUnitEquip?.units && typeof rawUnitEquip.units === "object" ? rawUnitEquip.units : {},
+      patch: String(rawUnitEquip?.patch || ""),
+      generatedAt: rawUnitEquip?.generated_at || "",
+    };
+    const maomiData = {
+      meta,
+      catalog: {
+        units: catalog.units,
+        items: catalog.items,
+        traits: catalog.traits,
+        augments: catalog.augments,
+      },
+      stats,
+      unitEquip,
+      insights,
+    };
+    const insightMatched = lineupData.comps.filter((comp) => Boolean(comp.insightKey)).length;
+    const codeMatched = lineupData.comps.filter((comp) => Boolean(comp.gameCode)).length;
+    onProgress({
+      phase: "done",
+      message: `同步完成 · ${updatedAt} · ${lineupData.comps.length} 套阵容 · ${insightMatched} 套含洞察 · ${codeMatched} 套含阵容码`,
+    });
+    return {
+      maomiData,
       lineupData,
       warnings,
-      gameVersion,
+      meta,
       updatedAt,
     };
   }
@@ -1195,10 +811,9 @@
   return {
     syncSnapshots,
     fetchJson,
-    fetchEquipHeroRankings,
-    shanghaiDate,
     normalizeName,
-    SET_ID,
-    MIN_COMP_SAMPLE,
+    shanghaiDate,
+    SITE_BASE,
+    LIVE_BASE,
   };
 });

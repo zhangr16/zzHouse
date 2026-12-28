@@ -30,27 +30,21 @@ function writeWindowSnapshot(fileName, globalKey, value) {
 }
 
 async function main() {
-  console.log("[sync-jcc] 读取本地快照与映射资料…");
+  console.log("[sync-jcc] 读取本地静态资料…");
   const localData = loadWindowSnapshot("data.js", "JCC_DATA");
-  const oldDataJ = loadWindowSnapshot("dataj-data.js", "JCC_DATAJ_DATA");
-  const oldLineup = loadWindowSnapshot("lineup-data.js", "JCC_LINEUP_DATA");
-  const fitData = loadWindowSnapshot("equip-fit-data.js", "JCC_EQUIP_FIT_DATA");
-
   const result = await syncCore.syncSnapshots({
     localData,
-    oldDataJ,
-    oldLineup,
-    fitData,
-    loadGameData: true,
     onProgress: ({ message }) => {
       if (message) console.log(`[sync-jcc] ${message}`);
     },
   });
 
   result.warnings.forEach((warning) => console.warn(`[sync-jcc] ${warning}`));
-  const { datajData, lineupData } = result;
+  const { maomiData, lineupData } = result;
+  const insightCount = lineupData.comps.filter((comp) => Boolean(comp.insightKey)).length;
+  const lineupCodeCount = lineupData.comps.filter((comp) => Boolean(comp.gameCode)).length;
   console.log(
-    `[sync-jcc] ${datajData.updatedAt} · ${datajData.gameVersion} · ${Number(datajData.battleCount).toLocaleString("zh-CN")} 局 · 弈子 ${Object.keys(datajData.heroes).length}/${localData.heroes.length} · 装备 ${Object.keys(datajData.items).length} · 特殊装备 ${datajData.specialEquips.length} · 海克斯 ${datajData.hexes.length} · 阵容 ${lineupData.comps.length}`
+    `[sync-jcc] ${maomiData.meta.updatedAt} · ${maomiData.meta.gameVersion} · ${Number(maomiData.meta.matchCount).toLocaleString("zh-CN")} 局 / ${Number(maomiData.meta.recordCount).toLocaleString("zh-CN")} 条记录 · 弈子 ${maomiData.catalog.units.length} · 装备 ${maomiData.catalog.items.length} · 羁绊 ${maomiData.catalog.traits.length} · 强化 ${maomiData.catalog.augments.length} · 阵容 ${lineupData.comps.length}（含洞察 ${insightCount} · 含阵容码 ${lineupCodeCount}）`
   );
 
   if (DRY_RUN) {
@@ -58,9 +52,9 @@ async function main() {
     return;
   }
 
-  writeWindowSnapshot("dataj-data.js", "JCC_DATAJ_DATA", datajData);
+  writeWindowSnapshot("maomi-data.js", "JCC_MAOMI_DATA", maomiData);
   writeWindowSnapshot("lineup-data.js", "JCC_LINEUP_DATA", lineupData);
-  console.log("[sync-jcc] 已更新 dataj-data.js 与 lineup-data.js");
+  console.log("[sync-jcc] 已更新 maomi-data.js 与 lineup-data.js");
 }
 
 main().catch((error) => {

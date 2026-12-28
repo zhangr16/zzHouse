@@ -3,11 +3,8 @@
 
   let DATA = window.JCC_DATA || { heroes: [], items: [] };
   let LINEUPS = window.JCC_LINEUP_DATA || { comps: [] };
-  let DATAJ = window.JCC_DATAJ_DATA || { heroes: {}, items: {} };
-  let EQUIP_FIT = window.JCC_EQUIP_FIT_DATA || { items: [] };
+  let MAOMI = window.JCC_MAOMI_DATA || { catalog: {}, stats: {}, unitEquip: {}, insights: {} };
 
-  const API_BASE = "https://www.dataj.cc/api/web";
-  const API_QUERY = `setId=19&gameVersion=${encodeURIComponent(DATAJ.gameVersion || LINEUPS.gameVersion || "19.2")}`;
   const ROW_COUNT = 4;
   const COL_COUNT = 7;
   const MIN_POSITION_SAMPLE = 20;
@@ -37,8 +34,8 @@
     tier: "desc",
     avgPlacement: "asc",
     placementDelta: "asc",
-    topRate: "desc",
-    frequency: "desc",
+    playRate: "desc",
+    sampleCount: "desc",
   };
   const EQUIP_TYPE_LABELS = {
     artifact: "神器",
@@ -50,12 +47,10 @@
   let root = null;
   let backBtn = null;
   let hero = null;
-  let heroVisuals = new Map();
   let itemCatalog = { byId: new Map(), byName: new Map() };
   let specialEquipTypeByNorm = new Map();
   let state = null;
   let activeSession = 0;
-  const activeControllers = new Set();
 
   const MINIAPP_STORAGE_KEY = "jcc-miniapp-mode";
 
@@ -217,104 +212,108 @@
     return { row, col, key: `${row},${col}` };
   }
 
-  function buildHeroVisualMap() {
-    const map = new Map();
-    (DATA.heroes || []).forEach((local) => {
-      const datajHeroId = (DATAJ.heroes && DATAJ.heroes[local.key]?.datajHeroId) || local.datajHeroId;
-      if (!datajHeroId) return;
-      map.set(String(datajHeroId), {
-        name: local.name,
-        img: local.img,
-        cost: local.cost,
-        key: local.key,
-        id: local.id,
-      });
-    });
-    (LINEUPS.comps || []).forEach((comp) => {
-      (comp.units || []).forEach((unit) => {
-        if (!unit.datajHeroId || map.has(String(unit.datajHeroId))) return;
-        map.set(String(unit.datajHeroId), {
-          name: unit.name,
-          img: unit.img,
-          cost: unit.cost,
-          key: unit.key,
-          id: unit.id,
-        });
-      });
-    });
-    Object.entries(DATAJ.heroes || {}).forEach(([key, entry]) => {
-      if (!entry?.datajHeroId || map.has(String(entry.datajHeroId))) return;
-      map.set(String(entry.datajHeroId), {
-        name: entry.datajName || key,
-        img: entry.datajPicture || "",
-        cost: null,
-        key,
-        id: "",
-      });
-    });
-    return map;
+  function maomiHeroName(name) {
+    const normalized = normalize(name);
+    if (normalized === normalize("塔莉娅")) return "塔莉垭";
+    if (normalized === normalize("塔莉垭")) return "塔莉娅";
+    return String(name || "");
+  }
+
+  function maomiItemName(name) {
+    const normalized = normalize(name);
+    if (normalized === normalize("巨人捕手")) return "巨人杀手";
+    if (normalized === normalize("巨人杀手")) return "巨人捕手";
+    if (normalized === normalize("死亡之蔑")) return "死亡蔑视";
+    if (normalized === normalize("死亡蔑视")) return "死亡之蔑";
+    if (normalized === normalize("制作人纹章")) return "音乐制作人纹章";
+    if (normalized === normalize("音乐制作人纹章")) return "制作人纹章";
+    return String(name || "");
+  }
+
+  function maomiItemType(category) {
+    if (category === "artifact" || category === "special") return "artifact";
+    if (category === "emblem") return "emblem";
+    if (category === "radiant") return "radiant";
+    return "standard";
+  }
+
+  function maomiUnitStat(name) {
+    const targets = [name, maomiHeroName(name)].filter(Boolean).map((value) => normalize(value));
+    if (!targets.length) return null;
+    return (
+      (MAOMI?.stats?.units || []).find((entry) =>
+        [entry?.name, entry?.entity_id, maomiHeroName(entry?.name)]
+          .filter(Boolean)
+          .some((value) => targets.includes(normalize(value)))
+      ) || null
+    );
+  }
+
+  function maomiCatalogUnit(name) {
+    const targets = [name, maomiHeroName(name)].filter(Boolean).map((value) => normalize(value));
+    if (!targets.length) return null;
+    return (
+      (MAOMI?.catalog?.units || []).find((entry) =>
+        [entry?.name, entry?.id, maomiHeroName(entry?.name)]
+          .filter(Boolean)
+          .some((value) => targets.includes(normalize(value)))
+      ) || null
+    );
+  }
+
+  function maomiUnitEquipEntry(name) {
+    const units = MAOMI?.unitEquip?.units || {};
+    if (!name) return null;
+    if (units[name]) return units[name];
+    const alias = maomiHeroName(name);
+    if (units[alias]) return units[alias];
+    const targets = [name, alias].filter(Boolean).map((value) => normalize(value));
+    const key = Object.keys(units).find(
+      (entry) => targets.includes(normalize(entry)) || targets.includes(normalize(maomiHeroName(entry)))
+    );
+    return key ? units[key] : null;
   }
 
   function buildItemCatalog() {
     const byId = new Map();
     const byName = new Map();
-    const assignItem = (raw) => {
-      if (!raw) return;
-      const id = String(raw.id ?? raw.equipId ?? raw.datajEquipId ?? "");
-      const names = [raw.name, raw.localName, raw.datajName].filter(Boolean);
-      let target = (id && byId.get(id)) || null;
-      if (!target) {
-        for (const name of names) {
-          if (byName.has(normalize(name))) {
-            target = byName.get(normalize(name));
-            break;
-          }
-        }
-      }
-      if (!target) target = {};
-      Object.entries(raw).forEach(([key, value]) => {
-        if (value !== null && value !== undefined && value !== "") target[key] = value;
+    (MAOMI?.catalog?.items || []).forEach((item) => {
+      if (!item) return;
+      const id = String(item.id || "");
+      const type = maomiItemType(item.category);
+      const record = {
+        id,
+        name: item.name || "",
+        icon: item.icon || "",
+        effect: item.desc || "",
+        category: item.category,
+        type,
+        typeLabel: EQUIP_TYPE_LABELS[type] || "",
+      };
+      if (id) byId.set(id, record);
+      [record.name, maomiItemName(record.name)].filter(Boolean).forEach((name) => {
+        const key = normalize(name);
+        if (key && !byName.has(key)) byName.set(key, record);
       });
-      if (id) {
-        target.id = id;
-        byId.set(id, target);
-      }
-      names.forEach((name) => {
-        if (name) byName.set(normalize(name), target);
-      });
-    };
-
-    Object.values(DATAJ.items || {}).forEach((item) =>
-      assignItem({ ...item, id: item.equipId, icon: item.icon || item.picture })
-    );
-    (DATAJ.specialEquips || []).forEach((item) =>
-      assignItem({ ...item, id: item.equipId, icon: item.icon || item.picture })
-    );
-    (EQUIP_FIT.items || []).forEach((item) => assignItem({ ...item, id: item.equipId }));
-    (DATA.items || []).forEach((item) => assignItem({ ...item, id: item.datajEquipId || item.id }));
+    });
     return { byId, byName };
   }
 
   function buildSpecialEquipTypeMap() {
     const map = new Map();
-    const assign = (item) => {
-      const type = String(item?.type || "").toLowerCase();
+    (MAOMI?.catalog?.items || []).forEach((item) => {
+      if (!item?.name) return;
+      const type = maomiItemType(item.category);
       if (!SPECIAL_EQUIP_TYPES.has(type)) return;
-      [item?.name, item?.datajName, item?.localName]
-        .filter(Boolean)
-        .forEach((name) => map.set(normalize(name), type));
-    };
-    (DATAJ.specialEquips || []).forEach(assign);
-    (EQUIP_FIT.items || []).forEach(assign);
+      [item.name, maomiItemName(item.name)].forEach((name) => map.set(normalize(name), type));
+    });
     return map;
   }
 
   function refreshDataSources() {
     DATA = window.JCC_DATA || { heroes: [], items: [] };
     LINEUPS = window.JCC_LINEUP_DATA || { comps: [] };
-    DATAJ = window.JCC_DATAJ_DATA || { heroes: {}, items: {} };
-    EQUIP_FIT = window.JCC_EQUIP_FIT_DATA || { items: [] };
-    heroVisuals = buildHeroVisualMap();
+    MAOMI = window.JCC_MAOMI_DATA || { catalog: {}, stats: {}, unitEquip: {}, insights: {} };
     specialEquipTypeByNorm = buildSpecialEquipTypeMap();
     itemCatalog = buildItemCatalog();
   }
@@ -323,59 +322,69 @@
     return {
       hero: params.get("hero") || "",
       key: params.get("key") || "",
-      dataj: params.get("dataj") || params.get("datajHeroId") || "",
+      name: params.get("name") || "",
     };
   }
 
   function normalizeRequestedRef(ref) {
+    const empty = { hero: "", key: "", name: "" };
     if (ref instanceof URLSearchParams) return requestedFromParams(ref);
     if (typeof ref === "string") {
       const raw = ref.trim();
+      if (!raw) return empty;
       if (/^(?:https?:|hero-detail\.html|\?)/.test(raw) || raw.includes("hero=")) {
         const queryIndex = raw.indexOf("?");
         return requestedFromParams(new URLSearchParams(queryIndex >= 0 ? raw.slice(queryIndex + 1) : raw));
       }
-      return { hero: raw, key: "", dataj: "" };
+      return { hero: raw, key: "", name: raw };
     }
-    if (!ref || typeof ref !== "object") return { hero: "", key: "", dataj: "" };
+    if (!ref || typeof ref !== "object") return empty;
 
     const element = ref.nodeType === 1 ? ref : null;
     const href = element?.getAttribute?.("href") || ref.href || ref.url || "";
-    const parsed = href ? normalizeRequestedRef(href) : { hero: "", key: "", dataj: "" };
+    const parsed = href ? normalizeRequestedRef(href) : empty;
     const dataset = element?.dataset || {};
     return {
       hero: String(dataset.heroId || ref.hero || ref.id || ref.heroId || parsed.hero || ""),
       key: String(dataset.heroKey || ref.key || parsed.key || ""),
-      dataj: String(
-        dataset.datajHeroId || ref.dataj || ref.datajHeroId || parsed.dataj || ""
-      ),
+      name: String(dataset.heroName || ref.name || ref.heroName || parsed.name || ""),
     };
   }
 
   function findLocalHero(requested) {
+    const heroes = DATA.heroes || [];
+    const direct = heroes.find(
+      (unit) =>
+        (requested.hero && String(unit.id) === requested.hero) ||
+        (requested.key && String(unit.key) === requested.key)
+    );
+    if (direct) return direct;
+    const nameTargets = [requested.hero, requested.name].filter(Boolean).map((value) => normalize(value));
+    if (!nameTargets.length) return null;
     return (
-      (DATA.heroes || []).find(
-        (unit) =>
-          (requested.hero && String(unit.id) === requested.hero) ||
-          (requested.key && String(unit.key) === requested.key)
-      ) ||
-      (DATA.heroes || []).find((unit) => {
-        if (!requested.dataj) return false;
-        const mappedId = DATAJ.heroes?.[unit.key]?.datajHeroId || unit.datajHeroId;
-        return String(mappedId || "") === requested.dataj;
-      }) ||
-      null
+      heroes.find((unit) =>
+        [unit.name, maomiHeroName(unit.name)]
+          .filter(Boolean)
+          .some((value) => nameTargets.includes(normalize(value)))
+      ) || null
     );
   }
 
   function findLineupUnit(requested) {
+    const nameTargets = [requested.hero, requested.name].filter(Boolean).map((value) => normalize(value));
     for (const comp of LINEUPS.comps || []) {
-      const found = (comp.units || []).find(
-        (unit) =>
+      const found = (comp.units || []).find((unit) => {
+        if (
           (requested.hero && String(unit.id) === requested.hero) ||
-          (requested.key && String(unit.key) === requested.key) ||
-          (requested.dataj && String(unit.datajHeroId || "") === requested.dataj)
-      );
+          (requested.key && String(unit.key) === requested.key)
+        ) {
+          return true;
+        }
+        if (!nameTargets.length) return false;
+        return [unit.name, maomiHeroName(unit.name)]
+          .filter(Boolean)
+          .some((value) => nameTargets.includes(normalize(value)));
+      });
       if (found) return found;
     }
     return null;
@@ -387,66 +396,46 @@
     const source = ref && typeof ref === "object" && ref.nodeType !== 1 ? ref : {};
     const local = findLocalHero(requested);
     const lineupUnit = findLineupUnit(requested);
-    const djHero =
-      (local && DATAJ.heroes?.[local.key]) ||
-      Object.values(DATAJ.heroes || {}).find(
-        (entry) => requested.dataj && String(entry?.datajHeroId || "") === requested.dataj
-      ) ||
-      null;
-    const datajHeroId = String(
-      requested.dataj ||
-        local?.datajHeroId ||
-        djHero?.datajHeroId ||
-        lineupUnit?.datajHeroId ||
-        source.datajHeroId ||
-        ""
-    );
-    if (!local && !lineupUnit && !datajHeroId && !source.name) return null;
+    const name = local?.name || lineupUnit?.name || source.name || requested.name || requested.hero || "";
+    if (!local && !lineupUnit && !name) return null;
 
-    const localStats = local?.stats || {};
-    const sourceStats = source.stats || {};
-    const djStats = djHero || {};
-    const traits = Array.isArray(local?.traits)
-      ? local.traits
-      : Array.isArray(source.traits)
-        ? source.traits
+    const unitStat = maomiUnitStat(name);
+    const catalogUnit = maomiCatalogUnit(name);
+    const traits = Array.isArray(catalogUnit?.traits)
+      ? catalogUnit.traits
+      : Array.isArray(local?.traits)
+        ? local.traits
         : Array.isArray(lineupUnit?.traits)
           ? lineupUnit.traits
           : [];
+    const unitTop4 = finiteNumber(unitStat?.top4_rate);
+    const unitWin = finiteNumber(unitStat?.win_rate);
+    const unitPick = finiteNumber(unitStat?.appearance_rate);
     return {
       id: String(local?.id || lineupUnit?.id || source.id || requested.hero || ""),
       key: String(local?.key || lineupUnit?.key || source.key || requested.key || ""),
-      datajHeroId,
-      name:
-        local?.name ||
-        lineupUnit?.name ||
-        source.name ||
-        djHero?.datajName ||
-        `棋子 ${datajHeroId}`,
+      name,
       nickname: local?.nickname || source.nickname || "",
       title: local?.title || source.title || "",
-      cost: Number(local?.cost ?? lineupUnit?.cost ?? source.cost ?? 0),
+      cost: Number(catalogUnit?.cost ?? local?.cost ?? lineupUnit?.cost ?? source.cost ?? 0),
       role:
         local?.role ||
         source.role ||
-        (lineupUnit?.cost ? `${lineupUnit.cost} 费特殊单位` : "特殊单位"),
+        (catalogUnit?.cost || lineupUnit?.cost
+          ? `${catalogUnit?.cost || lineupUnit?.cost} 费特殊单位`
+          : "特殊单位"),
       roleKey: local?.roleKey || source.roleKey || "",
       traits,
-      skillName: local?.skillName || source.skillName || "",
-      skill: local?.skill || source.skill || "",
-      img:
-        local?.img ||
-        lineupUnit?.img ||
-        source.img ||
-        heroVisuals.get(datajHeroId)?.img ||
-        "",
-      localItems: Array.isArray(local?.items) ? local.items : [],
+      skillName: catalogUnit?.skillName || local?.skillName || source.skillName || "",
+      skill: catalogUnit?.skillDesc || local?.skill || source.skill || "",
+      img: catalogUnit?.icon || local?.img || lineupUnit?.img || source.img || "",
       stats: {
-        top4: firstFinite(djStats.top4, localStats.top4, sourceStats.top4),
-        win: firstFinite(djStats.win, localStats.win, sourceStats.win),
-        avg: firstFinite(djStats.avg, localStats.place, sourceStats.avg, sourceStats.place),
-        count: firstFinite(djStats.count, localStats.count, sourceStats.count),
-        pick: firstFinite(djStats.pick, sourceStats.pick),
+        top4: unitTop4 === null ? null : unitTop4 * 100,
+        win: unitWin === null ? null : unitWin * 100,
+        avg: finiteNumber(unitStat?.avg_placement),
+        count: finiteNumber(unitStat?.samples),
+        pick: unitPick === null ? null : unitPick * 100,
+        source: "MaomiTFT",
       },
     };
   }
@@ -507,42 +496,12 @@
       </div>`;
   }
 
-  function fetchApi(path) {
-    if (typeof window.fetch !== "function") return Promise.reject(new Error("fetch unavailable"));
-    const controller = typeof window.AbortController === "function" ? new window.AbortController() : null;
-    if (controller) activeControllers.add(controller);
-    const timer = controller ? window.setTimeout(() => controller.abort(), 18000) : 0;
-    return window
-      .fetch(`${API_BASE}${path}`, { mode: "cors", signal: controller?.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return response.json();
-      })
-      .finally(() => {
-        if (timer) window.clearTimeout(timer);
-        if (controller) activeControllers.delete(controller);
-      });
-  }
-
-  function cancelRequests() {
-    activeControllers.forEach((controller) => {
-      try {
-        controller.abort();
-      } catch (error) {
-        // Ignore abort errors from already completed requests.
-      }
-    });
-    activeControllers.clear();
-  }
-
   function syncLoading() {
     if (!root || !hero || !state) return;
-    const needsRemoteData = Boolean(hero.datajHeroId);
-    const loading = needsRemoteData && (!state.coreSettled || !state.positionSettled);
-    state.loading = loading;
-    root.setAttribute("aria-busy", String(loading));
+    state.loading = false;
+    root.setAttribute("aria-busy", "false");
     const indicator = root.querySelector("#heroDetailLoading");
-    if (indicator) indicator.hidden = !loading;
+    if (indicator) indicator.hidden = true;
   }
 
   function resolveEquipType(types, names) {
@@ -563,12 +522,16 @@
 
   function resolveEquip(equip) {
     const id = String(equip?.id ?? equip?.equipId ?? "");
-    const rawName = equip?.name || equip?.localName || equip?.datajName || "";
-    const local = itemCatalog.byId.get(id) || itemCatalog.byName.get(normalize(rawName)) || {};
+    const rawName = equip?.name || equip?.localName || "";
+    const local =
+      itemCatalog.byId.get(id) ||
+      itemCatalog.byName.get(normalize(rawName)) ||
+      itemCatalog.byName.get(normalize(maomiItemName(rawName))) ||
+      {};
     const name = rawName || local.name || "装备";
     const type = resolveEquipType(
       [equip?.type, local.type],
-      [rawName, local.name, local.datajName, local.localName]
+      [rawName, local.name, local.localName, maomiItemName(rawName)]
     );
     return {
       id,
@@ -581,13 +544,12 @@
   }
 
   function heroStatsSnapshot() {
-    const detail = state.detail || {};
     return {
-      top4: firstFinite(detail.top4Rate, hero.stats.top4),
-      win: firstFinite(detail.topRate, hero.stats.win),
-      avg: firstFinite(detail.avgPlacement, hero.stats.avg),
-      count: firstFinite(detail.sampleCount, hero.stats.count),
-      pick: firstFinite(detail.playRate, hero.stats.pick),
+      top4: firstFinite(hero.stats.top4),
+      win: firstFinite(hero.stats.win),
+      avg: firstFinite(hero.stats.avg),
+      count: firstFinite(hero.stats.count),
+      pick: firstFinite(hero.stats.pick),
     };
   }
 
@@ -646,53 +608,14 @@
 
   function isSameHeroUnit(unit) {
     if (!unit) return false;
-    if (hero.datajHeroId && String(unit.datajHeroId || "") === hero.datajHeroId) return true;
     if (hero.key && String(unit.key || "") === hero.key) return true;
     if (hero.id && String(unit.id || "") === hero.id) return true;
-    return false;
-  }
-
-  function localRelatedComps() {
-    return (LINEUPS.comps || [])
-      .filter((comp) => (comp.units || []).some(isSameHeroUnit))
-      .map((comp) => ({
-        compId: String(comp.clusterId),
-        name: comp.title,
-        sampleCount: finiteNumber(comp.count),
-        pickRate: finiteNumber(comp.pickRate),
-        avgPlacement: finiteNumber(comp.avg),
-        top4Rate: finiteNumber(comp.top4),
-        topRate: finiteNumber(comp.win),
-        tier: comp.tier,
-        traits: Array.isArray(comp.traits) ? comp.traits : [],
-        heroes: (comp.units || []).map((unit) => ({
-          heroId: String(unit.datajHeroId || unit.id || ""),
-          heroName: unit.name,
-          isCarry: Boolean(unit.isCarry),
-          isSubCarry: Boolean(unit.isSubCarry),
-          isCore: Boolean(unit.isCore),
-          price: Number(unit.cost) || 0,
-          position: unit.position,
-          img: unit.img,
-        })),
-        equips: (comp.builds || []).flatMap((build) => {
-          const unit = (comp.units || []).find((entry) => entry.key === build.unitKey);
-          return (build.items || []).map((item) => ({
-            heroId: String(unit?.datajHeroId || unit?.id || ""),
-            equipId: String(item.datajEquipId || item.id || ""),
-            name: item.name,
-            icon: item.icon,
-          }));
-        }),
-        localFallback: true,
-      }));
-  }
-
-  function relatedComps() {
-    const apiComps = Array.isArray(state.comps) ? state.comps : [];
-    const seen = new Set(apiComps.map((comp) => String(comp.compId)));
-    const fallback = localRelatedComps().filter((comp) => !seen.has(String(comp.compId)));
-    return apiComps.concat(fallback);
+    const names = new Set(
+      [hero.name, maomiHeroName(hero.name)].filter(Boolean).map((value) => normalize(value))
+    );
+    return [unit.name, maomiHeroName(unit.name)]
+      .filter(Boolean)
+      .some((value) => names.has(normalize(value)));
   }
 
   function heroDefaultPositions() {
@@ -784,8 +707,8 @@
     if (key === "tier") return BUILD_TIER_RANK[entry.tier] ?? null;
     if (key === "avgPlacement") return finiteNumber(combo?.avgPlacement);
     if (key === "placementDelta") return finiteNumber(combo?.placementDelta);
-    if (key === "topRate") return finiteNumber(combo?.topRate);
-    if (key === "frequency") return finiteNumber(combo?.playRate);
+    if (key === "playRate") return finiteNumber(combo?.playRate);
+    if (key === "sampleCount") return finiteNumber(combo?.sampleCount);
     return null;
   }
 
@@ -830,6 +753,16 @@
     return "bad";
   }
 
+  function buildTierFor(value) {
+    const place = finiteNumber(value);
+    if (place === null) return "";
+    if (place <= 3.6) return "S";
+    if (place <= 4.1) return "A";
+    if (place <= 4.6) return "B";
+    if (place <= 5.1) return "C";
+    return "D";
+  }
+
   function renderBuildRow(entry) {
     const combo = entry.combo;
     const equips = entry.equips;
@@ -842,6 +775,8 @@
     const place = finiteNumber(combo?.avgPlacement);
     const delta = finiteNumber(combo?.placementDelta);
     const deltaClass = delta === null ? "neutral" : delta < 0 ? "good" : delta > 0 ? "bad" : "neutral";
+    const playRate = finiteNumber(combo?.playRate);
+    const sampleCount = finiteNumber(combo?.sampleCount);
     const buildNames = equips.map((equip) => equip.name).join(" + ");
     const row = `
       <tr class="hd-build-row${expanded ? " is-expanded" : ""}" data-build-row="${escapeHtml(entry.id)}">
@@ -854,10 +789,10 @@
         <td class="hd-build-tier-cell">${tierMarkup}</td>
         <td class="hd-build-place hd-build-place-${buildPlaceTone(place)}">${formatPlace(place)}</td>
         <td class="hd-build-delta ${deltaClass}" title="相对该弈子平均名次的变化，负值更好">${formatDelta(delta)}</td>
-        <td class="hd-build-win">${formatPercent(combo?.topRate)}</td>
+        <td class="hd-build-win">${formatPercent(playRate)}</td>
         <td class="hd-build-frequency">
-          <b>${formatInteger(combo?.sampleCount)}</b>
-          <small>${formatPercent(combo?.playRate)}</small>
+          <b>${formatInteger(sampleCount)}</b>
+          <small>样本</small>
         </td>
       </tr>`;
     if (!expanded) return row;
@@ -867,7 +802,7 @@
           <div class="hd-build-detail">
             <div class="hd-build-detail-head">
               <strong>${escapeHtml(buildNames)}</strong>
-              <small>前四率 ${formatPercent(combo?.top4Rate)} · 登顶率 ${formatPercent(combo?.topRate)} · 出场率 ${formatPercent(combo?.playRate)}</small>
+              <small>平均名次 ${formatPlace(place)} · 名次变化 ${formatDelta(delta)} · 出场率 ${formatPercent(playRate)} · 样本 ${formatInteger(sampleCount)}</small>
             </div>
             <div class="hd-build-detail-grid">${equips.map(comboEquipDetail).join("")}</div>
           </div>
@@ -940,8 +875,8 @@
                 ${buildSortHeader("tier", "段位", "hd-build-tier-head")}
                 ${buildSortHeader("avgPlacement", "平均名次", "hd-build-place-head")}
                 ${buildSortHeader("placementDelta", "名次变化", "hd-build-delta-head")}
-                ${buildSortHeader("topRate", "胜率", "hd-build-win-head")}
-                ${buildSortHeader("frequency", "频率", "hd-build-frequency-head")}
+                ${buildSortHeader("playRate", "出场率", "hd-build-win-head")}
+                ${buildSortHeader("sampleCount", "样本量", "hd-build-frequency-head")}
               </tr>
             </thead>
             <tbody id="hdBuildBody"></tbody>
@@ -952,14 +887,14 @@
           <p>换个关键词，或切换装备类型筛选。</p>
           <button type="button" data-build-reset>清空筛选</button>
         </div>
-        <p class="hd-build-note">已包含纹章、神器与光明装备构筑；点击任意 Build 可展开查看装备效果，点击表头可排序。</p>`;
-    } else if (!state.combosLoaded && hero.datajHeroId) {
+        <p class="hd-build-note">数据来自 MaomiTFT 三件套统计；点击任意 Build 可展开查看装备效果，点击表头可排序。</p>`;
+    } else if (!state.combosLoaded) {
       summaryLabel = "读取中";
       sectionBody = `<div class="hd-skeleton"><span></span><span></span><span></span><span></span></div>`;
     } else {
       const emptyNote = state.combosError
-        ? "可以稍后刷新重试，或先参考右侧棋子站位。"
-        : "当前版本还没有足够的对局样本。";
+        ? "当前快照读取失败，请重新同步 MaomiTFT 数据。"
+        : "当前快照还没有该弈子的三件套样本。";
       sectionBody = `<div class="hd-empty"><strong>${state.combosError ? "装备数据加载失败" : "暂无三件套构筑"}</strong>${emptyNote}</div>`;
     }
 
@@ -976,269 +911,6 @@
       </div>`;
     if (hasBuilds) renderBuildSection();
     renderPositionPanel();
-  }
-
-  function flattenBattleBuilds(groups) {
-    const builds = [];
-    (Array.isArray(groups) ? groups : []).forEach((group) => {
-      const peopleNum = finiteNumber(group?.peopleNum) || 0;
-      (Array.isArray(group?.builds) ? group.builds : []).forEach((build) => {
-        const sampleCount = finiteNumber(build?.sampleCount) || 0;
-        if (!sampleCount) return;
-        builds.push({
-          peopleNum,
-          sampleCount,
-          winRate: finiteNumber(build.winRate),
-          top4Rate: finiteNumber(build.top4Rate),
-          topRate: finiteNumber(build.topRate),
-          avgPlacement: finiteNumber(build.avgPlacement),
-          heroes: Array.isArray(build.heroes) ? build.heroes : [],
-        });
-      });
-    });
-    return builds;
-  }
-
-  function weightedValue(sum, weight) {
-    return weight > 0 ? sum / weight : null;
-  }
-
-  function emptyPositionTotals() {
-    return {
-      samples: 0,
-      builds: 0,
-      topSum: 0,
-      topWeight: 0,
-      top4Sum: 0,
-      top4Weight: 0,
-      winSum: 0,
-      winWeight: 0,
-      avgSum: 0,
-      avgWeight: 0,
-    };
-  }
-
-  function accumulatePositionTotals(target, build) {
-    const weight = finiteNumber(build.sampleCount) || 0;
-    if (!weight) return;
-    target.samples += weight;
-    target.builds += 1;
-    if (build.topRate !== null) {
-      target.topSum += build.topRate * weight;
-      target.topWeight += weight;
-    }
-    if (build.top4Rate !== null) {
-      target.top4Sum += build.top4Rate * weight;
-      target.top4Weight += weight;
-    }
-    if (build.winRate !== null) {
-      target.winSum += build.winRate * weight;
-      target.winWeight += weight;
-    }
-    if (build.avgPlacement !== null) {
-      target.avgSum += build.avgPlacement * weight;
-      target.avgWeight += weight;
-    }
-  }
-
-  function choosePositionMetric(totals) {
-    const samples = totals.samples || 0;
-    if (samples && totals.top4Weight >= samples * 0.6) {
-      return { key: "top4Rate", label: "前四率", short: "前四", deltaLabel: "相对前四率", higherIsBetter: true };
-    }
-    if (samples && totals.winWeight >= samples * 0.6) {
-      return { key: "winRate", label: "胜率", short: "胜率", deltaLabel: "相对胜率", higherIsBetter: true };
-    }
-    if (samples && totals.avgWeight >= samples * 0.6) {
-      return { key: "avgPlacement", label: "平均名次", short: "均名", deltaLabel: "相对名次", higherIsBetter: false };
-    }
-    return { key: "samples", label: "样本量", short: "样本", deltaLabel: "样本占比", higherIsBetter: true };
-  }
-
-  function positionMetricValue(totals, metricKey) {
-    if (metricKey === "top4Rate") return weightedValue(totals.top4Sum, totals.top4Weight);
-    if (metricKey === "winRate") return weightedValue(totals.winSum, totals.winWeight);
-    if (metricKey === "avgPlacement") return weightedValue(totals.avgSum, totals.avgWeight);
-    if (metricKey === "samples") return totals.samples;
-    return null;
-  }
-
-  function rankPositionCells(cells, trustSamples) {
-    return cells
-      .filter((cell) => cell.delta !== null)
-      .slice()
-      .sort((a, b) => {
-        const trustDiff = Number(b.samples >= trustSamples) - Number(a.samples >= trustSamples);
-        if (trustDiff) return trustDiff;
-        return b.delta - a.delta || b.samples - a.samples;
-      });
-  }
-
-  function aggregatePositionGroup(label, key, matched, allSamples) {
-    const totals = emptyPositionTotals();
-    const cellMap = new Map();
-    matched.forEach(({ build, position }) => {
-      accumulatePositionTotals(totals, build);
-      let cell = cellMap.get(position.key);
-      if (!cell) {
-        cell = { key: position.key, row: position.row, col: position.col, ...emptyPositionTotals() };
-        cellMap.set(position.key, cell);
-      }
-      accumulatePositionTotals(cell, build);
-    });
-    const metric = choosePositionMetric(totals);
-    const baseline = positionMetricValue(totals, metric.key);
-    const cells = Array.from(cellMap.values()).map((cell) => {
-      const value = positionMetricValue(cell, metric.key);
-      let delta = null;
-      if (metric.key !== "samples" && value !== null && baseline !== null) {
-        delta = metric.higherIsBetter ? value - baseline : baseline - value;
-      }
-      return {
-        key: cell.key,
-        row: cell.row,
-        col: cell.col,
-        samples: cell.samples,
-        builds: cell.builds,
-        top4: weightedValue(cell.top4Sum, cell.top4Weight),
-        top: weightedValue(cell.topSum, cell.topWeight),
-        win: weightedValue(cell.winSum, cell.winWeight),
-        avg: weightedValue(cell.avgSum, cell.avgWeight),
-        value,
-        delta,
-        pickRate: totals.samples > 0 ? (cell.samples / totals.samples) * 100 : 0,
-        raw: cell,
-      };
-    });
-    const trustSamples = Math.max(MIN_POSITION_SAMPLE, Math.floor(totals.samples * 0.04));
-    const ranked = rankPositionCells(cells, trustSamples);
-    const best = ranked[0] || cells.slice().sort((a, b) => b.samples - a.samples)[0];
-    return {
-      key,
-      label,
-      metric,
-      baseline,
-      cells,
-      cellMap: new Map(cells.map((cell) => [cell.key, cell])),
-      bestKey: best?.key || "",
-      totalSamples: totals.samples,
-      totalBuilds: totals.builds,
-      trustSamples,
-      maxPick: cells.reduce((max, cell) => Math.max(max, cell.pickRate), 0),
-      share: allSamples > 0 ? (totals.samples / allSamples) * 100 : 100,
-      isAggregate: false,
-    };
-  }
-
-  function aggregateAllPositionGroups(groups, totalSamples) {
-    if (!groups.length) return null;
-    const cellsByKey = new Map();
-    const totalBuilds = groups.reduce((sum, group) => sum + group.totalBuilds, 0);
-    groups.forEach((group) => {
-      group.cells.forEach((cell) => {
-        let target = cellsByKey.get(cell.key);
-        if (!target) {
-          target = {
-            key: cell.key,
-            row: cell.row,
-            col: cell.col,
-            ...emptyPositionTotals(),
-            deltaSum: 0,
-            deltaWeight: 0,
-          };
-          cellsByKey.set(cell.key, target);
-        }
-        target.samples += cell.samples;
-        target.builds += cell.builds;
-        [
-          "topSum",
-          "topWeight",
-          "top4Sum",
-          "top4Weight",
-          "winSum",
-          "winWeight",
-          "avgSum",
-          "avgWeight",
-        ].forEach((field) => {
-          target[field] += cell.raw[field];
-        });
-        if (cell.delta !== null) {
-          target.deltaSum += cell.delta * cell.samples;
-          target.deltaWeight += cell.samples;
-        }
-      });
-    });
-    const cells = Array.from(cellsByKey.values()).map((cell) => ({
-      key: cell.key,
-      row: cell.row,
-      col: cell.col,
-      samples: cell.samples,
-      builds: cell.builds,
-      top4: weightedValue(cell.top4Sum, cell.top4Weight),
-      top: weightedValue(cell.topSum, cell.topWeight),
-      win: weightedValue(cell.winSum, cell.winWeight),
-      avg: weightedValue(cell.avgSum, cell.avgWeight),
-      value: null,
-      delta: weightedValue(cell.deltaSum, cell.deltaWeight),
-      pickRate: totalSamples > 0 ? (cell.samples / totalSamples) * 100 : 0,
-    }));
-    const trustSamples = Math.max(MIN_POSITION_SAMPLE, Math.floor(totalSamples * 0.03));
-    const ranked = rankPositionCells(cells, trustSamples);
-    const best = ranked[0] || cells.slice().sort((a, b) => b.samples - a.samples)[0];
-    return {
-      key: "all",
-      label: "全部",
-      metric: { key: "relative", label: "相对表现", short: "胜率", deltaLabel: "位置胜率差", higherIsBetter: true },
-      baseline: 0,
-      cells,
-      cellMap: new Map(cells.map((cell) => [cell.key, cell])),
-      bestKey: best?.key || "",
-      totalSamples,
-      totalBuilds,
-      trustSamples,
-      maxPick: cells.reduce((max, cell) => Math.max(max, cell.pickRate), 0),
-      share: 100,
-      isAggregate: true,
-    };
-  }
-
-  function emptyPositionView() {
-    return { groups: [], all: null, totalSamples: 0, totalBuilds: 0 };
-  }
-
-  function buildPositionView(builds, targetId) {
-    if (!targetId || !builds.length) return emptyPositionView();
-    const matched = builds
-      .map((build) => {
-        const unit = build.heroes.find((entry) => String(entry.heroBaseId) === String(targetId));
-        const position = parseBoardPosition(unit?.position);
-        const samples = finiteNumber(build.sampleCount) || 0;
-        return position && samples ? { build, position } : null;
-      })
-      .filter(Boolean);
-    if (!matched.length) return emptyPositionView();
-    const byPeople = new Map();
-    matched.forEach((entry) => {
-      const people = finiteNumber(entry.build.peopleNum);
-      const key = people === null ? "unknown" : String(people);
-      if (!byPeople.has(key)) byPeople.set(key, { people, entries: [] });
-      byPeople.get(key).entries.push(entry);
-    });
-    const totalSamples = matched.reduce((sum, entry) => sum + entry.build.sampleCount, 0);
-    const groups = Array.from(byPeople.values())
-      .sort((a, b) => (a.people ?? 99) - (b.people ?? 99))
-      .map((entry) =>
-        aggregatePositionGroup(
-          entry.people === null ? "其他" : `${entry.people}人口`,
-          entry.people === null ? "unknown" : String(entry.people),
-          entry.entries,
-          totalSamples
-        )
-      )
-      .filter((group) => group.totalSamples > 0);
-    if (!groups.length) return emptyPositionView();
-    const all = groups.length > 1 ? aggregateAllPositionGroups(groups, totalSamples) : groups[0];
-    return { groups, all, totalSamples, totalBuilds: matched.length };
   }
 
   function currentPositionGroup() {
@@ -1273,79 +945,123 @@
       state.positionSettled = true;
       syncLoading();
     };
-    if (!hero.datajHeroId) {
+    if (state.positionStatus === "loading" || state.positionStatus === "done") return;
+    const heroNames = new Set(
+      [hero.name, maomiHeroName(hero.name)].filter(Boolean).map((value) => normalize(value))
+    );
+    const insights = [];
+    const seenInsights = new Set();
+    (LINEUPS.comps || []).forEach((comp) => {
+      const insightKey = String(comp?.insightKey || "");
+      if (!insightKey || seenInsights.has(insightKey)) return;
+      const insight = MAOMI?.insights?.[insightKey];
+      if (!insight) return;
+      const boardUnit = (insight.board || []).find((unit) =>
+        [unit?.unit, maomiHeroName(unit?.unit)]
+          .filter(Boolean)
+          .some((value) => heroNames.has(normalize(value)))
+      );
+      const heat = boardUnit?.heat && typeof boardUnit.heat === "object" ? boardUnit.heat : null;
+      if (!heat || !Object.keys(heat).length) return;
+      seenInsights.add(insightKey);
+      insights.push({
+        insight,
+        heat,
+        samples: Math.max(0, finiteNumber(insight.samples) || 0),
+      });
+    });
+
+    if (!insights.length) {
       resetPositionView();
+      state.positionCompCount = 0;
       state.positionStatus = "done";
-      state.positionError = "暂无可用站位数据";
+      state.positionError = "暂无 MaomiTFT 真实站位样本";
       renderPositionPanel();
       finish();
       return;
     }
-    if (state.positionStatus === "loading" || state.positionStatus === "done") return;
-    state.positionStatus = "loading";
-    renderPositionPanel();
 
-    const run = () => {
-      if (session !== activeSession) return;
-      const comps = relatedComps()
-        .filter((comp) => comp.compId)
-        .slice()
-        .sort((a, b) => (finiteNumber(b.sampleCount) || 0) - (finiteNumber(a.sampleCount) || 0))
-        .slice(0, 6);
-      if (!comps.length) {
-        resetPositionView();
-        state.positionStatus = "done";
-        state.positionError = "暂无关联阵容站位样本";
-        renderPositionPanel();
-        finish();
-        return;
-      }
-
-      Promise.allSettled(
-        comps.map((comp) =>
-          fetchApi(`/comp/${encodeURIComponent(comp.compId)}/battle-builds?${API_QUERY}`).then((payload) => ({
-            compId: String(comp.compId),
-            groups: Array.isArray(payload?.data) ? payload.data : [],
-          }))
-        )
-      )
-        .then((results) => {
-          if (session !== activeSession) return;
-          const builds = [];
-          results.forEach((result) => {
-            if (result.status !== "fulfilled") return;
-            flattenBattleBuilds(result.value.groups).forEach((build) => {
-              builds.push({ ...build, compId: result.value.compId });
-            });
-          });
-          state.positionCompCount = results.filter((result) => result.status === "fulfilled").length;
-          const view = buildPositionView(builds, hero.datajHeroId);
-          state.positionGroups = view.groups;
-          state.positionAll = view.all;
-          state.positionGroupKey = "all";
-          state.positionFocusKey = view.all?.bestKey || "";
-          state.positionStatus = "done";
-          state.positionError = view.totalSamples ? "" : "暂无可用的真实站位样本";
-          renderPositionPanel();
-          finish();
-        })
-        .catch(() => {
-          if (session !== activeSession) return;
-          resetPositionView();
-          state.positionStatus = "done";
-          state.positionError = "站位数据加载失败，请稍后刷新重试。";
-          renderPositionPanel();
-          finish();
-        });
-    };
-
-    if (state.corePromise) {
-      state.corePromise.finally(() => {
-        if (session === activeSession) run();
+    const totalSamples = insights.reduce((sum, entry) => sum + entry.samples, 0);
+    const totalWeight = insights.reduce((sum, entry) => sum + (entry.samples || 1), 0);
+    const cellsByKey = new Map();
+    insights.forEach(({ heat, samples }) => {
+      const weight = samples || 1;
+      Object.entries(heat).forEach(([coord, rawRate]) => {
+        const [x, y] = String(coord).split(",").map(Number);
+        if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || x >= COL_COUNT || y < 0 || y >= ROW_COUNT) return;
+        const rate = Math.max(0, finiteNumber(rawRate) || 0);
+        if (!rate) return;
+        const key = `${y + 1},${x + 1}`;
+        const cell = cellsByKey.get(key) || {
+          key,
+          row: y + 1,
+          col: x + 1,
+          weighted: 0,
+          samples: 0,
+          builds: 0,
+        };
+        cell.weighted += rate * weight;
+        cell.samples += rate * weight;
+        cell.builds += 1;
+        cellsByKey.set(key, cell);
       });
-    } else {
-      run();
+    });
+
+    const cells = Array.from(cellsByKey.values())
+      .map((cell) => {
+        const pickRate = totalWeight > 0 ? (cell.weighted / totalWeight) * 100 : 0;
+        return {
+          key: cell.key,
+          row: cell.row,
+          col: cell.col,
+          samples: Math.round(cell.samples),
+          builds: cell.builds,
+          top4: null,
+          top: null,
+          win: null,
+          avg: null,
+          value: pickRate,
+          delta: null,
+          pickRate,
+        };
+      })
+      .filter((cell) => cell.pickRate > 0)
+      .sort((a, b) => b.pickRate - a.pickRate || b.samples - a.samples);
+
+    if (!cells.length) {
+      resetPositionView();
+      state.positionCompCount = insights.length;
+      state.positionStatus = "done";
+      state.positionError = "暂无 MaomiTFT 真实站位样本";
+      renderPositionPanel();
+      finish();
+      return;
     }
+
+    const group = {
+      key: "all",
+      label: "MaomiTFT",
+      metric: { key: "heat", label: "站位出现率", short: "出现率", deltaLabel: "出现率", higherIsBetter: true },
+      baseline: null,
+      cells,
+      cellMap: new Map(cells.map((cell) => [cell.key, cell])),
+      bestKey: cells[0].key,
+      totalSamples,
+      totalBuilds: insights.length,
+      trustSamples: Math.max(MIN_POSITION_SAMPLE, Math.floor(totalSamples * 0.03)),
+      maxPick: cells.reduce((max, cell) => Math.max(max, cell.pickRate), 0),
+      share: 100,
+      isAggregate: false,
+    };
+    state.positionCompCount = insights.length;
+    state.positionGroups = [];
+    state.positionAll = group;
+    state.positionGroupKey = "all";
+    state.positionFocusKey = group.bestKey;
+    state.positionStatus = "done";
+    state.positionError = "";
+    renderPositionPanel();
+    finish();
   }
 
   function renderPositionFocus(key) {
@@ -1371,16 +1087,16 @@
     const lowSample = group.cells.length > 1 && stat.samples < group.trustSamples;
     const deltaClass = positionDeltaClass(stat.delta);
     const deltaBlock =
-      group.metric.key === "samples"
+      group.metric.key === "samples" || group.metric.key === "heat" || stat.delta === null
         ? ""
         : `<span>${escapeHtml(group.metric.deltaLabel)} <b class="${deltaClass}">${formatDeltaPercent(stat.delta)}</b></span>`;
     return `
       <div class="hd-hex-focus-line">
         <strong>${position.row}排${position.col}列</strong>
         ${deltaBlock}
-        <span>登场率 <b>${formatPercent(stat.pickRate, 1)}</b></span>
+        <span>${group.metric.key === "heat" ? "出现率" : "登场率"} <b>${formatPercent(stat.pickRate, 1)}</b></span>
         <span>样本 <b>${formatInteger(stat.samples)}</b></span>
-        <span><b>${stat.builds}</b> 套构筑</span>
+        <span><b>${stat.builds}</b> 套阵容</span>
         ${lowSample ? "<em>样本偏少</em>" : ""}
       </div>
       ${defaultNote ? `<p class="hd-hex-focus-note">${escapeHtml(defaultNote)}</p>` : ""}`;
@@ -1388,6 +1104,7 @@
 
   function positionMetricNote(group) {
     if (!group?.totalSamples) return "暂无可用站位样本";
+    if (group.metric.key === "heat") return `按 ${group.label} 阵容洞察样本加权，显示该站位出现率`;
     if (group.isAggregate) return "按全部人口样本聚合，位置差值为各人口组同口径相对均值的加权结果";
     if (group.metric.key === "top4Rate") return `按${group.label}样本聚合，显示该站位前四率相对同人口均值的差值`;
     if (group.metric.key === "winRate") return `按${group.label}样本聚合，显示该站位胜率相对同人口均值的差值`;
@@ -1431,23 +1148,30 @@
           : `rgba(255,255,255,${(0.12 + heat * 0.14).toFixed(2)})`;
       const lowSample = group.cells.length > 1 && stat.samples < group.trustSamples;
       const deltaClass = positionDeltaClass(stat.delta);
-      const deltaText =
-        group.metric.key === "samples" ? formatCount(stat.samples) : formatDeltaPercent(stat.delta);
-      const deltaLabel = group.metric.key === "samples" ? "样本" : group.metric.short;
       classes.push("has-data");
       if (group.bestKey === key) classes.push("is-best");
       if (lowSample) classes.push("is-low-sample");
       if (key === focusKey) classes.push("is-selected");
-      inner = `
-        <span class="hd-hex-delta ${deltaClass}">${escapeHtml(deltaText)}</span>
-        <span class="hd-hex-label">${escapeHtml(deltaLabel)}</span>
+      inner =
+        group.metric.key === "heat"
+          ? `
+        <span class="hd-hex-delta neutral">${escapeHtml(formatPercent(stat.pickRate, 1))}</span>
+        <span class="hd-hex-label">出现率</span>
+        <span class="hd-hex-pick">${escapeHtml(formatCount(stat.samples))}</span>
+        <span class="hd-hex-label">样本</span>`
+          : `
+        <span class="hd-hex-delta ${deltaClass}">${escapeHtml(
+            group.metric.key === "samples" ? formatCount(stat.samples) : formatDeltaPercent(stat.delta)
+          )}</span>
+        <span class="hd-hex-label">${escapeHtml(group.metric.key === "samples" ? "样本" : group.metric.short)}</span>
         <span class="hd-hex-pick">${escapeHtml(formatPercent(stat.pickRate, 1))}</span>
         <span class="hd-hex-label">登场率</span>`;
       title = [
         `${row}排${col}列`,
+        group.metric.key === "heat" ? `站位出现率 ${formatPercent(stat.pickRate, 1)}` : "",
         stat.delta !== null ? `${group.metric.deltaLabel} ${formatDeltaPercent(stat.delta)}` : "",
-        `登场率 ${formatPercent(stat.pickRate, 1)}`,
-        `样本 ${formatInteger(stat.samples)} · ${stat.builds} 套构筑`,
+        group.metric.key !== "heat" ? `登场率 ${formatPercent(stat.pickRate, 1)}` : "",
+        `样本 ${formatInteger(stat.samples)} · ${stat.builds} 套阵容`,
         stat.top4 !== null ? `前四率 ${formatPercent(stat.top4)}` : "",
         stat.top !== null ? `登顶率 ${formatPercent(stat.top)}` : "",
         stat.win !== null ? `胜率 ${formatPercent(stat.win)}` : "",
@@ -1494,9 +1218,17 @@
       rows.push(`<div class="hd-hex-row${row % 2 === 0 ? " is-right" : ""}" role="row">${cells.join("")}</div>`);
     }
     const summary = group?.totalSamples
-      ? `${formatInteger(group.totalBuilds)} 套构筑 · ${formatCount(group.totalSamples)} 样本`
+      ? `${formatInteger(group.totalBuilds)} 套洞察阵容 · ${formatCount(group.totalSamples)} 样本`
       : "暂无站位样本";
     const error = state.positionError ? `<p class="hd-hex-error">${escapeHtml(state.positionError)}</p>` : "";
+    const legend = group?.metric?.key === "heat"
+      ? `<span><i class="positive"></i>越亮表示站位出现率越高</span>
+          <span>按 MaomiTFT 阵容洞察样本加权</span>
+          <span>上排为前排</span>`
+      : `<span><i class="positive"></i>绿色高于同组均值</span>
+          <span><i class="negative"></i>红色低于同组均值</span>
+          <span>边框越亮表示登场率越高</span>
+          <span>上排为前排</span>`;
 
     panel.innerHTML = `
       <section class="hd-hex-panel">
@@ -1507,14 +1239,9 @@
         ${groupTabs}
         ${error}
         <div class="hd-hex-board-wrap">
-          <div class="hd-hex-board" role="grid" aria-label="${escapeHtml(hero.name)} 4×7 站位胜率棋盘">${rows.join("")}</div>
+          <div class="hd-hex-board" role="grid" aria-label="${escapeHtml(hero.name)} 4×7 站位热力棋盘">${rows.join("")}</div>
         </div>
-        <div class="hd-hex-legend">
-          <span><i class="positive"></i>绿色高于同组均值</span>
-          <span><i class="negative"></i>红色低于同组均值</span>
-          <span>边框越亮表示登场率越高</span>
-          <span>上排为前排</span>
-        </div>
+        <div class="hd-hex-legend">${legend}</div>
         <div class="hd-hex-focus" id="hdPositionFocus">${renderPositionFocus(focusKey)}</div>
       </section>`;
   }
@@ -1622,54 +1349,54 @@
   }
 
   function loadCoreData(session = activeSession) {
-    if (!hero.datajHeroId) {
-      state.combosLoaded = true;
-      state.coreSettled = true;
-      state.corePromise = Promise.resolve();
-      syncLoading();
-      return state.corePromise;
-    }
-    const base = `/stats/hero/${encodeURIComponent(hero.datajHeroId)}`;
-    const detailPromise = fetchApi(`${base}/detail?${API_QUERY}`)
-      .then((payload) => {
-        if (session !== activeSession) return;
-        state.detail = payload?.data || null;
-        renderHeader();
+    if (session !== activeSession) return Promise.resolve();
+    const entry = maomiUnitEquipEntry(hero.name);
+    const itemIndexes = Array.isArray(MAOMI?.unitEquip?.items) ? MAOMI.unitEquip.items : [];
+    const catalogById = new Map((MAOMI?.catalog?.items || []).map((item) => [String(item.id), item]));
+    const rows = Array.isArray(entry?.t) ? entry.t : [];
+    state.combos = rows
+      .map((row, index) => {
+        const itemIndexesForRow = Array.isArray(row) ? row.slice(0, 3).map(Number) : [];
+        if (itemIndexesForRow.length !== 3 || !itemIndexesForRow.every(Number.isInteger)) return null;
+        const equips = itemIndexesForRow.map((itemIndex) => {
+          const id = String(itemIndexes[itemIndex] || "");
+          const item = catalogById.get(id);
+          return {
+            id,
+            name: item?.name || "",
+            icon: item?.icon || "",
+            type: maomiItemType(item?.category),
+          };
+        });
+        if (equips.some((equip) => !equip.id)) return null;
+        const sampleCount = finiteNumber(row[3]);
+        const avgPlacement = finiteNumber(row[4]);
+        const rawPlayRate = finiteNumber(row[5]);
+        const placementDelta = finiteNumber(row[6]);
+        if (sampleCount === null || sampleCount <= 0 || avgPlacement === null) return null;
+        return {
+          id: `maomi-${index}-${itemIndexesForRow.join("-")}`,
+          equips,
+          sampleCount,
+          avgPlacement,
+          playRate: rawPlayRate === null ? null : rawPlayRate * 100,
+          placementDelta,
+          tier: buildTierFor(avgPlacement),
+        };
       })
-      .catch(() => {
-        if (session !== activeSession) return;
-        renderHeader();
-      });
-    const combosPromise = fetchApi(`${base}/three-equip-combos?${API_QUERY}&limit=30`)
-      .then((payload) => {
-        if (session !== activeSession) return;
-        state.combos = Array.isArray(payload?.data) ? payload.data : [];
-        state.combosLoaded = true;
-        renderItemsPanel();
-      })
-      .catch(() => {
-        if (session !== activeSession) return;
-        state.combosLoaded = true;
-        state.combosError = true;
-        renderItemsPanel();
-      });
-    const compsPromise = fetchApi(`${base}/comps?${API_QUERY}`)
-      .then((payload) => {
-        if (session !== activeSession) return;
-        state.comps = Array.isArray(payload?.data) ? payload.data : [];
-      })
-      .catch(() => {});
-    state.corePromise = Promise.allSettled([detailPromise, combosPromise, compsPromise]).then(() => {
-      if (session !== activeSession) return;
-      state.coreSettled = true;
-      syncLoading();
-    });
+      .filter(Boolean)
+      .sort((a, b) => b.sampleCount - a.sampleCount)
+      .slice(0, 30);
+    state.combosLoaded = true;
+    state.combosError = false;
+    state.detail = { source: "MaomiTFT", version: MAOMI?.meta?.gameVersion || "" };
+    state.coreSettled = true;
+    state.corePromise = Promise.resolve();
     return state.corePromise;
   }
 
   function cancel() {
     activeSession += 1;
-    cancelRequests();
     if (!root) return;
     root.setAttribute("aria-busy", "false");
     const indicator = root.querySelector("#heroDetailLoading");
@@ -1680,7 +1407,6 @@
     if (!container) return false;
     activeSession += 1;
     const session = activeSession;
-    cancelRequests();
     root = container;
     backBtn = options.standalone ? document.querySelector("#heroBackBtn") : null;
     refreshDataSources();
@@ -1712,8 +1438,8 @@
       <div class="drawer-loading-strip" id="heroDetailLoading" role="status" aria-live="polite">
         <span class="drawer-loading-spinner" aria-hidden="true"></span>
         <span class="drawer-loading-copy">
-          <strong>正在加载棋子装备与站位…</strong>
-          <small>读取三件套胜率、站位与对局样本</small>
+          <strong>正在整理 MaomiTFT 棋子装备与站位…</strong>
+          <small>读取三件套构筑、阵容洞察站位与对局样本</small>
         </span>
       </div>
       <div class="hero-detail-head" id="heroDetailHead"></div>

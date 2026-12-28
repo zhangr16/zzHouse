@@ -1,50 +1,47 @@
 (function () {
   "use strict";
 
-  const CACHE_KEY = "jcc-guide-synced-snapshot-v1";
+  const CACHE_KEY = "jcc-guide-maomi-snapshot-v1";
   const CACHE_VERSION = 1;
-  const STATUS_KEY = "jcc-guide-sync-status-v1";
-  const CORE = window.JCC_SYNC_CORE;
-  const STATIC_DATAJ = window.JCC_DATAJ_DATA || null;
+  const STATUS_KEY = "jcc-guide-maomi-sync-status-v1";
+  const LEGACY_CACHE_KEYS = ["jcc-guide-synced-snapshot-v1", "jcc-guide-sync-status-v1"];
+  const STATIC_MAOMI = window.JCC_MAOMI_DATA || null;
   const STATIC_LINEUP = window.JCC_LINEUP_DATA || null;
-  const STATIC_FINGERPRINT = snapshotFingerprint(STATIC_DATAJ, STATIC_LINEUP);
+  const BASE_STATIC_SIGNATURE = snapshotSignature(STATIC_MAOMI, STATIC_LINEUP);
+  const GITHUB_REPO = "zhangr16/zzHouse";
+  const GITHUB_BRANCH = "main";
+  const SNAPSHOT_DIR = "jcc-guide/assets/js";
+  const REMOTE_SOURCES = [
+    {
+      id: "jsdelivr",
+      label: "jsDelivr",
+      base: `https://cdn.jsdelivr.net/gh/${GITHUB_REPO}@${GITHUB_BRANCH}/${SNAPSHOT_DIR}`,
+      crossOrigin: true,
+    },
+    {
+      id: "fastly",
+      label: "Fastly",
+      base: `https://fastly.jsdelivr.net/gh/${GITHUB_REPO}@${GITHUB_BRANCH}/${SNAPSHOT_DIR}`,
+      crossOrigin: true,
+    },
+    {
+      id: "raw",
+      label: "GitHub Raw",
+      base: `https://raw.githubusercontent.com/${GITHUB_REPO}/${GITHUB_BRANCH}/${SNAPSHOT_DIR}`,
+      crossOrigin: true,
+    },
+    {
+      id: "origin",
+      label: "当前站点",
+      base: "assets/js",
+      crossOrigin: false,
+    },
+  ];
+  const REQUEST_TIMEOUT_MS = 15000;
 
   let syncing = false;
   let toastTimer = 0;
   let resetTimer = 0;
-
-  function hashString(input) {
-    let hash = 2166136261;
-    for (let index = 0; index < input.length; index += 1) {
-      hash ^= input.charCodeAt(index);
-      hash = Math.imul(hash, 16777619);
-    }
-    return (hash >>> 0).toString(36);
-  }
-
-  function snapshotFingerprint(dataj, lineup) {
-    try {
-      const datajHash = hashString(JSON.stringify(dataj || null));
-      const lineupHash = hashString(JSON.stringify(lineup || null));
-      return `${datajHash}.${lineupHash}`;
-    } catch (error) {
-      return "";
-    }
-  }
-
-  function isValidSnapshot(dataj, lineup) {
-    return Boolean(
-      dataj &&
-        typeof dataj === "object" &&
-        dataj.items &&
-        dataj.heroes &&
-        Array.isArray(dataj.hexes) &&
-        lineup &&
-        typeof lineup === "object" &&
-        Array.isArray(lineup.comps) &&
-        lineup.comps.length
-    );
-  }
 
   function getStorage(name) {
     try {
@@ -52,6 +49,55 @@
     } catch (error) {
       return null;
     }
+  }
+
+  function snapshotSignature(maomi, lineup) {
+    const generation = String(maomi?.meta?.generation || maomi?.meta?.updatedAt || "").trim();
+    const gameVersion = String(maomi?.meta?.gameVersion || lineup?.gameVersion || "").trim();
+    const lineupUpdatedAt = String(lineup?.updatedAt || "").trim();
+    const lineupCodeUpdatedAt = String(lineup?.lineupCodeUpdatedAt || "").trim();
+    const compCount = Array.isArray(lineup?.comps) ? lineup.comps.length : 0;
+    return [generation, gameVersion, lineupUpdatedAt, lineupCodeUpdatedAt, compCount].join("|");
+  }
+
+  function isValidSnapshot(maomi, lineup) {
+    return Boolean(
+      maomi &&
+        typeof maomi === "object" &&
+        maomi.meta &&
+        typeof maomi.meta === "object" &&
+        maomi.catalog &&
+        Array.isArray(maomi.catalog.units) &&
+        maomi.catalog.units.length &&
+        maomi.stats &&
+        typeof maomi.stats === "object" &&
+        lineup &&
+        typeof lineup === "object" &&
+        Array.isArray(lineup.comps) &&
+        lineup.comps.length
+    );
+  }
+
+  function activeSnapshot() {
+    return {
+      maomi: window.JCC_MAOMI_DATA || null,
+      lineup: window.JCC_LINEUP_DATA || null,
+    };
+  }
+
+  function removeCache() {
+    try {
+      const storage = getStorage("localStorage");
+      if (storage) storage.removeItem(CACHE_KEY);
+    } catch (error) {}
+  }
+
+  function cleanupLegacyCache() {
+    try {
+      const storage = getStorage("localStorage");
+      if (!storage) return;
+      LEGACY_CACHE_KEYS.forEach((key) => storage.removeItem(key));
+    } catch (error) {}
   }
 
   function readCache() {
@@ -62,35 +108,25 @@
       if (!raw) return null;
       const parsed = JSON.parse(raw);
       if (!parsed || parsed.version !== CACHE_VERSION) return null;
-      if (parsed.baseStaticFingerprint !== STATIC_FINGERPRINT) return null;
-      if (!isValidSnapshot(parsed.datajData, parsed.lineupData)) return null;
+      if (parsed.baseStaticSignature !== BASE_STATIC_SIGNATURE) return null;
+      if (!isValidSnapshot(parsed.maomiData, parsed.lineupData)) return null;
       return parsed;
     } catch (error) {
       return null;
     }
   }
 
-  function removeCache() {
-    try {
-      const storage = getStorage("localStorage");
-      if (storage) storage.removeItem(CACHE_KEY);
-    } catch (error) {
-      // Storage may be unavailable in private browsing or restricted webviews.
-    }
-  }
-
   function restoreCachedSnapshot() {
+    cleanupLegacyCache();
     const cached = readCache();
     if (!cached) {
       try {
         const storage = getStorage("localStorage");
         if (storage && storage.getItem(CACHE_KEY)) removeCache();
-      } catch (error) {
-        // Ignore storage access errors.
-      }
+      } catch (error) {}
       return false;
     }
-    window.JCC_DATAJ_DATA = cached.datajData;
+    window.JCC_MAOMI_DATA = cached.maomiData;
     window.JCC_LINEUP_DATA = cached.lineupData;
     return true;
   }
@@ -131,20 +167,21 @@
     button.disabled = state === "syncing" || state === "success";
     button.setAttribute("aria-busy", state === "syncing" ? "true" : "false");
     if (state === "syncing") {
-      button.setAttribute("aria-label", "正在同步 DataJ 最新数据");
-      button.title = "正在同步 DataJ 最新数据…";
+      button.setAttribute("aria-label", "正在同步 MaomiTFT 最新快照");
+      button.title = "正在同步 MaomiTFT 最新快照…";
     } else if (state === "error") {
       button.setAttribute("aria-label", "同步失败，点击重试");
       button.title = "同步失败，点击重试";
     } else if (state === "success") {
-      button.setAttribute("aria-label", "DataJ 数据同步成功");
-      button.title = "DataJ 数据同步成功";
+      button.setAttribute("aria-label", "MaomiTFT 数据同步成功");
+      button.title = "MaomiTFT 数据同步成功";
     } else {
-      const displayDate = formatUpdatedDate(window.JCC_DATAJ_DATA?.updatedAt);
-      button.setAttribute("aria-label", "点击同步 DataJ 最新数据");
-      button.title = displayDate
-        ? `点击同步 DataJ 最新数据 · 当前为 ${displayDate} 数据`
-        : "点击同步 DataJ 最新数据";
+      const displayDate = formatUpdatedDate(activeSnapshot().maomi?.meta?.updatedAt);
+      const title = displayDate
+        ? `点击同步 MaomiTFT 最新快照 · 当前为 ${displayDate} 数据`
+        : "点击同步 MaomiTFT 最新快照";
+      button.setAttribute("aria-label", title);
+      button.title = title;
     }
     if (label && labelText) label.textContent = labelText;
   }
@@ -176,33 +213,72 @@
       return "网络连接失败，请检查网络后重试";
     }
     if (/请求超时|AbortError|aborted/i.test(raw)) {
-      return "DataJ 响应超时，请稍后重试";
+      return "同步源响应超时，请稍后重试";
     }
     if (/HTTP 5\d\d/.test(raw)) {
-      return "DataJ 服务暂时不可用，请稍后重试";
+      return "同步源暂时不可用，请稍后重试";
     }
-    if (/请求 DataJ 失败/.test(raw)) {
-      return raw.replace(/^请求 DataJ 失败/, "DataJ 同步失败");
+    if (/HTTP 404/.test(raw)) {
+      return "最新快照尚未发布，请稍后重试";
     }
     return raw.length > 92 ? `${raw.slice(0, 90)}…` : raw;
   }
 
-  function formatSyncSummary(result) {
-    const date = formatUpdatedDate(result.datajData.updatedAt);
-    const battleCount = Number(result.datajData.battleCount);
-    const countText = Number.isFinite(battleCount) ? `${battleCount.toLocaleString("zh-CN")} 局` : "";
-    const compCount = Number(result.lineupData.compCount) || result.lineupData.comps.length;
-    return [date, countText, `${compCount} 套阵容`].filter(Boolean).join(" · ");
+  function parseWindowSnapshot(source, globalKey) {
+    const text = String(source || "")
+      .replace(/^\uFEFF/, "")
+      .trim();
+    const prefix = new RegExp(`^window\\.${globalKey}\\s*=\\s*`);
+    if (!prefix.test(text)) throw new Error(`${globalKey} 数据格式不正确`);
+    const payload = text.replace(prefix, "").replace(/;\s*$/, "");
+    return JSON.parse(payload);
+  }
+
+  async function fetchText(url, source, timeoutMs) {
+    if (typeof window.fetch !== "function") throw new Error("当前浏览器不支持网络请求");
+    const controller = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = controller ? window.setTimeout(() => controller.abort(), timeoutMs) : 0;
+    try {
+      const response = await window.fetch(url, {
+        cache: "no-store",
+        credentials: source.crossOrigin ? "omit" : "same-origin",
+        ...(controller ? { signal: controller.signal } : {}),
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return await response.text();
+    } finally {
+      if (timer) window.clearTimeout(timer);
+    }
+  }
+
+  async function fetchSnapshotFromSource(source, stamp) {
+    const [maomiSource, lineupSource] = await Promise.all([
+      fetchText(`${source.base}/maomi-data.js?v=${stamp}`, source, REQUEST_TIMEOUT_MS),
+      fetchText(`${source.base}/lineup-data.js?v=${stamp}`, source, REQUEST_TIMEOUT_MS),
+    ]);
+    const maomiData = parseWindowSnapshot(maomiSource, "JCC_MAOMI_DATA");
+    const lineupData = parseWindowSnapshot(lineupSource, "JCC_LINEUP_DATA");
+    if (!isValidSnapshot(maomiData, lineupData)) {
+      throw new Error(`${source.label} 返回的数据结构不完整`);
+    }
+    return { maomiData, lineupData, source };
+  }
+
+  function formatSyncSummary(snapshot) {
+    const date = formatUpdatedDate(snapshot.maomiData?.meta?.updatedAt) || "未知日期";
+    const matchCount = Number(snapshot.maomiData?.meta?.matchCount || snapshot.lineupData?.matchCount);
+    const compCount = Number(snapshot.lineupData?.compCount || snapshot.lineupData?.comps?.length) || 0;
+    return [
+      date,
+      Number.isFinite(matchCount) && matchCount > 0 ? `${matchCount.toLocaleString("zh-CN")} 局` : "",
+      compCount ? `${compCount} 套阵容` : "",
+    ]
+      .filter(Boolean)
+      .join(" · ");
   }
 
   async function syncNow() {
     if (syncing) return;
-    const { button } = getElements();
-    if (!CORE || typeof CORE.syncSnapshots !== "function") {
-      setButtonState("error", "同步失败");
-      showToast("同步模块加载失败，请刷新页面后重试", "error", 7000);
-      return;
-    }
     const storage = getStorage("localStorage");
     if (!storage) {
       setButtonState("error", "同步失败");
@@ -212,54 +288,34 @@
 
     syncing = true;
     setButtonState("syncing", "同步中");
-    showToast("正在连接 DataJ…", "progress");
-    const activeDataj = window.JCC_DATAJ_DATA;
-    const activeLineup = window.JCC_LINEUP_DATA;
-    const activeFingerprint = snapshotFingerprint(activeDataj, activeLineup);
+    const active = activeSnapshot();
+    const activeSignature = snapshotSignature(active.maomi, active.lineup);
+    const stamp = Date.now();
+    let loaded = null;
+    let lastError = null;
 
     try {
-      const result = await CORE.syncSnapshots({
-        localData: window.JCC_DATA,
-        oldDataJ: activeDataj,
-        oldLineup: activeLineup,
-        fitData: window.JCC_EQUIP_FIT_DATA || { items: [] },
-        loadGameData: "auto",
-        timeoutMs: 45000,
-        gameDataTimeoutMs: 45000,
-        retries: 2,
-        retryDelayMs: 900,
-        onProgress: (progress) => {
-          const message = progress?.message || "正在同步…";
-          showToast(message, "progress");
-          if (button) button.title = message;
-        },
-      });
-
-      if (!isValidSnapshot(result?.datajData, result?.lineupData)) {
-        throw new Error("DataJ 返回的数据结构不完整");
+      for (const source of REMOTE_SOURCES) {
+        try {
+          showToast(`正在检查 ${source.label} 最新快照…`, "progress");
+          loaded = await fetchSnapshotFromSource(source, stamp);
+          break;
+        } catch (error) {
+          lastError = error;
+          console.warn(`[jcc-sync] ${source.label} 同步失败`, error);
+        }
       }
 
-      const nextFingerprint = snapshotFingerprint(result.datajData, result.lineupData);
-      const unchanged = nextFingerprint === activeFingerprint;
-      const cachePayload = {
-        version: CACHE_VERSION,
-        savedAt: Date.now(),
-        baseStaticFingerprint: STATIC_FINGERPRINT,
-        datajData: result.datajData,
-        lineupData: result.lineupData,
-      };
+      if (!loaded) throw lastError || new Error("没有可用的同步源");
 
-      try {
-        storage.setItem(CACHE_KEY, JSON.stringify(cachePayload));
-      } catch (error) {
-        throw new Error("同步成功但本地缓存空间不足，无法保存最新数据");
-      }
+      const nextSignature = snapshotSignature(loaded.maomiData, loaded.lineupData);
+      const unchanged = nextSignature === activeSignature;
+      const summary = formatSyncSummary(loaded);
 
-      const summary = formatSyncSummary(result);
       if (unchanged) {
         syncing = false;
         setButtonState("success", "已同步");
-        updateButtonDate(result.datajData.updatedAt);
+        updateButtonDate(loaded.maomiData?.meta?.updatedAt);
         showToast(`已是最新数据 · ${summary}`, "success", 5000);
         resetTimer = window.setTimeout(() => {
           if (!syncing) setButtonState("idle", "同步");
@@ -267,21 +323,36 @@
         return;
       }
 
+      const cachePayload = {
+        version: CACHE_VERSION,
+        savedAt: Date.now(),
+        baseStaticSignature: BASE_STATIC_SIGNATURE,
+        source: loaded.source.id,
+        maomiData: loaded.maomiData,
+        lineupData: loaded.lineupData,
+      };
+      try {
+        storage.setItem(CACHE_KEY, JSON.stringify(cachePayload));
+      } catch (error) {
+        throw new Error("同步成功但浏览器缓存空间不足，无法保存最新数据");
+      }
+
       syncing = false;
       setButtonState("success", "已同步");
+      updateButtonDate(loaded.maomiData?.meta?.updatedAt);
       showToast(`同步成功 · ${summary}`, "success");
       try {
         const session = getStorage("sessionStorage");
-        if (session) session.setItem(
-          STATUS_KEY,
-          JSON.stringify({
-            type: "success",
-            message: `已同步至当前浏览器 · ${summary}`,
-          })
-        );
-      } catch (error) {
-        // A missing sessionStorage only loses the post-reload toast.
-      }
+        if (session) {
+          session.setItem(
+            STATUS_KEY,
+            JSON.stringify({
+              type: "success",
+              message: `已同步至当前浏览器 · ${summary}`,
+            })
+          );
+        }
+      } catch (error) {}
       resetTimer = window.setTimeout(() => {
         window.location.reload();
       }, 450);
@@ -304,13 +375,12 @@
       if (status?.message) {
         showToast(status.message, status.type || "success", 6000);
       }
-    } catch (error) {
-      // Ignore unavailable sessionStorage.
-    }
+    } catch (error) {}
   }
 
   function initUI() {
     const { button, toast } = getElements();
+    if (!button) return;
     if (!toast) {
       const created = document.createElement("div");
       created.id = "syncToast";
@@ -321,12 +391,10 @@
       created.hidden = true;
       document.body.appendChild(created);
     }
-    if (button) {
-      button.type = "button";
-      button.addEventListener("click", syncNow);
-      setButtonState("idle", "同步");
-      updateButtonDate(window.JCC_DATAJ_DATA?.updatedAt);
-    }
+    button.type = "button";
+    button.addEventListener("click", syncNow);
+    setButtonState("idle", "同步");
+    updateButtonDate(activeSnapshot().maomi?.meta?.updatedAt);
     restorePostReloadStatus();
   }
 
