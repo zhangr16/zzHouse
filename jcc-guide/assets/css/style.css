@@ -13738,3 +13738,424 @@ body.hex-lineup-open {
     gap: 8px 12px;
   }
 }
+
+.equip-rank-table-wrap {
+  overflow-x: auto;
+  background: linear-gradient(180deg, rgba(20, 24, 33, 0.96), rgba(12, 15, 22, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 13px;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.18);
+  -webkit-overflow-scrolling: touch;
+}
+
+.equip-rank-table {
+  width: 100%;
+  min-width: 1030px;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.equip-rank-col-item { width: 28%; }
+.equip-rank-col-tier { width: 64px; }
+.equip-rank-col-place,
+.equip-rank-col-win { width: 96px; }
+.equip-rank-col-delta { width: 116px; }
+.equip-rank-col-frequency { width: 142px; }
+.equip-rank-col-heroes { width: 240px; }
+
+.equip-rank-table th,
+.equip-rank-table td {
+  padding: 6px 12px;
+  white-space: nowrap;
+}
+
+.equip-rank-table th {
+  color: #cbd1dc;
+  font-size: 11px;
+  font-weight: 800;
+  text-align: right;
+  background: rgba(28, 32, 42, 0.97);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.equip-rank-table th small {
+  display: block;
+  margin-top: 1px;
+  color: var(--muted-2);
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.equip-rank-table td {
+  color: #cfd6e2;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.equip-rank-table th:first-child,
+.equip-rank-table td:first-child {
+  text-align: left;
+}
+
+.equip-rank-table th:nth-child(2),
+.equip-rank-table td:nth-child(2),
+.equip-rank-table th:nth-child(7),
+.equip-rank-table td:nth-child(7) {
+  text-align: center;
+}
+
+.equip-rank-row {
+  cursor: pointer;
+  transition: background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.equip-rank-row:hover {
+  background: rgba(139, 92, 246, 0.085);
+}
+
+.equip-rank-row:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1px rgba(182, 156, 255, 0.7);
+}
+
+.equip-rank-row.is-expanded {
+  background: rgba(139, 92, 246, 0.13);
+  box-shadow: inset 3px 0 0 #a88cff;
+}
+
+.equip-rank-item-cell {
+  min-width: 0;
+}
+
+.equip-rank-toggle {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.equip-rank-toggle:focus-visible {
+  outline: none;
+}
+
+.equip-rank-toggle .equip-best-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+}
+
+.equip-rank-toggle .equip-best-icon > img {
+  width: 28px;
+  height: 28px;
+}
+
+.equip-rank-item-copy {
+  display: block;
+  min-width: 0;
+  flex: 1;
+}
+
+.equip-rank-item-copy strong,
+.equip-rank-item-copy small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.equip-rank-item-copy strong {
+  color: #f0f3f9;
+  font-size: 13px;
+  font-weight: 760;
+  letter-spacing: -0.01em;
+}
+
+.equip-rank-item-copy small {
+  margin-top: 1px;
+  color: var(--muted-2);
+  font-size: 9px;
+}
+
+.equip-rank-row.is-expanded .equip-best-chevron {
+  color: #c8b8ff;
+  transform: rotate(90deg);
+}
+
+.equip-rank-tier-cell .hero-rank-tier {
+  width: 27px;
+  height: 27px;
+  font-size: 14px;
+}
+
+.equip-rank-place,
+.equip-rank-win,
+.equip-rank-delta {
+  color: #d8deea;
+  font-weight: 650;
+}
+
+.equip-rank-delta.equip-fit-delta-better {
+  color: #8bd94f;
+  font-weight: 800;
+}
+
+.equip-rank-delta.equip-fit-delta-worse {
+  color: #ff7e7e;
+  font-weight: 800;
+}
+
+.equip-rank-frequency {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.equip-rank-frequency b {
+  color: #eef2f9;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.equip-rank-frequency small {
+  color: var(--muted-2);
+  font-size: 10px;
+}
+
+.equip-rank-heroes-cell {
+  text-align: center;
+}
+
+.equip-rank-heroes {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.equip-rank-hero {
+  display: block;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  background: #0b1220;
+  border: 2px solid var(--hero-cost, #ca8df5);
+  border-radius: 50%;
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.32);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.equip-rank-hero:hover,
+.equip-rank-hero:focus-visible {
+  position: relative;
+  z-index: 2;
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 7px 14px rgba(0, 0, 0, 0.44);
+}
+
+.equip-rank-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.equip-rank-detail-row > td {
+  padding: 0 10px 14px;
+  text-align: left;
+  background: rgba(5, 9, 18, 0.28);
+  border-top: 0;
+}
+
+.equip-rank-detail-shell {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(139, 92, 246, 0.12), transparent 24rem),
+    rgba(8, 13, 25, 0.9);
+  border: 1px solid rgba(176, 151, 255, 0.28);
+  border-radius: 14px;
+}
+
+.equip-rank-detail-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 13px;
+  color: #aeb9cc;
+  font-size: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.equip-rank-detail-bar b {
+  color: #f0f3f9;
+  font-size: 11px;
+}
+
+.equip-rank-detail-bar > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.equip-rank-detail-actions {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.equip-rank-hero-search.search-box {
+  width: 220px;
+  height: 30px;
+  flex: 0 1 220px;
+  gap: 6px;
+  padding: 0 9px 0 10px;
+  border-radius: 8px;
+}
+
+.equip-rank-hero-search svg {
+  width: 14px;
+  height: 14px;
+}
+
+.equip-rank-hero-search input {
+  font-size: 11.5px;
+}
+
+.equip-rank-detail-close {
+  height: 27px;
+  flex: 0 0 auto;
+  padding: 0 9px;
+  color: #cfc3ff;
+  font-size: 9.5px;
+  font-weight: 800;
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(178, 155, 255, 0.24);
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.equip-rank-detail-close:hover,
+.equip-rank-detail-close:focus-visible {
+  color: #fff;
+  background: rgba(139, 92, 246, 0.24);
+}
+
+.equip-rank-detail-shell .equip-fit-detail {
+  padding: 13px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.equip-rank-hero-table {
+  min-width: 760px;
+}
+
+.equip-rank-hero-table th:first-child,
+.equip-rank-hero-table td:first-child {
+  width: 34%;
+}
+
+.equip-rank-hero-table th:nth-child(2),
+.equip-rank-hero-table td:nth-child(2) {
+  width: 66px;
+}
+
+.equip-rank-hero-table th:nth-child(3),
+.equip-rank-hero-table td:nth-child(3) { width: 96px; }
+.equip-rank-hero-table th:nth-child(4),
+.equip-rank-hero-table td:nth-child(4) { width: 108px; }
+.equip-rank-hero-table th:nth-child(5),
+.equip-rank-hero-table td:nth-child(5) { width: 92px; }
+.equip-rank-hero-table th:nth-child(6),
+.equip-rank-hero-table td:nth-child(6) { width: 136px; }
+
+.equip-rank-hero-table .hero-rank-tier {
+  width: 27px;
+  height: 27px;
+  font-size: 13px;
+}
+
+.equip-rank-hero-table .equip-fit-hero-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.equip-rank-hero-table .equip-fit-hero-avatar img {
+  border-radius: 50%;
+}
+
+.equip-rank-hero-table .equip-rank-frequency b {
+  font-size: 11.5px;
+}
+
+@media (max-width: 720px) {
+  .equip-rank-table {
+    min-width: 960px;
+  }
+
+  .equip-rank-table th,
+  .equip-rank-table td {
+    padding: 5px 9px;
+  }
+
+  .equip-rank-heroes {
+    gap: 3px;
+  }
+
+  .equip-rank-hero {
+    width: 27px;
+    height: 27px;
+  }
+
+  .equip-rank-toggle .equip-best-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .equip-rank-toggle .equip-best-icon > img {
+    width: 25px;
+    height: 25px;
+  }
+
+  .equip-rank-detail-shell .equip-fit-detail {
+    padding: 10px;
+  }
+
+  .equip-rank-detail-bar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .equip-rank-detail-bar > span {
+    width: 100%;
+  }
+
+  .equip-rank-detail-actions {
+    width: 100%;
+  }
+
+  .equip-rank-hero-search.search-box {
+    width: auto;
+    height: 36px;
+    flex: 1 1 auto;
+  }
+
+  .equip-rank-hero-search input {
+    font-size: 16px;
+  }
+}

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090d19">
-  <meta name="description" content="金铲铲之战 S19 弈子装备评级、装备数据、适配弈子与推荐阵容；数据来自 MaomiTFT 金铲铲 S19 对局统计。">
+  <meta name="description" content="金铲铲之战 S19 装备强度榜：装备段位、平均名次、名次变化、胜率、频率与全部适配弈子数据；数据来自 MaomiTFT 金铲铲 S19 对局统计。">
   <title>弈子装备 · 泽铲图鉴</title>
   <script>
     (function () {
@@ -73,6 +73,11 @@
         强度排行
         <span class="nav-count" id="heroRankNavCount">93</span>
       </a>
+      <a class="nav-item" href="smeech.html" data-label="史密奇解锁" title="史密奇解锁">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+        史密奇解锁
+        <span class="nav-count">S19</span>
+      </a>
     </nav>
 
     <div class="rail-note" data-label="数据说明" title="数据说明">
@@ -108,7 +113,7 @@
             <span class="section-kicker">CHAMPION &amp; EQUIPMENT LOADOUTS</span>
             <h2 id="catalog-title">弈子装备</h2>
           </div>
-          <p>按装备查看适配弈子与单装备评级，展开可看装备数据、适配弈子和推荐阵容；点击弈子头像查看完整资料。</p>
+          <p>按装备强度表查看装备评级、平均名次、名次变化、胜率与热门弈子；点击任意装备可展开该装备下全部弈子的表现数据。</p>
         </div>
 
         <div class="equip-view-panel" id="equipFitPanel">
@@ -139,10 +144,34 @@
 
             <div class="equip-stats-result">
               <span>共 <b id="equipFitCount">141</b> 件装备</span>
-              <span>点击装备卡展开详情 · 神器可查看定阵推荐 · 点击弈子头像查看资料</span>
+              <span>点击装备查看全部弈子数据 · 名次变化为负值更优 · 点击弈子头像查看资料</span>
             </div>
 
-            <div class="equip-best-grid" id="equipFitGrid" aria-live="polite"></div>
+            <div class="equip-rank-table-wrap" id="equipFitTableWrap">
+              <table class="equip-rank-table">
+                <colgroup>
+                  <col class="equip-rank-col-item">
+                  <col class="equip-rank-col-tier">
+                  <col class="equip-rank-col-place">
+                  <col class="equip-rank-col-delta">
+                  <col class="equip-rank-col-win">
+                  <col class="equip-rank-col-frequency">
+                  <col class="equip-rank-col-heroes">
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th scope="col">装备</th>
+                    <th scope="col">段位</th>
+                    <th scope="col">平均名次</th>
+                    <th scope="col">名次变化 <small>估计</small></th>
+                    <th scope="col">胜率</th>
+                    <th scope="col">频率</th>
+                    <th scope="col">热门弈子</th>
+                  </tr>
+                </thead>
+                <tbody id="equipFitGrid" aria-live="polite"></tbody>
+              </table>
+            </div>
             <div class="equip-stats-empty" id="equipFitEmpty" hidden>
               <span>⌕</span>
               <h3>没有匹配的装备</h3>
