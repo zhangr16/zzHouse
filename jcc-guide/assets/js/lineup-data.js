@@ -1,20 +1,20 @@
 window.JCC_LINEUP_DATA = {
   "source": "MaomiTFT 金铲铲大数据",
   "sourceUrl": "https://maomitft.com/index.html",
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "gameSet": "S19 · 棱彩音乐盛典",
   "gameVersion": "19.2d",
-  "battleCount": 139320,
-  "matchCount": 17415,
-  "recordCount": 139320,
+  "battleCount": 147624,
+  "matchCount": 18450,
+  "recordCount": 147624,
   "minSample": 300,
-  "rawCompCount": 30,
-  "excludedLowSample": 11,
-  "compCount": 19,
+  "rawCompCount": 29,
+  "excludedLowSample": 9,
+  "compCount": 20,
   "lineupCodeSource": "MaomiTFT 金铲铲游戏内阵容码",
   "lineupCodeSourceUrl": "https://api.maomitft.com/api/jcc/team-codes?season=s19",
-  "lineupCodeUpdatedAt": "2026-12-29",
-  "lineupCodeCount": 11,
+  "lineupCodeUpdatedAt": "2026-12-30",
+  "lineupCodeCount": 12,
   "comps": [
     {
       "clusterId": "maomi_15fuyyb",
@@ -41,8 +41,8 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": true,
           "isTank": false,
-          "freq": 0.947,
-          "avgTier": 1.74,
+          "freq": 0.93,
+          "avgTier": 1.73,
           "avgItems": 2.96
         },
         {
@@ -61,9 +61,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": true,
           "isCore": true,
           "isTank": false,
-          "freq": 0.574,
-          "avgTier": 1.7,
-          "avgItems": 2.39
+          "freq": 0.58,
+          "avgTier": 1.68,
+          "avgItems": 2.43
         },
         {
           "key": "DA_Leona19",
@@ -82,9 +82,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": true,
-          "freq": 0.807,
+          "freq": 0.782,
           "avgTier": 1.62,
-          "avgItems": 0.46
+          "avgItems": 0.45
         },
         {
           "key": "DA_DrMundo19",
@@ -102,7 +102,7 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.822,
+          "freq": 0.802,
           "avgTier": 1.68,
           "avgItems": 1.42
         },
@@ -122,8 +122,8 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.67,
-          "avgTier": 1.68,
+          "freq": 0.669,
+          "avgTier": 1.67,
           "avgItems": 0.72
         },
         {
@@ -142,9 +142,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.596,
+          "freq": 0.592,
           "avgTier": 1.59,
-          "avgItems": 1.34
+          "avgItems": 1.38
         },
         {
           "key": "DA_Rell19",
@@ -162,9 +162,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.556,
+          "freq": 0.558,
           "avgTier": 1.68,
-          "avgItems": 1.12
+          "avgItems": 1.14
         },
         {
           "key": "DA_KSante19",
@@ -182,8 +182,8 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.62,
-          "avgTier": 1.5,
+          "freq": 0.613,
+          "avgTier": 1.51,
           "avgItems": 0.14
         },
         {
@@ -202,9 +202,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.579,
+          "freq": 0.584,
           "avgTier": 1.55,
-          "avgItems": 0.23
+          "avgItems": 0.24
         }
       ],
       "builds": [
@@ -224,9 +224,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 60.099999999999994,
               "avgPlacement": 2.49,
               "placementDelta": -0.17,
-              "rawPlayRate": 0.661,
-              "rawAvgRank": 3.4,
-              "rawDelta": -0.29
+              "rawPlayRate": 0.653,
+              "rawAvgRank": 3.43,
+              "rawDelta": -0.27
             },
             {
               "id": "2010",
@@ -240,9 +240,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 54.2,
               "avgPlacement": 2.6,
               "placementDelta": -0.06,
-              "rawPlayRate": 0.702,
-              "rawAvgRank": 3.58,
-              "rawDelta": -0.11
+              "rawPlayRate": 0.699,
+              "rawAvgRank": 3.61,
+              "rawDelta": -0.09
             },
             {
               "id": "2024",
@@ -256,9 +256,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 49.9,
               "avgPlacement": 2.61,
               "placementDelta": -0.05,
-              "rawPlayRate": 0.651,
-              "rawAvgRank": 3.51,
-              "rawDelta": -0.18
+              "rawPlayRate": 0.662,
+              "rawAvgRank": 3.53,
+              "rawDelta": -0.17
             },
             {
               "id": "2038",
@@ -272,13 +272,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 36.3,
               "avgPlacement": 2.63,
               "placementDelta": -0.03,
-              "rawPlayRate": 0.243,
-              "rawAvgRank": 3.81,
-              "rawDelta": 0.12
+              "rawPlayRate": 0.25,
+              "rawAvgRank": 3.74,
+              "rawDelta": 0.04
             }
           ],
-          "freq": 0.947,
-          "avgTier": 1.74,
+          "freq": 0.93,
+          "avgTier": 1.73,
           "isCarry": true,
           "isTank": false
         },
@@ -298,9 +298,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 30,
               "avgPlacement": 2.3,
               "placementDelta": -0.36,
-              "rawPlayRate": 0.314,
-              "rawAvgRank": 2.71,
-              "rawDelta": -0.98
+              "rawPlayRate": 0.326,
+              "rawAvgRank": 2.76,
+              "rawDelta": -0.95
             },
             {
               "id": "2001",
@@ -314,9 +314,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 27.1,
               "avgPlacement": 2.4,
               "placementDelta": -0.26,
-              "rawPlayRate": 0.401,
-              "rawAvgRank": 2.79,
-              "rawDelta": -0.9
+              "rawPlayRate": 0.416,
+              "rawAvgRank": 2.86,
+              "rawDelta": -0.84
             },
             {
               "id": "2006",
@@ -330,8 +330,8 @@ window.JCC_LINEUP_DATA = {
               "playRate": 23.9,
               "avgPlacement": 2.3,
               "placementDelta": -0.36,
-              "rawPlayRate": 0.206,
-              "rawAvgRank": 2.5,
+              "rawPlayRate": 0.2,
+              "rawAvgRank": 2.52,
               "rawDelta": -1.19
             },
             {
@@ -346,13 +346,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 21.8,
               "avgPlacement": 2.21,
               "placementDelta": -0.45,
-              "rawPlayRate": 0.203,
-              "rawAvgRank": 2.65,
-              "rawDelta": -1.03
+              "rawPlayRate": 0.208,
+              "rawAvgRank": 2.64,
+              "rawDelta": -1.06
             }
           ],
-          "freq": 0.574,
-          "avgTier": 1.7,
+          "freq": 0.58,
+          "avgTier": 1.68,
           "isCarry": true,
           "isTank": false
         },
@@ -372,9 +372,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 12,
               "avgPlacement": 2.78,
               "placementDelta": 0.12,
-              "rawPlayRate": 0.08,
-              "rawAvgRank": 4.48,
-              "rawDelta": 0.79
+              "rawPlayRate": 0.078,
+              "rawAvgRank": 4.45,
+              "rawDelta": 0.74
             },
             {
               "id": "2034",
@@ -388,12 +388,12 @@ window.JCC_LINEUP_DATA = {
               "playRate": 7.6,
               "avgPlacement": 2.73,
               "placementDelta": 0.07,
-              "rawPlayRate": 0.05,
-              "rawAvgRank": 4.18,
-              "rawDelta": 0.5
+              "rawPlayRate": 0.051,
+              "rawAvgRank": 4.25,
+              "rawDelta": 0.54
             }
           ],
-          "freq": 0.807,
+          "freq": 0.782,
           "avgTier": 1.62,
           "isCarry": false,
           "isTank": true
@@ -414,9 +414,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 42.4,
               "avgPlacement": 1.98,
               "placementDelta": -0.68,
-              "rawPlayRate": 0.256,
-              "rawAvgRank": 2.44,
-              "rawDelta": -1.25
+              "rawPlayRate": 0.251,
+              "rawAvgRank": 2.33,
+              "rawDelta": -1.37
             },
             {
               "id": "2034",
@@ -430,9 +430,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 29.7,
               "avgPlacement": 1.93,
               "placementDelta": -0.73,
-              "rawPlayRate": 0.204,
-              "rawAvgRank": 2.43,
-              "rawDelta": -1.26
+              "rawPlayRate": 0.199,
+              "rawAvgRank": 2.51,
+              "rawDelta": -1.19
             },
             {
               "id": "2025",
@@ -446,9 +446,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 16.900000000000002,
               "avgPlacement": 1.97,
               "placementDelta": -0.69,
-              "rawPlayRate": 0.118,
+              "rawPlayRate": 0.119,
               "rawAvgRank": 2.42,
-              "rawDelta": -1.26
+              "rawDelta": -1.29
             },
             {
               "id": "2018",
@@ -462,12 +462,12 @@ window.JCC_LINEUP_DATA = {
               "playRate": 14.399999999999999,
               "avgPlacement": 1.77,
               "placementDelta": -0.89,
-              "rawPlayRate": 0.122,
-              "rawAvgRank": 2.62,
-              "rawDelta": -1.07
+              "rawPlayRate": 0.118,
+              "rawAvgRank": 2.65,
+              "rawDelta": -1.06
             }
           ],
-          "freq": 0.822,
+          "freq": 0.802,
           "avgTier": 1.68,
           "isCarry": false,
           "isTank": false
@@ -485,12 +485,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 17.2,
-              "avgPlacement": 3.08,
-              "placementDelta": -0.61,
-              "rawPlayRate": 0.172,
-              "rawAvgRank": 3.08,
-              "rawDelta": -0.61
+              "playRate": 17,
+              "avgPlacement": 3.05,
+              "placementDelta": -0.66,
+              "rawPlayRate": 0.17,
+              "rawAvgRank": 3.05,
+              "rawDelta": -0.66
             },
             {
               "id": "2019",
@@ -504,13 +504,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 4.3,
               "avgPlacement": 1.78,
               "placementDelta": -0.88,
-              "rawPlayRate": 0.03,
-              "rawAvgRank": 2.36,
-              "rawDelta": -1.33
+              "rawPlayRate": 0.029,
+              "rawAvgRank": 2.35,
+              "rawDelta": -1.36
             }
           ],
-          "freq": 0.67,
-          "avgTier": 1.68,
+          "freq": 0.669,
+          "avgTier": 1.67,
           "isCarry": false,
           "isTank": false
         },
@@ -527,12 +527,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 22.5,
-              "avgPlacement": 3.37,
-              "placementDelta": -0.32,
-              "rawPlayRate": 0.225,
-              "rawAvgRank": 3.37,
-              "rawDelta": -0.32
+              "playRate": 24.4,
+              "avgPlacement": 3.29,
+              "placementDelta": -0.42,
+              "rawPlayRate": 0.244,
+              "rawAvgRank": 3.29,
+              "rawDelta": -0.42
             },
             {
               "id": "2011",
@@ -544,11 +544,11 @@ window.JCC_LINEUP_DATA = {
               "type": "standard",
               "typeLabel": "成型装备",
               "playRate": 19.2,
-              "avgPlacement": 2.9,
-              "placementDelta": -0.79,
+              "avgPlacement": 2.96,
+              "placementDelta": -0.74,
               "rawPlayRate": 0.192,
-              "rawAvgRank": 2.9,
-              "rawDelta": -0.79
+              "rawAvgRank": 2.96,
+              "rawDelta": -0.74
             },
             {
               "id": "2038",
@@ -559,15 +559,15 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 9.3,
-              "avgPlacement": 3.61,
-              "placementDelta": -0.08,
-              "rawPlayRate": 0.093,
-              "rawAvgRank": 3.61,
-              "rawDelta": -0.08
+              "playRate": 10.7,
+              "avgPlacement": 3.42,
+              "placementDelta": -0.28,
+              "rawPlayRate": 0.107,
+              "rawAvgRank": 3.42,
+              "rawDelta": -0.28
             }
           ],
-          "freq": 0.596,
+          "freq": 0.592,
           "avgTier": 1.59,
           "isCarry": false,
           "isTank": false
@@ -588,9 +588,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 19.7,
               "avgPlacement": 2.67,
               "placementDelta": 0.01,
-              "rawPlayRate": 0.221,
-              "rawAvgRank": 3.61,
-              "rawDelta": -0.08
+              "rawPlayRate": 0.227,
+              "rawAvgRank": 3.62,
+              "rawDelta": -0.09
             },
             {
               "id": "2034",
@@ -604,9 +604,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 12.4,
               "avgPlacement": 2.65,
               "placementDelta": 0,
-              "rawPlayRate": 0.126,
-              "rawAvgRank": 3.52,
-              "rawDelta": -0.17
+              "rawPlayRate": 0.13,
+              "rawAvgRank": 3.65,
+              "rawDelta": -0.05
             },
             {
               "id": "2018",
@@ -620,8 +620,8 @@ window.JCC_LINEUP_DATA = {
               "playRate": 8,
               "avgPlacement": 2.32,
               "placementDelta": -0.34,
-              "rawPlayRate": 0.1,
-              "rawAvgRank": 3.53,
+              "rawPlayRate": 0.101,
+              "rawAvgRank": 3.55,
               "rawDelta": -0.15
             },
             {
@@ -636,12 +636,12 @@ window.JCC_LINEUP_DATA = {
               "playRate": 7.8,
               "avgPlacement": 2.71,
               "placementDelta": 0.05,
-              "rawPlayRate": 0.094,
-              "rawAvgRank": 3.55,
-              "rawDelta": -0.14
+              "rawPlayRate": 0.098,
+              "rawAvgRank": 3.58,
+              "rawDelta": -0.13
             }
           ],
-          "freq": 0.556,
+          "freq": 0.558,
           "avgTier": 1.68,
           "isCarry": false,
           "isTank": false
@@ -662,9 +662,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 2.6,
               "avgPlacement": 4.64,
               "placementDelta": 1.98,
-              "rawPlayRate": 0.015,
-              "rawAvgRank": 6.15,
-              "rawDelta": 2.46
+              "rawPlayRate": 0.018,
+              "rawAvgRank": 6.11,
+              "rawDelta": 2.4
             },
             {
               "id": "2044",
@@ -676,15 +676,15 @@ window.JCC_LINEUP_DATA = {
               "type": "standard",
               "typeLabel": "成型装备",
               "playRate": 1.7000000000000002,
-              "avgPlacement": 5,
-              "placementDelta": 1.31,
+              "avgPlacement": 4.82,
+              "placementDelta": 1.11,
               "rawPlayRate": 0.017,
-              "rawAvgRank": 5,
-              "rawDelta": 1.31
+              "rawAvgRank": 4.82,
+              "rawDelta": 1.11
             }
           ],
-          "freq": 0.62,
-          "avgTier": 1.5,
+          "freq": 0.613,
+          "avgTier": 1.51,
           "isCarry": false,
           "isTank": false
         },
@@ -704,9 +704,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 2.5,
               "avgPlacement": 4.13,
               "placementDelta": 1.47,
-              "rawPlayRate": 0.03,
-              "rawAvgRank": 5.44,
-              "rawDelta": 1.75
+              "rawPlayRate": 0.034,
+              "rawAvgRank": 5.81,
+              "rawDelta": 2.1
             },
             {
               "id": "2044",
@@ -717,15 +717,15 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 2.1,
-              "avgPlacement": 3.51,
-              "placementDelta": -0.18,
-              "rawPlayRate": 0.021,
-              "rawAvgRank": 3.51,
-              "rawDelta": -0.18
+              "playRate": 2.1999999999999997,
+              "avgPlacement": 3.78,
+              "placementDelta": 0.07,
+              "rawPlayRate": 0.022,
+              "rawAvgRank": 3.78,
+              "rawDelta": 0.07
             }
           ],
-          "freq": 0.579,
+          "freq": 0.584,
           "avgTier": 1.55,
           "isCarry": false,
           "isTank": false
@@ -868,48 +868,48 @@ window.JCC_LINEUP_DATA = {
           "desc": "获得26金币。在每个回合开始时，在50金币之上，每拥有10金币就会获得1次永久的刷新(最多80金币)。"
         },
         {
-          "name": "获得28金币",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/windfall2.png",
-          "desc": "获得28金币。"
-        },
-        {
           "name": "扩展包++",
           "rarity": "gold",
           "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/boosterpack2.png",
           "desc": "获得价值26金币的随机弈子。(保证至少一个5费弈子！)  (每个弈子都有小几率拥有全息效果！)"
         },
         {
-          "name": "摇钱树",
-          "rarity": "prismatic",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/money-monsoon3.png",
-          "desc": "立刻并在剩余游戏时间内每回合获得7金币。"
+          "name": "获得28金币",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/windfall2.png",
+          "desc": "获得28金币。"
         },
         {
           "name": "四喜临门",
           "rarity": "gold",
           "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/goodfourtune2.png",
           "desc": "开启一个由2星4费弈子组成的商店。你只能购买其中一个。获得16金币。"
+        },
+        {
+          "name": "摇钱树",
+          "rarity": "prismatic",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/money-monsoon3.png",
+          "desc": "立刻并在剩余游戏时间内每回合获得7金币。"
         }
       ],
       "conditions": [],
       "placementDistribution": [],
-      "count": 3629,
-      "avg": 3.689,
-      "pickRate": 2.64,
-      "win": 41.2,
+      "count": 4189,
+      "avg": 3.706,
+      "pickRate": 2.87,
+      "win": 40.92,
       "top4": 59.8,
-      "playRate": 0.02637,
-      "score": 3.4578,
+      "playRate": 0.02873,
+      "score": 3.463,
       "sampleRated": true,
       "insightKey": "maomi_15fuyyb",
       "latestPatchStats": {
-        "count": 1502,
-        "games": 1355,
-        "pick_rate": 0.0178,
-        "avg_rank": 3.21,
-        "top4_rate": 0.6804,
-        "win_rate": 0.4814
+        "count": 2116,
+        "games": 1913,
+        "pick_rate": 0.0179,
+        "avg_rank": 3.215,
+        "top4_rate": 0.6819,
+        "win_rate": 0.4778
       },
       "detailEarlyBoards": [
         {
@@ -1023,14 +1023,34 @@ window.JCC_LINEUP_DATA = {
       "gameCode": "【阵容码】#九五·娑娜&史密奇#MTEwMDM5OTI1NDk5MTc5NzMxNzk3NzgzNjQzNzI3"
     },
     {
-      "clusterId": "maomi_1p5x8fi",
+      "clusterId": "maomi_i5ldkn",
       "rank": 2,
       "tier": "S",
       "rawTier": "T0",
-      "title": "4编舞师·永恩&阿狸",
+      "title": "4编舞师·崔斯特&永恩",
       "mainTrait": "编舞师",
-      "carryKey": "DA_Yone19",
+      "carryKey": "DA_TwistedFate19",
       "units": [
+        {
+          "key": "DA_TwistedFate19",
+          "id": "919004",
+          "name": "崔斯特",
+          "cost": 5,
+          "img": "assets/heroes/919004.jpg",
+          "traits": [
+            "探戈",
+            "花式射手"
+          ],
+          "star": null,
+          "position": "4,1",
+          "isCarry": true,
+          "isSubCarry": false,
+          "isCore": true,
+          "isTank": false,
+          "freq": 0.479,
+          "avgTier": 1.75,
+          "avgItems": 2.2
+        },
         {
           "key": "DA_Yone19",
           "id": "919777",
@@ -1043,33 +1063,13 @@ window.JCC_LINEUP_DATA = {
           ],
           "star": null,
           "position": "4,7",
-          "isCarry": true,
-          "isSubCarry": false,
-          "isCore": true,
-          "isTank": false,
-          "freq": 0.52,
-          "avgTier": 1.9,
-          "avgItems": 2.24
-        },
-        {
-          "key": "DA_Ahri19",
-          "id": "919103",
-          "name": "阿狸",
-          "cost": 4,
-          "img": "assets/heroes/919103.jpg",
-          "traits": [
-            "K/DA",
-            "编舞师"
-          ],
-          "star": null,
-          "position": "4,6",
           "isCarry": false,
           "isSubCarry": true,
           "isCore": true,
           "isTank": false,
-          "freq": 0.831,
-          "avgTier": 1.78,
-          "avgItems": 1.44
+          "freq": 0.486,
+          "avgTier": 1.89,
+          "avgItems": 2.2
         },
         {
           "key": "DA_Garen19",
@@ -1087,9 +1087,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": true,
-          "freq": 0.971,
-          "avgTier": 1.8,
-          "avgItems": 2.6
+          "freq": 0.968,
+          "avgTier": 1.81,
+          "avgItems": 2.58
         },
         {
           "key": "DA_Nidalee19",
@@ -1107,29 +1107,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.709,
+          "freq": 0.682,
           "avgTier": 1.55,
-          "avgItems": 1.2
-        },
-        {
-          "key": "DA_TwistedFate19",
-          "id": "919004",
-          "name": "崔斯特",
-          "cost": 5,
-          "img": "assets/heroes/919004.jpg",
-          "traits": [
-            "探戈",
-            "花式射手"
-          ],
-          "star": null,
-          "position": "2,2",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.419,
-          "avgTier": 1.72,
-          "avgItems": 2.03
+          "avgItems": 1.17
         },
         {
           "key": "DA_DrMundo19",
@@ -1142,14 +1122,14 @@ window.JCC_LINEUP_DATA = {
             "经纪人"
           ],
           "star": null,
-          "position": "2,5",
+          "position": "2,2",
           "isCarry": false,
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.372,
-          "avgTier": 1.54,
-          "avgItems": 1.07
+          "freq": 0.353,
+          "avgTier": 1.55,
+          "avgItems": 1.09
         },
         {
           "key": "DA_Leona19",
@@ -1168,9 +1148,29 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.853,
+          "freq": 0.79,
           "avgTier": 1.78,
-          "avgItems": 0.91
+          "avgItems": 0.92
+        },
+        {
+          "key": "DA_Ahri19",
+          "id": "919103",
+          "name": "阿狸",
+          "cost": 4,
+          "img": "assets/heroes/919103.jpg",
+          "traits": [
+            "K/DA",
+            "编舞师"
+          ],
+          "star": null,
+          "position": "4,6",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": true,
+          "isTank": false,
+          "freq": 0.772,
+          "avgTier": 1.78,
+          "avgItems": 1.4
         },
         {
           "key": "DA_KSante19",
@@ -1188,9 +1188,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.825,
+          "freq": 0.76,
           "avgTier": 1.81,
-          "avgItems": 0.23
+          "avgItems": 0.24
         },
         {
           "key": "DA_Viego19",
@@ -1209,12 +1209,86 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.726,
+          "freq": 0.744,
           "avgTier": 1.69,
           "avgItems": 0.08
         }
       ],
       "builds": [
+        {
+          "unitKey": "DA_TwistedFate19",
+          "unitName": "崔斯特",
+          "items": [
+            {
+              "id": "2010",
+              "key": "MAOMI_2010",
+              "name": "鬼索的狂暴之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+              "effect": "每秒获得7%可叠加的攻击速度。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 54.900000000000006,
+              "avgPlacement": 2.5,
+              "placementDelta": -1.14,
+              "rawPlayRate": 0.549,
+              "rawAvgRank": 2.5,
+              "rawDelta": -1.14
+            },
+            {
+              "id": "2038",
+              "key": "MAOMI_2038",
+              "name": "珠光护手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 27.700000000000003,
+              "avgPlacement": 2.45,
+              "placementDelta": -1.19,
+              "rawPlayRate": 0.277,
+              "rawAvgRank": 2.45,
+              "rawDelta": -1.19
+            },
+            {
+              "id": "2011",
+              "key": "MAOMI_2011",
+              "name": "虚空之杖",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
+              "effect": "攻击和技能伤害都会对目标施加持续5秒的30%魔抗击碎。这个效果不会叠加。  魔抗击碎：降低魔法抗性",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 26.5,
+              "avgPlacement": 2.49,
+              "placementDelta": -1.16,
+              "rawPlayRate": 0.265,
+              "rawAvgRank": 2.49,
+              "rawDelta": -1.16
+            },
+            {
+              "id": "2016",
+              "key": "MAOMI_2016",
+              "name": "班克斯的魔法帽",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2016.png",
+              "effect": "从所有来源中获得15%额外法术加成。这顶不起眼的帽子可以帮助你创造，或毁灭，这个世界本身。  额外法术加成:0%",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 13.5,
+              "avgPlacement": 1.99,
+              "placementDelta": -1.65,
+              "rawPlayRate": 0.135,
+              "rawAvgRank": 1.99,
+              "rawDelta": -1.65
+            }
+          ],
+          "freq": 0.479,
+          "avgTier": 1.75,
+          "isCarry": true,
+          "isTank": false
+        },
         {
           "unitKey": "DA_Yone19",
           "unitName": "永恩",
@@ -1231,9 +1305,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 52.2,
               "avgPlacement": 4.88,
               "placementDelta": -0.18,
-              "rawPlayRate": 0.294,
-              "rawAvgRank": 2.71,
-              "rawDelta": -1.08
+              "rawPlayRate": 0.289,
+              "rawAvgRank": 2.7,
+              "rawDelta": -0.94
             },
             {
               "id": "2037",
@@ -1244,12 +1318,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 17.7,
-              "avgPlacement": 2.63,
-              "placementDelta": -1.17,
-              "rawPlayRate": 0.177,
-              "rawAvgRank": 2.63,
-              "rawDelta": -1.17
+              "playRate": 16.7,
+              "avgPlacement": 2.57,
+              "placementDelta": -1.07,
+              "rawPlayRate": 0.167,
+              "rawAvgRank": 2.57,
+              "rawDelta": -1.07
             },
             {
               "id": "2001",
@@ -1263,9 +1337,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 5.7,
               "avgPlacement": 5.64,
               "placementDelta": 0.59,
-              "rawPlayRate": 0.431,
-              "rawAvgRank": 2.55,
-              "rawDelta": -1.25
+              "rawPlayRate": 0.437,
+              "rawAvgRank": 2.58,
+              "rawDelta": -1.06
             },
             {
               "id": "2045",
@@ -1279,87 +1353,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 2.3,
               "avgPlacement": 5.72,
               "placementDelta": 0.67,
-              "rawPlayRate": 0.14,
-              "rawAvgRank": 2.53,
-              "rawDelta": -1.26
+              "rawPlayRate": 0.134,
+              "rawAvgRank": 2.62,
+              "rawDelta": -1.02
             }
           ],
-          "freq": 0.52,
-          "avgTier": 1.9,
-          "isCarry": true,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Ahri19",
-          "unitName": "阿狸",
-          "items": [
-            {
-              "id": "2038",
-              "key": "MAOMI_2038",
-              "name": "珠光护手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
-              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 35.5,
-              "avgPlacement": 4.61,
-              "placementDelta": -0.44,
-              "rawPlayRate": 0.238,
-              "rawAvgRank": 5.11,
-              "rawDelta": 1.31
-            },
-            {
-              "id": "2004",
-              "key": "MAOMI_2004",
-              "name": "朔极之矛",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
-              "effect": "每次普攻提供5额外法力值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 22.1,
-              "avgPlacement": 4.42,
-              "placementDelta": -0.63,
-              "rawPlayRate": 0.112,
-              "rawAvgRank": 4.5,
-              "rawDelta": 0.71
-            },
-            {
-              "id": "2022",
-              "key": "MAOMI_2022",
-              "name": "蓝霸符",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png",
-              "effect": "战斗开始时：获得10法力值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 21,
-              "avgPlacement": 4.77,
-              "placementDelta": -0.28,
-              "rawPlayRate": 0.18,
-              "rawAvgRank": 4.94,
-              "rawDelta": 1.14
-            },
-            {
-              "id": "2009",
-              "key": "MAOMI_2009",
-              "name": "红霸符",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2009.png",
-              "effect": "攻击和技能的伤害对敌人们造成持续5秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 17,
-              "avgPlacement": 4.76,
-              "placementDelta": -0.29,
-              "rawPlayRate": 0.108,
-              "rawAvgRank": 3.99,
-              "rawDelta": 0.2
-            }
-          ],
-          "freq": 0.831,
-          "avgTier": 1.78,
+          "freq": 0.486,
+          "avgTier": 1.89,
           "isCarry": true,
           "isTank": false
         },
@@ -1379,9 +1379,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 66.9,
               "avgPlacement": 4.68,
               "placementDelta": -0.37,
-              "rawPlayRate": 0.581,
-              "rawAvgRank": 3.65,
-              "rawDelta": -0.14
+              "rawPlayRate": 0.573,
+              "rawAvgRank": 3.57,
+              "rawDelta": -0.07
             },
             {
               "id": "2007",
@@ -1395,9 +1395,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 66.5,
               "avgPlacement": 4.62,
               "placementDelta": -0.43,
-              "rawPlayRate": 0.749,
-              "rawAvgRank": 3.53,
-              "rawDelta": -0.27
+              "rawPlayRate": 0.731,
+              "rawAvgRank": 3.45,
+              "rawDelta": -0.19
             },
             {
               "id": "2018",
@@ -1411,9 +1411,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 35.4,
               "avgPlacement": 4.52,
               "placementDelta": -0.53,
-              "rawPlayRate": 0.536,
-              "rawAvgRank": 3.21,
-              "rawDelta": -0.58
+              "rawPlayRate": 0.542,
+              "rawAvgRank": 3.13,
+              "rawDelta": -0.51
             },
             {
               "id": "2023",
@@ -1427,13 +1427,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 6.9,
               "avgPlacement": 4.87,
               "placementDelta": -0.18,
-              "rawPlayRate": 0.197,
-              "rawAvgRank": 3.44,
-              "rawDelta": -0.36
+              "rawPlayRate": 0.192,
+              "rawAvgRank": 3.35,
+              "rawDelta": -0.3
             }
           ],
-          "freq": 0.971,
-          "avgTier": 1.8,
+          "freq": 0.968,
+          "avgTier": 1.81,
           "isCarry": false,
           "isTank": true
         },
@@ -1450,28 +1450,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 14.7,
-              "avgPlacement": 2.91,
-              "placementDelta": -0.89,
-              "rawPlayRate": 0.147,
-              "rawAvgRank": 2.91,
-              "rawDelta": -0.89
-            },
-            {
-              "id": "2009",
-              "key": "MAOMI_2009",
-              "name": "红霸符",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2009.png",
-              "effect": "攻击和技能的伤害对敌人们造成持续5秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 8.200000000000001,
-              "avgPlacement": 2.93,
-              "placementDelta": -0.87,
-              "rawPlayRate": 0.082,
-              "rawAvgRank": 2.93,
-              "rawDelta": -0.87
+              "playRate": 13.600000000000001,
+              "avgPlacement": 2.96,
+              "placementDelta": -0.68,
+              "rawPlayRate": 0.136,
+              "rawAvgRank": 2.96,
+              "rawDelta": -0.68
             },
             {
               "id": "2039",
@@ -1482,90 +1466,16 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 8.200000000000001,
-              "avgPlacement": 2.87,
-              "placementDelta": -0.92,
-              "rawPlayRate": 0.082,
-              "rawAvgRank": 2.87,
-              "rawDelta": -0.92
+              "playRate": 8,
+              "avgPlacement": 3.01,
+              "placementDelta": -0.63,
+              "rawPlayRate": 0.08,
+              "rawAvgRank": 3.01,
+              "rawDelta": -0.63
             }
           ],
-          "freq": 0.709,
+          "freq": 0.682,
           "avgTier": 1.55,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_TwistedFate19",
-          "unitName": "崔斯特",
-          "items": [
-            {
-              "id": "2010",
-              "key": "MAOMI_2010",
-              "name": "鬼索的狂暴之刃",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
-              "effect": "每秒获得7%可叠加的攻击速度。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 44.5,
-              "avgPlacement": 2.59,
-              "placementDelta": -1.2,
-              "rawPlayRate": 0.445,
-              "rawAvgRank": 2.59,
-              "rawDelta": -1.2
-            },
-            {
-              "id": "2011",
-              "key": "MAOMI_2011",
-              "name": "虚空之杖",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
-              "effect": "攻击和技能伤害都会对目标施加持续5秒的30%魔抗击碎。这个效果不会叠加。  魔抗击碎：降低魔法抗性",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 24.4,
-              "avgPlacement": 2.66,
-              "placementDelta": -1.13,
-              "rawPlayRate": 0.244,
-              "rawAvgRank": 2.66,
-              "rawDelta": -1.13
-            },
-            {
-              "id": "2038",
-              "key": "MAOMI_2038",
-              "name": "珠光护手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
-              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 22,
-              "avgPlacement": 2.45,
-              "placementDelta": -1.35,
-              "rawPlayRate": 0.22,
-              "rawAvgRank": 2.45,
-              "rawDelta": -1.35
-            },
-            {
-              "id": "2037",
-              "key": "MAOMI_2037",
-              "name": "最后的轻语",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
-              "effect": "来自攻击和技能的伤害会对目标施加持续3秒的30%护甲击碎。这个效果不会叠加。  护甲击碎：降低护甲值",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 12.5,
-              "avgPlacement": 2.42,
-              "placementDelta": -1.37,
-              "rawPlayRate": 0.125,
-              "rawAvgRank": 2.42,
-              "rawDelta": -1.37
-            }
-          ],
-          "freq": 0.419,
-          "avgTier": 1.72,
           "isCarry": false,
           "isTank": false
         },
@@ -1573,22 +1483,6 @@ window.JCC_LINEUP_DATA = {
           "unitKey": "DA_DrMundo19",
           "unitName": "蒙多医生",
           "items": [
-            {
-              "id": "2032",
-              "key": "MAOMI_2032",
-              "name": "薄暮法袍",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
-              "effect": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。  护甲击碎：降低护甲值",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 14.499999999999998,
-              "avgPlacement": 2.34,
-              "placementDelta": -1.46,
-              "rawPlayRate": 0.145,
-              "rawAvgRank": 2.34,
-              "rawDelta": -1.46
-            },
             {
               "id": "2025",
               "key": "MAOMI_2025",
@@ -1598,12 +1492,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 14.099999999999998,
-              "avgPlacement": 2.51,
-              "placementDelta": -1.28,
-              "rawPlayRate": 0.141,
-              "rawAvgRank": 2.51,
-              "rawDelta": -1.28
+              "playRate": 14.899999999999999,
+              "avgPlacement": 2.5,
+              "placementDelta": -1.14,
+              "rawPlayRate": 0.149,
+              "rawAvgRank": 2.5,
+              "rawDelta": -1.14
             },
             {
               "id": "2034",
@@ -1614,12 +1508,28 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 13.4,
-              "avgPlacement": 2.72,
-              "placementDelta": -1.07,
-              "rawPlayRate": 0.134,
-              "rawAvgRank": 2.72,
-              "rawDelta": -1.07
+              "playRate": 14.2,
+              "avgPlacement": 2.8,
+              "placementDelta": -0.84,
+              "rawPlayRate": 0.142,
+              "rawAvgRank": 2.8,
+              "rawDelta": -0.84
+            },
+            {
+              "id": "2032",
+              "key": "MAOMI_2032",
+              "name": "薄暮法袍",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
+              "effect": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。  护甲击碎：降低护甲值",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 13.5,
+              "avgPlacement": 2.36,
+              "placementDelta": -1.28,
+              "rawPlayRate": 0.135,
+              "rawAvgRank": 2.36,
+              "rawDelta": -1.28
             },
             {
               "id": "2028",
@@ -1630,16 +1540,16 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 11.4,
-              "avgPlacement": 2.85,
-              "placementDelta": -0.95,
-              "rawPlayRate": 0.114,
-              "rawAvgRank": 2.85,
-              "rawDelta": -0.95
+              "playRate": 12.3,
+              "avgPlacement": 2.77,
+              "placementDelta": -0.87,
+              "rawPlayRate": 0.123,
+              "rawAvgRank": 2.77,
+              "rawDelta": -0.87
             }
           ],
-          "freq": 0.372,
-          "avgTier": 1.54,
+          "freq": 0.353,
+          "avgTier": 1.55,
           "isCarry": false,
           "isTank": false
         },
@@ -1660,8 +1570,8 @@ window.JCC_LINEUP_DATA = {
               "avgPlacement": 5.18,
               "placementDelta": 0.13,
               "rawPlayRate": 0.124,
-              "rawAvgRank": 4.74,
-              "rawDelta": 0.95
+              "rawAvgRank": 4.56,
+              "rawDelta": 0.91
             },
             {
               "id": "2032",
@@ -1674,13 +1584,87 @@ window.JCC_LINEUP_DATA = {
               "typeLabel": "成型装备",
               "playRate": 14.399999999999999,
               "avgPlacement": 3.52,
-              "placementDelta": -0.27,
+              "placementDelta": -0.12,
               "rawPlayRate": 0.144,
               "rawAvgRank": 3.52,
-              "rawDelta": -0.27
+              "rawDelta": -0.12
             }
           ],
-          "freq": 0.853,
+          "freq": 0.79,
+          "avgTier": 1.78,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Ahri19",
+          "unitName": "阿狸",
+          "items": [
+            {
+              "id": "2038",
+              "key": "MAOMI_2038",
+              "name": "珠光护手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 35.5,
+              "avgPlacement": 4.61,
+              "placementDelta": -0.44,
+              "rawPlayRate": 0.238,
+              "rawAvgRank": 5.05,
+              "rawDelta": 1.41
+            },
+            {
+              "id": "2004",
+              "key": "MAOMI_2004",
+              "name": "朔极之矛",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+              "effect": "每次普攻提供5额外法力值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 22.1,
+              "avgPlacement": 4.42,
+              "placementDelta": -0.63,
+              "rawPlayRate": 0.109,
+              "rawAvgRank": 4.32,
+              "rawDelta": 0.68
+            },
+            {
+              "id": "2022",
+              "key": "MAOMI_2022",
+              "name": "蓝霸符",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png",
+              "effect": "战斗开始时：获得10法力值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 21,
+              "avgPlacement": 4.77,
+              "placementDelta": -0.28,
+              "rawPlayRate": 0.168,
+              "rawAvgRank": 4.9,
+              "rawDelta": 1.26
+            },
+            {
+              "id": "2009",
+              "key": "MAOMI_2009",
+              "name": "红霸符",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2009.png",
+              "effect": "攻击和技能的伤害对敌人们造成持续5秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 17,
+              "avgPlacement": 4.76,
+              "placementDelta": -0.29,
+              "rawPlayRate": 0.106,
+              "rawAvgRank": 3.89,
+              "rawDelta": 0.25
+            }
+          ],
+          "freq": 0.772,
           "avgTier": 1.78,
           "isCarry": false,
           "isTank": false
@@ -1698,12 +1682,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 4,
-              "avgPlacement": 4.57,
-              "placementDelta": 0.78,
-              "rawPlayRate": 0.04,
-              "rawAvgRank": 4.57,
-              "rawDelta": 0.78
+              "playRate": 3.9,
+              "avgPlacement": 4.35,
+              "placementDelta": 0.71,
+              "rawPlayRate": 0.039,
+              "rawAvgRank": 4.35,
+              "rawDelta": 0.71
             },
             {
               "id": "2044",
@@ -1714,15 +1698,15 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 2.9000000000000004,
-              "avgPlacement": 4.84,
-              "placementDelta": 1.05,
-              "rawPlayRate": 0.029,
-              "rawAvgRank": 4.84,
-              "rawDelta": 1.05
+              "playRate": 3.3000000000000003,
+              "avgPlacement": 4.34,
+              "placementDelta": 0.7,
+              "rawPlayRate": 0.033,
+              "rawAvgRank": 4.34,
+              "rawDelta": 0.7
             }
           ],
-          "freq": 0.825,
+          "freq": 0.76,
           "avgTier": 1.81,
           "isCarry": false,
           "isTank": false
@@ -1740,31 +1724,31 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 2.5,
-              "avgPlacement": 3.32,
-              "placementDelta": -0.47,
-              "rawPlayRate": 0.025,
-              "rawAvgRank": 3.32,
-              "rawDelta": -0.47
+              "playRate": 1.9,
+              "avgPlacement": 3.41,
+              "placementDelta": -0.23,
+              "rawPlayRate": 0.019,
+              "rawAvgRank": 3.41,
+              "rawDelta": -0.23
             },
             {
-              "id": "2036",
-              "key": "MAOMI_2036",
-              "name": "金铲铲冠冕",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2036.png",
-              "effect": "你的队伍获得+1最大队伍规模。  在你赢下战斗时，有10%几率掉落1金币。  “……某位英雄的心……”",
+              "id": "2045",
+              "key": "MAOMI_2045",
+              "name": "锐利之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2045.png",
+              "effect": "从所有来源中获得15%额外物理加成。  额外物理加成：0%",
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 0.4,
-              "avgPlacement": 2.83,
-              "placementDelta": -0.96,
-              "rawPlayRate": 0.004,
-              "rawAvgRank": 2.83,
-              "rawDelta": -0.96
+              "playRate": 0.5,
+              "avgPlacement": 3.57,
+              "placementDelta": -0.07,
+              "rawPlayRate": 0.005,
+              "rawAvgRank": 3.57,
+              "rawDelta": -0.07
             }
           ],
-          "freq": 0.726,
+          "freq": 0.744,
           "avgTier": 1.69,
           "isCarry": false,
           "isTank": false
@@ -1891,12 +1875,6 @@ window.JCC_LINEUP_DATA = {
           "desc": "从4件神器中选出1件。  神器是可以提供独特效果的强力装备。"
         },
         {
-          "name": "光明圣物",
-          "rarity": "prismatic",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/radiantrelics3.png",
-          "desc": "从5件光明武器中选出1件。获得1个【装备拆卸器】。  光明武器是各个成装的超级加强版。"
-        },
-        {
           "name": "获得28金币",
           "rarity": "gold",
           "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/windfall2.png",
@@ -1907,1012 +1885,37 @@ window.JCC_LINEUP_DATA = {
           "rarity": "gold",
           "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/allthatshimmers2.png",
           "desc": "开启一个武器库并选择一个生成金币的神器，并获得1个【装备拆卸器】。"
-        }
-      ],
-      "conditions": [],
-      "placementDistribution": [],
-      "count": 1868,
-      "avg": 3.793,
-      "pickRate": 1.36,
-      "win": 23.02,
-      "top4": 62.1,
-      "playRate": 0.01357,
-      "score": 3.6364,
-      "sampleRated": true,
-      "insightKey": "maomi_1p5x8fi",
-      "latestPatchStats": {
-        "count": 913,
-        "games": 891,
-        "pick_rate": 0.0108,
-        "avg_rank": 5.244,
-        "top4_rate": 0.3647,
-        "win_rate": 0.0997
-      },
-      "detailEarlyBoards": [
-        {
-          "level": 4,
-          "units": [
-            {
-              "id": "13558",
-              "api_name": "奎桑提",
-              "name": "奎桑提",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ksante.png"
-            },
-            {
-              "id": "13566",
-              "api_name": "佛耶戈",
-              "name": "佛耶戈",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_viego.png"
-            },
-            {
-              "id": "14554",
-              "api_name": "盖伦",
-              "name": "盖伦",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_garen.png"
-            },
-            {
-              "id": "14559",
-              "api_name": "蕾欧娜",
-              "name": "蕾欧娜",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_leona.png"
-            }
-          ]
-        },
-        {
-          "level": 6,
-          "units": [
-            {
-              "id": "13558",
-              "api_name": "奎桑提",
-              "name": "奎桑提",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ksante.png"
-            },
-            {
-              "id": "13566",
-              "api_name": "佛耶戈",
-              "name": "佛耶戈",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_viego.png"
-            },
-            {
-              "id": "14554",
-              "api_name": "盖伦",
-              "name": "盖伦",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_garen.png"
-            },
-            {
-              "id": "14559",
-              "api_name": "蕾欧娜",
-              "name": "蕾欧娜",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_leona.png"
-            },
-            {
-              "id": "14550",
-              "api_name": "阿狸",
-              "name": "阿狸",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ahri.png"
-            },
-            {
-              "id": "14568",
-              "api_name": "永恩",
-              "name": "永恩",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yone.png"
-            }
-          ]
-        },
-        {
-          "level": 7,
-          "units": [
-            {
-              "id": "14554",
-              "api_name": "盖伦",
-              "name": "盖伦",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_garen.png"
-            },
-            {
-              "id": "14559",
-              "api_name": "蕾欧娜",
-              "name": "蕾欧娜",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_leona.png"
-            },
-            {
-              "id": "14550",
-              "api_name": "阿狸",
-              "name": "阿狸",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ahri.png"
-            },
-            {
-              "id": "13558",
-              "api_name": "奎桑提",
-              "name": "奎桑提",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ksante.png"
-            },
-            {
-              "id": "13566",
-              "api_name": "佛耶戈",
-              "name": "佛耶戈",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_viego.png"
-            },
-            {
-              "id": "14568",
-              "api_name": "永恩",
-              "name": "永恩",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yone.png"
-            }
-          ]
-        }
-      ],
-      "gameVersion": "19.2d"
-    },
-    {
-      "clusterId": "maomi_1vdqbvy",
-      "rank": 3,
-      "tier": "S",
-      "rawTier": "T0",
-      "title": "3经纪人·纳什男爵&玛尔扎哈",
-      "mainTrait": "经纪人",
-      "carryKey": "DA_BaronNashor19",
-      "units": [
-        {
-          "key": "DA_BaronNashor19",
-          "id": "919981",
-          "name": "纳什男爵",
-          "cost": 5,
-          "img": "assets/heroes/919981.jpg",
-          "traits": [
-            "一只怪乐团"
-          ],
-          "star": null,
-          "position": "3,4",
-          "isCarry": true,
-          "isSubCarry": false,
-          "isCore": true,
-          "isTank": false,
-          "freq": 0.953,
-          "avgTier": 1.66,
-          "avgItems": 2.98
-        },
-        {
-          "key": "DA_Malzahar19",
-          "id": "919090",
-          "name": "玛尔扎哈",
-          "cost": 3,
-          "img": "assets/heroes/919090.jpg",
-          "traits": [
-            "作曲家",
-            "天才"
-          ],
-          "star": null,
-          "position": "4,7",
-          "isCarry": false,
-          "isSubCarry": true,
-          "isCore": true,
-          "isTank": false,
-          "freq": 0.627,
-          "avgTier": 2.02,
-          "avgItems": 1.2
-        },
-        {
-          "key": "DA_Garen19",
-          "id": "919086",
-          "name": "盖伦",
-          "cost": 4,
-          "img": "assets/heroes/919086.jpg",
-          "traits": [
-            "合成器浪潮",
-            "编舞师"
-          ],
-          "star": null,
-          "position": "1,1",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": true,
-          "freq": 0.677,
-          "avgTier": 1.72,
-          "avgItems": 2.36
-        },
-        {
-          "key": "DA_DrMundo19",
-          "id": "919036",
-          "name": "蒙多医生",
-          "cost": 5,
-          "img": "assets/heroes/919036.jpg",
-          "traits": [
-            "唱片大亨",
-            "经纪人"
-          ],
-          "star": null,
-          "position": "3,5",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.843,
-          "avgTier": 1.51,
-          "avgItems": 1.3
-        },
-        {
-          "key": "DA_Leona19",
-          "id": "919089",
-          "name": "蕾欧娜",
-          "cost": 4,
-          "img": "assets/heroes/919089.jpg",
-          "traits": [
-            "K/DA",
-            "护卫",
-            "经纪人"
-          ],
-          "star": null,
-          "position": "1,4",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.928,
-          "avgTier": 1.65,
-          "avgItems": 0.88
-        },
-        {
-          "key": "DA_Alune19",
-          "id": "919955",
-          "name": "拉露恩",
-          "cost": 4,
-          "img": "assets/heroes/919955.jpg",
-          "traits": [
-            "心之钢",
-            "经纪人",
-            "天才"
-          ],
-          "star": null,
-          "position": "4,6",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.774,
-          "avgTier": 1.66,
-          "avgItems": 0.44
-        },
-        {
-          "key": "DA_Ahri19",
-          "id": "919103",
-          "name": "阿狸",
-          "cost": 4,
-          "img": "assets/heroes/919103.jpg",
-          "traits": [
-            "K/DA",
-            "编舞师"
-          ],
-          "star": null,
-          "position": "2,1",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.439,
-          "avgTier": 1.64,
-          "avgItems": 1.01
-        },
-        {
-          "key": "DA_KSante19",
-          "id": "919897",
-          "name": "奎桑提",
-          "cost": 3,
-          "img": "assets/heroes/919897.jpg",
-          "traits": [
-            "心之钢",
-            "护卫"
-          ],
-          "star": null,
-          "position": "2,2",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.545,
-          "avgTier": 1.62,
-          "avgItems": 0.26
-        }
-      ],
-      "builds": [
-        {
-          "unitKey": "DA_BaronNashor19",
-          "unitName": "纳什男爵",
-          "items": [
-            {
-              "id": "2001",
-              "key": "MAOMI_2001",
-              "name": "无尽之刃",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
-              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 40.2,
-              "avgPlacement": 2.84,
-              "placementDelta": -0.14,
-              "rawPlayRate": 0.398,
-              "rawAvgRank": 3.06,
-              "rawDelta": -0.44
-            },
-            {
-              "id": "2022",
-              "key": "MAOMI_2022",
-              "name": "蓝霸符",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png",
-              "effect": "战斗开始时：获得10法力值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 20.4,
-              "avgPlacement": 2.78,
-              "placementDelta": -0.2,
-              "rawPlayRate": 0.385,
-              "rawAvgRank": 3.62,
-              "rawDelta": 0.12
-            },
-            {
-              "id": "2046",
-              "key": "MAOMI_2046",
-              "name": "巨人捕手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2046.png",
-              "effect": "对抗坦克时获得15%额外伤害增幅。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 14.799999999999999,
-              "avgPlacement": 2.96,
-              "placementDelta": -0.02,
-              "rawPlayRate": 0.237,
-              "rawAvgRank": 2.82,
-              "rawDelta": -0.68
-            },
-            {
-              "id": "2038",
-              "key": "MAOMI_2038",
-              "name": "珠光护手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
-              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 8.799999999999999,
-              "avgPlacement": 2.71,
-              "placementDelta": -0.26,
-              "rawPlayRate": 0.447,
-              "rawAvgRank": 3.83,
-              "rawDelta": 0.33
-            }
-          ],
-          "freq": 0.953,
-          "avgTier": 1.66,
-          "isCarry": true,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Malzahar19",
-          "unitName": "玛尔扎哈",
-          "items": [
-            {
-              "id": "2038",
-              "key": "MAOMI_2038",
-              "name": "珠光护手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
-              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 77.10000000000001,
-              "avgPlacement": 2.96,
-              "placementDelta": -0.02,
-              "rawPlayRate": 0.2,
-              "rawAvgRank": 4.6,
-              "rawDelta": 1.1
-            },
-            {
-              "id": "2016",
-              "key": "MAOMI_2016",
-              "name": "班克斯的魔法帽",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2016.png",
-              "effect": "从所有来源中获得15%额外法术加成。这顶不起眼的帽子可以帮助你创造，或毁灭，这个世界本身。  额外法术加成:0%",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 41.199999999999996,
-              "avgPlacement": 2.87,
-              "placementDelta": -0.11,
-              "rawPlayRate": 0.11,
-              "rawAvgRank": 4.23,
-              "rawDelta": 0.73
-            },
-            {
-              "id": "2017",
-              "key": "MAOMI_2017",
-              "name": "大天使之杖",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2017.png",
-              "effect": "战斗开始时：在战斗期间，每5秒获得20%法术加成。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 25.6,
-              "avgPlacement": 2.94,
-              "placementDelta": -0.04,
-              "rawPlayRate": 0.155,
-              "rawAvgRank": 4.16,
-              "rawDelta": 0.66
-            },
-            {
-              "id": "2020",
-              "key": "MAOMI_2020",
-              "name": "莫雷洛秘典",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2020.png",
-              "effect": "攻击和技能的伤害对敌人们造成持续10秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 2.7,
-              "avgPlacement": 2.78,
-              "placementDelta": -0.2,
-              "rawPlayRate": 0.13,
-              "rawAvgRank": 3.77,
-              "rawDelta": 0.27
-            }
-          ],
-          "freq": 0.627,
-          "avgTier": 2.02,
-          "isCarry": true,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Garen19",
-          "unitName": "盖伦",
-          "items": [
-            {
-              "id": "2028",
-              "key": "MAOMI_2028",
-              "name": "石像鬼石板甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
-              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 44.800000000000004,
-              "avgPlacement": 3.14,
-              "placementDelta": 0.17,
-              "rawPlayRate": 0.602,
-              "rawAvgRank": 3.37,
-              "rawDelta": -0.13
-            },
-            {
-              "id": "2007",
-              "key": "MAOMI_2007",
-              "name": "斯特拉克的挑战护手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png",
-              "effect": "在60%生命值时，获得相当于携带者40%最大生命值的护盾值，在4秒内快速衰减。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 36,
-              "avgPlacement": 2.79,
-              "placementDelta": -0.19,
-              "rawPlayRate": 0.523,
-              "rawAvgRank": 3.39,
-              "rawDelta": -0.11
-            },
-            {
-              "id": "2018",
-              "key": "MAOMI_2018",
-              "name": "冕卫",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/crownguard.png",
-              "effect": "战斗开始时：获得持续8秒的相当于20%最大生命值的护盾值。  携带者获得的所有治疗量和护盾值提升20%。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 18,
-              "avgPlacement": 2.94,
-              "placementDelta": -0.04,
-              "rawPlayRate": 0.38,
-              "rawAvgRank": 3.16,
-              "rawDelta": -0.34
-            },
-            {
-              "id": "2023",
-              "key": "MAOMI_2023",
-              "name": "圣盾使的誓约",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2023.png",
-              "effect": "战斗开始时：获得20法力值。  在40%生命值时，获得15法力值和相当于20%最大生命值的护盾值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 8.7,
-              "avgPlacement": 3,
-              "placementDelta": 0.02,
-              "rawPlayRate": 0.171,
-              "rawAvgRank": 3.76,
-              "rawDelta": 0.26
-            }
-          ],
-          "freq": 0.677,
-          "avgTier": 1.72,
-          "isCarry": false,
-          "isTank": true
-        },
-        {
-          "unitKey": "DA_DrMundo19",
-          "unitName": "蒙多医生",
-          "items": [
-            {
-              "id": "2028",
-              "key": "MAOMI_2028",
-              "name": "石像鬼石板甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
-              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 17.2,
-              "avgPlacement": 2.64,
-              "placementDelta": -0.34,
-              "rawPlayRate": 0.242,
-              "rawAvgRank": 2.37,
-              "rawDelta": -1.13
-            },
-            {
-              "id": "2034",
-              "key": "MAOMI_2034",
-              "name": "狂徒铠甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
-              "effect": "获得18%最大生命值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 15,
-              "avgPlacement": 2.5,
-              "placementDelta": -0.48,
-              "rawPlayRate": 0.164,
-              "rawAvgRank": 2.59,
-              "rawDelta": -0.91
-            },
-            {
-              "id": "2025",
-              "key": "MAOMI_2025",
-              "name": "振奋盔甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
-              "effect": "每秒回复2%已损失生命值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 10.9,
-              "avgPlacement": 2.53,
-              "placementDelta": -0.45,
-              "rawPlayRate": 0.141,
-              "rawAvgRank": 2.61,
-              "rawDelta": -0.9
-            },
-            {
-              "id": "2023",
-              "key": "MAOMI_2023",
-              "name": "圣盾使的誓约",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2023.png",
-              "effect": "战斗开始时：获得20法力值。  在40%生命值时，获得15法力值和相当于20%最大生命值的护盾值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 4,
-              "avgPlacement": 2.39,
-              "placementDelta": -0.58,
-              "rawPlayRate": 0.104,
-              "rawAvgRank": 2.93,
-              "rawDelta": -0.57
-            }
-          ],
-          "freq": 0.843,
-          "avgTier": 1.51,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Leona19",
-          "unitName": "蕾欧娜",
-          "items": [
-            {
-              "id": "2028",
-              "key": "MAOMI_2028",
-              "name": "石像鬼石板甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
-              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 14.299999999999999,
-              "avgPlacement": 3.43,
-              "placementDelta": 0.46,
-              "rawPlayRate": 0.172,
-              "rawAvgRank": 4.06,
-              "rawDelta": 0.56
-            },
-            {
-              "id": "2034",
-              "key": "MAOMI_2034",
-              "name": "狂徒铠甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
-              "effect": "获得18%最大生命值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 8.200000000000001,
-              "avgPlacement": 3.15,
-              "placementDelta": 0.17,
-              "rawPlayRate": 0.105,
-              "rawAvgRank": 4.23,
-              "rawDelta": 0.72
-            },
-            {
-              "id": "2025",
-              "key": "MAOMI_2025",
-              "name": "振奋盔甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
-              "effect": "每秒回复2%已损失生命值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 7.000000000000001,
-              "avgPlacement": 3.16,
-              "placementDelta": 0.18,
-              "rawPlayRate": 0.088,
-              "rawAvgRank": 3.31,
-              "rawDelta": -0.19
-            }
-          ],
-          "freq": 0.928,
-          "avgTier": 1.65,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Alune19",
-          "unitName": "拉露恩",
-          "items": [
-            {
-              "id": "2020",
-              "key": "MAOMI_2020",
-              "name": "莫雷洛秘典",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2020.png",
-              "effect": "攻击和技能的伤害对敌人们造成持续10秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 13.600000000000001,
-              "avgPlacement": 2.71,
-              "placementDelta": -0.27,
-              "rawPlayRate": 0.093,
-              "rawAvgRank": 4.26,
-              "rawDelta": 0.76
-            },
-            {
-              "id": "2038",
-              "key": "MAOMI_2038",
-              "name": "珠光护手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
-              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 11.600000000000001,
-              "avgPlacement": 2.82,
-              "placementDelta": -0.16,
-              "rawPlayRate": 0.04,
-              "rawAvgRank": 3.8,
-              "rawDelta": 0.3
-            }
-          ],
-          "freq": 0.774,
-          "avgTier": 1.66,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Ahri19",
-          "unitName": "阿狸",
-          "items": [
-            {
-              "id": "2038",
-              "key": "MAOMI_2038",
-              "name": "珠光护手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
-              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 16.400000000000002,
-              "avgPlacement": 3.83,
-              "placementDelta": 0.32,
-              "rawPlayRate": 0.164,
-              "rawAvgRank": 3.83,
-              "rawDelta": 0.32
-            },
-            {
-              "id": "2017",
-              "key": "MAOMI_2017",
-              "name": "大天使之杖",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2017.png",
-              "effect": "战斗开始时：在战斗期间，每5秒获得20%法术加成。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 13.600000000000001,
-              "avgPlacement": 3.47,
-              "placementDelta": -0.03,
-              "rawPlayRate": 0.136,
-              "rawAvgRank": 3.47,
-              "rawDelta": -0.03
-            },
-            {
-              "id": "2046",
-              "key": "MAOMI_2046",
-              "name": "巨人捕手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2046.png",
-              "effect": "对抗坦克时获得15%额外伤害增幅。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 10,
-              "avgPlacement": 3.71,
-              "placementDelta": 0.21,
-              "rawPlayRate": 0.1,
-              "rawAvgRank": 3.71,
-              "rawDelta": 0.21
-            },
-            {
-              "id": "2009",
-              "key": "MAOMI_2009",
-              "name": "红霸符",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2009.png",
-              "effect": "攻击和技能的伤害对敌人们造成持续5秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 9.3,
-              "avgPlacement": 3,
-              "placementDelta": -0.5,
-              "rawPlayRate": 0.093,
-              "rawAvgRank": 3,
-              "rawDelta": -0.5
-            }
-          ],
-          "freq": 0.439,
-          "avgTier": 1.64,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_KSante19",
-          "unitName": "奎桑提",
-          "items": [
-            {
-              "id": "2028",
-              "key": "MAOMI_2028",
-              "name": "石像鬼石板甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
-              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 7.7,
-              "avgPlacement": 2.75,
-              "placementDelta": -0.23,
-              "rawPlayRate": 0.052,
-              "rawAvgRank": 4.78,
-              "rawDelta": 1.28
-            },
-            {
-              "id": "2044",
-              "key": "MAOMI_2044",
-              "name": "秘法手套",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
-              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 2.9000000000000004,
-              "avgPlacement": 3.8,
-              "placementDelta": 0.3,
-              "rawPlayRate": 0.029,
-              "rawAvgRank": 3.8,
-              "rawDelta": 0.3
-            }
-          ],
-          "freq": 0.545,
-          "avgTier": 1.62,
-          "isCarry": false,
-          "isTank": false
-        }
-      ],
-      "traits": [
-        {
-          "key": "528",
-          "name": "唱片大亨",
-          "count": 1,
-          "breakpoint": 1,
-          "level": 1,
-          "numList": "1",
-          "style": 5,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_recordmogul.png",
-          "desc": "现在以及每4回合获得一份【唱片合约】。签约的弈子获得5%伤害增幅，并且其在击杀时会为【蒙多医生】永久提升25生命值。 总生命值：0 下一个合约：0/4 当【录音艺人】被出售或移至备战席时，【唱片合约】会返还。"
-        },
-        {
-          "key": "532",
-          "name": "合成器浪潮",
-          "count": 1,
-          "breakpoint": 1,
-          "level": 1,
-          "numList": "1",
-          "style": 5,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_synthwave.png",
-          "desc": "合成器浪潮，一种电子音乐流派。在35%生命值时，获得持续4秒的护盾，数额相当于本场战斗中获得的35%【生命上限】治疗和护盾效果。 上场战斗获得的护盾值：0"
-        },
-        {
-          "key": "526",
-          "name": "一只怪乐团",
-          "count": 1,
-          "breakpoint": 1,
-          "level": 1,
-          "numList": "1",
-          "style": 5,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_onemonsterband.png",
-          "desc": "【纳什男爵】占用2个弈子栏位，且为不可阻挡状态。 【纳什男爵】首次施法后，他会用歌声笼罩全场，从而从所有敌人身上偷取5%物理加成、法术加成、攻击速度和暴击几率。"
-        },
-        {
-          "key": "516",
-          "name": "作曲家",
-          "count": 1,
-          "breakpoint": 1,
-          "level": 1,
-          "numList": "1",
-          "style": 5,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_composer.png",
-          "desc": "神秘乐器可能会出现在你的商店中。每种稀有度各有一个。 你每拥有一个，你的队伍就会获得3%【法术加成】法术加成。【玛尔扎哈】获得双倍该加成。 如果他造成了60000伤害，并且你拥有全部5种乐器，那么【玛尔扎哈】将创作出他的杰作，从而解锁【纳什男爵】。 队伍加成：0%【法术加成】 已造成伤害：0/60000"
-        },
-        {
-          "key": "359",
-          "name": "经纪人",
-          "count": 3,
-          "breakpoint": 3,
-          "level": 2,
-          "numList": "2|3|4",
-          "style": 3,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_manager.png",
-          "desc": "获得1个【聚光灯格】。在开战时位于该格内的友军，在战斗开始时以及每过5秒会获得加成。\n(2)6%【物理加成】【法术加成】\n(3)以及8法力值\n(4)以及他们还会掉落1金币！(总计：0金币)"
-        },
-        {
-          "key": "354",
-          "name": "编舞师",
-          "count": 2,
-          "breakpoint": 2,
-          "level": 1,
-          "numList": "2|3|4|5",
-          "style": 1,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_choreographer.png",
-          "desc": "战斗开始时，位于前2排的友军获得护盾值。其他友军获得伤害增幅。【编舞师】获得2倍该加成。\n(2)150护盾值；6%【伤害加成】\n(3)225护盾值；9%【伤害加成】\n(4)375护盾值；13%【伤害加成】\n(5)550护盾值；18%【伤害加成】"
-        },
-        {
-          "key": "353",
-          "name": "护卫",
-          "count": 2,
-          "breakpoint": 2,
-          "level": 1,
-          "numList": "2|4|6",
-          "style": 1,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_bodyguard.png",
-          "desc": "只要至少一名护卫存活时，你的队伍将获得15点护甲和魔抗。护卫会获得更多。\n(2)获得22【护甲】【魔法抗性】护甲和魔抗\n(4)获得55【护甲】【魔法抗性】护甲和魔抗\n(6)获得100【护甲】【魔法抗性】护甲和魔抗。"
-        },
-        {
-          "key": "366",
-          "name": "天才",
-          "count": 2,
-          "breakpoint": 2,
-          "level": 1,
-          "numList": "2|3|4|5",
-          "style": 1,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_tradigy.png",
-          "desc": "你的队伍获得1法力回复。【天才】获得更多。\n(2)2【法力回复】\n(3)3【法力回复】\n(4)5【法力回复】\n(5)6【法力回复】；生命值最低的友军治疗自身相当于【天才】10%造成伤害的生命值。"
-        },
-        {
-          "key": "504",
-          "name": "心之钢",
-          "count": 2,
-          "breakpoint": 1,
-          "level": 1,
-          "numList": "1|3|5|7",
-          "style": 1,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_heartsteel.png",
-          "desc": "(1)【心之钢】成员为你的队伍提供加成。 |(3)选择1个【本命】，强化其技能。 |(5)选择第2个【本命】。 |(7)【心之钢】弈子额外获得140%已激活的【心之钢】加成。 瑟提：75【生命上限】 凯隐：7%【物理加成】 伊泽瑞尔：10%【暴击率】 奎桑提：8【护甲】【魔法抗性】 拉露恩：7%【法术加成】 永恩：5%【全能吸血】 厄斐琉斯：6%【攻击速度】 纹章：3%【伤害减免】 娑娜：5%治疗/护盾提升\n(1)【心之钢】成员为你的队伍提供加成。\n(3)选择1个【本命】，强化其技能。\n(5)选择第2个【本命】。\n(7)【心之钢】弈子额外获得140%已激活的【心之钢】加成。 瑟提：75【生命上限】 凯隐：7%【物理加成】 伊泽瑞尔：10%【暴击率】 奎桑提：8【护甲】【魔法抗性】 拉露恩：7%【法术加成】 永恩：5%【全能吸血】 厄斐琉斯：6%【攻击速度】 纹章：3%【伤害减免】 娑娜：5%治疗/护盾提升"
-        }
-      ],
-      "topAugments": [
-        {
-          "name": "四喜临门",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/goodfourtune2.png",
-          "desc": "开启一个由2星4费弈子组成的商店。你只能购买其中一个。获得16金币。"
-        },
-        {
-          "name": "扩展包++",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/boosterpack2.png",
-          "desc": "获得价值26金币的随机弈子。(保证至少一个5费弈子！)  (每个弈子都有小几率拥有全息效果！)"
         },
         {
           "name": "光明圣物",
           "rarity": "prismatic",
           "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/radiantrelics3.png",
           "desc": "从5件光明武器中选出1件。获得1个【装备拆卸器】。  光明武器是各个成装的超级加强版。"
-        },
-        {
-          "name": "炽天使之拥",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/seraphimsstaff2.png",
-          "desc": "获得1个【大天使之杖】。如果【大天使之杖】的携带者拥有110%或以上的法术加成，【大天使之杖】还会为其额外提供2法力回复。"
-        },
-        {
-          "name": "英勇福袋",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/heroicgrabbag2.png",
-          "desc": "获得2个【次级英雄复制器】和6金币。  这个物品允许你能复制一个3费或以下的弈子。"
-        },
-        {
-          "name": "获得28金币",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/windfall2.png",
-          "desc": "获得28金币。"
         }
       ],
       "conditions": [],
       "placementDistribution": [],
-      "count": 319,
-      "avg": 3.502,
-      "pickRate": 0.23,
-      "win": 35.74,
-      "top4": 61.44,
-      "playRate": 0.00232,
-      "score": 3.7929,
+      "count": 2022,
+      "avg": 3.642,
+      "pickRate": 1.39,
+      "win": 25.42,
+      "top4": 65.43,
+      "playRate": 0.01387,
+      "score": 3.4862,
       "sampleRated": true,
-      "insightKey": "maomi_1vdqbvy",
+      "insightKey": "maomi_i5ldkn",
       "latestPatchStats": {
-        "count": 231,
-        "games": 230,
-        "pick_rate": 0.0027,
-        "avg_rank": 4.048,
-        "top4_rate": 0.4978,
-        "win_rate": 0.2511
+        "count": 847,
+        "games": 834,
+        "pick_rate": 0.0072,
+        "avg_rank": 4.682,
+        "top4_rate": 0.4522,
+        "win_rate": 0.1818
       },
       "detailEarlyBoards": [
         {
           "level": 4,
           "units": [
-            {
-              "id": "13560",
-              "api_name": "玛尔扎哈",
-              "name": "玛尔扎哈",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_malzahar.png"
-            },
             {
               "id": "13558",
               "api_name": "奎桑提",
@@ -2921,18 +1924,25 @@ window.JCC_LINEUP_DATA = {
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ksante.png"
             },
             {
+              "id": "13566",
+              "api_name": "佛耶戈",
+              "name": "佛耶戈",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_viego.png"
+            },
+            {
+              "id": "14554",
+              "api_name": "盖伦",
+              "name": "盖伦",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_garen.png"
+            },
+            {
               "id": "14559",
               "api_name": "蕾欧娜",
               "name": "蕾欧娜",
               "cost": 4,
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_leona.png"
-            },
-            {
-              "id": "13550",
-              "api_name": "拉露恩",
-              "name": "拉露恩",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_alune.png"
             }
           ]
         },
@@ -2940,13 +1950,6 @@ window.JCC_LINEUP_DATA = {
           "level": 6,
           "units": [
             {
-              "id": "13560",
-              "api_name": "玛尔扎哈",
-              "name": "玛尔扎哈",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_malzahar.png"
-            },
-            {
               "id": "13558",
               "api_name": "奎桑提",
               "name": "奎桑提",
@@ -2954,18 +1957,11 @@ window.JCC_LINEUP_DATA = {
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ksante.png"
             },
             {
-              "id": "14559",
-              "api_name": "蕾欧娜",
-              "name": "蕾欧娜",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_leona.png"
-            },
-            {
-              "id": "13550",
-              "api_name": "拉露恩",
-              "name": "拉露恩",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_alune.png"
+              "id": "13566",
+              "api_name": "佛耶戈",
+              "name": "佛耶戈",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_viego.png"
             },
             {
               "id": "14554",
@@ -2975,11 +1971,25 @@ window.JCC_LINEUP_DATA = {
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_garen.png"
             },
             {
+              "id": "14559",
+              "api_name": "蕾欧娜",
+              "name": "蕾欧娜",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_leona.png"
+            },
+            {
               "id": "14550",
               "api_name": "阿狸",
               "name": "阿狸",
               "cost": 4,
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ahri.png"
+            },
+            {
+              "id": "14568",
+              "api_name": "永恩",
+              "name": "永恩",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yone.png"
             }
           ]
         },
@@ -2987,20 +1997,6 @@ window.JCC_LINEUP_DATA = {
           "level": 7,
           "units": [
             {
-              "id": "14559",
-              "api_name": "蕾欧娜",
-              "name": "蕾欧娜",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_leona.png"
-            },
-            {
-              "id": "13550",
-              "api_name": "拉露恩",
-              "name": "拉露恩",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_alune.png"
-            },
-            {
               "id": "14554",
               "api_name": "盖伦",
               "name": "盖伦",
@@ -3008,11 +2004,18 @@ window.JCC_LINEUP_DATA = {
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_garen.png"
             },
             {
-              "id": "13560",
-              "api_name": "玛尔扎哈",
-              "name": "玛尔扎哈",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_malzahar.png"
+              "id": "14559",
+              "api_name": "蕾欧娜",
+              "name": "蕾欧娜",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_leona.png"
+            },
+            {
+              "id": "14550",
+              "api_name": "阿狸",
+              "name": "阿狸",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ahri.png"
             },
             {
               "id": "13558",
@@ -3022,11 +2025,18 @@ window.JCC_LINEUP_DATA = {
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ksante.png"
             },
             {
-              "id": "14550",
-              "api_name": "阿狸",
-              "name": "阿狸",
+              "id": "13566",
+              "api_name": "佛耶戈",
+              "name": "佛耶戈",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_viego.png"
+            },
+            {
+              "id": "14568",
+              "api_name": "永恩",
+              "name": "永恩",
               "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ahri.png"
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yone.png"
             }
           ]
         }
@@ -3035,9 +2045,9 @@ window.JCC_LINEUP_DATA = {
     },
     {
       "clusterId": "maomi_1got1k0",
-      "rank": 4,
-      "tier": "A",
-      "rawTier": "T1",
+      "rank": 3,
+      "tier": "S",
+      "rawTier": "T0",
       "title": "7离子火花·金克丝&阿萝拉",
       "mainTrait": "离子火花",
       "carryKey": "DA_Jinx19",
@@ -3058,9 +2068,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": true,
           "isTank": false,
-          "freq": 0.957,
+          "freq": 0.953,
           "avgTier": 1.95,
-          "avgItems": 2.81
+          "avgItems": 2.8
         },
         {
           "key": "DA_Aurora19",
@@ -3078,9 +2088,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": true,
           "isCore": true,
           "isTank": false,
-          "freq": 0.711,
-          "avgTier": 1.98,
-          "avgItems": 1.83
+          "freq": 0.699,
+          "avgTier": 1.99,
+          "avgItems": 1.84
         },
         {
           "key": "DA_Shyvana19",
@@ -3098,7 +2108,7 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": true,
-          "freq": 0.985,
+          "freq": 0.983,
           "avgTier": 1.96,
           "avgItems": 2.78
         },
@@ -3118,7 +2128,7 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.935,
+          "freq": 0.929,
           "avgTier": 1.5,
           "avgItems": 1.5
         },
@@ -3138,8 +2148,8 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.349,
-          "avgTier": 1.59,
+          "freq": 0.335,
+          "avgTier": 1.6,
           "avgItems": 1.47
         },
         {
@@ -3158,9 +2168,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.464,
+          "freq": 0.459,
           "avgTier": 1.95,
-          "avgItems": 1.97
+          "avgItems": 1.98
         },
         {
           "key": "DA_Tibbers19",
@@ -3178,9 +2188,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.685,
+          "freq": 0.672,
           "avgTier": 1.92,
-          "avgItems": 0.76
+          "avgItems": 0.77
         },
         {
           "key": "DA_Annie19",
@@ -3199,7 +2209,7 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.784,
+          "freq": 0.785,
           "avgTier": 1.98,
           "avgItems": 0.44
         },
@@ -3219,9 +2229,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.804,
+          "freq": 0.792,
           "avgTier": 1.95,
-          "avgItems": 0.18
+          "avgItems": 0.19
         }
       ],
       "builds": [
@@ -3241,9 +2251,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 87.5,
               "avgPlacement": 4.18,
               "placementDelta": -0.03,
-              "rawPlayRate": 0.879,
-              "rawAvgRank": 3.98,
-              "rawDelta": -0.07
+              "rawPlayRate": 0.875,
+              "rawAvgRank": 3.93,
+              "rawDelta": -0.09
             },
             {
               "id": "2001",
@@ -3257,8 +2267,8 @@ window.JCC_LINEUP_DATA = {
               "playRate": 75.2,
               "avgPlacement": 4.19,
               "placementDelta": -0.02,
-              "rawPlayRate": 0.753,
-              "rawAvgRank": 3.96,
+              "rawPlayRate": 0.751,
+              "rawAvgRank": 3.94,
               "rawDelta": -0.09
             },
             {
@@ -3273,9 +2283,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 38.5,
               "avgPlacement": 4.15,
               "placementDelta": -0.06,
-              "rawPlayRate": 0.269,
-              "rawAvgRank": 4.02,
-              "rawDelta": -0.03
+              "rawPlayRate": 0.268,
+              "rawAvgRank": 3.97,
+              "rawDelta": -0.05
             },
             {
               "id": "2045",
@@ -3289,12 +2299,12 @@ window.JCC_LINEUP_DATA = {
               "playRate": 19.2,
               "avgPlacement": 3.97,
               "placementDelta": -0.24,
-              "rawPlayRate": 0.232,
-              "rawAvgRank": 3.92,
+              "rawPlayRate": 0.227,
+              "rawAvgRank": 3.9,
               "rawDelta": -0.13
             }
           ],
-          "freq": 0.957,
+          "freq": 0.953,
           "avgTier": 1.95,
           "isCarry": true,
           "isTank": false
@@ -3315,9 +2325,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 22.8,
               "avgPlacement": 4.02,
               "placementDelta": -0.2,
-              "rawPlayRate": 0.268,
-              "rawAvgRank": 4,
-              "rawDelta": -0.05
+              "rawPlayRate": 0.263,
+              "rawAvgRank": 3.94,
+              "rawDelta": -0.08
             },
             {
               "id": "2022",
@@ -3331,9 +2341,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 18.9,
               "avgPlacement": 3.96,
               "placementDelta": -0.26,
-              "rawPlayRate": 0.176,
-              "rawAvgRank": 3.85,
-              "rawDelta": -0.2
+              "rawPlayRate": 0.173,
+              "rawAvgRank": 3.75,
+              "rawDelta": -0.27
             },
             {
               "id": "2004",
@@ -3348,8 +2358,8 @@ window.JCC_LINEUP_DATA = {
               "avgPlacement": 3.98,
               "placementDelta": -0.24,
               "rawPlayRate": 0.194,
-              "rawAvgRank": 3.87,
-              "rawDelta": -0.18
+              "rawAvgRank": 3.86,
+              "rawDelta": -0.17
             },
             {
               "id": "2020",
@@ -3363,13 +2373,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 12.8,
               "avgPlacement": 3.83,
               "placementDelta": -0.38,
-              "rawPlayRate": 0.248,
-              "rawAvgRank": 4.12,
-              "rawDelta": 0.07
+              "rawPlayRate": 0.246,
+              "rawAvgRank": 4.07,
+              "rawDelta": 0.05
             }
           ],
-          "freq": 0.711,
-          "avgTier": 1.98,
+          "freq": 0.699,
+          "avgTier": 1.99,
           "isCarry": true,
           "isTank": false
         },
@@ -3389,9 +2399,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 65.3,
               "avgPlacement": 4.01,
               "placementDelta": -0.2,
-              "rawPlayRate": 0.766,
-              "rawAvgRank": 3.92,
-              "rawDelta": -0.13
+              "rawPlayRate": 0.76,
+              "rawAvgRank": 3.88,
+              "rawDelta": -0.15
             },
             {
               "id": "2034",
@@ -3405,9 +2415,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 40.300000000000004,
               "avgPlacement": 4.04,
               "placementDelta": -0.17,
-              "rawPlayRate": 0.3,
-              "rawAvgRank": 3.86,
-              "rawDelta": -0.19
+              "rawPlayRate": 0.299,
+              "rawAvgRank": 3.81,
+              "rawDelta": -0.21
             },
             {
               "id": "2025",
@@ -3421,9 +2431,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 35.8,
               "avgPlacement": 3.98,
               "placementDelta": -0.23,
-              "rawPlayRate": 0.44,
-              "rawAvgRank": 3.93,
-              "rawDelta": -0.12
+              "rawPlayRate": 0.442,
+              "rawAvgRank": 3.88,
+              "rawDelta": -0.15
             },
             {
               "id": "2018",
@@ -3437,12 +2447,12 @@ window.JCC_LINEUP_DATA = {
               "playRate": 17,
               "avgPlacement": 3.99,
               "placementDelta": -0.22,
-              "rawPlayRate": 0.293,
-              "rawAvgRank": 3.96,
+              "rawPlayRate": 0.3,
+              "rawAvgRank": 3.93,
               "rawDelta": -0.09
             }
           ],
-          "freq": 0.985,
+          "freq": 0.983,
           "avgTier": 1.96,
           "isCarry": false,
           "isTank": true
@@ -3463,9 +2473,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 26.8,
               "avgPlacement": 3.62,
               "placementDelta": -0.59,
-              "rawPlayRate": 0.171,
-              "rawAvgRank": 3.53,
-              "rawDelta": -0.52
+              "rawPlayRate": 0.175,
+              "rawAvgRank": 3.58,
+              "rawDelta": -0.45
             },
             {
               "id": "2044",
@@ -3476,12 +2486,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 13.700000000000001,
-              "avgPlacement": 3.63,
-              "placementDelta": -0.42,
-              "rawPlayRate": 0.137,
-              "rawAvgRank": 3.63,
-              "rawDelta": -0.42
+              "playRate": 13.8,
+              "avgPlacement": 3.66,
+              "placementDelta": -0.36,
+              "rawPlayRate": 0.138,
+              "rawAvgRank": 3.66,
+              "rawDelta": -0.36
             },
             {
               "id": "2011",
@@ -3495,9 +2505,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 11.4,
               "avgPlacement": 3.5,
               "placementDelta": -0.71,
-              "rawPlayRate": 0.103,
-              "rawAvgRank": 3.43,
-              "rawDelta": -0.62
+              "rawPlayRate": 0.101,
+              "rawAvgRank": 3.42,
+              "rawDelta": -0.6
             },
             {
               "id": "2020",
@@ -3512,11 +2522,11 @@ window.JCC_LINEUP_DATA = {
               "avgPlacement": 3.66,
               "placementDelta": -0.56,
               "rawPlayRate": 0.126,
-              "rawAvgRank": 3.76,
-              "rawDelta": -0.29
+              "rawAvgRank": 3.71,
+              "rawDelta": -0.31
             }
           ],
-          "freq": 0.935,
+          "freq": 0.929,
           "avgTier": 1.5,
           "isCarry": false,
           "isTank": false
@@ -3537,9 +2547,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 12.2,
               "avgPlacement": 3.59,
               "placementDelta": -0.63,
-              "rawPlayRate": 0.208,
-              "rawAvgRank": 3.46,
-              "rawDelta": -0.59
+              "rawPlayRate": 0.202,
+              "rawAvgRank": 3.55,
+              "rawDelta": -0.47
             },
             {
               "id": "2037",
@@ -3553,9 +2563,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 11.700000000000001,
               "avgPlacement": 3.58,
               "placementDelta": -0.64,
-              "rawPlayRate": 0.239,
+              "rawPlayRate": 0.246,
               "rawAvgRank": 3.47,
-              "rawDelta": -0.58
+              "rawDelta": -0.56
             },
             {
               "id": "2004",
@@ -3569,9 +2579,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 11,
               "avgPlacement": 3.46,
               "placementDelta": -0.75,
-              "rawPlayRate": 0.159,
-              "rawAvgRank": 3.44,
-              "rawDelta": -0.61
+              "rawPlayRate": 0.158,
+              "rawAvgRank": 3.49,
+              "rawDelta": -0.53
             },
             {
               "id": "2009",
@@ -3585,13 +2595,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 7.000000000000001,
               "avgPlacement": 3.32,
               "placementDelta": -0.9,
-              "rawPlayRate": 0.115,
-              "rawAvgRank": 3.61,
-              "rawDelta": -0.44
+              "rawPlayRate": 0.112,
+              "rawAvgRank": 3.44,
+              "rawDelta": -0.58
             }
           ],
-          "freq": 0.349,
-          "avgTier": 1.59,
+          "freq": 0.335,
+          "avgTier": 1.6,
           "isCarry": false,
           "isTank": false
         },
@@ -3608,12 +2618,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 40.2,
-              "avgPlacement": 4.14,
-              "placementDelta": 0.09,
-              "rawPlayRate": 0.402,
-              "rawAvgRank": 4.14,
-              "rawDelta": 0.09
+              "playRate": 40.1,
+              "avgPlacement": 4.1,
+              "placementDelta": 0.07,
+              "rawPlayRate": 0.401,
+              "rawAvgRank": 4.1,
+              "rawDelta": 0.07
             },
             {
               "id": "2004",
@@ -3624,12 +2634,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 25.8,
-              "avgPlacement": 4.16,
-              "placementDelta": 0.11,
-              "rawPlayRate": 0.258,
-              "rawAvgRank": 4.16,
-              "rawDelta": 0.11
+              "playRate": 26.5,
+              "avgPlacement": 4.08,
+              "placementDelta": 0.06,
+              "rawPlayRate": 0.265,
+              "rawAvgRank": 4.08,
+              "rawDelta": 0.06
             },
             {
               "id": "2037",
@@ -3640,12 +2650,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 23.599999999999998,
-              "avgPlacement": 4.09,
-              "placementDelta": 0.04,
-              "rawPlayRate": 0.236,
-              "rawAvgRank": 4.09,
-              "rawDelta": 0.04
+              "playRate": 23.3,
+              "avgPlacement": 4.15,
+              "placementDelta": 0.13,
+              "rawPlayRate": 0.233,
+              "rawAvgRank": 4.15,
+              "rawDelta": 0.13
             },
             {
               "id": "2045",
@@ -3656,15 +2666,15 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 17.8,
-              "avgPlacement": 4.11,
-              "placementDelta": 0.06,
-              "rawPlayRate": 0.178,
-              "rawAvgRank": 4.11,
-              "rawDelta": 0.06
+              "playRate": 17.7,
+              "avgPlacement": 4.05,
+              "placementDelta": 0.03,
+              "rawPlayRate": 0.177,
+              "rawAvgRank": 4.05,
+              "rawDelta": 0.03
             }
           ],
-          "freq": 0.464,
+          "freq": 0.459,
           "avgTier": 1.95,
           "isCarry": false,
           "isTank": false
@@ -3685,25 +2695,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 11.799999999999999,
               "avgPlacement": 4.16,
               "placementDelta": -0.06,
-              "rawPlayRate": 0.08,
-              "rawAvgRank": 4.38,
-              "rawDelta": 0.33
-            },
-            {
-              "id": "2029",
-              "key": "MAOMI_2029",
-              "name": "日炎斗篷",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2329.png",
-              "effect": "获得8%最大生命值。  每过2秒，对2格内的一名敌人施加持续10秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 6.9,
-              "avgPlacement": 3.57,
-              "placementDelta": -0.64,
-              "rawPlayRate": 0.08,
-              "rawAvgRank": 3.94,
-              "rawDelta": -0.11
+              "rawPlayRate": 0.085,
+              "rawAvgRank": 4.4,
+              "rawDelta": 0.37
             },
             {
               "id": "2032",
@@ -3717,12 +2711,12 @@ window.JCC_LINEUP_DATA = {
               "playRate": 5.6000000000000005,
               "avgPlacement": 3.57,
               "placementDelta": -0.64,
-              "rawPlayRate": 0.125,
+              "rawPlayRate": 0.129,
               "rawAvgRank": 3.83,
-              "rawDelta": -0.22
+              "rawDelta": -0.2
             }
           ],
-          "freq": 0.685,
+          "freq": 0.672,
           "avgTier": 1.92,
           "isCarry": false,
           "isTank": false
@@ -3731,22 +2725,6 @@ window.JCC_LINEUP_DATA = {
           "unitKey": "DA_Annie19",
           "unitName": "安妮",
           "items": [
-            {
-              "id": "2029",
-              "key": "MAOMI_2029",
-              "name": "日炎斗篷",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2329.png",
-              "effect": "获得8%最大生命值。  每过2秒，对2格内的一名敌人施加持续10秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 4.1000000000000005,
-              "avgPlacement": 4.23,
-              "placementDelta": 0.01,
-              "rawPlayRate": 0.033,
-              "rawAvgRank": 4.09,
-              "rawDelta": 0.04
-            },
             {
               "id": "2032",
               "key": "MAOMI_2032",
@@ -3759,12 +2737,28 @@ window.JCC_LINEUP_DATA = {
               "playRate": 3.9,
               "avgPlacement": 3.97,
               "placementDelta": -0.24,
-              "rawPlayRate": 0.055,
-              "rawAvgRank": 4.1,
-              "rawDelta": 0.05
+              "rawPlayRate": 0.051,
+              "rawAvgRank": 4.13,
+              "rawDelta": 0.11
+            },
+            {
+              "id": "2044",
+              "key": "MAOMI_2044",
+              "name": "秘法手套",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 3.5000000000000004,
+              "avgPlacement": 3.77,
+              "placementDelta": -0.25,
+              "rawPlayRate": 0.035,
+              "rawAvgRank": 3.77,
+              "rawDelta": -0.25
             }
           ],
-          "freq": 0.784,
+          "freq": 0.785,
           "avgTier": 1.98,
           "isCarry": false,
           "isTank": false
@@ -3783,30 +2777,30 @@ window.JCC_LINEUP_DATA = {
               "type": "standard",
               "typeLabel": "成型装备",
               "playRate": 2.7,
-              "avgPlacement": 3.84,
-              "placementDelta": -0.21,
+              "avgPlacement": 4,
+              "placementDelta": -0.02,
               "rawPlayRate": 0.027,
-              "rawAvgRank": 3.84,
-              "rawDelta": -0.21
+              "rawAvgRank": 4,
+              "rawDelta": -0.02
             },
             {
-              "id": "2023",
-              "key": "MAOMI_2023",
-              "name": "圣盾使的誓约",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2023.png",
-              "effect": "战斗开始时：获得20法力值。  在40%生命值时，获得15法力值和相当于20%最大生命值的护盾值。",
+              "id": "2028",
+              "key": "MAOMI_2028",
+              "name": "石像鬼石板甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
               "playRate": 1.7000000000000002,
-              "avgPlacement": 3.78,
-              "placementDelta": -0.27,
+              "avgPlacement": 4.07,
+              "placementDelta": 0.05,
               "rawPlayRate": 0.017,
-              "rawAvgRank": 3.78,
-              "rawDelta": -0.27
+              "rawAvgRank": 4.07,
+              "rawDelta": 0.05
             }
           ],
-          "freq": 0.804,
+          "freq": 0.792,
           "avgTier": 1.95,
           "isCarry": false,
           "isTank": false
@@ -3871,16 +2865,16 @@ window.JCC_LINEUP_DATA = {
       ],
       "topAugments": [
         {
-          "name": "声浪高涨，心跳合拍！",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/ourheartsaligned2.png",
-          "desc": "【离子火花】弈子每合计消耗650法力值，所有【离子火花】弈子就会获得持续6秒的相当于10%最大生命值的护盾值。获得1个【伊莉丝】、1个【芸阿娜】和1个【安妮】。"
-        },
-        {
           "name": "夜空正被点亮",
           "rarity": "gold",
           "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/lightupthesky2.png",
           "desc": "每3秒，生命值最高的3个敌人会受到相当于5%最大生命值的魔法伤害。你每登场1个【离子火花】弈子，该伤害还会再提升1%。获得1个【伊莉丝】、1个【芸阿娜】和1个【安妮】。  当前伤害：5%"
+        },
+        {
+          "name": "声浪高涨，心跳合拍！",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/ourheartsaligned2.png",
+          "desc": "【离子火花】弈子每合计消耗650法力值，所有【离子火花】弈子就会获得持续6秒的相当于10%最大生命值的护盾值。获得1个【伊莉丝】、1个【芸阿娜】和1个【安妮】。"
         },
         {
           "name": "各绽异彩，光芒万丈",
@@ -3909,22 +2903,22 @@ window.JCC_LINEUP_DATA = {
       ],
       "conditions": [],
       "placementDistribution": [],
-      "count": 4790,
-      "avg": 4.05,
-      "pickRate": 3.48,
-      "win": 15.7,
-      "top4": 57.93,
-      "playRate": 0.03481,
-      "score": 3.825,
+      "count": 4997,
+      "avg": 4.024,
+      "pickRate": 3.43,
+      "win": 16.31,
+      "top4": 58.25,
+      "playRate": 0.03427,
+      "score": 3.7966,
       "sampleRated": true,
       "insightKey": "maomi_1got1k0",
       "latestPatchStats": {
-        "count": 3062,
-        "games": 2838,
-        "pick_rate": 0.0364,
-        "avg_rank": 4.493,
-        "top4_rate": 0.4909,
-        "win_rate": 0.1313
+        "count": 4138,
+        "games": 3850,
+        "pick_rate": 0.0351,
+        "avg_rank": 4.485,
+        "top4_rate": 0.4879,
+        "win_rate": 0.138
       },
       "detailEarlyBoards": [
         {
@@ -4045,33 +3039,1009 @@ window.JCC_LINEUP_DATA = {
       "gameCode": "【阵容码】#7离子火花·金克丝&阿萝拉#MjIwMDc4OTg0MjQ0NDIyMDcxNzk3MjU2Mjk5ODA0"
     },
     {
-      "clusterId": "maomi_6yvrvx",
-      "rank": 5,
+      "clusterId": "maomi_tdyu50",
+      "rank": 4,
       "tier": "A",
       "rawTier": "T1",
-      "title": "6护卫·萨勒芬妮&烈娜塔·戈拉斯克",
-      "mainTrait": "护卫",
-      "carryKey": "DA_SeraphineIndie19",
+      "title": "3心之钢·厄斐琉斯&格温",
+      "mainTrait": "心之钢",
+      "carryKey": "DA_Aphelios19",
       "units": [
         {
-          "key": "DA_SeraphineIndie19",
-          "id": "919147",
-          "name": "萨勒芬妮",
-          "cost": 2,
-          "img": "assets/heroes/919147.jpg",
+          "key": "DA_Aphelios19",
+          "id": "919523",
+          "name": "厄斐琉斯",
+          "cost": 5,
+          "img": "assets/heroes/919523.jpg",
           "traits": [
-            "独立音乐人"
+            "心之钢"
           ],
-          "star": 3,
-          "position": "4,6",
+          "star": null,
+          "position": "4,1",
           "isCarry": true,
           "isSubCarry": false,
           "isCore": true,
           "isTank": false,
-          "freq": 0.915,
-          "avgTier": 2.69,
-          "avgItems": 2.56
+          "freq": 0.856,
+          "avgTier": 1.67,
+          "avgItems": 2.99
         },
+        {
+          "key": "DA_Gwen19",
+          "id": "919887",
+          "name": "格温",
+          "cost": 5,
+          "img": "assets/heroes/919887.jpg",
+          "traits": [
+            "灵罗吉他",
+            "离子火花"
+          ],
+          "star": null,
+          "position": "4,2",
+          "isCarry": false,
+          "isSubCarry": true,
+          "isCore": true,
+          "isTank": false,
+          "freq": 0.851,
+          "avgTier": 1.78,
+          "avgItems": 1.99
+        },
+        {
+          "key": "DA_Shyvana19",
+          "id": "919102",
+          "name": "希瓦娜",
+          "cost": 4,
+          "img": "assets/heroes/919102.jpg",
+          "traits": [
+            "离子火花",
+            "主唱"
+          ],
+          "star": null,
+          "position": "1,1",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": true,
+          "freq": 0.965,
+          "avgTier": 1.92,
+          "avgItems": 2.74
+        },
+        {
+          "key": "DA_Nunu19",
+          "id": "919020",
+          "name": "努努和威朗普",
+          "cost": 5,
+          "img": "assets/heroes/919020.jpg",
+          "traits": [
+            "迪斯科",
+            "主唱"
+          ],
+          "star": null,
+          "position": "2,1",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.947,
+          "avgTier": 1.61,
+          "avgItems": 0.73
+        },
+        {
+          "key": "DA_TwistedFate19",
+          "id": "919004",
+          "name": "崔斯特",
+          "cost": 5,
+          "img": "assets/heroes/919004.jpg",
+          "traits": [
+            "探戈",
+            "花式射手"
+          ],
+          "star": null,
+          "position": "2,2",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.919,
+          "avgTier": 1.58,
+          "avgItems": 1.75
+        },
+        {
+          "key": "DA_DrMundo19",
+          "id": "919036",
+          "name": "蒙多医生",
+          "cost": 5,
+          "img": "assets/heroes/919036.jpg",
+          "traits": [
+            "唱片大亨",
+            "经纪人"
+          ],
+          "star": null,
+          "position": "2,3",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.805,
+          "avgTier": 1.61,
+          "avgItems": 1.47
+        },
+        {
+          "key": "DA_Alune19",
+          "id": "919955",
+          "name": "拉露恩",
+          "cost": 4,
+          "img": "assets/heroes/919955.jpg",
+          "traits": [
+            "心之钢",
+            "经纪人",
+            "天才"
+          ],
+          "star": null,
+          "position": "2,4",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.793,
+          "avgTier": 1.65,
+          "avgItems": 0.1
+        },
+        {
+          "key": "DA_Sett19",
+          "id": "919875",
+          "name": "瑟提",
+          "cost": 1,
+          "img": "assets/heroes/919875.jpg",
+          "traits": [
+            "心之钢",
+            "主唱"
+          ],
+          "star": null,
+          "position": "2,5",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.86,
+          "avgTier": 1.67,
+          "avgItems": 0.07
+        },
+        {
+          "key": "DA_Elise19",
+          "id": "919060",
+          "name": "伊莉丝",
+          "cost": 1,
+          "img": "assets/heroes/919060.jpg",
+          "traits": [
+            "离子火花",
+            "主唱"
+          ],
+          "star": null,
+          "position": "2,6",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.86,
+          "avgTier": 1.93,
+          "avgItems": 0.1
+        }
+      ],
+      "builds": [
+        {
+          "unitKey": "DA_Aphelios19",
+          "unitName": "厄斐琉斯",
+          "items": [
+            {
+              "id": "2010",
+              "key": "MAOMI_2010",
+              "name": "鬼索的狂暴之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+              "effect": "每秒获得7%可叠加的攻击速度。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 97.8,
+              "avgPlacement": 3.69,
+              "placementDelta": -0.15,
+              "rawPlayRate": 0.978,
+              "rawAvgRank": 3.69,
+              "rawDelta": -0.15
+            },
+            {
+              "id": "2001",
+              "key": "MAOMI_2001",
+              "name": "无尽之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 85.3,
+              "avgPlacement": 3.78,
+              "placementDelta": -0.06,
+              "rawPlayRate": 0.853,
+              "rawAvgRank": 3.78,
+              "rawDelta": -0.06
+            },
+            {
+              "id": "2013",
+              "key": "MAOMI_2013",
+              "name": "海妖之怒",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/krakensfury.png",
+              "effect": "攻击提供3.5%可叠加的物理加成，至多至15次攻击。在15次攻击后，获得15%攻击速度。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 24.7,
+              "avgPlacement": 3.62,
+              "placementDelta": -0.22,
+              "rawPlayRate": 0.247,
+              "rawAvgRank": 3.62,
+              "rawDelta": -0.22
+            },
+            {
+              "id": "2045",
+              "key": "MAOMI_2045",
+              "name": "锐利之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2045.png",
+              "effect": "从所有来源中获得15%额外物理加成。  额外物理加成：0%",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 22.3,
+              "avgPlacement": 3.63,
+              "placementDelta": -0.21,
+              "rawPlayRate": 0.223,
+              "rawAvgRank": 3.63,
+              "rawDelta": -0.21
+            }
+          ],
+          "freq": 0.856,
+          "avgTier": 1.67,
+          "isCarry": true,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Gwen19",
+          "unitName": "格温",
+          "items": [
+            {
+              "id": "2038",
+              "key": "MAOMI_2038",
+              "name": "珠光护手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 32,
+              "avgPlacement": 3.52,
+              "placementDelta": -0.32,
+              "rawPlayRate": 0.32,
+              "rawAvgRank": 3.52,
+              "rawDelta": -0.32
+            },
+            {
+              "id": "2011",
+              "key": "MAOMI_2011",
+              "name": "虚空之杖",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
+              "effect": "攻击和技能伤害都会对目标施加持续5秒的30%魔抗击碎。这个效果不会叠加。  魔抗击碎：降低魔法抗性",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 17.5,
+              "avgPlacement": 3.73,
+              "placementDelta": -0.11,
+              "rawPlayRate": 0.175,
+              "rawAvgRank": 3.73,
+              "rawDelta": -0.11
+            },
+            {
+              "id": "2004",
+              "key": "MAOMI_2004",
+              "name": "朔极之矛",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+              "effect": "每次普攻提供5额外法力值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 13.700000000000001,
+              "avgPlacement": 3.8,
+              "placementDelta": -0.04,
+              "rawPlayRate": 0.137,
+              "rawAvgRank": 3.8,
+              "rawDelta": -0.04
+            },
+            {
+              "id": "2022",
+              "key": "MAOMI_2022",
+              "name": "蓝霸符",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png",
+              "effect": "战斗开始时：获得10法力值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 11.5,
+              "avgPlacement": 3.55,
+              "placementDelta": -0.29,
+              "rawPlayRate": 0.115,
+              "rawAvgRank": 3.55,
+              "rawDelta": -0.29
+            }
+          ],
+          "freq": 0.851,
+          "avgTier": 1.78,
+          "isCarry": true,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Shyvana19",
+          "unitName": "希瓦娜",
+          "items": [
+            {
+              "id": "2028",
+              "key": "MAOMI_2028",
+              "name": "石像鬼石板甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 75.2,
+              "avgPlacement": 3.94,
+              "placementDelta": 0.1,
+              "rawPlayRate": 0.752,
+              "rawAvgRank": 3.94,
+              "rawDelta": 0.1
+            },
+            {
+              "id": "2025",
+              "key": "MAOMI_2025",
+              "name": "振奋盔甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+              "effect": "每秒回复2%已损失生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 48,
+              "avgPlacement": 3.98,
+              "placementDelta": 0.14,
+              "rawPlayRate": 0.48,
+              "rawAvgRank": 3.98,
+              "rawDelta": 0.14
+            },
+            {
+              "id": "2018",
+              "key": "MAOMI_2018",
+              "name": "冕卫",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/crownguard.png",
+              "effect": "战斗开始时：获得持续8秒的相当于20%最大生命值的护盾值。  携带者获得的所有治疗量和护盾值提升20%。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 30.599999999999998,
+              "avgPlacement": 3.77,
+              "placementDelta": -0.07,
+              "rawPlayRate": 0.306,
+              "rawAvgRank": 3.77,
+              "rawDelta": -0.07
+            },
+            {
+              "id": "2034",
+              "key": "MAOMI_2034",
+              "name": "狂徒铠甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+              "effect": "获得18%最大生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 28.9,
+              "avgPlacement": 3.98,
+              "placementDelta": 0.14,
+              "rawPlayRate": 0.289,
+              "rawAvgRank": 3.98,
+              "rawDelta": 0.14
+            }
+          ],
+          "freq": 0.965,
+          "avgTier": 1.92,
+          "isCarry": false,
+          "isTank": true
+        },
+        {
+          "unitKey": "DA_Nunu19",
+          "unitName": "努努和威朗普",
+          "items": [
+            {
+              "id": "2044",
+              "key": "MAOMI_2044",
+              "name": "秘法手套",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 17.9,
+              "avgPlacement": 3.21,
+              "placementDelta": -0.63,
+              "rawPlayRate": 0.179,
+              "rawAvgRank": 3.21,
+              "rawDelta": -0.63
+            },
+            {
+              "id": "2024",
+              "key": "MAOMI_2024",
+              "name": "适应性头盔",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/adaptivehelm.png",
+              "effect": "从所有来源中获得额外的15%法力值。携带者获得基于其角色定位的一个额外加成：  坦克和战士：获得35护甲和魔抗。  其它角色定位：获得10%物理加成和法术加成。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 5.4,
+              "avgPlacement": 3,
+              "placementDelta": -0.84,
+              "rawPlayRate": 0.054,
+              "rawAvgRank": 3,
+              "rawDelta": -0.84
+            }
+          ],
+          "freq": 0.947,
+          "avgTier": 1.61,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_TwistedFate19",
+          "unitName": "崔斯特",
+          "items": [
+            {
+              "id": "2010",
+              "key": "MAOMI_2010",
+              "name": "鬼索的狂暴之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+              "effect": "每秒获得7%可叠加的攻击速度。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 32.9,
+              "avgPlacement": 3.95,
+              "placementDelta": 0.11,
+              "rawPlayRate": 0.329,
+              "rawAvgRank": 3.95,
+              "rawDelta": 0.11
+            },
+            {
+              "id": "2037",
+              "key": "MAOMI_2037",
+              "name": "最后的轻语",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
+              "effect": "来自攻击和技能的伤害会对目标施加持续3秒的30%护甲击碎。这个效果不会叠加。  护甲击碎：降低护甲值",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 18.7,
+              "avgPlacement": 3.32,
+              "placementDelta": -0.52,
+              "rawPlayRate": 0.187,
+              "rawAvgRank": 3.32,
+              "rawDelta": -0.52
+            },
+            {
+              "id": "2011",
+              "key": "MAOMI_2011",
+              "name": "虚空之杖",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
+              "effect": "攻击和技能伤害都会对目标施加持续5秒的30%魔抗击碎。这个效果不会叠加。  魔抗击碎：降低魔法抗性",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 14.899999999999999,
+              "avgPlacement": 3.46,
+              "placementDelta": -0.38,
+              "rawPlayRate": 0.149,
+              "rawAvgRank": 3.46,
+              "rawDelta": -0.38
+            },
+            {
+              "id": "2038",
+              "key": "MAOMI_2038",
+              "name": "珠光护手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 14.399999999999999,
+              "avgPlacement": 3.74,
+              "placementDelta": -0.1,
+              "rawPlayRate": 0.144,
+              "rawAvgRank": 3.74,
+              "rawDelta": -0.1
+            }
+          ],
+          "freq": 0.919,
+          "avgTier": 1.58,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_DrMundo19",
+          "unitName": "蒙多医生",
+          "items": [
+            {
+              "id": "2032",
+              "key": "MAOMI_2032",
+              "name": "薄暮法袍",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
+              "effect": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。  护甲击碎：降低护甲值",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 26.6,
+              "avgPlacement": 3.25,
+              "placementDelta": -0.59,
+              "rawPlayRate": 0.266,
+              "rawAvgRank": 3.25,
+              "rawDelta": -0.59
+            },
+            {
+              "id": "2028",
+              "key": "MAOMI_2028",
+              "name": "石像鬼石板甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 17.299999999999997,
+              "avgPlacement": 2.93,
+              "placementDelta": -0.91,
+              "rawPlayRate": 0.173,
+              "rawAvgRank": 2.93,
+              "rawDelta": -0.91
+            },
+            {
+              "id": "2025",
+              "key": "MAOMI_2025",
+              "name": "振奋盔甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+              "effect": "每秒回复2%已损失生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 16.8,
+              "avgPlacement": 2.66,
+              "placementDelta": -1.18,
+              "rawPlayRate": 0.168,
+              "rawAvgRank": 2.66,
+              "rawDelta": -1.18
+            },
+            {
+              "id": "2034",
+              "key": "MAOMI_2034",
+              "name": "狂徒铠甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+              "effect": "获得18%最大生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 15.9,
+              "avgPlacement": 2.55,
+              "placementDelta": -1.29,
+              "rawPlayRate": 0.159,
+              "rawAvgRank": 2.55,
+              "rawDelta": -1.29
+            }
+          ],
+          "freq": 0.805,
+          "avgTier": 1.61,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Alune19",
+          "unitName": "拉露恩",
+          "items": [
+            {
+              "id": "2044",
+              "key": "MAOMI_2044",
+              "name": "秘法手套",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 2.1,
+              "avgPlacement": 4.43,
+              "placementDelta": 0.59,
+              "rawPlayRate": 0.021,
+              "rawAvgRank": 4.43,
+              "rawDelta": 0.59
+            },
+            {
+              "id": "2036",
+              "key": "MAOMI_2036",
+              "name": "金铲铲冠冕",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2036.png",
+              "effect": "你的队伍获得+1最大队伍规模。  在你赢下战斗时，有10%几率掉落1金币。  “……某位英雄的心……”",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 1.5,
+              "avgPlacement": 4,
+              "placementDelta": 0.16,
+              "rawPlayRate": 0.015,
+              "rawAvgRank": 4,
+              "rawDelta": 0.16
+            }
+          ],
+          "freq": 0.793,
+          "avgTier": 1.65,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Sett19",
+          "unitName": "瑟提",
+          "items": [
+            {
+              "id": "2032",
+              "key": "MAOMI_2032",
+              "name": "薄暮法袍",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
+              "effect": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。  护甲击碎：降低护甲值",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 1.9,
+              "avgPlacement": 5.43,
+              "placementDelta": 1.59,
+              "rawPlayRate": 0.019,
+              "rawAvgRank": 5.43,
+              "rawDelta": 1.59
+            },
+            {
+              "id": "2044",
+              "key": "MAOMI_2044",
+              "name": "秘法手套",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 1.0999999999999999,
+              "avgPlacement": 4.5,
+              "placementDelta": 0.66,
+              "rawPlayRate": 0.011,
+              "rawAvgRank": 4.5,
+              "rawDelta": 0.66
+            }
+          ],
+          "freq": 0.86,
+          "avgTier": 1.67,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Elise19",
+          "unitName": "伊莉丝",
+          "items": [
+            {
+              "id": "2032",
+              "key": "MAOMI_2032",
+              "name": "薄暮法袍",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
+              "effect": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。  护甲击碎：降低护甲值",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 3,
+              "avgPlacement": 5.36,
+              "placementDelta": 1.52,
+              "rawPlayRate": 0.03,
+              "rawAvgRank": 5.36,
+              "rawDelta": 1.52
+            },
+            {
+              "id": "2044",
+              "key": "MAOMI_2044",
+              "name": "秘法手套",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 1.6,
+              "avgPlacement": 4.17,
+              "placementDelta": 0.33,
+              "rawPlayRate": 0.016,
+              "rawAvgRank": 4.17,
+              "rawDelta": 0.33
+            }
+          ],
+          "freq": 0.86,
+          "avgTier": 1.93,
+          "isCarry": false,
+          "isTank": false
+        }
+      ],
+      "traits": [
+        {
+          "key": "528",
+          "name": "唱片大亨",
+          "count": 1,
+          "breakpoint": 1,
+          "level": 1,
+          "numList": "1",
+          "style": 5,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_recordmogul.png",
+          "desc": "现在以及每4回合获得一份【唱片合约】。签约的弈子获得5%伤害增幅，并且其在击杀时会为【蒙多医生】永久提升25生命值。 总生命值：0 下一个合约：0/4 当【录音艺人】被出售或移至备战席时，【唱片合约】会返还。"
+        },
+        {
+          "key": "518",
+          "name": "迪斯科",
+          "count": 1,
+          "breakpoint": 1,
+          "level": 1,
+          "numList": "1",
+          "style": 5,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_disco.png",
+          "desc": "你的队伍每秒治疗0.8%最大生命值。 在施放5次之后，进入【迪斯科狂热】，从而为你的队伍提供125%【攻击速度】攻击速度。"
+        },
+        {
+          "key": "525",
+          "name": "灵罗吉他",
+          "count": 1,
+          "breakpoint": 1,
+          "level": 1,
+          "numList": "1",
+          "style": 5,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_melodicheart.png",
+          "desc": "在战斗的最初12秒，你最强大的那个【格温】会由雾霭所笼罩，无法被选取为普攻的目标。友军在雾霭中时获得10%伤害减免。"
+        },
+        {
+          "key": "533",
+          "name": "探戈",
+          "count": 1,
+          "breakpoint": 1,
+          "level": 1,
+          "numList": "1",
+          "style": 5,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_tango.png",
+          "desc": "【崔斯特】将相距最近的友军标记为他的【探戈舞伴】。他们燃起激情，获得15%攻击速度。他们的伤害会对敌人们造成持续3秒的1%灼烧效果和33%重伤效果。 灼烧：每秒造成相当于目标一部分最大生命值的真实伤害 重伤：降低受到的治疗量"
+        },
+        {
+          "key": "364",
+          "name": "主唱",
+          "count": 4,
+          "breakpoint": 4,
+          "level": 2,
+          "numList": "2|4|6",
+          "style": 2,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_frontman.png",
+          "desc": "你的队伍获得100【生命上限】生命值。【主唱】获得更多(生命值高，肺活量才大……唱歌的【斗士】？)。当他们在战斗中首次施放技能后，该加成还会提升。\n(2)15%【生命上限】，提升至25%【生命上限】\n(4)22%【生命上限】，提升至40%【生命上限】\n(6)35%【生命上限】，提升至60%【生命上限】"
+        },
+        {
+          "key": "513",
+          "name": "离子火花",
+          "count": 3,
+          "breakpoint": 3,
+          "level": 1,
+          "numList": "3|5|7",
+          "style": 1,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_ionicspark.png",
+          "desc": "粉丝们为【离子火花】成员热情应援，每过4秒会送上【礼物】。【离子火花】成员获得生命值。 当你登场【(7)离子火花】时，获得1个【粉丝签名会格】。 如果1个2星【离子火花】成员在战斗开始时位于该格内，他们会为你的专辑签名！\n(3)100【生命上限】；可以回复2%生命值和提供7【攻击速度】%的【信封】\n(5)225【生命上限】；可以提供25%【物理加成】或25%【法术加成】的【专属礼物】\n(7)400【生命上限】；每过2场玩家对战，就会获得金币和1个消耗品！ 下次投喂：2场玩家对战 【零食】会为【离子火花】弈子提供永久属性。"
+        },
+        {
+          "key": "504",
+          "name": "心之钢",
+          "count": 3,
+          "breakpoint": 3,
+          "level": 2,
+          "numList": "1|3|5|7",
+          "style": 1,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_heartsteel.png",
+          "desc": "(1)【心之钢】成员为你的队伍提供加成。 |(3)选择1个【本命】，强化其技能。 |(5)选择第2个【本命】。 |(7)【心之钢】弈子额外获得140%已激活的【心之钢】加成。 瑟提：75【生命上限】 凯隐：7%【物理加成】 伊泽瑞尔：10%【暴击率】 奎桑提：8【护甲】【魔法抗性】 拉露恩：7%【法术加成】 永恩：5%【全能吸血】 厄斐琉斯：6%【攻击速度】 纹章：3%【伤害减免】 娑娜：5%治疗/护盾提升\n(1)【心之钢】成员为你的队伍提供加成。\n(3)选择1个【本命】，强化其技能。\n(5)选择第2个【本命】。\n(7)【心之钢】弈子额外获得140%已激活的【心之钢】加成。 瑟提：75【生命上限】 凯隐：7%【物理加成】 伊泽瑞尔：10%【暴击率】 奎桑提：8【护甲】【魔法抗性】 拉露恩：7%【法术加成】 永恩：5%【全能吸血】 厄斐琉斯：6%【攻击速度】 纹章：3%【伤害减免】 娑娜：5%治疗/护盾提升"
+        },
+        {
+          "key": "359",
+          "name": "经纪人",
+          "count": 2,
+          "breakpoint": 2,
+          "level": 1,
+          "numList": "2|3|4",
+          "style": 1,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_manager.png",
+          "desc": "获得1个【聚光灯格】。在开战时位于该格内的友军，在战斗开始时以及每过5秒会获得加成。\n(2)6%【物理加成】【法术加成】\n(3)以及8法力值\n(4)以及他们还会掉落1金币！(总计：0金币)"
+        }
+      ],
+      "topAugments": [
+        {
+          "name": "四喜临门",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/goodfourtune2.png",
+          "desc": "开启一个由2星4费弈子组成的商店。你只能购买其中一个。获得16金币。"
+        },
+        {
+          "name": "闪若金鳞",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/allthatshimmers2.png",
+          "desc": "开启一个武器库并选择一个生成金币的神器，并获得1个【装备拆卸器】。"
+        },
+        {
+          "name": "扩展包++",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/boosterpack2.png",
+          "desc": "获得价值26金币的随机弈子。(保证至少一个5费弈子！)  (每个弈子都有小几率拥有全息效果！)"
+        },
+        {
+          "name": "获得28金币",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/windfall2.png",
+          "desc": "获得28金币。"
+        },
+        {
+          "name": "大百宝袋",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/grabbag2.png",
+          "desc": "获得3件随机基础装备、2金币和1个【装备重铸器】。  【装备重铸器】允许你将任一装备随机成另一件装备。"
+        },
+        {
+          "name": "顶尖构筑",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/maxbuild2.png",
+          "desc": "获得10次免费商店刷新。当你到达9级时，获得3次免费商店刷新和1个【英雄复制器】。  2020【银河战争】全球总决赛"
+        }
+      ],
+      "conditions": [],
+      "placementDistribution": [],
+      "count": 430,
+      "avg": 3.84,
+      "pickRate": 0.3,
+      "win": 19.77,
+      "top4": 61.16,
+      "playRate": 0.00295,
+      "score": 3.9039,
+      "sampleRated": true,
+      "insightKey": "",
+      "latestPatchStats": {
+        "count": 423,
+        "games": 420,
+        "pick_rate": 0.0036,
+        "avg_rank": 4.173,
+        "top4_rate": 0.5414,
+        "win_rate": 0.1868
+      },
+      "detailEarlyBoards": [
+        {
+          "level": 4,
+          "units": [
+            {
+              "id": "11559",
+              "api_name": "瑟提",
+              "name": "瑟提",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_sett.png"
+            },
+            {
+              "id": "11550",
+              "api_name": "伊莉丝",
+              "name": "伊莉丝",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_elise.png"
+            },
+            {
+              "id": "14562",
+              "api_name": "希瓦娜",
+              "name": "希瓦娜",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_shyvana.png"
+            },
+            {
+              "id": "13550",
+              "api_name": "拉露恩",
+              "name": "拉露恩",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_alune.png"
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "units": [
+            {
+              "id": "11559",
+              "api_name": "瑟提",
+              "name": "瑟提",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_sett.png"
+            },
+            {
+              "id": "11550",
+              "api_name": "伊莉丝",
+              "name": "伊莉丝",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_elise.png"
+            },
+            {
+              "id": "14562",
+              "api_name": "希瓦娜",
+              "name": "希瓦娜",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_shyvana.png"
+            },
+            {
+              "id": "13550",
+              "api_name": "拉露恩",
+              "name": "拉露恩",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_alune.png"
+            },
+            {
+              "id": "15559",
+              "api_name": "努努和威朗普",
+              "name": "努努和威朗普",
+              "cost": 5,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_nunu.png"
+            },
+            {
+              "id": "15564",
+              "api_name": "崔斯特",
+              "name": "崔斯特",
+              "cost": 5,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_twistedfate.png"
+            }
+          ]
+        },
+        {
+          "level": 7,
+          "units": [
+            {
+              "id": "14562",
+              "api_name": "希瓦娜",
+              "name": "希瓦娜",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_shyvana.png"
+            },
+            {
+              "id": "11559",
+              "api_name": "瑟提",
+              "name": "瑟提",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_sett.png"
+            },
+            {
+              "id": "11550",
+              "api_name": "伊莉丝",
+              "name": "伊莉丝",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_elise.png"
+            },
+            {
+              "id": "13550",
+              "api_name": "拉露恩",
+              "name": "拉露恩",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_alune.png"
+            }
+          ]
+        }
+      ],
+      "gameVersion": "19.2d",
+      "gameCode": "【阵容码】#3心之钢·厄斐琉斯&格温#MjIwMDM1MDEzMzkyOTQ5MjkxNzk4MTMyODI1NDc4"
+    },
+    {
+      "clusterId": "maomi_xss0gt",
+      "rank": 5,
+      "tier": "A",
+      "rawTier": "T1",
+      "title": "6护卫·烈娜塔·戈拉斯克&萨勒芬妮",
+      "mainTrait": "护卫",
+      "carryKey": "DA_RenataGlasc19",
+      "units": [
         {
           "key": "DA_RenataGlasc19",
           "id": "919888",
@@ -4084,13 +4054,32 @@ window.JCC_LINEUP_DATA = {
           ],
           "star": 3,
           "position": "4,7",
+          "isCarry": true,
+          "isSubCarry": false,
+          "isCore": true,
+          "isTank": false,
+          "freq": 0.91,
+          "avgTier": 2.84,
+          "avgItems": 2.57
+        },
+        {
+          "key": "DA_SeraphineIndie19",
+          "id": "919147",
+          "name": "萨勒芬妮",
+          "cost": 2,
+          "img": "assets/heroes/919147.jpg",
+          "traits": [
+            "独立音乐人"
+          ],
+          "star": 3,
+          "position": "4,6",
           "isCarry": false,
           "isSubCarry": true,
           "isCore": true,
           "isTank": false,
-          "freq": 0.901,
-          "avgTier": 2.84,
-          "avgItems": 2.54
+          "freq": 0.916,
+          "avgTier": 2.72,
+          "avgItems": 2.57
         },
         {
           "key": "DA_Lillia19",
@@ -4110,7 +4099,7 @@ window.JCC_LINEUP_DATA = {
           "isTank": true,
           "freq": 0.994,
           "avgTier": 2.92,
-          "avgItems": 1.29
+          "avgItems": 1.3
         },
         {
           "key": "DA_Leona19",
@@ -4129,7 +4118,7 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.736,
+          "freq": 0.743,
           "avgTier": 1.48,
           "avgItems": 0.65
         },
@@ -4149,7 +4138,7 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.876,
+          "freq": 0.88,
           "avgTier": 1.83,
           "avgItems": 0.19
         },
@@ -4170,8 +4159,8 @@ window.JCC_LINEUP_DATA = {
           "isCore": false,
           "isTank": false,
           "freq": 0.997,
-          "avgTier": 2.92,
-          "avgItems": 2.85
+          "avgTier": 2.93,
+          "avgItems": 2.86
         },
         {
           "key": "DA_Jax19",
@@ -4190,9 +4179,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.724,
-          "avgTier": 2.07,
-          "avgItems": 0.37
+          "freq": 0.721,
+          "avgTier": 2.06,
+          "avgItems": 0.36
         },
         {
           "key": "DA_Kennen19",
@@ -4212,84 +4201,10 @@ window.JCC_LINEUP_DATA = {
           "isTank": false,
           "freq": 0.985,
           "avgTier": 2.9,
-          "avgItems": 0.86
+          "avgItems": 0.85
         }
       ],
       "builds": [
-        {
-          "unitKey": "DA_SeraphineIndie19",
-          "unitName": "萨勒芬妮",
-          "items": [
-            {
-              "id": "2011",
-              "key": "MAOMI_2011",
-              "name": "虚空之杖",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
-              "effect": "攻击和技能伤害都会对目标施加持续5秒的30%魔抗击碎。这个效果不会叠加。  魔抗击碎：降低魔法抗性",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 38.2,
-              "avgPlacement": 4,
-              "placementDelta": -0.34,
-              "rawPlayRate": 0.577,
-              "rawAvgRank": 3.91,
-              "rawDelta": -0.32
-            },
-            {
-              "id": "2004",
-              "key": "MAOMI_2004",
-              "name": "朔极之矛",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
-              "effect": "每次普攻提供5额外法力值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 30.2,
-              "avgPlacement": 4.04,
-              "placementDelta": -0.31,
-              "rawPlayRate": 0.173,
-              "rawAvgRank": 3.78,
-              "rawDelta": -0.45
-            },
-            {
-              "id": "2020",
-              "key": "MAOMI_2020",
-              "name": "莫雷洛秘典",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2020.png",
-              "effect": "攻击和技能的伤害对敌人们造成持续10秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 26,
-              "avgPlacement": 3.99,
-              "placementDelta": -0.35,
-              "rawPlayRate": 0.6,
-              "rawAvgRank": 3.91,
-              "rawDelta": -0.32
-            },
-            {
-              "id": "2017",
-              "key": "MAOMI_2017",
-              "name": "大天使之杖",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2017.png",
-              "effect": "战斗开始时：在战斗期间，每5秒获得20%法术加成。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 14.6,
-              "avgPlacement": 3.8,
-              "placementDelta": -0.54,
-              "rawPlayRate": 0.21,
-              "rawAvgRank": 4.04,
-              "rawDelta": -0.19
-            }
-          ],
-          "freq": 0.915,
-          "avgTier": 2.69,
-          "isCarry": true,
-          "isTank": false
-        },
         {
           "unitKey": "DA_RenataGlasc19",
           "unitName": "烈娜塔·戈拉斯克",
@@ -4306,9 +4221,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 48.3,
               "avgPlacement": 4.17,
               "placementDelta": -0.17,
-              "rawPlayRate": 0.628,
-              "rawAvgRank": 3.68,
-              "rawDelta": -0.54
+              "rawPlayRate": 0.65,
+              "rawAvgRank": 3.64,
+              "rawDelta": -0.53
             },
             {
               "id": "2003",
@@ -4322,9 +4237,25 @@ window.JCC_LINEUP_DATA = {
               "playRate": 44.7,
               "avgPlacement": 4.3,
               "placementDelta": -0.04,
-              "rawPlayRate": 0.27,
-              "rawAvgRank": 3.8,
-              "rawDelta": -0.42
+              "rawPlayRate": 0.261,
+              "rawAvgRank": 3.73,
+              "rawDelta": -0.43
+            },
+            {
+              "id": "2022",
+              "key": "MAOMI_2022",
+              "name": "蓝霸符",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png",
+              "effect": "战斗开始时：获得10法力值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 26.5,
+              "avgPlacement": 4.05,
+              "placementDelta": -0.29,
+              "rawPlayRate": 0.205,
+              "rawAvgRank": 3.46,
+              "rawDelta": -0.7
             },
             {
               "id": "2011",
@@ -4338,9 +4269,51 @@ window.JCC_LINEUP_DATA = {
               "playRate": 15.5,
               "avgPlacement": 4.01,
               "placementDelta": -0.33,
-              "rawPlayRate": 0.214,
-              "rawAvgRank": 4.36,
-              "rawDelta": 0.14
+              "rawPlayRate": 0.21,
+              "rawAvgRank": 4.34,
+              "rawDelta": 0.18
+            }
+          ],
+          "freq": 0.91,
+          "avgTier": 2.84,
+          "isCarry": true,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_SeraphineIndie19",
+          "unitName": "萨勒芬妮",
+          "items": [
+            {
+              "id": "2011",
+              "key": "MAOMI_2011",
+              "name": "虚空之杖",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
+              "effect": "攻击和技能伤害都会对目标施加持续5秒的30%魔抗击碎。这个效果不会叠加。  魔抗击碎：降低魔法抗性",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 38.2,
+              "avgPlacement": 4,
+              "placementDelta": -0.34,
+              "rawPlayRate": 0.587,
+              "rawAvgRank": 3.83,
+              "rawDelta": -0.33
+            },
+            {
+              "id": "2004",
+              "key": "MAOMI_2004",
+              "name": "朔极之矛",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+              "effect": "每次普攻提供5额外法力值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 30.2,
+              "avgPlacement": 4.04,
+              "placementDelta": -0.31,
+              "rawPlayRate": 0.171,
+              "rawAvgRank": 3.73,
+              "rawDelta": -0.43
             },
             {
               "id": "2020",
@@ -4351,16 +4324,32 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 13.8,
-              "avgPlacement": 3.9,
-              "placementDelta": -0.44,
-              "rawPlayRate": 0.205,
-              "rawAvgRank": 4.69,
-              "rawDelta": 0.47
+              "playRate": 26,
+              "avgPlacement": 3.99,
+              "placementDelta": -0.35,
+              "rawPlayRate": 0.618,
+              "rawAvgRank": 3.85,
+              "rawDelta": -0.31
+            },
+            {
+              "id": "2017",
+              "key": "MAOMI_2017",
+              "name": "大天使之杖",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2017.png",
+              "effect": "战斗开始时：在战斗期间，每5秒获得20%法术加成。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 14.6,
+              "avgPlacement": 3.8,
+              "placementDelta": -0.54,
+              "rawPlayRate": 0.207,
+              "rawAvgRank": 3.99,
+              "rawDelta": -0.17
             }
           ],
-          "freq": 0.901,
-          "avgTier": 2.84,
+          "freq": 0.916,
+          "avgTier": 2.72,
           "isCarry": true,
           "isTank": false
         },
@@ -4377,12 +4366,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 22.6,
-              "avgPlacement": 3.92,
-              "placementDelta": -0.3,
-              "rawPlayRate": 0.226,
-              "rawAvgRank": 3.92,
-              "rawDelta": -0.3
+              "playRate": 23,
+              "avgPlacement": 3.87,
+              "placementDelta": -0.29,
+              "rawPlayRate": 0.23,
+              "rawAvgRank": 3.87,
+              "rawDelta": -0.29
             },
             {
               "id": "2006",
@@ -4393,12 +4382,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 11.799999999999999,
-              "avgPlacement": 4.45,
-              "placementDelta": 0.23,
-              "rawPlayRate": 0.118,
-              "rawAvgRank": 4.45,
-              "rawDelta": 0.23
+              "playRate": 12.2,
+              "avgPlacement": 4.46,
+              "placementDelta": 0.3,
+              "rawPlayRate": 0.122,
+              "rawAvgRank": 4.46,
+              "rawDelta": 0.3
             },
             {
               "id": "2012",
@@ -4409,12 +4398,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 10.6,
-              "avgPlacement": 4.34,
-              "placementDelta": 0.12,
-              "rawPlayRate": 0.106,
-              "rawAvgRank": 4.34,
-              "rawDelta": 0.12
+              "playRate": 10.9,
+              "avgPlacement": 4.37,
+              "placementDelta": 0.21,
+              "rawPlayRate": 0.109,
+              "rawAvgRank": 4.37,
+              "rawDelta": 0.21
             },
             {
               "id": "2034",
@@ -4428,9 +4417,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 3.5000000000000004,
               "avgPlacement": 4.08,
               "placementDelta": -0.26,
-              "rawPlayRate": 0.106,
-              "rawAvgRank": 3.98,
-              "rawDelta": -0.24
+              "rawPlayRate": 0.103,
+              "rawAvgRank": 3.91,
+              "rawDelta": -0.25
             }
           ],
           "freq": 0.994,
@@ -4451,12 +4440,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 8,
-              "avgPlacement": 3.02,
-              "placementDelta": -1.21,
-              "rawPlayRate": 0.08,
-              "rawAvgRank": 3.02,
-              "rawDelta": -1.21
+              "playRate": 7.9,
+              "avgPlacement": 3,
+              "placementDelta": -1.16,
+              "rawPlayRate": 0.079,
+              "rawAvgRank": 3,
+              "rawDelta": -1.16
             },
             {
               "id": "2034",
@@ -4470,12 +4459,12 @@ window.JCC_LINEUP_DATA = {
               "playRate": 7.3,
               "avgPlacement": 2.99,
               "placementDelta": -1.36,
-              "rawPlayRate": 0.072,
-              "rawAvgRank": 2.71,
-              "rawDelta": -1.51
+              "rawPlayRate": 0.073,
+              "rawAvgRank": 2.69,
+              "rawDelta": -1.47
             }
           ],
-          "freq": 0.736,
+          "freq": 0.743,
           "avgTier": 1.48,
           "isCarry": false,
           "isTank": false
@@ -4496,9 +4485,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 4.7,
               "avgPlacement": 3.72,
               "placementDelta": -0.62,
-              "rawPlayRate": 0.013,
-              "rawAvgRank": 3.83,
-              "rawDelta": -0.39
+              "rawPlayRate": 0.014,
+              "rawAvgRank": 3.87,
+              "rawDelta": -0.29
             },
             {
               "id": "2044",
@@ -4509,15 +4498,15 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 4.6,
-              "avgPlacement": 4.16,
+              "playRate": 4.5,
+              "avgPlacement": 4.1,
               "placementDelta": -0.06,
-              "rawPlayRate": 0.046,
-              "rawAvgRank": 4.16,
+              "rawPlayRate": 0.045,
+              "rawAvgRank": 4.1,
               "rawDelta": -0.06
             }
           ],
-          "freq": 0.876,
+          "freq": 0.88,
           "avgTier": 1.83,
           "isCarry": false,
           "isTank": false
@@ -4538,9 +4527,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 52.5,
               "avgPlacement": 4.02,
               "placementDelta": -0.32,
-              "rawPlayRate": 0.882,
-              "rawAvgRank": 3.9,
-              "rawDelta": -0.32
+              "rawPlayRate": 0.914,
+              "rawAvgRank": 3.85,
+              "rawDelta": -0.31
             },
             {
               "id": "2017",
@@ -4554,9 +4543,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 44.6,
               "avgPlacement": 4.02,
               "placementDelta": -0.32,
-              "rawPlayRate": 0.581,
-              "rawAvgRank": 4.12,
-              "rawDelta": -0.11
+              "rawPlayRate": 0.552,
+              "rawAvgRank": 4.07,
+              "rawDelta": -0.09
             },
             {
               "id": "2018",
@@ -4570,9 +4559,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 18.7,
               "avgPlacement": 4.13,
               "placementDelta": -0.21,
-              "rawPlayRate": 0.243,
-              "rawAvgRank": 4.17,
-              "rawDelta": -0.06
+              "rawPlayRate": 0.23,
+              "rawAvgRank": 4.09,
+              "rawDelta": -0.07
             },
             {
               "id": "2006",
@@ -4586,13 +4575,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 7.1,
               "avgPlacement": 3.9,
               "placementDelta": -0.44,
-              "rawPlayRate": 0.711,
-              "rawAvgRank": 4.02,
-              "rawDelta": -0.2
+              "rawPlayRate": 0.733,
+              "rawAvgRank": 3.97,
+              "rawDelta": -0.19
             }
           ],
           "freq": 0.997,
-          "avgTier": 2.92,
+          "avgTier": 2.93,
           "isCarry": false,
           "isTank": false
         },
@@ -4613,8 +4602,8 @@ window.JCC_LINEUP_DATA = {
               "avgPlacement": 4.22,
               "placementDelta": -0.13,
               "rawPlayRate": 0.034,
-              "rawAvgRank": 4.34,
-              "rawDelta": 0.11
+              "rawAvgRank": 4.25,
+              "rawDelta": 0.09
             },
             {
               "id": "2044",
@@ -4625,16 +4614,16 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 9,
-              "avgPlacement": 4.18,
-              "placementDelta": -0.05,
-              "rawPlayRate": 0.09,
-              "rawAvgRank": 4.18,
-              "rawDelta": -0.05
+              "playRate": 8.9,
+              "avgPlacement": 4.17,
+              "placementDelta": 0.01,
+              "rawPlayRate": 0.089,
+              "rawAvgRank": 4.17,
+              "rawDelta": 0.01
             }
           ],
-          "freq": 0.724,
-          "avgTier": 2.07,
+          "freq": 0.721,
+          "avgTier": 2.06,
           "isCarry": false,
           "isTank": false
         },
@@ -4651,12 +4640,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 21.099999999999998,
-              "avgPlacement": 4.15,
-              "placementDelta": -0.08,
-              "rawPlayRate": 0.211,
-              "rawAvgRank": 4.15,
-              "rawDelta": -0.08
+              "playRate": 21.2,
+              "avgPlacement": 4.09,
+              "placementDelta": -0.07,
+              "rawPlayRate": 0.212,
+              "rawAvgRank": 4.09,
+              "rawDelta": -0.07
             },
             {
               "id": "2034",
@@ -4670,9 +4659,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 6.3,
               "avgPlacement": 4.27,
               "placementDelta": -0.07,
-              "rawPlayRate": 0.075,
-              "rawAvgRank": 4.34,
-              "rawDelta": 0.11
+              "rawPlayRate": 0.076,
+              "rawAvgRank": 4.25,
+              "rawDelta": 0.09
             }
           ],
           "freq": 0.985,
@@ -4767,22 +4756,22 @@ window.JCC_LINEUP_DATA = {
       ],
       "conditions": [],
       "placementDistribution": [],
-      "count": 18595,
-      "avg": 4.225,
-      "pickRate": 13.51,
-      "win": 12.75,
-      "top4": 56.54,
-      "playRate": 0.13512,
-      "score": 3.9801,
+      "count": 19578,
+      "avg": 4.161,
+      "pickRate": 13.43,
+      "win": 12.38,
+      "top4": 58.08,
+      "playRate": 0.13427,
+      "score": 3.9112,
       "sampleRated": true,
-      "insightKey": "maomi_6yvrvx",
+      "insightKey": "maomi_xss0gt",
       "latestPatchStats": {
-        "count": 9062,
-        "games": 7784,
-        "pick_rate": 0.1076,
-        "avg_rank": 3.984,
-        "top4_rate": 0.6159,
-        "win_rate": 0.1339
+        "count": 12937,
+        "games": 11069,
+        "pick_rate": 0.1097,
+        "avg_rank": 3.971,
+        "top4_rate": 0.6216,
+        "win_rate": 0.1316
       },
       "detailEarlyBoards": [
         {
@@ -4924,8 +4913,2079 @@ window.JCC_LINEUP_DATA = {
       "gameCode": "【阵容码】#6护卫·萨勒芬妮&烈娜塔·戈拉斯克#MTEwMDE3OTIzOTgzMDM4NTkxNzk3NTc4MTQyNTU5"
     },
     {
-      "clusterId": "maomi_1xja32b",
+      "clusterId": "maomi_dbtl2b",
       "rank": 6,
+      "tier": "A",
+      "rawTier": "T1",
+      "title": "3五杀乐队·史密奇&崔斯特",
+      "mainTrait": "五杀乐队",
+      "carryKey": "DA_Smeech19",
+      "units": [
+        {
+          "key": "DA_Smeech19",
+          "id": "919958",
+          "name": "史密奇",
+          "cost": 5,
+          "img": "assets/heroes/919958.jpg",
+          "traits": [
+            "爵士乐",
+            "舞者"
+          ],
+          "star": null,
+          "position": "4,1",
+          "isCarry": true,
+          "isSubCarry": false,
+          "isCore": true,
+          "isTank": false,
+          "freq": 0.773,
+          "avgTier": 1.68,
+          "avgItems": 2.72
+        },
+        {
+          "key": "DA_TwistedFate19",
+          "id": "919004",
+          "name": "崔斯特",
+          "cost": 5,
+          "img": "assets/heroes/919004.jpg",
+          "traits": [
+            "探戈",
+            "花式射手"
+          ],
+          "star": null,
+          "position": "4,2",
+          "isCarry": false,
+          "isSubCarry": true,
+          "isCore": true,
+          "isTank": false,
+          "freq": 0.729,
+          "avgTier": 1.6,
+          "avgItems": 2.41
+        },
+        {
+          "key": "DA_Yorick19",
+          "id": "919083",
+          "name": "约里克",
+          "cost": 4,
+          "img": "assets/heroes/919083.jpg",
+          "traits": [
+            "五杀乐队",
+            "主宰"
+          ],
+          "star": null,
+          "position": "1,1",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": true,
+          "freq": 0.888,
+          "avgTier": 1.76,
+          "avgItems": 2.18
+        },
+        {
+          "key": "DA_Mel19",
+          "id": "919800",
+          "name": "梅尔",
+          "cost": 4,
+          "img": "assets/heroes/919800.jpg",
+          "traits": [
+            "R&B",
+            "法师"
+          ],
+          "star": null,
+          "position": "2,1",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.677,
+          "avgTier": 1.69,
+          "avgItems": 1.23
+        },
+        {
+          "key": "DA_Vayne19",
+          "id": "919067",
+          "name": "薇恩",
+          "cost": 4,
+          "img": "assets/heroes/919067.jpg",
+          "traits": [
+            "摇滚恶魔",
+            "花式射手"
+          ],
+          "star": null,
+          "position": "2,2",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.615,
+          "avgTier": 1.86,
+          "avgItems": 2.05
+        },
+        {
+          "key": "DA_Galio19",
+          "id": "919003",
+          "name": "加里奥",
+          "cost": 3,
+          "img": "assets/heroes/919003.jpg",
+          "traits": [
+            "爵士乐",
+            "主唱"
+          ],
+          "star": null,
+          "position": "2,3",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.908,
+          "avgTier": 1.77,
+          "avgItems": 0.75
+        },
+        {
+          "key": "DA_Swain19",
+          "id": "919050",
+          "name": "斯维因",
+          "cost": 3,
+          "img": "assets/heroes/919050.jpg",
+          "traits": [
+            "摇滚恶魔",
+            "法师",
+            "主唱"
+          ],
+          "star": null,
+          "position": "2,4",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.848,
+          "avgTier": 1.79,
+          "avgItems": 0.46
+        },
+        {
+          "key": "DA_Viego19",
+          "id": "919234",
+          "name": "佛耶戈",
+          "cost": 3,
+          "img": "assets/heroes/919234.jpg",
+          "traits": [
+            "五杀乐队",
+            "编舞师",
+            "舞者"
+          ],
+          "star": null,
+          "position": "2,5",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.631,
+          "avgTier": 1.51,
+          "avgItems": 0.1
+        },
+        {
+          "key": "DA_Olaf19",
+          "id": "919002",
+          "name": "奥拉夫",
+          "cost": 1,
+          "img": "assets/heroes/919002.jpg",
+          "traits": [
+            "五杀乐队",
+            "摇滚恶魔",
+            "主宰"
+          ],
+          "star": null,
+          "position": "2,6",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.884,
+          "avgTier": 1.76,
+          "avgItems": 0.06
+        }
+      ],
+      "builds": [
+        {
+          "unitKey": "DA_Smeech19",
+          "unitName": "史密奇",
+          "items": [
+            {
+              "id": "2001",
+              "key": "MAOMI_2001",
+              "name": "无尽之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 54.2,
+              "avgPlacement": 3.59,
+              "placementDelta": -0.61,
+              "rawPlayRate": 0.542,
+              "rawAvgRank": 3.59,
+              "rawDelta": -0.61
+            },
+            {
+              "id": "2007",
+              "key": "MAOMI_2007",
+              "name": "斯特拉克的挑战护手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png",
+              "effect": "在60%生命值时，获得相当于携带者40%最大生命值的护盾值，在4秒内快速衰减。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 43.6,
+              "avgPlacement": 3.19,
+              "placementDelta": -1.02,
+              "rawPlayRate": 0.436,
+              "rawAvgRank": 3.19,
+              "rawDelta": -1.02
+            },
+            {
+              "id": "2005",
+              "key": "MAOMI_2005",
+              "name": "夜之锋刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2005.png",
+              "effect": "救主灵刃：在40%生命值时，短暂变为不可被选取状态、摆脱负面效果、并治疗15%已损失生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 26.3,
+              "avgPlacement": 3.19,
+              "placementDelta": -1.01,
+              "rawPlayRate": 0.263,
+              "rawAvgRank": 3.19,
+              "rawDelta": -1.01
+            },
+            {
+              "id": "2006",
+              "key": "MAOMI_2006",
+              "name": "汲取剑",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2006.png",
+              "effect": "每场战斗仅触发1次：在50%生命值时，获得相当于25%最大生命值的护盾值。在该效果触发后，获得15%全能汲取，持续至战斗结束。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 25.3,
+              "avgPlacement": 3.3,
+              "placementDelta": -0.9,
+              "rawPlayRate": 0.253,
+              "rawAvgRank": 3.3,
+              "rawDelta": -0.9
+            }
+          ],
+          "freq": 0.773,
+          "avgTier": 1.68,
+          "isCarry": true,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_TwistedFate19",
+          "unitName": "崔斯特",
+          "items": [
+            {
+              "id": "2010",
+              "key": "MAOMI_2010",
+              "name": "鬼索的狂暴之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+              "effect": "每秒获得7%可叠加的攻击速度。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 66.3,
+              "avgPlacement": 4.06,
+              "placementDelta": -0.15,
+              "rawPlayRate": 0.663,
+              "rawAvgRank": 4.06,
+              "rawDelta": -0.15
+            },
+            {
+              "id": "2038",
+              "key": "MAOMI_2038",
+              "name": "珠光护手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 33.1,
+              "avgPlacement": 3.89,
+              "placementDelta": -0.32,
+              "rawPlayRate": 0.331,
+              "rawAvgRank": 3.89,
+              "rawDelta": -0.32
+            },
+            {
+              "id": "2011",
+              "key": "MAOMI_2011",
+              "name": "虚空之杖",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
+              "effect": "攻击和技能伤害都会对目标施加持续5秒的30%魔抗击碎。这个效果不会叠加。  魔抗击碎：降低魔法抗性",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 29.4,
+              "avgPlacement": 3.94,
+              "placementDelta": -0.26,
+              "rawPlayRate": 0.294,
+              "rawAvgRank": 3.94,
+              "rawDelta": -0.26
+            },
+            {
+              "id": "2016",
+              "key": "MAOMI_2016",
+              "name": "班克斯的魔法帽",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2016.png",
+              "effect": "从所有来源中获得15%额外法术加成。这顶不起眼的帽子可以帮助你创造，或毁灭，这个世界本身。  额外法术加成:0%",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 12.1,
+              "avgPlacement": 3.55,
+              "placementDelta": -0.65,
+              "rawPlayRate": 0.121,
+              "rawAvgRank": 3.55,
+              "rawDelta": -0.65
+            }
+          ],
+          "freq": 0.729,
+          "avgTier": 1.6,
+          "isCarry": true,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Yorick19",
+          "unitName": "约里克",
+          "items": [
+            {
+              "id": "2028",
+              "key": "MAOMI_2028",
+              "name": "石像鬼石板甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 56.49999999999999,
+              "avgPlacement": 3.75,
+              "placementDelta": -0.46,
+              "rawPlayRate": 0.565,
+              "rawAvgRank": 3.75,
+              "rawDelta": -0.46
+            },
+            {
+              "id": "2025",
+              "key": "MAOMI_2025",
+              "name": "振奋盔甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+              "effect": "每秒回复2%已损失生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 31.3,
+              "avgPlacement": 3.75,
+              "placementDelta": -0.46,
+              "rawPlayRate": 0.313,
+              "rawAvgRank": 3.75,
+              "rawDelta": -0.46
+            },
+            {
+              "id": "2034",
+              "key": "MAOMI_2034",
+              "name": "狂徒铠甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+              "effect": "获得18%最大生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 24.4,
+              "avgPlacement": 3.61,
+              "placementDelta": -0.6,
+              "rawPlayRate": 0.244,
+              "rawAvgRank": 3.61,
+              "rawDelta": -0.6
+            },
+            {
+              "id": "2023",
+              "key": "MAOMI_2023",
+              "name": "圣盾使的誓约",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2023.png",
+              "effect": "战斗开始时：获得20法力值。  在40%生命值时，获得15法力值和相当于20%最大生命值的护盾值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 19.6,
+              "avgPlacement": 3.69,
+              "placementDelta": -0.52,
+              "rawPlayRate": 0.196,
+              "rawAvgRank": 3.69,
+              "rawDelta": -0.52
+            }
+          ],
+          "freq": 0.888,
+          "avgTier": 1.76,
+          "isCarry": false,
+          "isTank": true
+        },
+        {
+          "unitKey": "DA_Mel19",
+          "unitName": "梅尔",
+          "items": [
+            {
+              "id": "2011",
+              "key": "MAOMI_2011",
+              "name": "虚空之杖",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
+              "effect": "攻击和技能伤害都会对目标施加持续5秒的30%魔抗击碎。这个效果不会叠加。  魔抗击碎：降低魔法抗性",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 21,
+              "avgPlacement": 3.07,
+              "placementDelta": -1.14,
+              "rawPlayRate": 0.21,
+              "rawAvgRank": 3.07,
+              "rawDelta": -1.14
+            },
+            {
+              "id": "2020",
+              "key": "MAOMI_2020",
+              "name": "莫雷洛秘典",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2020.png",
+              "effect": "攻击和技能的伤害对敌人们造成持续10秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 13.8,
+              "avgPlacement": 3.4,
+              "placementDelta": -0.8,
+              "rawPlayRate": 0.138,
+              "rawAvgRank": 3.4,
+              "rawDelta": -0.8
+            },
+            {
+              "id": "2022",
+              "key": "MAOMI_2022",
+              "name": "蓝霸符",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png",
+              "effect": "战斗开始时：获得10法力值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 10,
+              "avgPlacement": 3.75,
+              "placementDelta": -0.45,
+              "rawPlayRate": 0.1,
+              "rawAvgRank": 3.75,
+              "rawDelta": -0.45
+            }
+          ],
+          "freq": 0.677,
+          "avgTier": 1.69,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Vayne19",
+          "unitName": "薇恩",
+          "items": [
+            {
+              "id": "2010",
+              "key": "MAOMI_2010",
+              "name": "鬼索的狂暴之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+              "effect": "每秒获得7%可叠加的攻击速度。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 57.9,
+              "avgPlacement": 4.95,
+              "placementDelta": 0.75,
+              "rawPlayRate": 0.579,
+              "rawAvgRank": 4.95,
+              "rawDelta": 0.75
+            },
+            {
+              "id": "2001",
+              "key": "MAOMI_2001",
+              "name": "无尽之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 40.6,
+              "avgPlacement": 5.24,
+              "placementDelta": 1.04,
+              "rawPlayRate": 0.406,
+              "rawAvgRank": 5.24,
+              "rawDelta": 1.04
+            },
+            {
+              "id": "2037",
+              "key": "MAOMI_2037",
+              "name": "最后的轻语",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
+              "effect": "来自攻击和技能的伤害会对目标施加持续3秒的30%护甲击碎。这个效果不会叠加。  护甲击碎：降低护甲值",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 21.7,
+              "avgPlacement": 4.45,
+              "placementDelta": 0.24,
+              "rawPlayRate": 0.217,
+              "rawAvgRank": 4.45,
+              "rawDelta": 0.24
+            },
+            {
+              "id": "2013",
+              "key": "MAOMI_2013",
+              "name": "海妖之怒",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/krakensfury.png",
+              "effect": "攻击提供3.5%可叠加的物理加成，至多至15次攻击。在15次攻击后，获得15%攻击速度。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 15.6,
+              "avgPlacement": 4.21,
+              "placementDelta": 0,
+              "rawPlayRate": 0.156,
+              "rawAvgRank": 4.21,
+              "rawDelta": 0
+            }
+          ],
+          "freq": 0.615,
+          "avgTier": 1.86,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Galio19",
+          "unitName": "加里奥",
+          "items": [
+            {
+              "id": "2028",
+              "key": "MAOMI_2028",
+              "name": "石像鬼石板甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 9.1,
+              "avgPlacement": 5.24,
+              "placementDelta": 1.03,
+              "rawPlayRate": 0.091,
+              "rawAvgRank": 5.24,
+              "rawDelta": 1.03
+            },
+            {
+              "id": "2032",
+              "key": "MAOMI_2032",
+              "name": "薄暮法袍",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
+              "effect": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。  护甲击碎：降低护甲值",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 6.800000000000001,
+              "avgPlacement": 4.15,
+              "placementDelta": -0.05,
+              "rawPlayRate": 0.068,
+              "rawAvgRank": 4.15,
+              "rawDelta": -0.05
+            }
+          ],
+          "freq": 0.908,
+          "avgTier": 1.77,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Swain19",
+          "unitName": "斯维因",
+          "items": [
+            {
+              "id": "2028",
+              "key": "MAOMI_2028",
+              "name": "石像鬼石板甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 4.9,
+              "avgPlacement": 5.56,
+              "placementDelta": 1.35,
+              "rawPlayRate": 0.049,
+              "rawAvgRank": 5.56,
+              "rawDelta": 1.35
+            },
+            {
+              "id": "2044",
+              "key": "MAOMI_2044",
+              "name": "秘法手套",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 4.9,
+              "avgPlacement": 4.18,
+              "placementDelta": -0.03,
+              "rawPlayRate": 0.049,
+              "rawAvgRank": 4.18,
+              "rawDelta": -0.03
+            }
+          ],
+          "freq": 0.848,
+          "avgTier": 1.79,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Viego19",
+          "unitName": "佛耶戈",
+          "items": [
+            {
+              "id": "2044",
+              "key": "MAOMI_2044",
+              "name": "秘法手套",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 1.2,
+              "avgPlacement": 4.96,
+              "placementDelta": 0.75,
+              "rawPlayRate": 0.012,
+              "rawAvgRank": 4.96,
+              "rawDelta": 0.75
+            },
+            {
+              "id": "41910",
+              "key": "MAOMI_41910",
+              "name": "摇滚恶魔纹章",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41910.png",
+              "effect": "携带者获得【摇滚恶魔】特质/职业。",
+              "category": "emblem",
+              "type": "emblem",
+              "typeLabel": "转职纹章",
+              "playRate": 1,
+              "avgPlacement": 4.24,
+              "placementDelta": 0.04,
+              "rawPlayRate": 0.01,
+              "rawAvgRank": 4.24,
+              "rawDelta": 0.04
+            }
+          ],
+          "freq": 0.631,
+          "avgTier": 1.51,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Olaf19",
+          "unitName": "奥拉夫",
+          "items": [
+            {
+              "id": "2044",
+              "key": "MAOMI_2044",
+              "name": "秘法手套",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 0.8,
+              "avgPlacement": 5.36,
+              "placementDelta": 1.16,
+              "rawPlayRate": 0.008,
+              "rawAvgRank": 5.36,
+              "rawDelta": 1.16
+            },
+            {
+              "id": "2028",
+              "key": "MAOMI_2028",
+              "name": "石像鬼石板甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 0.7000000000000001,
+              "avgPlacement": 6.31,
+              "placementDelta": 2.1,
+              "rawPlayRate": 0.007,
+              "rawAvgRank": 6.31,
+              "rawDelta": 2.1
+            }
+          ],
+          "freq": 0.884,
+          "avgTier": 1.76,
+          "isCarry": false,
+          "isTank": false
+        }
+      ],
+      "traits": [
+        {
+          "key": "533",
+          "name": "探戈",
+          "count": 1,
+          "breakpoint": 1,
+          "level": 1,
+          "numList": "1",
+          "style": 5,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_tango.png",
+          "desc": "【崔斯特】将相距最近的友军标记为他的【探戈舞伴】。他们燃起激情，获得15%攻击速度。他们的伤害会对敌人们造成持续3秒的1%灼烧效果和33%重伤效果。 灼烧：每秒造成相当于目标一部分最大生命值的真实伤害 重伤：降低受到的治疗量"
+        },
+        {
+          "key": "509",
+          "name": "五杀乐队",
+          "count": 3,
+          "breakpoint": 3,
+          "level": 1,
+          "numList": "3|5|7",
+          "style": 1,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_pentakill.png",
+          "desc": "【五杀乐队】成员获得物理加成和法术加成。 生命值最先低于10%的少量敌人会被终结，并在原地召唤1个己方【恶鬼】。\n(3)15%【物理加成】【法术加成】，2个敌人\n(5)35%【物理加成】【法术加成】，3个敌人\n(7)40%【物理加成】【法术加成】，4个敌人。第一个倒下的敌人转而在原地召唤【铁娘子】40%【物理加成】【法术加成】，开始狂舞！！！！！！！。"
+        },
+        {
+          "key": "511",
+          "name": "摇滚恶魔",
+          "count": 3,
+          "breakpoint": 3,
+          "level": 1,
+          "numList": "3|4|5|7",
+          "style": 1,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_rock.png",
+          "desc": "(3)召唤【地狱偶像】。 |(4)他会治疗相当于【摇滚恶魔】弈子10%造成伤害的生命值。 |(5)施放技能时，他会向最大的敌群发射一道巨型冲击波！ |(7)他每存活3秒，就会向附近的敌人射出2道飞弹，造成相当于【摇滚恶魔】弈子18%造成伤害的魔法伤害。 【地狱偶像】的强度会基于你的【摇滚恶魔】弈子总星级提升。\n(3)召唤【地狱偶像】。\n(4)他会治疗相当于【摇滚恶魔】弈子10%造成伤害的生命值。\n(5)施放技能时，他会向最大的敌群发射一道巨型冲击波！\n(7)他每存活3秒，就会向附近的敌人射出2道飞弹，造成相当于【摇滚恶魔】弈子18%造成伤害的魔法伤害。 【地狱偶像】的强度会基于你的【摇滚恶魔】弈子总星级提升。"
+        },
+        {
+          "key": "352",
+          "name": "法师",
+          "count": 2,
+          "breakpoint": 2,
+          "level": 1,
+          "numList": "2|4|6",
+          "style": 1,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_arcanist.png",
+          "desc": "你的队伍获得法术加成，【法师】获得更多。\n(2)12%【法术加成】，【法师】获得25%【法术加成】\n(4)18%【法术加成】，【法师】获得50%【法术加成】\n(6)35%【法术加成】，【法师】获得80%【法术加成】"
+        },
+        {
+          "key": "365",
+          "name": "花式射手",
+          "count": 2,
+          "breakpoint": 2,
+          "level": 1,
+          "numList": "2|3|4",
+          "style": 1,
+          "icon": "https://maomitft.com/s19_preview_assets/traits_official/%E8%8A%B1%E5%BC%8F%E5%B0%84%E6%89%8B.png",
+          "desc": "【花式射手】的攻击和技能会弹射。每次弹射会造成相当于一部分前一次伤害的弹射伤害。\n(2)1次弹射；造成前一次伤害的22%\n(3)1次弹射；造成前一次伤害的30%\n(4)2次弹射；造成前一次伤害的30%"
+        },
+        {
+          "key": "506",
+          "name": "爵士乐",
+          "count": 2,
+          "breakpoint": 2,
+          "level": 1,
+          "numList": "2|3|4",
+          "style": 1,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_jazz.png",
+          "desc": "每拥有1个处于激活状态的羁绊(唯一羁绊除外)，你的队伍就会获得额外生命值和伤害增幅。\n(2)1%【生命上限】，1%【伤害加成】\n(3)1.5%【生命上限】，1.5%【伤害加成】\n(4)【爵士乐】弈子额外获得50%该加成。 额外生命值：0.0% 额外伤害加成：0.00%"
+        },
+        {
+          "key": "362",
+          "name": "舞者",
+          "count": 2,
+          "breakpoint": 2,
+          "level": 1,
+          "numList": "2|4|6",
+          "style": 1,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_slayer.png",
+          "desc": "【舞者】获得攻击速度和全能吸血，这些加成基于其已损失生命值，至多提升至100%。\n(2)20%【攻击速度】，8%【全能吸血】\n(4)35%【攻击速度】，10%【全能吸血】\n(6)55%【攻击速度】，12%【全能吸血】"
+        },
+        {
+          "key": "364",
+          "name": "主唱",
+          "count": 2,
+          "breakpoint": 2,
+          "level": 1,
+          "numList": "2|4|6",
+          "style": 1,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_frontman.png",
+          "desc": "你的队伍获得100【生命上限】生命值。【主唱】获得更多(生命值高，肺活量才大……唱歌的【斗士】？)。当他们在战斗中首次施放技能后，该加成还会提升。\n(2)15%【生命上限】，提升至25%【生命上限】\n(4)22%【生命上限】，提升至40%【生命上限】\n(6)35%【生命上限】，提升至60%【生命上限】"
+        },
+        {
+          "key": "357",
+          "name": "主宰",
+          "count": 2,
+          "breakpoint": 2,
+          "level": 1,
+          "numList": "2|4|6",
+          "style": 1,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_juggernaut.png",
+          "desc": "【主宰】获得伤害减免，且基于其已损失生命值而提升。\n(2)18%【伤害减免】至25%【伤害减免】\n(4)28%【伤害减免】至35%【伤害减免】\n(6)35%【伤害减免】至48%【伤害减免】"
+        },
+        {
+          "key": "510",
+          "name": "R&B",
+          "count": 1,
+          "breakpoint": 1,
+          "level": 1,
+          "numList": "1|2",
+          "style": 1,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_rb.png",
+          "desc": "(1)己方弈子沉浸在R&B(节奏布鲁斯)的歌声之中，你的队伍受到的技能伤害减少6%。 |(2)你最强大的那个【梅尔】和【芮尔】会将彼此灵魂相连。【梅尔】受到伤害的70%会转移给【芮尔】。【芮尔】治疗相当于【梅尔】25%造成伤害的生命值。\n(1)己方弈子沉浸在R&B(节奏布鲁斯)的歌声之中，你的队伍受到的技能伤害减少6%。\n(2)你最强大的那个【梅尔】和【芮尔】会将彼此灵魂相连。【梅尔】受到伤害的70%会转移给【芮尔】。【芮尔】治疗相当于【梅尔】25%造成伤害的生命值。"
+        }
+      ],
+      "topAugments": [
+        {
+          "name": "四喜临门",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/goodfourtune2.png",
+          "desc": "开启一个由2星4费弈子组成的商店。你只能购买其中一个。获得16金币。"
+        },
+        {
+          "name": "闪若金鳞",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/allthatshimmers2.png",
+          "desc": "开启一个武器库并选择一个生成金币的神器，并获得1个【装备拆卸器】。"
+        },
+        {
+          "name": "扩展包++",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/boosterpack2.png",
+          "desc": "获得价值26金币的随机弈子。(保证至少一个5费弈子！)  (每个弈子都有小几率拥有全息效果！)"
+        },
+        {
+          "name": "获得28金币",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/windfall2.png",
+          "desc": "获得28金币。"
+        },
+        {
+          "name": "投资+",
+          "rarity": "prismatic",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/invested3.png",
+          "desc": "获得26金币。在每个回合开始时，在50金币之上，每拥有10金币就会获得1次永久的刷新(最多80金币)。"
+        },
+        {
+          "name": "便携锻炉",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/portableforge2.png",
+          "desc": "从4件神器中选出1件。  神器是可以提供独特效果的强力装备。"
+        }
+      ],
+      "conditions": [],
+      "placementDistribution": [],
+      "count": 6016,
+      "avg": 4.204,
+      "pickRate": 4.13,
+      "win": 22.36,
+      "top4": 53.71,
+      "playRate": 0.04126,
+      "score": 3.9657,
+      "sampleRated": true,
+      "insightKey": "",
+      "latestPatchStats": {
+        "count": 4008,
+        "games": 3476,
+        "pick_rate": 0.034,
+        "avg_rank": 3.737,
+        "top4_rate": 0.6115,
+        "win_rate": 0.2682
+      },
+      "detailEarlyBoards": [
+        {
+          "level": 4,
+          "units": [
+            {
+              "id": "11558",
+              "api_name": "奥拉夫",
+              "name": "奥拉夫",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_olaf.png"
+            },
+            {
+              "id": "13557",
+              "api_name": "加里奥",
+              "name": "加里奥",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_galio.png"
+            },
+            {
+              "id": "13563",
+              "api_name": "斯维因",
+              "name": "斯维因",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_swain.png"
+            },
+            {
+              "id": "13566",
+              "api_name": "佛耶戈",
+              "name": "佛耶戈",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_viego.png"
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "units": [
+            {
+              "id": "13557",
+              "api_name": "加里奥",
+              "name": "加里奥",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_galio.png"
+            },
+            {
+              "id": "11558",
+              "api_name": "奥拉夫",
+              "name": "奥拉夫",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_olaf.png"
+            },
+            {
+              "id": "13563",
+              "api_name": "斯维因",
+              "name": "斯维因",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_swain.png"
+            },
+            {
+              "id": "13566",
+              "api_name": "佛耶戈",
+              "name": "佛耶戈",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_viego.png"
+            }
+          ]
+        },
+        {
+          "level": 7,
+          "units": [
+            {
+              "id": "13557",
+              "api_name": "加里奥",
+              "name": "加里奥",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_galio.png"
+            },
+            {
+              "id": "14569",
+              "api_name": "约里克",
+              "name": "约里克",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yorick.png"
+            },
+            {
+              "id": "11558",
+              "api_name": "奥拉夫",
+              "name": "奥拉夫",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_olaf.png"
+            },
+            {
+              "id": "13563",
+              "api_name": "斯维因",
+              "name": "斯维因",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_swain.png"
+            },
+            {
+              "id": "14561",
+              "api_name": "梅尔",
+              "name": "梅尔",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_mel.png"
+            },
+            {
+              "id": "13566",
+              "api_name": "佛耶戈",
+              "name": "佛耶戈",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_viego.png"
+            },
+            {
+              "id": "14564",
+              "api_name": "薇恩",
+              "name": "薇恩",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_vayne.png"
+            }
+          ]
+        }
+      ],
+      "gameVersion": "19.2d",
+      "gameCode": "【阵容码】#3五杀乐队·崔斯特&史密奇#MjE5OTc5MzY5MzU0MTQ1MzgxNzk4NTU2MjUwOTQ2"
+    },
+    {
+      "clusterId": "maomi_cfp75g",
+      "rank": 7,
+      "tier": "A",
+      "rawTier": "T1",
+      "title": "4国风·霞&金克丝",
+      "mainTrait": "国风",
+      "carryKey": "DA_Xayah19",
+      "units": [
+        {
+          "key": "DA_Xayah19",
+          "id": "919498",
+          "name": "霞",
+          "cost": 4,
+          "img": "assets/heroes/919498.jpg",
+          "traits": [
+            "国风",
+            "音乐制作人"
+          ],
+          "star": null,
+          "position": "4,7",
+          "isCarry": true,
+          "isSubCarry": false,
+          "isCore": true,
+          "isTank": false,
+          "freq": 0.994,
+          "avgTier": 1.98,
+          "avgItems": 2.47
+        },
+        {
+          "key": "DA_Jinx19",
+          "id": "919222",
+          "name": "金克丝",
+          "cost": 4,
+          "img": "assets/heroes/919222.jpg",
+          "traits": [
+            "离子火花",
+            "音乐制作人"
+          ],
+          "star": null,
+          "position": "4,2",
+          "isCarry": false,
+          "isSubCarry": true,
+          "isCore": true,
+          "isTank": false,
+          "freq": 0.524,
+          "avgTier": 1.9,
+          "avgItems": 2.42
+        },
+        {
+          "key": "DA_Wukong19",
+          "id": "919062",
+          "name": "孙悟空",
+          "cost": 4,
+          "img": "assets/heroes/919062.jpg",
+          "traits": [
+            "国风"
+          ],
+          "star": null,
+          "position": "1,4",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": true,
+          "freq": 0.986,
+          "avgTier": 1.94,
+          "avgItems": 2.29
+        },
+        {
+          "key": "DA_Janna19",
+          "id": "919040",
+          "name": "迦娜",
+          "cost": 5,
+          "img": "assets/heroes/919040.jpg",
+          "traits": [
+            "风仙子",
+            "国风",
+            "天才"
+          ],
+          "star": null,
+          "position": "4,1",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": true,
+          "isTank": false,
+          "freq": 0.858,
+          "avgTier": 1.43,
+          "avgItems": 1.08
+        },
+        {
+          "key": "DA_LeeSin19",
+          "id": "919064",
+          "name": "李青",
+          "cost": 5,
+          "img": "assets/heroes/919064.jpg",
+          "traits": [
+            "国风"
+          ],
+          "star": null,
+          "position": "1,7",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.777,
+          "avgTier": 1.47,
+          "avgItems": 1.17
+        },
+        {
+          "key": "DA_Gwen19",
+          "id": "919887",
+          "name": "格温",
+          "cost": 5,
+          "img": "assets/heroes/919887.jpg",
+          "traits": [
+            "灵罗吉他",
+            "离子火花"
+          ],
+          "star": null,
+          "position": "2,1",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.298,
+          "avgTier": 1.6,
+          "avgItems": 1.3
+        },
+        {
+          "key": "DA_Shyvana19",
+          "id": "919102",
+          "name": "希瓦娜",
+          "cost": 4,
+          "img": "assets/heroes/919102.jpg",
+          "traits": [
+            "离子火花",
+            "主唱"
+          ],
+          "star": null,
+          "position": "2,2",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.49,
+          "avgTier": 1.91,
+          "avgItems": 2.17
+        },
+        {
+          "key": "DA_Lux19",
+          "id": "919099",
+          "name": "拉克丝",
+          "cost": 2,
+          "img": "assets/heroes/919099.jpg",
+          "traits": [
+            "离子火花",
+            "天才"
+          ],
+          "star": null,
+          "position": "2,3",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.098,
+          "avgTier": 1.55,
+          "avgItems": 0.08
+        },
+        {
+          "key": "DA_Elise19",
+          "id": "919060",
+          "name": "伊莉丝",
+          "cost": 1,
+          "img": "assets/heroes/919060.jpg",
+          "traits": [
+            "离子火花",
+            "主唱"
+          ],
+          "star": null,
+          "position": "2,4",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.275,
+          "avgTier": 1.83,
+          "avgItems": 0.1
+        }
+      ],
+      "builds": [
+        {
+          "unitKey": "DA_Xayah19",
+          "unitName": "霞",
+          "items": [
+            {
+              "id": "2001",
+              "key": "MAOMI_2001",
+              "name": "无尽之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 71.89999999999999,
+              "avgPlacement": 4.4,
+              "placementDelta": 0.07,
+              "rawPlayRate": 0.656,
+              "rawAvgRank": 4.28,
+              "rawDelta": 0.14
+            },
+            {
+              "id": "2004",
+              "key": "MAOMI_2004",
+              "name": "朔极之矛",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+              "effect": "每次普攻提供5额外法力值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 37.5,
+              "avgPlacement": 4.47,
+              "placementDelta": 0.14,
+              "rawPlayRate": 0.445,
+              "rawAvgRank": 4.18,
+              "rawDelta": 0.05
+            },
+            {
+              "id": "2037",
+              "key": "MAOMI_2037",
+              "name": "最后的轻语",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
+              "effect": "来自攻击和技能的伤害会对目标施加持续3秒的30%护甲击碎。这个效果不会叠加。  护甲击碎：降低护甲值",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 35.4,
+              "avgPlacement": 4.38,
+              "placementDelta": 0.05,
+              "rawPlayRate": 0.251,
+              "rawAvgRank": 4.37,
+              "rawDelta": 0.24
+            },
+            {
+              "id": "2045",
+              "key": "MAOMI_2045",
+              "name": "锐利之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2045.png",
+              "effect": "从所有来源中获得15%额外物理加成。  额外物理加成：0%",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 15.1,
+              "avgPlacement": 4.26,
+              "placementDelta": -0.07,
+              "rawPlayRate": 0.192,
+              "rawAvgRank": 3.96,
+              "rawDelta": -0.18
+            }
+          ],
+          "freq": 0.994,
+          "avgTier": 1.98,
+          "isCarry": true,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Jinx19",
+          "unitName": "金克丝",
+          "items": [
+            {
+              "id": "2010",
+              "key": "MAOMI_2010",
+              "name": "鬼索的狂暴之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+              "effect": "每秒获得7%可叠加的攻击速度。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 51.1,
+              "avgPlacement": 4.01,
+              "placementDelta": -0.32,
+              "rawPlayRate": 0.75,
+              "rawAvgRank": 3.5,
+              "rawDelta": -0.63
+            },
+            {
+              "id": "2001",
+              "key": "MAOMI_2001",
+              "name": "无尽之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 36.6,
+              "avgPlacement": 3.95,
+              "placementDelta": -0.38,
+              "rawPlayRate": 0.564,
+              "rawAvgRank": 3.25,
+              "rawDelta": -0.88
+            },
+            {
+              "id": "2037",
+              "key": "MAOMI_2037",
+              "name": "最后的轻语",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
+              "effect": "来自攻击和技能的伤害会对目标施加持续3秒的30%护甲击碎。这个效果不会叠加。  护甲击碎：降低护甲值",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 24.9,
+              "avgPlacement": 4.05,
+              "placementDelta": -0.28,
+              "rawPlayRate": 0.29,
+              "rawAvgRank": 3.57,
+              "rawDelta": -0.57
+            },
+            {
+              "id": "2013",
+              "key": "MAOMI_2013",
+              "name": "海妖之怒",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/krakensfury.png",
+              "effect": "攻击提供3.5%可叠加的物理加成，至多至15次攻击。在15次攻击后，获得15%攻击速度。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 7.3999999999999995,
+              "avgPlacement": 3.96,
+              "placementDelta": -0.37,
+              "rawPlayRate": 0.147,
+              "rawAvgRank": 3.54,
+              "rawDelta": -0.59
+            }
+          ],
+          "freq": 0.524,
+          "avgTier": 1.9,
+          "isCarry": true,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Wukong19",
+          "unitName": "孙悟空",
+          "items": [
+            {
+              "id": "2028",
+              "key": "MAOMI_2028",
+              "name": "石像鬼石板甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 55.60000000000001,
+              "avgPlacement": 4.43,
+              "placementDelta": 0.1,
+              "rawPlayRate": 0.551,
+              "rawAvgRank": 4.39,
+              "rawDelta": 0.26
+            },
+            {
+              "id": "2034",
+              "key": "MAOMI_2034",
+              "name": "狂徒铠甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+              "effect": "获得18%最大生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 33.2,
+              "avgPlacement": 4.23,
+              "placementDelta": -0.11,
+              "rawPlayRate": 0.232,
+              "rawAvgRank": 3.97,
+              "rawDelta": -0.16
+            },
+            {
+              "id": "2025",
+              "key": "MAOMI_2025",
+              "name": "振奋盔甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+              "effect": "每秒回复2%已损失生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 29.5,
+              "avgPlacement": 4.34,
+              "placementDelta": 0.01,
+              "rawPlayRate": 0.274,
+              "rawAvgRank": 4.11,
+              "rawDelta": -0.03
+            },
+            {
+              "id": "2023",
+              "key": "MAOMI_2023",
+              "name": "圣盾使的誓约",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2023.png",
+              "effect": "战斗开始时：获得20法力值。  在40%生命值时，获得15法力值和相当于20%最大生命值的护盾值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 8.7,
+              "avgPlacement": 4.32,
+              "placementDelta": -0.01,
+              "rawPlayRate": 0.227,
+              "rawAvgRank": 4.06,
+              "rawDelta": -0.07
+            }
+          ],
+          "freq": 0.986,
+          "avgTier": 1.94,
+          "isCarry": false,
+          "isTank": true
+        },
+        {
+          "unitKey": "DA_Janna19",
+          "unitName": "迦娜",
+          "items": [
+            {
+              "id": "2004",
+              "key": "MAOMI_2004",
+              "name": "朔极之矛",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+              "effect": "每次普攻提供5额外法力值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 24.3,
+              "avgPlacement": 4.05,
+              "placementDelta": -0.28,
+              "rawPlayRate": 0.122,
+              "rawAvgRank": 4.21,
+              "rawDelta": 0.07
+            },
+            {
+              "id": "2038",
+              "key": "MAOMI_2038",
+              "name": "珠光护手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 19.2,
+              "avgPlacement": 4.13,
+              "placementDelta": -0.21,
+              "rawPlayRate": 0.094,
+              "rawAvgRank": 4.15,
+              "rawDelta": 0.02
+            },
+            {
+              "id": "2020",
+              "key": "MAOMI_2020",
+              "name": "莫雷洛秘典",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2020.png",
+              "effect": "攻击和技能的伤害对敌人们造成持续10秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 16.2,
+              "avgPlacement": 4.23,
+              "placementDelta": -0.1,
+              "rawPlayRate": 0.186,
+              "rawAvgRank": 4.15,
+              "rawDelta": 0.02
+            },
+            {
+              "id": "2022",
+              "key": "MAOMI_2022",
+              "name": "蓝霸符",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png",
+              "effect": "战斗开始时：获得10法力值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 15.4,
+              "avgPlacement": 4.14,
+              "placementDelta": -0.19,
+              "rawPlayRate": 0.117,
+              "rawAvgRank": 3.62,
+              "rawDelta": -0.51
+            }
+          ],
+          "freq": 0.858,
+          "avgTier": 1.43,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_LeeSin19",
+          "unitName": "李青",
+          "items": [
+            {
+              "id": "2006",
+              "key": "MAOMI_2006",
+              "name": "汲取剑",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2006.png",
+              "effect": "每场战斗仅触发1次：在50%生命值时，获得相当于25%最大生命值的护盾值。在该效果触发后，获得15%全能汲取，持续至战斗结束。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 15.6,
+              "avgPlacement": 3.66,
+              "placementDelta": -0.67,
+              "rawPlayRate": 0.11,
+              "rawAvgRank": 3.52,
+              "rawDelta": -0.62
+            },
+            {
+              "id": "2044",
+              "key": "MAOMI_2044",
+              "name": "秘法手套",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 13.200000000000001,
+              "avgPlacement": 3.53,
+              "placementDelta": -0.61,
+              "rawPlayRate": 0.132,
+              "rawAvgRank": 3.53,
+              "rawDelta": -0.61
+            },
+            {
+              "id": "2007",
+              "key": "MAOMI_2007",
+              "name": "斯特拉克的挑战护手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png",
+              "effect": "在60%生命值时，获得相当于携带者40%最大生命值的护盾值，在4秒内快速衰减。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 11.200000000000001,
+              "avgPlacement": 3.18,
+              "placementDelta": -1.15,
+              "rawPlayRate": 0.157,
+              "rawAvgRank": 3.47,
+              "rawDelta": -0.67
+            },
+            {
+              "id": "2005",
+              "key": "MAOMI_2005",
+              "name": "夜之锋刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2005.png",
+              "effect": "救主灵刃：在40%生命值时，短暂变为不可被选取状态、摆脱负面效果、并治疗15%已损失生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 8.799999999999999,
+              "avgPlacement": 3.49,
+              "placementDelta": -0.84,
+              "rawPlayRate": 0.097,
+              "rawAvgRank": 2.96,
+              "rawDelta": -1.17
+            }
+          ],
+          "freq": 0.777,
+          "avgTier": 1.47,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Gwen19",
+          "unitName": "格温",
+          "items": [
+            {
+              "id": "2020",
+              "key": "MAOMI_2020",
+              "name": "莫雷洛秘典",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2020.png",
+              "effect": "攻击和技能的伤害对敌人们造成持续10秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 16.6,
+              "avgPlacement": 2.67,
+              "placementDelta": -1.47,
+              "rawPlayRate": 0.166,
+              "rawAvgRank": 2.67,
+              "rawDelta": -1.47
+            },
+            {
+              "id": "2038",
+              "key": "MAOMI_2038",
+              "name": "珠光护手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 15.6,
+              "avgPlacement": 2.69,
+              "placementDelta": -1.44,
+              "rawPlayRate": 0.156,
+              "rawAvgRank": 2.69,
+              "rawDelta": -1.44
+            },
+            {
+              "id": "2044",
+              "key": "MAOMI_2044",
+              "name": "秘法手套",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 14.899999999999999,
+              "avgPlacement": 3.03,
+              "placementDelta": -1.1,
+              "rawPlayRate": 0.149,
+              "rawAvgRank": 3.03,
+              "rawDelta": -1.1
+            },
+            {
+              "id": "2011",
+              "key": "MAOMI_2011",
+              "name": "虚空之杖",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
+              "effect": "攻击和技能伤害都会对目标施加持续5秒的30%魔抗击碎。这个效果不会叠加。  魔抗击碎：降低魔法抗性",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 10.100000000000001,
+              "avgPlacement": 2.83,
+              "placementDelta": -1.31,
+              "rawPlayRate": 0.101,
+              "rawAvgRank": 2.83,
+              "rawDelta": -1.31
+            }
+          ],
+          "freq": 0.298,
+          "avgTier": 1.6,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Shyvana19",
+          "unitName": "希瓦娜",
+          "items": [
+            {
+              "id": "2028",
+              "key": "MAOMI_2028",
+              "name": "石像鬼石板甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 49.9,
+              "avgPlacement": 3.13,
+              "placementDelta": -1.01,
+              "rawPlayRate": 0.499,
+              "rawAvgRank": 3.13,
+              "rawDelta": -1.01
+            },
+            {
+              "id": "2025",
+              "key": "MAOMI_2025",
+              "name": "振奋盔甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+              "effect": "每秒回复2%已损失生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 29.9,
+              "avgPlacement": 3.03,
+              "placementDelta": -1.1,
+              "rawPlayRate": 0.299,
+              "rawAvgRank": 3.03,
+              "rawDelta": -1.1
+            },
+            {
+              "id": "2018",
+              "key": "MAOMI_2018",
+              "name": "冕卫",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/crownguard.png",
+              "effect": "战斗开始时：获得持续8秒的相当于20%最大生命值的护盾值。  携带者获得的所有治疗量和护盾值提升20%。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 22.8,
+              "avgPlacement": 3.5,
+              "placementDelta": -0.63,
+              "rawPlayRate": 0.228,
+              "rawAvgRank": 3.5,
+              "rawDelta": -0.63
+            },
+            {
+              "id": "2034",
+              "key": "MAOMI_2034",
+              "name": "狂徒铠甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+              "effect": "获得18%最大生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 21.4,
+              "avgPlacement": 3,
+              "placementDelta": -1.13,
+              "rawPlayRate": 0.214,
+              "rawAvgRank": 3,
+              "rawDelta": -1.13
+            }
+          ],
+          "freq": 0.49,
+          "avgTier": 1.91,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Lux19",
+          "unitName": "拉克丝",
+          "items": [
+            {
+              "id": "2036",
+              "key": "MAOMI_2036",
+              "name": "金铲铲冠冕",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2036.png",
+              "effect": "你的队伍获得+1最大队伍规模。  在你赢下战斗时，有10%几率掉落1金币。  “……某位英雄的心……”",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 4.6,
+              "avgPlacement": 2.33,
+              "placementDelta": -1.8,
+              "rawPlayRate": 0.046,
+              "rawAvgRank": 2.33,
+              "rawDelta": -1.8
+            },
+            {
+              "id": "2022",
+              "key": "MAOMI_2022",
+              "name": "蓝霸符",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png",
+              "effect": "战斗开始时：获得10法力值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 0.8,
+              "avgPlacement": 4,
+              "placementDelta": -0.13,
+              "rawPlayRate": 0.008,
+              "rawAvgRank": 4,
+              "rawDelta": -0.13
+            }
+          ],
+          "freq": 0.098,
+          "avgTier": 1.55,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Elise19",
+          "unitName": "伊莉丝",
+          "items": [
+            {
+              "id": "2044",
+              "key": "MAOMI_2044",
+              "name": "秘法手套",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 1.6,
+              "avgPlacement": 3.17,
+              "placementDelta": -0.97,
+              "rawPlayRate": 0.016,
+              "rawAvgRank": 3.17,
+              "rawDelta": -0.97
+            },
+            {
+              "id": "2036",
+              "key": "MAOMI_2036",
+              "name": "金铲铲冠冕",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2036.png",
+              "effect": "你的队伍获得+1最大队伍规模。  在你赢下战斗时，有10%几率掉落1金币。  “……某位英雄的心……”",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 1.4000000000000001,
+              "avgPlacement": 3,
+              "placementDelta": -1.13,
+              "rawPlayRate": 0.014,
+              "rawAvgRank": 3,
+              "rawDelta": -1.13
+            }
+          ],
+          "freq": 0.275,
+          "avgTier": 1.83,
+          "isCarry": false,
+          "isTank": false
+        }
+      ],
+      "traits": [
+        {
+          "key": "534",
+          "name": "风仙子",
+          "count": 1,
+          "breakpoint": 1,
+          "level": 1,
+          "numList": "1",
+          "style": 5,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_windblessed.png",
+          "desc": "战斗开始时：你最强大的那个【迦娜】释放一道龙卷风向前推进，将它路径上的敌人击飞1.25/1.75/99秒。"
+        },
+        {
+          "key": "525",
+          "name": "灵罗吉他",
+          "count": 1,
+          "breakpoint": 1,
+          "level": 1,
+          "numList": "1",
+          "style": 5,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_melodicheart.png",
+          "desc": "在战斗的最初12秒，你最强大的那个【格温】会由雾霭所笼罩，无法被选取为普攻的目标。友军在雾霭中时获得10%伤害减免。"
+        },
+        {
+          "key": "503",
+          "name": "国风",
+          "count": 4,
+          "breakpoint": 4,
+          "level": 3,
+          "numList": "2|3|4",
+          "style": 3,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_gufeng.png",
+          "desc": "【国风】弈子获得各种属性，且会基于你的玩家等级提升。\n(2)每级：2%【物理加成】【法术加成】%和2【护甲】【魔法抗性】。\n(3)以及每级：2%【生命上限】。\n(4)在2份【绘卷】中选择1份，【绘卷】能够由【国风】弈子携带。其中1份【绘卷】会开辟通往11级的艰苦卓绝之路——如临深渊，如履薄冰。 属性：0%【物理加成】【法术加成】，0【护甲】【魔法抗性】，0%【生命上限】，0%【生命上限】"
+        },
+        {
+          "key": "513",
+          "name": "离子火花",
+          "count": 5,
+          "breakpoint": 5,
+          "level": 2,
+          "numList": "3|5|7",
+          "style": 2,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_ionicspark.png",
+          "desc": "粉丝们为【离子火花】成员热情应援，每过4秒会送上【礼物】。【离子火花】成员获得生命值。 当你登场【(7)离子火花】时，获得1个【粉丝签名会格】。 如果1个2星【离子火花】成员在战斗开始时位于该格内，他们会为你的专辑签名！\n(3)100【生命上限】；可以回复2%生命值和提供7【攻击速度】%的【信封】\n(5)225【生命上限】；可以提供25%【物理加成】或25%【法术加成】的【专属礼物】\n(7)400【生命上限】；每过2场玩家对战，就会获得金币和1个消耗品！ 下次投喂：2场玩家对战 【零食】会为【离子火花】弈子提供永久属性。"
+        },
+        {
+          "key": "366",
+          "name": "天才",
+          "count": 2,
+          "breakpoint": 2,
+          "level": 1,
+          "numList": "2|3|4|5",
+          "style": 1,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_tradigy.png",
+          "desc": "你的队伍获得1法力回复。【天才】获得更多。\n(2)2【法力回复】\n(3)3【法力回复】\n(4)5【法力回复】\n(5)6【法力回复】；生命值最低的友军治疗自身相当于【天才】10%造成伤害的生命值。"
+        },
+        {
+          "key": "358",
+          "name": "音乐制作人",
+          "count": 2,
+          "breakpoint": 2,
+          "level": 1,
+          "numList": "2|4",
+          "style": 1,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_hitmaker.png",
+          "desc": "【音乐制作人】都是杰出的核心位。【音乐制作人】获得12%物理加成。携带最多装备的【音乐制作人】会变为【金曲制作人】，获得更多物理加成。\n(2)1个【金曲制作人】，20%【物理加成】\n(4)2个【金曲制作人】，45%【物理加成】"
+        },
+        {
+          "key": "364",
+          "name": "主唱",
+          "count": 2,
+          "breakpoint": 2,
+          "level": 1,
+          "numList": "2|4|6",
+          "style": 1,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_frontman.png",
+          "desc": "你的队伍获得100【生命上限】生命值。【主唱】获得更多(生命值高，肺活量才大……唱歌的【斗士】？)。当他们在战斗中首次施放技能后，该加成还会提升。\n(2)15%【生命上限】，提升至25%【生命上限】\n(4)22%【生命上限】，提升至40%【生命上限】\n(6)35%【生命上限】，提升至60%【生命上限】"
+        }
+      ],
+      "topAugments": [
+        {
+          "name": "四喜临门",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/goodfourtune2.png",
+          "desc": "开启一个由2星4费弈子组成的商店。你只能购买其中一个。获得16金币。"
+        },
+        {
+          "name": "我欲成仙",
+          "rarity": "prismatic",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/theimmortaljourney3.png",
+          "desc": "获得1个【霞】，1个【朔极之矛】和10金币。"
+        },
+        {
+          "name": "便携锻炉",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/portableforge2.png",
+          "desc": "从4件神器中选出1件。  神器是可以提供独特效果的强力装备。"
+        },
+        {
+          "name": "光明圣物",
+          "rarity": "prismatic",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/radiantrelics3.png",
+          "desc": "从5件光明武器中选出1件。获得1个【装备拆卸器】。  光明武器是各个成装的超级加强版。"
+        },
+        {
+          "name": "专属定制",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/exclusivecustomization2.png",
+          "desc": "获得1个【幸运装备宝箱】和1个【装备拆卸器】和7金币。  对1个弈子使用【幸运装备宝箱】，即可从1个推荐装备武器库中进行选择！"
+        },
+        {
+          "name": "扩展包++",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/boosterpack2.png",
+          "desc": "获得价值26金币的随机弈子。(保证至少一个5费弈子！)  (每个弈子都有小几率拥有全息效果！)"
+        }
+      ],
+      "conditions": [],
+      "placementDistribution": [],
+      "count": 1333,
+      "avg": 4.134,
+      "pickRate": 0.91,
+      "win": 13.8,
+      "top4": 57.46,
+      "playRate": 0.00914,
+      "score": 3.9696,
+      "sampleRated": true,
+      "insightKey": "maomi_cfp75g",
+      "latestPatchStats": {
+        "count": 1333,
+        "games": 1333,
+        "pick_rate": 0.0113,
+        "avg_rank": 4.265,
+        "top4_rate": 0.5393,
+        "win_rate": 0.1271
+      },
+      "detailEarlyBoards": [
+        {
+          "level": 4,
+          "units": [
+            {
+              "id": "11550",
+              "api_name": "伊莉丝",
+              "name": "伊莉丝",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_elise.png"
+            },
+            {
+              "id": "12560",
+              "api_name": "拉克丝",
+              "name": "拉克丝",
+              "cost": 2,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_lux.png"
+            },
+            {
+              "id": "14566",
+              "api_name": "霞",
+              "name": "霞",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_xayah.png"
+            },
+            {
+              "id": "14565",
+              "api_name": "孙悟空",
+              "name": "孙悟空",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_wukong.png"
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "units": [
+            {
+              "id": "11550",
+              "api_name": "伊莉丝",
+              "name": "伊莉丝",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_elise.png"
+            },
+            {
+              "id": "12560",
+              "api_name": "拉克丝",
+              "name": "拉克丝",
+              "cost": 2,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_lux.png"
+            },
+            {
+              "id": "14566",
+              "api_name": "霞",
+              "name": "霞",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_xayah.png"
+            },
+            {
+              "id": "14565",
+              "api_name": "孙悟空",
+              "name": "孙悟空",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_wukong.png"
+            },
+            {
+              "id": "14557",
+              "api_name": "金克丝",
+              "name": "金克丝",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_jinx.png"
+            },
+            {
+              "id": "14562",
+              "api_name": "希瓦娜",
+              "name": "希瓦娜",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_shyvana.png"
+            }
+          ]
+        },
+        {
+          "level": 7,
+          "units": [
+            {
+              "id": "14566",
+              "api_name": "霞",
+              "name": "霞",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_xayah.png"
+            },
+            {
+              "id": "14565",
+              "api_name": "孙悟空",
+              "name": "孙悟空",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_wukong.png"
+            },
+            {
+              "id": "14557",
+              "api_name": "金克丝",
+              "name": "金克丝",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_jinx.png"
+            },
+            {
+              "id": "14562",
+              "api_name": "希瓦娜",
+              "name": "希瓦娜",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_shyvana.png"
+            },
+            {
+              "id": "11550",
+              "api_name": "伊莉丝",
+              "name": "伊莉丝",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_elise.png"
+            },
+            {
+              "id": "12560",
+              "api_name": "拉克丝",
+              "name": "拉克丝",
+              "cost": 2,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_lux.png"
+            }
+          ]
+        }
+      ],
+      "gameVersion": "19.2d"
+    },
+    {
+      "clusterId": "maomi_1xja32b",
+      "rank": 8,
       "tier": "A",
       "rawTier": "T1",
       "title": "3海之歌·艾希&萨勒芬妮",
@@ -4949,7 +7009,7 @@ window.JCC_LINEUP_DATA = {
           "isCore": true,
           "isTank": false,
           "freq": 0.985,
-          "avgTier": 2.96,
+          "avgTier": 2.97,
           "avgItems": 2.96
         },
         {
@@ -4967,8 +7027,8 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": true,
           "isCore": true,
           "isTank": false,
-          "freq": 0.843,
-          "avgTier": 2.58,
+          "freq": 0.832,
+          "avgTier": 2.6,
           "avgItems": 2.22
         },
         {
@@ -4988,8 +7048,8 @@ window.JCC_LINEUP_DATA = {
           "isCore": false,
           "isTank": true,
           "freq": 0.989,
-          "avgTier": 2.93,
-          "avgItems": 2.87
+          "avgTier": 2.94,
+          "avgItems": 2.88
         },
         {
           "key": "DA_Braum19",
@@ -5007,9 +7067,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.961,
-          "avgTier": 1.95,
-          "avgItems": 0.26
+          "freq": 0.959,
+          "avgTier": 1.96,
+          "avgItems": 0.27
         },
         {
           "key": "DA_Galio19",
@@ -5027,8 +7087,8 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.573,
-          "avgTier": 1.52,
+          "freq": 0.582,
+          "avgTier": 1.51,
           "avgItems": 0.07
         },
         {
@@ -5047,7 +7107,7 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.539,
+          "freq": 0.547,
           "avgTier": 1.5,
           "avgItems": 0.19
         },
@@ -5067,9 +7127,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.987,
-          "avgTier": 2.88,
-          "avgItems": 2.07
+          "freq": 0.988,
+          "avgTier": 2.89,
+          "avgItems": 2.1
         },
         {
           "key": "DA_Taric19",
@@ -5087,7 +7147,7 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.975,
+          "freq": 0.974,
           "avgTier": 2.9,
           "avgItems": 0.48
         }
@@ -5109,8 +7169,8 @@ window.JCC_LINEUP_DATA = {
               "playRate": 70.7,
               "avgPlacement": 3.94,
               "placementDelta": -0.04,
-              "rawPlayRate": 0.796,
-              "rawAvgRank": 4.24,
+              "rawPlayRate": 0.807,
+              "rawAvgRank": 4.25,
               "rawDelta": 0.02
             },
             {
@@ -5125,8 +7185,8 @@ window.JCC_LINEUP_DATA = {
               "playRate": 49.2,
               "avgPlacement": 3.76,
               "placementDelta": -0.23,
-              "rawPlayRate": 0.668,
-              "rawAvgRank": 4.26,
+              "rawPlayRate": 0.666,
+              "rawAvgRank": 4.27,
               "rawDelta": 0.04
             },
             {
@@ -5141,9 +7201,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 42.8,
               "avgPlacement": 3.82,
               "placementDelta": -0.16,
-              "rawPlayRate": 0.405,
-              "rawAvgRank": 3.97,
-              "rawDelta": -0.26
+              "rawPlayRate": 0.41,
+              "rawAvgRank": 3.94,
+              "rawDelta": -0.29
             },
             {
               "id": "2013",
@@ -5157,13 +7217,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 37.6,
               "avgPlacement": 4.14,
               "placementDelta": 0.16,
-              "rawPlayRate": 0.315,
-              "rawAvgRank": 4.09,
-              "rawDelta": -0.14
+              "rawPlayRate": 0.312,
+              "rawAvgRank": 4.08,
+              "rawDelta": -0.15
             }
           ],
           "freq": 0.985,
-          "avgTier": 2.96,
+          "avgTier": 2.97,
           "isCarry": true,
           "isTank": false
         },
@@ -5183,8 +7243,8 @@ window.JCC_LINEUP_DATA = {
               "playRate": 40.699999999999996,
               "avgPlacement": 3.4,
               "placementDelta": -0.59,
-              "rawPlayRate": 0.541,
-              "rawAvgRank": 4.06,
+              "rawPlayRate": 0.544,
+              "rawAvgRank": 4.07,
               "rawDelta": -0.16
             },
             {
@@ -5199,9 +7259,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 34,
               "avgPlacement": 3.86,
               "placementDelta": -0.12,
-              "rawPlayRate": 0.186,
-              "rawAvgRank": 3.8,
-              "rawDelta": -0.43
+              "rawPlayRate": 0.184,
+              "rawAvgRank": 3.78,
+              "rawDelta": -0.45
             },
             {
               "id": "2011",
@@ -5231,13 +7291,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 15.6,
               "avgPlacement": 3.7,
               "placementDelta": -0.28,
-              "rawPlayRate": 0.203,
-              "rawAvgRank": 4.16,
-              "rawDelta": -0.07
+              "rawPlayRate": 0.2,
+              "rawAvgRank": 4.19,
+              "rawDelta": -0.04
             }
           ],
-          "freq": 0.843,
-          "avgTier": 2.58,
+          "freq": 0.832,
+          "avgTier": 2.6,
           "isCarry": true,
           "isTank": false
         },
@@ -5257,9 +7317,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 48.4,
               "avgPlacement": 3.71,
               "placementDelta": -0.28,
-              "rawPlayRate": 0.749,
-              "rawAvgRank": 4.04,
-              "rawDelta": -0.19
+              "rawPlayRate": 0.751,
+              "rawAvgRank": 4.05,
+              "rawDelta": -0.18
             },
             {
               "id": "2025",
@@ -5273,9 +7333,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 29.299999999999997,
               "avgPlacement": 3.67,
               "placementDelta": -0.32,
-              "rawPlayRate": 0.406,
-              "rawAvgRank": 4.09,
-              "rawDelta": -0.13
+              "rawPlayRate": 0.409,
+              "rawAvgRank": 4.13,
+              "rawDelta": -0.1
             },
             {
               "id": "2018",
@@ -5289,9 +7349,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 18.9,
               "avgPlacement": 3.47,
               "placementDelta": -0.51,
-              "rawPlayRate": 0.262,
-              "rawAvgRank": 4.08,
-              "rawDelta": -0.15
+              "rawPlayRate": 0.257,
+              "rawAvgRank": 4.05,
+              "rawDelta": -0.18
             },
             {
               "id": "2023",
@@ -5305,13 +7365,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 14.099999999999998,
               "avgPlacement": 4.02,
               "placementDelta": 0.03,
-              "rawPlayRate": 0.652,
+              "rawPlayRate": 0.666,
               "rawAvgRank": 4.15,
               "rawDelta": -0.08
             }
           ],
           "freq": 0.989,
-          "avgTier": 2.93,
+          "avgTier": 2.94,
           "isCarry": false,
           "isTank": true
         },
@@ -5329,11 +7389,11 @@ window.JCC_LINEUP_DATA = {
               "type": "standard",
               "typeLabel": "成型装备",
               "playRate": 5.1,
-              "avgPlacement": 4.2,
-              "placementDelta": -0.03,
+              "avgPlacement": 4.18,
+              "placementDelta": -0.05,
               "rawPlayRate": 0.051,
-              "rawAvgRank": 4.2,
-              "rawDelta": -0.03
+              "rawAvgRank": 4.18,
+              "rawDelta": -0.05
             },
             {
               "id": "2032",
@@ -5348,12 +7408,12 @@ window.JCC_LINEUP_DATA = {
               "avgPlacement": 3.29,
               "placementDelta": -0.7,
               "rawPlayRate": 0.031,
-              "rawAvgRank": 3.78,
-              "rawDelta": -0.45
+              "rawAvgRank": 3.7,
+              "rawDelta": -0.53
             }
           ],
-          "freq": 0.961,
-          "avgTier": 1.95,
+          "freq": 0.959,
+          "avgTier": 1.96,
           "isCarry": false,
           "isTank": false
         },
@@ -5370,12 +7430,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 1.4000000000000001,
-              "avgPlacement": 3.25,
-              "placementDelta": -0.98,
-              "rawPlayRate": 0.014,
-              "rawAvgRank": 3.25,
-              "rawDelta": -0.98
+              "playRate": 1.5,
+              "avgPlacement": 3.15,
+              "placementDelta": -1.08,
+              "rawPlayRate": 0.015,
+              "rawAvgRank": 3.15,
+              "rawDelta": -1.08
             },
             {
               "id": "2032",
@@ -5387,15 +7447,15 @@ window.JCC_LINEUP_DATA = {
               "type": "standard",
               "typeLabel": "成型装备",
               "playRate": 0.7000000000000001,
-              "avgPlacement": 2.94,
-              "placementDelta": -1.29,
+              "avgPlacement": 3.09,
+              "placementDelta": -1.14,
               "rawPlayRate": 0.007,
-              "rawAvgRank": 2.94,
-              "rawDelta": -1.29
+              "rawAvgRank": 3.09,
+              "rawDelta": -1.14
             }
           ],
-          "freq": 0.573,
-          "avgTier": 1.52,
+          "freq": 0.582,
+          "avgTier": 1.51,
           "isCarry": false,
           "isTank": false
         },
@@ -5415,9 +7475,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 3.2,
               "avgPlacement": 3.2,
               "placementDelta": -0.79,
-              "rawPlayRate": 0.034,
-              "rawAvgRank": 4.1,
-              "rawDelta": -0.13
+              "rawPlayRate": 0.035,
+              "rawAvgRank": 4.04,
+              "rawDelta": -0.19
             },
             {
               "id": "2037",
@@ -5431,12 +7491,12 @@ window.JCC_LINEUP_DATA = {
               "playRate": 3.2,
               "avgPlacement": 2.6,
               "placementDelta": -1.39,
-              "rawPlayRate": 0.023,
-              "rawAvgRank": 3.61,
-              "rawDelta": -0.62
+              "rawPlayRate": 0.024,
+              "rawAvgRank": 3.64,
+              "rawDelta": -0.59
             }
           ],
-          "freq": 0.539,
+          "freq": 0.547,
           "avgTier": 1.5,
           "isCarry": false,
           "isTank": false
@@ -5457,9 +7517,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 16.7,
               "avgPlacement": 3.67,
               "placementDelta": -0.31,
-              "rawPlayRate": 0.343,
-              "rawAvgRank": 3.75,
-              "rawDelta": -0.48
+              "rawPlayRate": 0.348,
+              "rawAvgRank": 3.76,
+              "rawDelta": -0.47
             },
             {
               "id": "2012",
@@ -5473,9 +7533,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 15.6,
               "avgPlacement": 3.39,
               "placementDelta": -0.59,
-              "rawPlayRate": 0.225,
-              "rawAvgRank": 3.49,
-              "rawDelta": -0.74
+              "rawPlayRate": 0.23,
+              "rawAvgRank": 3.5,
+              "rawDelta": -0.73
             },
             {
               "id": "2032",
@@ -5489,9 +7549,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 11.899999999999999,
               "avgPlacement": 3.5,
               "placementDelta": -0.49,
-              "rawPlayRate": 0.269,
-              "rawAvgRank": 3.82,
-              "rawDelta": -0.41
+              "rawPlayRate": 0.271,
+              "rawAvgRank": 3.85,
+              "rawDelta": -0.38
             },
             {
               "id": "2006",
@@ -5505,13 +7565,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 11,
               "avgPlacement": 3.2,
               "placementDelta": -0.79,
-              "rawPlayRate": 0.195,
-              "rawAvgRank": 3.64,
-              "rawDelta": -0.59
+              "rawPlayRate": 0.203,
+              "rawAvgRank": 3.71,
+              "rawDelta": -0.52
             }
           ],
-          "freq": 0.987,
-          "avgTier": 2.88,
+          "freq": 0.988,
+          "avgTier": 2.89,
           "isCarry": false,
           "isTank": false
         },
@@ -5528,12 +7588,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 12,
-              "avgPlacement": 4,
-              "placementDelta": -0.23,
-              "rawPlayRate": 0.12,
-              "rawAvgRank": 4,
-              "rawDelta": -0.23
+              "playRate": 11.799999999999999,
+              "avgPlacement": 4.02,
+              "placementDelta": -0.21,
+              "rawPlayRate": 0.118,
+              "rawAvgRank": 4.02,
+              "rawDelta": -0.21
             },
             {
               "id": "2032",
@@ -5548,11 +7608,11 @@ window.JCC_LINEUP_DATA = {
               "avgPlacement": 3.59,
               "placementDelta": -0.39,
               "rawPlayRate": 0.076,
-              "rawAvgRank": 3.82,
-              "rawDelta": -0.41
+              "rawAvgRank": 3.83,
+              "rawDelta": -0.4
             }
           ],
-          "freq": 0.975,
+          "freq": 0.974,
           "avgTier": 2.9,
           "isCarry": false,
           "isTank": false
@@ -5677,22 +7737,22 @@ window.JCC_LINEUP_DATA = {
       ],
       "conditions": [],
       "placementDistribution": [],
-      "count": 16445,
-      "avg": 4.229,
-      "pickRate": 11.95,
-      "win": 12.48,
-      "top4": 55.62,
-      "playRate": 0.1195,
-      "score": 3.9891,
+      "count": 15688,
+      "avg": 4.23,
+      "pickRate": 10.76,
+      "win": 11.96,
+      "top4": 55.88,
+      "playRate": 0.10759,
+      "score": 3.9899,
       "sampleRated": true,
       "insightKey": "maomi_1xja32b",
       "latestPatchStats": {
-        "count": 6777,
-        "games": 6225,
-        "pick_rate": 0.0805,
-        "avg_rank": 4.305,
-        "top4_rate": 0.5454,
-        "win_rate": 0.1111
+        "count": 9280,
+        "games": 8544,
+        "pick_rate": 0.0787,
+        "avg_rank": 4.322,
+        "top4_rate": 0.5422,
+        "win_rate": 0.1092
       },
       "detailEarlyBoards": [
         {
@@ -5834,1055 +7894,11 @@ window.JCC_LINEUP_DATA = {
       "gameCode": "【阵容码】#3海之歌·艾希&萨勒芬妮#MTEwMDk0ODk4ODU5Mjg1NDAxNzk2OTc0Mjc5NjY5"
     },
     {
-      "clusterId": "maomi_cfp75g",
-      "rank": 7,
-      "tier": "A",
-      "rawTier": "T1",
-      "title": "4国风·霞&金克丝",
-      "mainTrait": "国风",
-      "carryKey": "DA_Xayah19",
-      "units": [
-        {
-          "key": "DA_Xayah19",
-          "id": "919498",
-          "name": "霞",
-          "cost": 4,
-          "img": "assets/heroes/919498.jpg",
-          "traits": [
-            "国风",
-            "音乐制作人"
-          ],
-          "star": null,
-          "position": "4,7",
-          "isCarry": true,
-          "isSubCarry": false,
-          "isCore": true,
-          "isTank": false,
-          "freq": 0.993,
-          "avgTier": 1.98,
-          "avgItems": 2.46
-        },
-        {
-          "key": "DA_Jinx19",
-          "id": "919222",
-          "name": "金克丝",
-          "cost": 4,
-          "img": "assets/heroes/919222.jpg",
-          "traits": [
-            "离子火花",
-            "音乐制作人"
-          ],
-          "star": null,
-          "position": "4,2",
-          "isCarry": false,
-          "isSubCarry": true,
-          "isCore": true,
-          "isTank": false,
-          "freq": 0.53,
-          "avgTier": 1.91,
-          "avgItems": 2.45
-        },
-        {
-          "key": "DA_Wukong19",
-          "id": "919062",
-          "name": "孙悟空",
-          "cost": 4,
-          "img": "assets/heroes/919062.jpg",
-          "traits": [
-            "国风"
-          ],
-          "star": null,
-          "position": "1,4",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": true,
-          "freq": 0.987,
-          "avgTier": 1.94,
-          "avgItems": 2.29
-        },
-        {
-          "key": "DA_Janna19",
-          "id": "919040",
-          "name": "迦娜",
-          "cost": 5,
-          "img": "assets/heroes/919040.jpg",
-          "traits": [
-            "风仙子",
-            "国风",
-            "天才"
-          ],
-          "star": null,
-          "position": "4,1",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": true,
-          "isTank": false,
-          "freq": 0.857,
-          "avgTier": 1.43,
-          "avgItems": 1.11
-        },
-        {
-          "key": "DA_LeeSin19",
-          "id": "919064",
-          "name": "李青",
-          "cost": 5,
-          "img": "assets/heroes/919064.jpg",
-          "traits": [
-            "国风"
-          ],
-          "star": null,
-          "position": "1,7",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.783,
-          "avgTier": 1.47,
-          "avgItems": 1.15
-        },
-        {
-          "key": "DA_Gwen19",
-          "id": "919887",
-          "name": "格温",
-          "cost": 5,
-          "img": "assets/heroes/919887.jpg",
-          "traits": [
-            "灵罗吉他",
-            "离子火花"
-          ],
-          "star": null,
-          "position": "2,1",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.309,
-          "avgTier": 1.61,
-          "avgItems": 1.28
-        },
-        {
-          "key": "DA_Shyvana19",
-          "id": "919102",
-          "name": "希瓦娜",
-          "cost": 4,
-          "img": "assets/heroes/919102.jpg",
-          "traits": [
-            "离子火花",
-            "主唱"
-          ],
-          "star": null,
-          "position": "2,2",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.495,
-          "avgTier": 1.91,
-          "avgItems": 2.17
-        },
-        {
-          "key": "DA_Lux19",
-          "id": "919099",
-          "name": "拉克丝",
-          "cost": 2,
-          "img": "assets/heroes/919099.jpg",
-          "traits": [
-            "离子火花",
-            "天才"
-          ],
-          "star": null,
-          "position": "2,3",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.103,
-          "avgTier": 1.5,
-          "avgItems": 0.05
-        },
-        {
-          "key": "DA_Elise19",
-          "id": "919060",
-          "name": "伊莉丝",
-          "cost": 1,
-          "img": "assets/heroes/919060.jpg",
-          "traits": [
-            "离子火花",
-            "主唱"
-          ],
-          "star": null,
-          "position": "2,4",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.286,
-          "avgTier": 1.83,
-          "avgItems": 0.07
-        }
-      ],
-      "builds": [
-        {
-          "unitKey": "DA_Xayah19",
-          "unitName": "霞",
-          "items": [
-            {
-              "id": "2001",
-              "key": "MAOMI_2001",
-              "name": "无尽之刃",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
-              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 71.89999999999999,
-              "avgPlacement": 4.4,
-              "placementDelta": 0.07,
-              "rawPlayRate": 0.649,
-              "rawAvgRank": 4.31,
-              "rawDelta": 0.15
-            },
-            {
-              "id": "2004",
-              "key": "MAOMI_2004",
-              "name": "朔极之矛",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
-              "effect": "每次普攻提供5额外法力值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 37.5,
-              "avgPlacement": 4.47,
-              "placementDelta": 0.14,
-              "rawPlayRate": 0.442,
-              "rawAvgRank": 4.26,
-              "rawDelta": 0.1
-            },
-            {
-              "id": "2037",
-              "key": "MAOMI_2037",
-              "name": "最后的轻语",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
-              "effect": "来自攻击和技能的伤害会对目标施加持续3秒的30%护甲击碎。这个效果不会叠加。  护甲击碎：降低护甲值",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 35.4,
-              "avgPlacement": 4.38,
-              "placementDelta": 0.05,
-              "rawPlayRate": 0.25,
-              "rawAvgRank": 4.21,
-              "rawDelta": 0.04
-            },
-            {
-              "id": "2045",
-              "key": "MAOMI_2045",
-              "name": "锐利之刃",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2045.png",
-              "effect": "从所有来源中获得15%额外物理加成。  额外物理加成：0%",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 15.1,
-              "avgPlacement": 4.26,
-              "placementDelta": -0.07,
-              "rawPlayRate": 0.205,
-              "rawAvgRank": 4.11,
-              "rawDelta": -0.06
-            }
-          ],
-          "freq": 0.993,
-          "avgTier": 1.98,
-          "isCarry": true,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Jinx19",
-          "unitName": "金克丝",
-          "items": [
-            {
-              "id": "2010",
-              "key": "MAOMI_2010",
-              "name": "鬼索的狂暴之刃",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
-              "effect": "每秒获得7%可叠加的攻击速度。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 51.1,
-              "avgPlacement": 4.01,
-              "placementDelta": -0.32,
-              "rawPlayRate": 0.767,
-              "rawAvgRank": 3.47,
-              "rawDelta": -0.69
-            },
-            {
-              "id": "2001",
-              "key": "MAOMI_2001",
-              "name": "无尽之刃",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
-              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 36.6,
-              "avgPlacement": 3.95,
-              "placementDelta": -0.38,
-              "rawPlayRate": 0.563,
-              "rawAvgRank": 3.23,
-              "rawDelta": -0.94
-            },
-            {
-              "id": "2037",
-              "key": "MAOMI_2037",
-              "name": "最后的轻语",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
-              "effect": "来自攻击和技能的伤害会对目标施加持续3秒的30%护甲击碎。这个效果不会叠加。  护甲击碎：降低护甲值",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 24.9,
-              "avgPlacement": 4.05,
-              "placementDelta": -0.28,
-              "rawPlayRate": 0.284,
-              "rawAvgRank": 3.65,
-              "rawDelta": -0.52
-            },
-            {
-              "id": "2013",
-              "key": "MAOMI_2013",
-              "name": "海妖之怒",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/krakensfury.png",
-              "effect": "攻击提供3.5%可叠加的物理加成，至多至15次攻击。在15次攻击后，获得15%攻击速度。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 7.3999999999999995,
-              "avgPlacement": 3.96,
-              "placementDelta": -0.37,
-              "rawPlayRate": 0.152,
-              "rawAvgRank": 3.52,
-              "rawDelta": -0.64
-            }
-          ],
-          "freq": 0.53,
-          "avgTier": 1.91,
-          "isCarry": true,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Wukong19",
-          "unitName": "孙悟空",
-          "items": [
-            {
-              "id": "2028",
-              "key": "MAOMI_2028",
-              "name": "石像鬼石板甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
-              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 55.60000000000001,
-              "avgPlacement": 4.43,
-              "placementDelta": 0.1,
-              "rawPlayRate": 0.543,
-              "rawAvgRank": 4.51,
-              "rawDelta": 0.35
-            },
-            {
-              "id": "2034",
-              "key": "MAOMI_2034",
-              "name": "狂徒铠甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
-              "effect": "获得18%最大生命值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 33.2,
-              "avgPlacement": 4.23,
-              "placementDelta": -0.11,
-              "rawPlayRate": 0.236,
-              "rawAvgRank": 3.95,
-              "rawDelta": -0.21
-            },
-            {
-              "id": "2025",
-              "key": "MAOMI_2025",
-              "name": "振奋盔甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
-              "effect": "每秒回复2%已损失生命值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 29.5,
-              "avgPlacement": 4.34,
-              "placementDelta": 0.01,
-              "rawPlayRate": 0.268,
-              "rawAvgRank": 4.08,
-              "rawDelta": -0.08
-            },
-            {
-              "id": "2023",
-              "key": "MAOMI_2023",
-              "name": "圣盾使的誓约",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2023.png",
-              "effect": "战斗开始时：获得20法力值。  在40%生命值时，获得15法力值和相当于20%最大生命值的护盾值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 8.7,
-              "avgPlacement": 4.32,
-              "placementDelta": -0.01,
-              "rawPlayRate": 0.231,
-              "rawAvgRank": 4.11,
-              "rawDelta": -0.05
-            }
-          ],
-          "freq": 0.987,
-          "avgTier": 1.94,
-          "isCarry": false,
-          "isTank": true
-        },
-        {
-          "unitKey": "DA_Janna19",
-          "unitName": "迦娜",
-          "items": [
-            {
-              "id": "2004",
-              "key": "MAOMI_2004",
-              "name": "朔极之矛",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
-              "effect": "每次普攻提供5额外法力值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 24.3,
-              "avgPlacement": 4.05,
-              "placementDelta": -0.28,
-              "rawPlayRate": 0.119,
-              "rawAvgRank": 4.36,
-              "rawDelta": 0.2
-            },
-            {
-              "id": "2038",
-              "key": "MAOMI_2038",
-              "name": "珠光护手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
-              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 19.2,
-              "avgPlacement": 4.13,
-              "placementDelta": -0.21,
-              "rawPlayRate": 0.097,
-              "rawAvgRank": 4.08,
-              "rawDelta": -0.09
-            },
-            {
-              "id": "2020",
-              "key": "MAOMI_2020",
-              "name": "莫雷洛秘典",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2020.png",
-              "effect": "攻击和技能的伤害对敌人们造成持续10秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 16.2,
-              "avgPlacement": 4.23,
-              "placementDelta": -0.1,
-              "rawPlayRate": 0.187,
-              "rawAvgRank": 4.24,
-              "rawDelta": 0.08
-            },
-            {
-              "id": "2022",
-              "key": "MAOMI_2022",
-              "name": "蓝霸符",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png",
-              "effect": "战斗开始时：获得10法力值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 15.4,
-              "avgPlacement": 4.14,
-              "placementDelta": -0.19,
-              "rawPlayRate": 0.113,
-              "rawAvgRank": 3.41,
-              "rawDelta": -0.76
-            }
-          ],
-          "freq": 0.857,
-          "avgTier": 1.43,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_LeeSin19",
-          "unitName": "李青",
-          "items": [
-            {
-              "id": "2006",
-              "key": "MAOMI_2006",
-              "name": "汲取剑",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2006.png",
-              "effect": "每场战斗仅触发1次：在50%生命值时，获得相当于25%最大生命值的护盾值。在该效果触发后，获得15%全能汲取，持续至战斗结束。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 15.6,
-              "avgPlacement": 3.66,
-              "placementDelta": -0.67,
-              "rawPlayRate": 0.115,
-              "rawAvgRank": 3.39,
-              "rawDelta": -0.77
-            },
-            {
-              "id": "2044",
-              "key": "MAOMI_2044",
-              "name": "秘法手套",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
-              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 12.8,
-              "avgPlacement": 3.7,
-              "placementDelta": -0.46,
-              "rawPlayRate": 0.128,
-              "rawAvgRank": 3.7,
-              "rawDelta": -0.46
-            },
-            {
-              "id": "2007",
-              "key": "MAOMI_2007",
-              "name": "斯特拉克的挑战护手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png",
-              "effect": "在60%生命值时，获得相当于携带者40%最大生命值的护盾值，在4秒内快速衰减。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 11.200000000000001,
-              "avgPlacement": 3.18,
-              "placementDelta": -1.15,
-              "rawPlayRate": 0.157,
-              "rawAvgRank": 3.33,
-              "rawDelta": -0.84
-            },
-            {
-              "id": "2005",
-              "key": "MAOMI_2005",
-              "name": "夜之锋刃",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2005.png",
-              "effect": "救主灵刃：在40%生命值时，短暂变为不可被选取状态、摆脱负面效果、并治疗15%已损失生命值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 8.799999999999999,
-              "avgPlacement": 3.49,
-              "placementDelta": -0.84,
-              "rawPlayRate": 0.091,
-              "rawAvgRank": 3.07,
-              "rawDelta": -1.1
-            }
-          ],
-          "freq": 0.783,
-          "avgTier": 1.47,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Gwen19",
-          "unitName": "格温",
-          "items": [
-            {
-              "id": "2038",
-              "key": "MAOMI_2038",
-              "name": "珠光护手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
-              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 15.5,
-              "avgPlacement": 2.64,
-              "placementDelta": -1.53,
-              "rawPlayRate": 0.155,
-              "rawAvgRank": 2.64,
-              "rawDelta": -1.53
-            },
-            {
-              "id": "2044",
-              "key": "MAOMI_2044",
-              "name": "秘法手套",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
-              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 14.499999999999998,
-              "avgPlacement": 2.96,
-              "placementDelta": -1.2,
-              "rawPlayRate": 0.145,
-              "rawAvgRank": 2.96,
-              "rawDelta": -1.2
-            },
-            {
-              "id": "2020",
-              "key": "MAOMI_2020",
-              "name": "莫雷洛秘典",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2020.png",
-              "effect": "攻击和技能的伤害对敌人们造成持续10秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 14.000000000000002,
-              "avgPlacement": 2.6,
-              "placementDelta": -1.56,
-              "rawPlayRate": 0.14,
-              "rawAvgRank": 2.6,
-              "rawDelta": -1.56
-            },
-            {
-              "id": "2011",
-              "key": "MAOMI_2011",
-              "name": "虚空之杖",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
-              "effect": "攻击和技能伤害都会对目标施加持续5秒的30%魔抗击碎。这个效果不会叠加。  魔抗击碎：降低魔法抗性",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 11.200000000000001,
-              "avgPlacement": 2.8,
-              "placementDelta": -1.37,
-              "rawPlayRate": 0.112,
-              "rawAvgRank": 2.8,
-              "rawDelta": -1.37
-            }
-          ],
-          "freq": 0.309,
-          "avgTier": 1.61,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Shyvana19",
-          "unitName": "希瓦娜",
-          "items": [
-            {
-              "id": "2028",
-              "key": "MAOMI_2028",
-              "name": "石像鬼石板甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
-              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 49.1,
-              "avgPlacement": 3.15,
-              "placementDelta": -1.02,
-              "rawPlayRate": 0.491,
-              "rawAvgRank": 3.15,
-              "rawDelta": -1.02
-            },
-            {
-              "id": "2025",
-              "key": "MAOMI_2025",
-              "name": "振奋盔甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
-              "effect": "每秒回复2%已损失生命值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 31.3,
-              "avgPlacement": 3.1,
-              "placementDelta": -1.07,
-              "rawPlayRate": 0.313,
-              "rawAvgRank": 3.1,
-              "rawDelta": -1.07
-            },
-            {
-              "id": "2018",
-              "key": "MAOMI_2018",
-              "name": "冕卫",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/crownguard.png",
-              "effect": "战斗开始时：获得持续8秒的相当于20%最大生命值的护盾值。  携带者获得的所有治疗量和护盾值提升20%。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 22.900000000000002,
-              "avgPlacement": 3.58,
-              "placementDelta": -0.59,
-              "rawPlayRate": 0.229,
-              "rawAvgRank": 3.58,
-              "rawDelta": -0.59
-            },
-            {
-              "id": "2034",
-              "key": "MAOMI_2034",
-              "name": "狂徒铠甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
-              "effect": "获得18%最大生命值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 21.9,
-              "avgPlacement": 3.09,
-              "placementDelta": -1.08,
-              "rawPlayRate": 0.219,
-              "rawAvgRank": 3.09,
-              "rawDelta": -1.08
-            }
-          ],
-          "freq": 0.495,
-          "avgTier": 1.91,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Lux19",
-          "unitName": "拉克丝",
-          "items": [
-            {
-              "id": "2036",
-              "key": "MAOMI_2036",
-              "name": "金铲铲冠冕",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2036.png",
-              "effect": "你的队伍获得+1最大队伍规模。  在你赢下战斗时，有10%几率掉落1金币。  “……某位英雄的心……”",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 4.6,
-              "avgPlacement": 2.67,
-              "placementDelta": -1.5,
-              "rawPlayRate": 0.046,
-              "rawAvgRank": 2.67,
-              "rawDelta": -1.5
-            }
-          ],
-          "freq": 0.103,
-          "avgTier": 1.5,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Elise19",
-          "unitName": "伊莉丝",
-          "items": [
-            {
-              "id": "2036",
-              "key": "MAOMI_2036",
-              "name": "金铲铲冠冕",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2036.png",
-              "effect": "你的队伍获得+1最大队伍规模。  在你赢下战斗时，有10%几率掉落1金币。  “……某位英雄的心……”",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 1.4000000000000001,
-              "avgPlacement": 3,
-              "placementDelta": -1.16,
-              "rawPlayRate": 0.014,
-              "rawAvgRank": 3,
-              "rawDelta": -1.16
-            },
-            {
-              "id": "2044",
-              "key": "MAOMI_2044",
-              "name": "秘法手套",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
-              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 1.0999999999999999,
-              "avgPlacement": 2.5,
-              "placementDelta": -1.66,
-              "rawPlayRate": 0.011,
-              "rawAvgRank": 2.5,
-              "rawDelta": -1.66
-            }
-          ],
-          "freq": 0.286,
-          "avgTier": 1.83,
-          "isCarry": false,
-          "isTank": false
-        }
-      ],
-      "traits": [
-        {
-          "key": "534",
-          "name": "风仙子",
-          "count": 1,
-          "breakpoint": 1,
-          "level": 1,
-          "numList": "1",
-          "style": 5,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_windblessed.png",
-          "desc": "战斗开始时：你最强大的那个【迦娜】释放一道龙卷风向前推进，将它路径上的敌人击飞1.25/1.75/99秒。"
-        },
-        {
-          "key": "525",
-          "name": "灵罗吉他",
-          "count": 1,
-          "breakpoint": 1,
-          "level": 1,
-          "numList": "1",
-          "style": 5,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_melodicheart.png",
-          "desc": "在战斗的最初12秒，你最强大的那个【格温】会由雾霭所笼罩，无法被选取为普攻的目标。友军在雾霭中时获得10%伤害减免。"
-        },
-        {
-          "key": "503",
-          "name": "国风",
-          "count": 4,
-          "breakpoint": 4,
-          "level": 3,
-          "numList": "2|3|4",
-          "style": 3,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_gufeng.png",
-          "desc": "【国风】弈子获得各种属性，且会基于你的玩家等级提升。\n(2)每级：2%【物理加成】【法术加成】%和2【护甲】【魔法抗性】。\n(3)以及每级：2%【生命上限】。\n(4)在2份【绘卷】中选择1份，【绘卷】能够由【国风】弈子携带。其中1份【绘卷】会开辟通往11级的艰苦卓绝之路——如临深渊，如履薄冰。 属性：0%【物理加成】【法术加成】，0【护甲】【魔法抗性】，0%【生命上限】，0%【生命上限】"
-        },
-        {
-          "key": "513",
-          "name": "离子火花",
-          "count": 5,
-          "breakpoint": 5,
-          "level": 2,
-          "numList": "3|5|7",
-          "style": 2,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_ionicspark.png",
-          "desc": "粉丝们为【离子火花】成员热情应援，每过4秒会送上【礼物】。【离子火花】成员获得生命值。 当你登场【(7)离子火花】时，获得1个【粉丝签名会格】。 如果1个2星【离子火花】成员在战斗开始时位于该格内，他们会为你的专辑签名！\n(3)100【生命上限】；可以回复2%生命值和提供7【攻击速度】%的【信封】\n(5)225【生命上限】；可以提供25%【物理加成】或25%【法术加成】的【专属礼物】\n(7)400【生命上限】；每过2场玩家对战，就会获得金币和1个消耗品！ 下次投喂：2场玩家对战 【零食】会为【离子火花】弈子提供永久属性。"
-        },
-        {
-          "key": "366",
-          "name": "天才",
-          "count": 2,
-          "breakpoint": 2,
-          "level": 1,
-          "numList": "2|3|4|5",
-          "style": 1,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_tradigy.png",
-          "desc": "你的队伍获得1法力回复。【天才】获得更多。\n(2)2【法力回复】\n(3)3【法力回复】\n(4)5【法力回复】\n(5)6【法力回复】；生命值最低的友军治疗自身相当于【天才】10%造成伤害的生命值。"
-        },
-        {
-          "key": "358",
-          "name": "音乐制作人",
-          "count": 2,
-          "breakpoint": 2,
-          "level": 1,
-          "numList": "2|4",
-          "style": 1,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_hitmaker.png",
-          "desc": "【音乐制作人】都是杰出的核心位。【音乐制作人】获得12%物理加成。携带最多装备的【音乐制作人】会变为【金曲制作人】，获得更多物理加成。\n(2)1个【金曲制作人】，20%【物理加成】\n(4)2个【金曲制作人】，45%【物理加成】"
-        },
-        {
-          "key": "364",
-          "name": "主唱",
-          "count": 2,
-          "breakpoint": 2,
-          "level": 1,
-          "numList": "2|4|6",
-          "style": 1,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_frontman.png",
-          "desc": "你的队伍获得100【生命上限】生命值。【主唱】获得更多(生命值高，肺活量才大……唱歌的【斗士】？)。当他们在战斗中首次施放技能后，该加成还会提升。\n(2)15%【生命上限】，提升至25%【生命上限】\n(4)22%【生命上限】，提升至40%【生命上限】\n(6)35%【生命上限】，提升至60%【生命上限】"
-        }
-      ],
-      "topAugments": [
-        {
-          "name": "我欲成仙",
-          "rarity": "prismatic",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/theimmortaljourney3.png",
-          "desc": "获得1个【霞】，1个【朔极之矛】和10金币。"
-        },
-        {
-          "name": "四喜临门",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/goodfourtune2.png",
-          "desc": "开启一个由2星4费弈子组成的商店。你只能购买其中一个。获得16金币。"
-        },
-        {
-          "name": "便携锻炉",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/portableforge2.png",
-          "desc": "从4件神器中选出1件。  神器是可以提供独特效果的强力装备。"
-        },
-        {
-          "name": "光明圣物",
-          "rarity": "prismatic",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/radiantrelics3.png",
-          "desc": "从5件光明武器中选出1件。获得1个【装备拆卸器】。  光明武器是各个成装的超级加强版。"
-        },
-        {
-          "name": "大百宝袋",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/grabbag2.png",
-          "desc": "获得3件随机基础装备、2金币和1个【装备重铸器】。  【装备重铸器】允许你将任一装备随机成另一件装备。"
-        },
-        {
-          "name": "闪若金鳞",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/allthatshimmers2.png",
-          "desc": "开启一个武器库并选择一个生成金币的神器，并获得1个【装备拆卸器】。"
-        }
-      ],
-      "conditions": [],
-      "placementDistribution": [],
-      "count": 1270,
-      "avg": 4.165,
-      "pickRate": 0.92,
-      "win": 13.54,
-      "top4": 56.77,
-      "playRate": 0.00923,
-      "score": 3.9985,
-      "sampleRated": true,
-      "insightKey": "maomi_cfp75g",
-      "latestPatchStats": {
-        "count": 1200,
-        "games": 1166,
-        "pick_rate": 0.0143,
-        "avg_rank": 4.194,
-        "top4_rate": 0.5558,
-        "win_rate": 0.1367
-      },
-      "detailEarlyBoards": [
-        {
-          "level": 4,
-          "units": [
-            {
-              "id": "11550",
-              "api_name": "伊莉丝",
-              "name": "伊莉丝",
-              "cost": 1,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_elise.png"
-            },
-            {
-              "id": "12560",
-              "api_name": "拉克丝",
-              "name": "拉克丝",
-              "cost": 2,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_lux.png"
-            },
-            {
-              "id": "14566",
-              "api_name": "霞",
-              "name": "霞",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_xayah.png"
-            },
-            {
-              "id": "14565",
-              "api_name": "孙悟空",
-              "name": "孙悟空",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_wukong.png"
-            }
-          ]
-        },
-        {
-          "level": 6,
-          "units": [
-            {
-              "id": "11550",
-              "api_name": "伊莉丝",
-              "name": "伊莉丝",
-              "cost": 1,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_elise.png"
-            },
-            {
-              "id": "12560",
-              "api_name": "拉克丝",
-              "name": "拉克丝",
-              "cost": 2,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_lux.png"
-            },
-            {
-              "id": "14566",
-              "api_name": "霞",
-              "name": "霞",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_xayah.png"
-            },
-            {
-              "id": "14565",
-              "api_name": "孙悟空",
-              "name": "孙悟空",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_wukong.png"
-            },
-            {
-              "id": "14557",
-              "api_name": "金克丝",
-              "name": "金克丝",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_jinx.png"
-            },
-            {
-              "id": "14562",
-              "api_name": "希瓦娜",
-              "name": "希瓦娜",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_shyvana.png"
-            }
-          ]
-        },
-        {
-          "level": 7,
-          "units": [
-            {
-              "id": "14566",
-              "api_name": "霞",
-              "name": "霞",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_xayah.png"
-            },
-            {
-              "id": "14565",
-              "api_name": "孙悟空",
-              "name": "孙悟空",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_wukong.png"
-            },
-            {
-              "id": "14557",
-              "api_name": "金克丝",
-              "name": "金克丝",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_jinx.png"
-            },
-            {
-              "id": "14562",
-              "api_name": "希瓦娜",
-              "name": "希瓦娜",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_shyvana.png"
-            },
-            {
-              "id": "11550",
-              "api_name": "伊莉丝",
-              "name": "伊莉丝",
-              "cost": 1,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_elise.png"
-            },
-            {
-              "id": "12560",
-              "api_name": "拉克丝",
-              "name": "拉克丝",
-              "cost": 2,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_lux.png"
-            }
-          ]
-        }
-      ],
-      "gameVersion": "19.2d"
-    },
-    {
-      "clusterId": "maomi_arlyv",
-      "rank": 8,
+      "clusterId": "maomi_1kk1b7d",
+      "rank": 9,
       "tier": "B",
       "rawTier": "T2",
-      "title": "5五杀乐队·莫德凯撒&崔斯特",
+      "title": "7五杀乐队·莫德凯撒&崔斯特",
       "mainTrait": "五杀乐队",
       "carryKey": "DA_Mordekaiser19",
       "units": [
@@ -6901,9 +7917,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": true,
           "isTank": false,
-          "freq": 0.983,
+          "freq": 0.991,
           "avgTier": 1.63,
-          "avgItems": 2.97
+          "avgItems": 2.98
         },
         {
           "key": "DA_TwistedFate19",
@@ -6916,13 +7932,13 @@ window.JCC_LINEUP_DATA = {
             "花式射手"
           ],
           "star": null,
-          "position": "4,1",
+          "position": "4,2",
           "isCarry": false,
           "isSubCarry": true,
           "isCore": true,
           "isTank": false,
-          "freq": 0.496,
-          "avgTier": 1.51,
+          "freq": 0.514,
+          "avgTier": 1.5,
           "avgItems": 1.92
         },
         {
@@ -6941,9 +7957,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": true,
-          "freq": 0.9,
-          "avgTier": 1.7,
-          "avgItems": 2.4
+          "freq": 0.899,
+          "avgTier": 1.69,
+          "avgItems": 2.38
         },
         {
           "key": "DA_Yorick19",
@@ -6963,7 +7979,7 @@ window.JCC_LINEUP_DATA = {
           "isTank": false,
           "freq": 0.977,
           "avgTier": 1.77,
-          "avgItems": 1.55
+          "avgItems": 1.57
         },
         {
           "key": "DA_Kayle19",
@@ -6981,29 +7997,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": true,
           "isTank": false,
-          "freq": 0.582,
+          "freq": 0.576,
           "avgTier": 1.73,
-          "avgItems": 1.31
-        },
-        {
-          "key": "DA_Mel19",
-          "id": "919800",
-          "name": "梅尔",
-          "cost": 4,
-          "img": "assets/heroes/919800.jpg",
-          "traits": [
-            "R&B",
-            "法师"
-          ],
-          "star": null,
-          "position": "2,1",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.519,
-          "avgTier": 1.69,
-          "avgItems": 1.88
+          "avgItems": 1.35
         },
         {
           "key": "DA_Viego19",
@@ -7022,8 +8018,8 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.973,
-          "avgTier": 1.79,
+          "freq": 0.976,
+          "avgTier": 1.8,
           "avgItems": 0.11
         },
         {
@@ -7042,9 +8038,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.71,
+          "freq": 0.707,
           "avgTier": 1.84,
-          "avgItems": 0.15
+          "avgItems": 0.16
         },
         {
           "key": "DA_Olaf19",
@@ -7063,9 +8059,29 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.979,
-          "avgTier": 1.95,
+          "freq": 0.981,
+          "avgTier": 1.96,
           "avgItems": 0.12
+        },
+        {
+          "key": "DA_Gnar19",
+          "id": "919150",
+          "name": "纳尔",
+          "cost": 1,
+          "img": "assets/heroes/919150.jpg",
+          "traits": [
+            "五杀乐队",
+            "花式射手"
+          ],
+          "star": null,
+          "position": "4,1",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.523,
+          "avgTier": 1.92,
+          "avgItems": 0.09
         }
       ],
       "builds": [
@@ -7085,9 +8101,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 43.9,
               "avgPlacement": 4.12,
               "placementDelta": -0.19,
-              "rawPlayRate": 0.936,
-              "rawAvgRank": 4.29,
-              "rawDelta": -0.02
+              "rawPlayRate": 0.937,
+              "rawAvgRank": 4.32,
+              "rawDelta": -0.01
             },
             {
               "id": "2012",
@@ -7101,9 +8117,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 31.6,
               "avgPlacement": 4.19,
               "placementDelta": -0.13,
-              "rawPlayRate": 0.223,
-              "rawAvgRank": 4.13,
-              "rawDelta": -0.19
+              "rawPlayRate": 0.218,
+              "rawAvgRank": 4.16,
+              "rawDelta": -0.17
             },
             {
               "id": "2041",
@@ -7117,9 +8133,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 19,
               "avgPlacement": 4.2,
               "placementDelta": -0.11,
-              "rawPlayRate": 0.428,
-              "rawAvgRank": 4.32,
-              "rawDelta": 0
+              "rawPlayRate": 0.42,
+              "rawAvgRank": 4.34,
+              "rawDelta": 0.02
             },
             {
               "id": "2005",
@@ -7133,12 +8149,12 @@ window.JCC_LINEUP_DATA = {
               "playRate": 17.4,
               "avgPlacement": 3.9,
               "placementDelta": -0.42,
-              "rawPlayRate": 0.521,
-              "rawAvgRank": 4.13,
-              "rawDelta": -0.19
+              "rawPlayRate": 0.535,
+              "rawAvgRank": 4.15,
+              "rawDelta": -0.18
             }
           ],
-          "freq": 0.983,
+          "freq": 0.991,
           "avgTier": 1.63,
           "isCarry": true,
           "isTank": false
@@ -7156,12 +8172,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 41.199999999999996,
-              "avgPlacement": 3.35,
-              "placementDelta": -0.96,
-              "rawPlayRate": 0.412,
-              "rawAvgRank": 3.35,
-              "rawDelta": -0.96
+              "playRate": 42.199999999999996,
+              "avgPlacement": 3.41,
+              "placementDelta": -0.92,
+              "rawPlayRate": 0.422,
+              "rawAvgRank": 3.41,
+              "rawDelta": -0.92
             },
             {
               "id": "41909",
@@ -7172,11 +8188,11 @@ window.JCC_LINEUP_DATA = {
               "category": "emblem",
               "type": "emblem",
               "typeLabel": "转职纹章",
-              "playRate": 34.5,
-              "avgPlacement": 3.65,
+              "playRate": 34.9,
+              "avgPlacement": 3.67,
               "placementDelta": -0.66,
-              "rawPlayRate": 0.345,
-              "rawAvgRank": 3.65,
+              "rawPlayRate": 0.349,
+              "rawAvgRank": 3.67,
               "rawDelta": -0.66
             },
             {
@@ -7188,12 +8204,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 21.7,
-              "avgPlacement": 3.05,
-              "placementDelta": -1.27,
-              "rawPlayRate": 0.217,
-              "rawAvgRank": 3.05,
-              "rawDelta": -1.27
+              "playRate": 21.9,
+              "avgPlacement": 3.16,
+              "placementDelta": -1.17,
+              "rawPlayRate": 0.219,
+              "rawAvgRank": 3.16,
+              "rawDelta": -1.17
             },
             {
               "id": "2038",
@@ -7204,16 +8220,16 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 18,
-              "avgPlacement": 3.28,
-              "placementDelta": -1.03,
-              "rawPlayRate": 0.18,
-              "rawAvgRank": 3.28,
-              "rawDelta": -1.03
+              "playRate": 17.9,
+              "avgPlacement": 3.27,
+              "placementDelta": -1.06,
+              "rawPlayRate": 0.179,
+              "rawAvgRank": 3.27,
+              "rawDelta": -1.06
             }
           ],
-          "freq": 0.496,
-          "avgTier": 1.51,
+          "freq": 0.514,
+          "avgTier": 1.5,
           "isCarry": true,
           "isTank": false
         },
@@ -7233,9 +8249,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 45.2,
               "avgPlacement": 4.02,
               "placementDelta": -0.3,
-              "rawPlayRate": 0.522,
-              "rawAvgRank": 3.95,
-              "rawDelta": -0.36
+              "rawPlayRate": 0.515,
+              "rawAvgRank": 4.03,
+              "rawDelta": -0.3
             },
             {
               "id": "2007",
@@ -7249,9 +8265,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 40.6,
               "avgPlacement": 3.91,
               "placementDelta": -0.4,
-              "rawPlayRate": 0.7,
-              "rawAvgRank": 3.92,
-              "rawDelta": -0.4
+              "rawPlayRate": 0.689,
+              "rawAvgRank": 3.91,
+              "rawDelta": -0.42
             },
             {
               "id": "2018",
@@ -7265,9 +8281,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 16,
               "avgPlacement": 3.69,
               "placementDelta": -0.63,
-              "rawPlayRate": 0.345,
-              "rawAvgRank": 3.63,
-              "rawDelta": -0.68
+              "rawPlayRate": 0.35,
+              "rawAvgRank": 3.67,
+              "rawDelta": -0.66
             },
             {
               "id": "2023",
@@ -7281,13 +8297,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 10.100000000000001,
               "avgPlacement": 3.87,
               "placementDelta": -0.45,
-              "rawPlayRate": 0.176,
-              "rawAvgRank": 4,
-              "rawDelta": -0.31
+              "rawPlayRate": 0.173,
+              "rawAvgRank": 4.04,
+              "rawDelta": -0.29
             }
           ],
-          "freq": 0.9,
-          "avgTier": 1.7,
+          "freq": 0.899,
+          "avgTier": 1.69,
           "isCarry": false,
           "isTank": true
         },
@@ -7307,9 +8323,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 54.800000000000004,
               "avgPlacement": 4.25,
               "placementDelta": -0.07,
-              "rawPlayRate": 0.267,
-              "rawAvgRank": 4.39,
-              "rawDelta": 0.07
+              "rawPlayRate": 0.274,
+              "rawAvgRank": 4.36,
+              "rawDelta": 0.03
             },
             {
               "id": "2025",
@@ -7323,9 +8339,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 37.8,
               "avgPlacement": 4.2,
               "placementDelta": -0.12,
-              "rawPlayRate": 0.197,
-              "rawAvgRank": 4.16,
-              "rawDelta": -0.16
+              "rawPlayRate": 0.202,
+              "rawAvgRank": 4.12,
+              "rawDelta": -0.21
             },
             {
               "id": "2034",
@@ -7339,9 +8355,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 35.9,
               "avgPlacement": 4.19,
               "placementDelta": -0.13,
-              "rawPlayRate": 0.182,
-              "rawAvgRank": 3.85,
-              "rawDelta": -0.47
+              "rawPlayRate": 0.187,
+              "rawAvgRank": 3.81,
+              "rawDelta": -0.52
             },
             {
               "id": "2007",
@@ -7355,9 +8371,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 5.6000000000000005,
               "avgPlacement": 4.28,
               "placementDelta": -0.04,
-              "rawPlayRate": 0.127,
-              "rawAvgRank": 4.81,
-              "rawDelta": 0.49
+              "rawPlayRate": 0.128,
+              "rawAvgRank": 4.78,
+              "rawDelta": 0.45
             }
           ],
           "freq": 0.977,
@@ -7381,9 +8397,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 72.5,
               "avgPlacement": 4.3,
               "placementDelta": -0.02,
-              "rawPlayRate": 0.198,
-              "rawAvgRank": 4.06,
-              "rawDelta": -0.26
+              "rawPlayRate": 0.201,
+              "rawAvgRank": 4.1,
+              "rawDelta": -0.23
             },
             {
               "id": "2038",
@@ -7397,9 +8413,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 55.60000000000001,
               "avgPlacement": 4.25,
               "placementDelta": -0.07,
-              "rawPlayRate": 0.147,
-              "rawAvgRank": 3.88,
-              "rawDelta": -0.43
+              "rawPlayRate": 0.154,
+              "rawAvgRank": 4.04,
+              "rawDelta": -0.29
             },
             {
               "id": "2011",
@@ -7413,9 +8429,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 15.9,
               "avgPlacement": 4.24,
               "placementDelta": -0.08,
-              "rawPlayRate": 0.246,
-              "rawAvgRank": 4.47,
-              "rawDelta": 0.15
+              "rawPlayRate": 0.257,
+              "rawAvgRank": 4.59,
+              "rawDelta": 0.26
             },
             {
               "id": "2009",
@@ -7429,87 +8445,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 12.4,
               "avgPlacement": 4.05,
               "placementDelta": -0.27,
-              "rawPlayRate": 0.11,
-              "rawAvgRank": 4.15,
-              "rawDelta": -0.17
+              "rawPlayRate": 0.113,
+              "rawAvgRank": 4.23,
+              "rawDelta": -0.1
             }
           ],
-          "freq": 0.582,
+          "freq": 0.576,
           "avgTier": 1.73,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Mel19",
-          "unitName": "梅尔",
-          "items": [
-            {
-              "id": "41909",
-              "key": "MAOMI_41909",
-              "name": "五杀乐队纹章",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41909.png",
-              "effect": "携带者获得【五杀乐队】特质/职业。",
-              "category": "emblem",
-              "type": "emblem",
-              "typeLabel": "转职纹章",
-              "playRate": 40.8,
-              "avgPlacement": 4.59,
-              "placementDelta": 0.27,
-              "rawPlayRate": 0.408,
-              "rawAvgRank": 4.59,
-              "rawDelta": 0.27
-            },
-            {
-              "id": "2011",
-              "key": "MAOMI_2011",
-              "name": "虚空之杖",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
-              "effect": "攻击和技能伤害都会对目标施加持续5秒的30%魔抗击碎。这个效果不会叠加。  魔抗击碎：降低魔法抗性",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 30.7,
-              "avgPlacement": 3.62,
-              "placementDelta": -0.7,
-              "rawPlayRate": 0.415,
-              "rawAvgRank": 4.11,
-              "rawDelta": -0.21
-            },
-            {
-              "id": "2020",
-              "key": "MAOMI_2020",
-              "name": "莫雷洛秘典",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2020.png",
-              "effect": "攻击和技能的伤害对敌人们造成持续10秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 17.5,
-              "avgPlacement": 3.42,
-              "placementDelta": -0.9,
-              "rawPlayRate": 0.257,
-              "rawAvgRank": 4.12,
-              "rawDelta": -0.2
-            },
-            {
-              "id": "2022",
-              "key": "MAOMI_2022",
-              "name": "蓝霸符",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png",
-              "effect": "战斗开始时：获得10法力值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 15.4,
-              "avgPlacement": 3.72,
-              "placementDelta": -0.6,
-              "rawPlayRate": 0.129,
-              "rawAvgRank": 4.04,
-              "rawDelta": -0.27
-            }
-          ],
-          "freq": 0.519,
-          "avgTier": 1.69,
           "isCarry": false,
           "isTank": false
         },
@@ -7527,11 +8469,11 @@ window.JCC_LINEUP_DATA = {
               "type": "standard",
               "typeLabel": "成型装备",
               "playRate": 4.7,
-              "avgPlacement": 4.58,
-              "placementDelta": 0.26,
+              "avgPlacement": 4.57,
+              "placementDelta": 0.24,
               "rawPlayRate": 0.047,
-              "rawAvgRank": 4.58,
-              "rawDelta": 0.26
+              "rawAvgRank": 4.57,
+              "rawDelta": 0.24
             },
             {
               "id": "2045",
@@ -7542,16 +8484,16 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 0.4,
-              "avgPlacement": 4,
-              "placementDelta": -0.32,
-              "rawPlayRate": 0.004,
-              "rawAvgRank": 4,
-              "rawDelta": -0.32
+              "playRate": 0.3,
+              "avgPlacement": 3.75,
+              "placementDelta": -0.58,
+              "rawPlayRate": 0.003,
+              "rawAvgRank": 3.75,
+              "rawDelta": -0.58
             }
           ],
-          "freq": 0.973,
-          "avgTier": 1.79,
+          "freq": 0.976,
+          "avgTier": 1.8,
           "isCarry": false,
           "isTank": false
         },
@@ -7571,9 +8513,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 5,
               "avgPlacement": 4.29,
               "placementDelta": -0.02,
-              "rawPlayRate": 0.015,
-              "rawAvgRank": 5.58,
-              "rawDelta": 1.26
+              "rawPlayRate": 0.017,
+              "rawAvgRank": 5.79,
+              "rawDelta": 1.46
             },
             {
               "id": "2044",
@@ -7584,15 +8526,15 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 2.1999999999999997,
-              "avgPlacement": 4.9,
-              "placementDelta": 0.59,
-              "rawPlayRate": 0.022,
-              "rawAvgRank": 4.9,
-              "rawDelta": 0.59
+              "playRate": 2.3,
+              "avgPlacement": 4.93,
+              "placementDelta": 0.6,
+              "rawPlayRate": 0.023,
+              "rawAvgRank": 4.93,
+              "rawDelta": 0.6
             }
           ],
-          "freq": 0.71,
+          "freq": 0.707,
           "avgTier": 1.84,
           "isCarry": false,
           "isTank": false
@@ -7614,8 +8556,8 @@ window.JCC_LINEUP_DATA = {
               "avgPlacement": 5.13,
               "placementDelta": 0.82,
               "rawPlayRate": 0.014,
-              "rawAvgRank": 5.65,
-              "rawDelta": 1.34
+              "rawAvgRank": 5.36,
+              "rawDelta": 1.03
             },
             {
               "id": "2044",
@@ -7627,15 +8569,57 @@ window.JCC_LINEUP_DATA = {
               "type": "standard",
               "typeLabel": "成型装备",
               "playRate": 2.1,
-              "avgPlacement": 4.64,
-              "placementDelta": 0.32,
+              "avgPlacement": 4.75,
+              "placementDelta": 0.42,
               "rawPlayRate": 0.021,
-              "rawAvgRank": 4.64,
-              "rawDelta": 0.32
+              "rawAvgRank": 4.75,
+              "rawDelta": 0.42
             }
           ],
-          "freq": 0.979,
-          "avgTier": 1.95,
+          "freq": 0.981,
+          "avgTier": 1.96,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Gnar19",
+          "unitName": "纳尔",
+          "items": [
+            {
+              "id": "2010",
+              "key": "MAOMI_2010",
+              "name": "鬼索的狂暴之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+              "effect": "每秒获得7%可叠加的攻击速度。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 1.2,
+              "avgPlacement": 6.29,
+              "placementDelta": 1.96,
+              "rawPlayRate": 0.012,
+              "rawAvgRank": 6.29,
+              "rawDelta": 1.96
+            },
+            {
+              "id": "2036",
+              "key": "MAOMI_2036",
+              "name": "金铲铲冠冕",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2036.png",
+              "effect": "你的队伍获得+1最大队伍规模。  在你赢下战斗时，有10%几率掉落1金币。  “……某位英雄的心……”",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 1.0999999999999999,
+              "avgPlacement": 3.85,
+              "placementDelta": -0.48,
+              "rawPlayRate": 0.011,
+              "rawAvgRank": 3.85,
+              "rawDelta": -0.48
+            }
+          ],
+          "freq": 0.523,
+          "avgTier": 1.92,
           "isCarry": false,
           "isTank": false
         }
@@ -7666,11 +8650,11 @@ window.JCC_LINEUP_DATA = {
         {
           "key": "509",
           "name": "五杀乐队",
-          "count": 6,
-          "breakpoint": 5,
-          "level": 2,
+          "count": 7,
+          "breakpoint": 7,
+          "level": 3,
           "numList": "3|5|7",
-          "style": 2,
+          "style": 3,
           "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_pentakill.png",
           "desc": "【五杀乐队】成员获得物理加成和法术加成。 生命值最先低于10%的少量敌人会被终结，并在原地召唤1个己方【恶鬼】。\n(3)15%【物理加成】【法术加成】，2个敌人\n(5)35%【物理加成】【法术加成】，3个敌人\n(7)40%【物理加成】【法术加成】，4个敌人。第一个倒下的敌人转而在原地召唤【铁娘子】40%【物理加成】【法术加成】，开始狂舞！！！！！！！。"
         },
@@ -7686,15 +8670,15 @@ window.JCC_LINEUP_DATA = {
           "desc": "战斗开始时，位于前2排的友军获得护盾值。其他友军获得伤害增幅。【编舞师】获得2倍该加成。\n(2)150护盾值；6%【伤害加成】\n(3)225护盾值；9%【伤害加成】\n(4)375护盾值；13%【伤害加成】\n(5)550护盾值；18%【伤害加成】"
         },
         {
-          "key": "352",
-          "name": "法师",
+          "key": "365",
+          "name": "花式射手",
           "count": 2,
           "breakpoint": 2,
           "level": 1,
-          "numList": "2|4|6",
+          "numList": "2|3|4",
           "style": 1,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_arcanist.png",
-          "desc": "你的队伍获得法术加成，【法师】获得更多。\n(2)12%【法术加成】，【法师】获得25%【法术加成】\n(4)18%【法术加成】，【法师】获得50%【法术加成】\n(6)35%【法术加成】，【法师】获得80%【法术加成】"
+          "icon": "https://maomitft.com/s19_preview_assets/traits_official/%E8%8A%B1%E5%BC%8F%E5%B0%84%E6%89%8B.png",
+          "desc": "【花式射手】的攻击和技能会弹射。每次弹射会造成相当于一部分前一次伤害的弹射伤害。\n(2)1次弹射；造成前一次伤害的22%\n(3)1次弹射；造成前一次伤害的30%\n(4)2次弹射；造成前一次伤害的30%"
         },
         {
           "key": "357",
@@ -7706,17 +8690,6 @@ window.JCC_LINEUP_DATA = {
           "style": 1,
           "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_juggernaut.png",
           "desc": "【主宰】获得伤害减免，且基于其已损失生命值而提升。\n(2)18%【伤害减免】至25%【伤害减免】\n(4)28%【伤害减免】至35%【伤害减免】\n(6)35%【伤害减免】至48%【伤害减免】"
-        },
-        {
-          "key": "510",
-          "name": "R&B",
-          "count": 1,
-          "breakpoint": 1,
-          "level": 1,
-          "numList": "1|2",
-          "style": 1,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_rb.png",
-          "desc": "(1)己方弈子沉浸在R&B(节奏布鲁斯)的歌声之中，你的队伍受到的技能伤害减少6%。 |(2)你最强大的那个【梅尔】和【芮尔】会将彼此灵魂相连。【梅尔】受到伤害的70%会转移给【芮尔】。【芮尔】治疗相当于【梅尔】25%造成伤害的生命值。\n(1)己方弈子沉浸在R&B(节奏布鲁斯)的歌声之中，你的队伍受到的技能伤害减少6%。\n(2)你最强大的那个【梅尔】和【芮尔】会将彼此灵魂相连。【梅尔】受到伤害的70%会转移给【芮尔】。【芮尔】治疗相当于【梅尔】25%造成伤害的生命值。"
         }
       ],
       "topAugments": [
@@ -7759,22 +8732,22 @@ window.JCC_LINEUP_DATA = {
       ],
       "conditions": [],
       "placementDistribution": [],
-      "count": 7844,
-      "avg": 4.317,
-      "pickRate": 5.7,
-      "win": 15.34,
-      "top4": 52.93,
-      "playRate": 0.057,
-      "score": 4.0844,
+      "count": 7036,
+      "avg": 4.329,
+      "pickRate": 4.83,
+      "win": 14.68,
+      "top4": 52.84,
+      "playRate": 0.04825,
+      "score": 4.0987,
       "sampleRated": true,
-      "insightKey": "maomi_arlyv",
+      "insightKey": "maomi_1kk1b7d",
       "latestPatchStats": {
-        "count": 2273,
-        "games": 2115,
-        "pick_rate": 0.027,
-        "avg_rank": 3.943,
-        "top4_rate": 0.5882,
-        "win_rate": 0.2011
+        "count": 2895,
+        "games": 2700,
+        "pick_rate": 0.0245,
+        "avg_rank": 3.905,
+        "top4_rate": 0.5979,
+        "win_rate": 0.1993
       },
       "detailEarlyBoards": [
         {
@@ -7795,18 +8768,11 @@ window.JCC_LINEUP_DATA = {
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_karthus.png"
             },
             {
-              "id": "13566",
-              "api_name": "佛耶戈",
-              "name": "佛耶戈",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_viego.png"
-            },
-            {
-              "id": "14569",
-              "api_name": "约里克",
-              "name": "约里克",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yorick.png"
+              "id": "11551",
+              "api_name": "纳尔",
+              "name": "纳尔",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_gnar.png"
             }
           ]
         },
@@ -7833,6 +8799,13 @@ window.JCC_LINEUP_DATA = {
               "name": "卡尔萨斯",
               "cost": 2,
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_karthus.png"
+            },
+            {
+              "id": "11551",
+              "api_name": "纳尔",
+              "name": "纳尔",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_gnar.png"
             }
           ]
         },
@@ -7882,11 +8855,11 @@ window.JCC_LINEUP_DATA = {
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_kayle.png"
             },
             {
-              "id": "14561",
-              "api_name": "梅尔",
-              "name": "梅尔",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_mel.png"
+              "id": "11551",
+              "api_name": "纳尔",
+              "name": "纳尔",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_gnar.png"
             }
           ]
         }
@@ -7895,8 +8868,1015 @@ window.JCC_LINEUP_DATA = {
       "gameCode": "【阵容码】#5五杀乐队·莫德凯撒&崔斯特#MjIwMDM1MDEzMzkyOTQ5MjkxNzk4NTIxMjk0NzM0"
     },
     {
+      "clusterId": "maomi_z31pys",
+      "rank": 10,
+      "tier": "B",
+      "rawTier": "T2",
+      "title": "2电子舞曲·史密奇&崔斯特",
+      "mainTrait": "电子舞曲",
+      "carryKey": "DA_Smeech19",
+      "units": [
+        {
+          "key": "DA_Smeech19",
+          "id": "919958",
+          "name": "史密奇",
+          "cost": 5,
+          "img": "assets/heroes/919958.jpg",
+          "traits": [
+            "爵士乐",
+            "舞者"
+          ],
+          "star": null,
+          "position": "4,1",
+          "isCarry": true,
+          "isSubCarry": false,
+          "isCore": true,
+          "isTank": false,
+          "freq": 0.824,
+          "avgTier": 1.66,
+          "avgItems": 2.73
+        },
+        {
+          "key": "DA_TwistedFate19",
+          "id": "919004",
+          "name": "崔斯特",
+          "cost": 5,
+          "img": "assets/heroes/919004.jpg",
+          "traits": [
+            "探戈",
+            "花式射手"
+          ],
+          "star": null,
+          "position": "4,2",
+          "isCarry": false,
+          "isSubCarry": true,
+          "isCore": true,
+          "isTank": false,
+          "freq": 0.843,
+          "avgTier": 1.63,
+          "avgItems": 2.55
+        },
+        {
+          "key": "DA_Garen19",
+          "id": "919086",
+          "name": "盖伦",
+          "cost": 4,
+          "img": "assets/heroes/919086.jpg",
+          "traits": [
+            "合成器浪潮",
+            "编舞师"
+          ],
+          "star": null,
+          "position": "1,1",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": true,
+          "freq": 0.433,
+          "avgTier": 1.71,
+          "avgItems": 2.32
+        },
+        {
+          "key": "DA_Vi19",
+          "id": "919254",
+          "name": "蔚",
+          "cost": 5,
+          "img": "assets/heroes/919254.jpg",
+          "traits": [
+            "电子舞曲",
+            "主宰"
+          ],
+          "star": null,
+          "position": "2,1",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 1,
+          "avgTier": 1.76,
+          "avgItems": 2
+        },
+        {
+          "key": "DA_Yorick19",
+          "id": "919083",
+          "name": "约里克",
+          "cost": 4,
+          "img": "assets/heroes/919083.jpg",
+          "traits": [
+            "五杀乐队",
+            "主宰"
+          ],
+          "star": null,
+          "position": "2,2",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.7,
+          "avgTier": 1.74,
+          "avgItems": 1.78
+        },
+        {
+          "key": "DA_Viego19",
+          "id": "919234",
+          "name": "佛耶戈",
+          "cost": 3,
+          "img": "assets/heroes/919234.jpg",
+          "traits": [
+            "五杀乐队",
+            "编舞师",
+            "舞者"
+          ],
+          "star": null,
+          "position": "2,3",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.672,
+          "avgTier": 1.52,
+          "avgItems": 0.11
+        },
+        {
+          "key": "DA_Galio19",
+          "id": "919003",
+          "name": "加里奥",
+          "cost": 3,
+          "img": "assets/heroes/919003.jpg",
+          "traits": [
+            "爵士乐",
+            "主唱"
+          ],
+          "star": null,
+          "position": "2,4",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.493,
+          "avgTier": 1.67,
+          "avgItems": 0.35
+        },
+        {
+          "key": "DA_Jax19",
+          "id": "919024",
+          "name": "贾克斯",
+          "cost": 2,
+          "img": "assets/heroes/919024.jpg",
+          "traits": [
+            "电子舞曲",
+            "护卫",
+            "迅击鼓手"
+          ],
+          "star": null,
+          "position": "2,5",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.92,
+          "avgTier": 1.43,
+          "avgItems": 0.04
+        },
+        {
+          "key": "DA_Gnar19",
+          "id": "919150",
+          "name": "纳尔",
+          "cost": 1,
+          "img": "assets/heroes/919150.jpg",
+          "traits": [
+            "五杀乐队",
+            "花式射手"
+          ],
+          "star": null,
+          "position": "2,6",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.62,
+          "avgTier": 1.57,
+          "avgItems": 0.1
+        }
+      ],
+      "builds": [
+        {
+          "unitKey": "DA_Smeech19",
+          "unitName": "史密奇",
+          "items": [
+            {
+              "id": "2001",
+              "key": "MAOMI_2001",
+              "name": "无尽之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 61.5,
+              "avgPlacement": 4.06,
+              "placementDelta": -0.35,
+              "rawPlayRate": 0.615,
+              "rawAvgRank": 4.06,
+              "rawDelta": -0.35
+            },
+            {
+              "id": "2007",
+              "key": "MAOMI_2007",
+              "name": "斯特拉克的挑战护手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png",
+              "effect": "在60%生命值时，获得相当于携带者40%最大生命值的护盾值，在4秒内快速衰减。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 36.8,
+              "avgPlacement": 3.8,
+              "placementDelta": -0.61,
+              "rawPlayRate": 0.368,
+              "rawAvgRank": 3.8,
+              "rawDelta": -0.61
+            },
+            {
+              "id": "2005",
+              "key": "MAOMI_2005",
+              "name": "夜之锋刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2005.png",
+              "effect": "救主灵刃：在40%生命值时，短暂变为不可被选取状态、摆脱负面效果、并治疗15%已损失生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 27.400000000000002,
+              "avgPlacement": 3.76,
+              "placementDelta": -0.65,
+              "rawPlayRate": 0.274,
+              "rawAvgRank": 3.76,
+              "rawDelta": -0.65
+            },
+            {
+              "id": "2039",
+              "key": "MAOMI_2039",
+              "name": "正义之手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2039.png",
+              "effect": "获得2个效果： -18%物理加成和18%法术加成。 -12%全能汲取。  生命值高于50%时，物理加成和法术加成翻倍。生命值低于50%时，全能汲取效果翻倍。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 25.4,
+              "avgPlacement": 3.51,
+              "placementDelta": -0.9,
+              "rawPlayRate": 0.254,
+              "rawAvgRank": 3.51,
+              "rawDelta": -0.9
+            }
+          ],
+          "freq": 0.824,
+          "avgTier": 1.66,
+          "isCarry": true,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_TwistedFate19",
+          "unitName": "崔斯特",
+          "items": [
+            {
+              "id": "2010",
+              "key": "MAOMI_2010",
+              "name": "鬼索的狂暴之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+              "effect": "每秒获得7%可叠加的攻击速度。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 85.3,
+              "avgPlacement": 4.24,
+              "placementDelta": -0.17,
+              "rawPlayRate": 0.853,
+              "rawAvgRank": 4.24,
+              "rawDelta": -0.17
+            },
+            {
+              "id": "2011",
+              "key": "MAOMI_2011",
+              "name": "虚空之杖",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
+              "effect": "攻击和技能伤害都会对目标施加持续5秒的30%魔抗击碎。这个效果不会叠加。  魔抗击碎：降低魔法抗性",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 34.300000000000004,
+              "avgPlacement": 4.5,
+              "placementDelta": 0.08,
+              "rawPlayRate": 0.343,
+              "rawAvgRank": 4.5,
+              "rawDelta": 0.08
+            },
+            {
+              "id": "2038",
+              "key": "MAOMI_2038",
+              "name": "珠光护手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 32.4,
+              "avgPlacement": 4.01,
+              "placementDelta": -0.4,
+              "rawPlayRate": 0.324,
+              "rawAvgRank": 4.01,
+              "rawDelta": -0.4
+            },
+            {
+              "id": "41922",
+              "key": "MAOMI_41922",
+              "name": "迅击鼓手纹章",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41922.png",
+              "effect": "携带者获得【迅击鼓手】特质/职业。  攻击造成12额外真实伤害。  伤害基于阶段数提升。",
+              "category": "emblem",
+              "type": "emblem",
+              "typeLabel": "转职纹章",
+              "playRate": 13.700000000000001,
+              "avgPlacement": 2.57,
+              "placementDelta": -1.84,
+              "rawPlayRate": 0.137,
+              "rawAvgRank": 2.57,
+              "rawDelta": -1.84
+            }
+          ],
+          "freq": 0.843,
+          "avgTier": 1.63,
+          "isCarry": true,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Garen19",
+          "unitName": "盖伦",
+          "items": [
+            {
+              "id": "2028",
+              "key": "MAOMI_2028",
+              "name": "石像鬼石板甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 51,
+              "avgPlacement": 3.67,
+              "placementDelta": -0.74,
+              "rawPlayRate": 0.51,
+              "rawAvgRank": 3.67,
+              "rawDelta": -0.74
+            },
+            {
+              "id": "2007",
+              "key": "MAOMI_2007",
+              "name": "斯特拉克的挑战护手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png",
+              "effect": "在60%生命值时，获得相当于携带者40%最大生命值的护盾值，在4秒内快速衰减。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 42,
+              "avgPlacement": 4.38,
+              "placementDelta": -0.03,
+              "rawPlayRate": 0.42,
+              "rawAvgRank": 4.38,
+              "rawDelta": -0.03
+            },
+            {
+              "id": "2018",
+              "key": "MAOMI_2018",
+              "name": "冕卫",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/crownguard.png",
+              "effect": "战斗开始时：获得持续8秒的相当于20%最大生命值的护盾值。  携带者获得的所有治疗量和护盾值提升20%。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 35.699999999999996,
+              "avgPlacement": 3.43,
+              "placementDelta": -0.98,
+              "rawPlayRate": 0.357,
+              "rawAvgRank": 3.43,
+              "rawDelta": -0.98
+            },
+            {
+              "id": "2023",
+              "key": "MAOMI_2023",
+              "name": "圣盾使的誓约",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2023.png",
+              "effect": "战斗开始时：获得20法力值。  在40%生命值时，获得15法力值和相当于20%最大生命值的护盾值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 20.4,
+              "avgPlacement": 4.5,
+              "placementDelta": 0.09,
+              "rawPlayRate": 0.204,
+              "rawAvgRank": 4.5,
+              "rawDelta": 0.09
+            }
+          ],
+          "freq": 0.433,
+          "avgTier": 1.71,
+          "isCarry": false,
+          "isTank": true
+        },
+        {
+          "unitKey": "DA_Vi19",
+          "unitName": "蔚",
+          "items": [
+            {
+              "id": "2007",
+              "key": "MAOMI_2007",
+              "name": "斯特拉克的挑战护手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png",
+              "effect": "在60%生命值时，获得相当于携带者40%最大生命值的护盾值，在4秒内快速衰减。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 20.7,
+              "avgPlacement": 3.92,
+              "placementDelta": -0.49,
+              "rawPlayRate": 0.207,
+              "rawAvgRank": 3.92,
+              "rawDelta": -0.49
+            },
+            {
+              "id": "2006",
+              "key": "MAOMI_2006",
+              "name": "汲取剑",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2006.png",
+              "effect": "每场战斗仅触发1次：在50%生命值时，获得相当于25%最大生命值的护盾值。在该效果触发后，获得15%全能汲取，持续至战斗结束。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 17.9,
+              "avgPlacement": 4.31,
+              "placementDelta": -0.1,
+              "rawPlayRate": 0.179,
+              "rawAvgRank": 4.31,
+              "rawDelta": -0.1
+            },
+            {
+              "id": "2037",
+              "key": "MAOMI_2037",
+              "name": "最后的轻语",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
+              "effect": "来自攻击和技能的伤害会对目标施加持续3秒的30%护甲击碎。这个效果不会叠加。  护甲击碎：降低护甲值",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 13.5,
+              "avgPlacement": 3.9,
+              "placementDelta": -0.51,
+              "rawPlayRate": 0.135,
+              "rawAvgRank": 3.9,
+              "rawDelta": -0.51
+            },
+            {
+              "id": "2044",
+              "key": "MAOMI_2044",
+              "name": "秘法手套",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 13.200000000000001,
+              "avgPlacement": 3.73,
+              "placementDelta": -0.68,
+              "rawPlayRate": 0.132,
+              "rawAvgRank": 3.73,
+              "rawDelta": -0.68
+            }
+          ],
+          "freq": 1,
+          "avgTier": 1.76,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Yorick19",
+          "unitName": "约里克",
+          "items": [
+            {
+              "id": "2028",
+              "key": "MAOMI_2028",
+              "name": "石像鬼石板甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 37,
+              "avgPlacement": 4.38,
+              "placementDelta": -0.03,
+              "rawPlayRate": 0.37,
+              "rawAvgRank": 4.38,
+              "rawDelta": -0.03
+            },
+            {
+              "id": "2025",
+              "key": "MAOMI_2025",
+              "name": "振奋盔甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+              "effect": "每秒回复2%已损失生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 23.200000000000003,
+              "avgPlacement": 4.56,
+              "placementDelta": 0.15,
+              "rawPlayRate": 0.232,
+              "rawAvgRank": 4.56,
+              "rawDelta": 0.15
+            },
+            {
+              "id": "2034",
+              "key": "MAOMI_2034",
+              "name": "狂徒铠甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+              "effect": "获得18%最大生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 18.5,
+              "avgPlacement": 3.64,
+              "placementDelta": -0.77,
+              "rawPlayRate": 0.185,
+              "rawAvgRank": 3.64,
+              "rawDelta": -0.77
+            },
+            {
+              "id": "2032",
+              "key": "MAOMI_2032",
+              "name": "薄暮法袍",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
+              "effect": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。  护甲击碎：降低护甲值",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 13.8,
+              "avgPlacement": 3.49,
+              "placementDelta": -0.92,
+              "rawPlayRate": 0.138,
+              "rawAvgRank": 3.49,
+              "rawDelta": -0.92
+            }
+          ],
+          "freq": 0.7,
+          "avgTier": 1.74,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Viego19",
+          "unitName": "佛耶戈",
+          "items": [
+            {
+              "id": "2044",
+              "key": "MAOMI_2044",
+              "name": "秘法手套",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 2,
+              "avgPlacement": 4,
+              "placementDelta": -0.41,
+              "rawPlayRate": 0.02,
+              "rawAvgRank": 4,
+              "rawDelta": -0.41
+            },
+            {
+              "id": "41910",
+              "key": "MAOMI_41910",
+              "name": "摇滚恶魔纹章",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41910.png",
+              "effect": "携带者获得【摇滚恶魔】特质/职业。",
+              "category": "emblem",
+              "type": "emblem",
+              "typeLabel": "转职纹章",
+              "playRate": 2,
+              "avgPlacement": 3,
+              "placementDelta": -1.41,
+              "rawPlayRate": 0.02,
+              "rawAvgRank": 3,
+              "rawDelta": -1.41
+            }
+          ],
+          "freq": 0.672,
+          "avgTier": 1.52,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Galio19",
+          "unitName": "加里奥",
+          "items": [
+            {
+              "id": "2028",
+              "key": "MAOMI_2028",
+              "name": "石像鬼石板甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 5,
+              "avgPlacement": 6.67,
+              "placementDelta": 2.26,
+              "rawPlayRate": 0.05,
+              "rawAvgRank": 6.67,
+              "rawDelta": 2.26
+            },
+            {
+              "id": "2025",
+              "key": "MAOMI_2025",
+              "name": "振奋盔甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+              "effect": "每秒回复2%已损失生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 3.9,
+              "avgPlacement": 5.29,
+              "placementDelta": 0.88,
+              "rawPlayRate": 0.039,
+              "rawAvgRank": 5.29,
+              "rawDelta": 0.88
+            }
+          ],
+          "freq": 0.493,
+          "avgTier": 1.67,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Jax19",
+          "unitName": "贾克斯",
+          "items": [
+            {
+              "id": "2044",
+              "key": "MAOMI_2044",
+              "name": "秘法手套",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 1.7999999999999998,
+              "avgPlacement": 3.17,
+              "placementDelta": -1.24,
+              "rawPlayRate": 0.018,
+              "rawAvgRank": 3.17,
+              "rawDelta": -1.24
+            },
+            {
+              "id": "2036",
+              "key": "MAOMI_2036",
+              "name": "金铲铲冠冕",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2036.png",
+              "effect": "你的队伍获得+1最大队伍规模。  在你赢下战斗时，有10%几率掉落1金币。  “……某位英雄的心……”",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 0.6,
+              "avgPlacement": 7.5,
+              "placementDelta": 3.09,
+              "rawPlayRate": 0.006,
+              "rawAvgRank": 7.5,
+              "rawDelta": 3.09
+            }
+          ],
+          "freq": 0.92,
+          "avgTier": 1.43,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Gnar19",
+          "unitName": "纳尔",
+          "items": [
+            {
+              "id": "41920",
+              "key": "MAOMI_41920",
+              "name": "非主流纹章",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41920.png",
+              "effect": "携带者获得【非主流】特质/职业。  暴击有50%几率造成40%额外暴击伤害。",
+              "category": "emblem",
+              "type": "emblem",
+              "typeLabel": "转职纹章",
+              "playRate": 1.3,
+              "avgPlacement": 1,
+              "placementDelta": -3.41,
+              "rawPlayRate": 0.013,
+              "rawAvgRank": 1,
+              "rawDelta": -3.41
+            },
+            {
+              "id": "2011",
+              "key": "MAOMI_2011",
+              "name": "虚空之杖",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
+              "effect": "攻击和技能伤害都会对目标施加持续5秒的30%魔抗击碎。这个效果不会叠加。  魔抗击碎：降低魔法抗性",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 0.8999999999999999,
+              "avgPlacement": 5.5,
+              "placementDelta": 1.09,
+              "rawPlayRate": 0.009,
+              "rawAvgRank": 5.5,
+              "rawDelta": 1.09
+            }
+          ],
+          "freq": 0.62,
+          "avgTier": 1.57,
+          "isCarry": false,
+          "isTank": false
+        }
+      ],
+      "traits": [
+        {
+          "key": "532",
+          "name": "合成器浪潮",
+          "count": 1,
+          "breakpoint": 1,
+          "level": 1,
+          "numList": "1",
+          "style": 5,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_synthwave.png",
+          "desc": "合成器浪潮，一种电子音乐流派。在35%生命值时，获得持续4秒的护盾，数额相当于本场战斗中获得的35%【生命上限】治疗和护盾效果。 上场战斗获得的护盾值：0"
+        },
+        {
+          "key": "533",
+          "name": "探戈",
+          "count": 1,
+          "breakpoint": 1,
+          "level": 1,
+          "numList": "1",
+          "style": 5,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_tango.png",
+          "desc": "【崔斯特】将相距最近的友军标记为他的【探戈舞伴】。他们燃起激情，获得15%攻击速度。他们的伤害会对敌人们造成持续3秒的1%灼烧效果和33%重伤效果。 灼烧：每秒造成相当于目标一部分最大生命值的真实伤害 重伤：降低受到的治疗量"
+        },
+        {
+          "key": "502",
+          "name": "电子舞曲",
+          "count": 2,
+          "breakpoint": 2,
+          "level": 1,
+          "numList": "2",
+          "style": 3,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_edm.png",
+          "desc": "(2)【电子舞曲】技能变得更硬核、更强劲、更快速、更有力。"
+        },
+        {
+          "key": "509",
+          "name": "五杀乐队",
+          "count": 3,
+          "breakpoint": 3,
+          "level": 1,
+          "numList": "3|5|7",
+          "style": 1,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_pentakill.png",
+          "desc": "【五杀乐队】成员获得物理加成和法术加成。 生命值最先低于10%的少量敌人会被终结，并在原地召唤1个己方【恶鬼】。\n(3)15%【物理加成】【法术加成】，2个敌人\n(5)35%【物理加成】【法术加成】，3个敌人\n(7)40%【物理加成】【法术加成】，4个敌人。第一个倒下的敌人转而在原地召唤【铁娘子】40%【物理加成】【法术加成】，开始狂舞！！！！！！！。"
+        },
+        {
+          "key": "354",
+          "name": "编舞师",
+          "count": 2,
+          "breakpoint": 2,
+          "level": 1,
+          "numList": "2|3|4|5",
+          "style": 1,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_choreographer.png",
+          "desc": "战斗开始时，位于前2排的友军获得护盾值。其他友军获得伤害增幅。【编舞师】获得2倍该加成。\n(2)150护盾值；6%【伤害加成】\n(3)225护盾值；9%【伤害加成】\n(4)375护盾值；13%【伤害加成】\n(5)550护盾值；18%【伤害加成】"
+        },
+        {
+          "key": "365",
+          "name": "花式射手",
+          "count": 2,
+          "breakpoint": 2,
+          "level": 1,
+          "numList": "2|3|4",
+          "style": 1,
+          "icon": "https://maomitft.com/s19_preview_assets/traits_official/%E8%8A%B1%E5%BC%8F%E5%B0%84%E6%89%8B.png",
+          "desc": "【花式射手】的攻击和技能会弹射。每次弹射会造成相当于一部分前一次伤害的弹射伤害。\n(2)1次弹射；造成前一次伤害的22%\n(3)1次弹射；造成前一次伤害的30%\n(4)2次弹射；造成前一次伤害的30%"
+        },
+        {
+          "key": "506",
+          "name": "爵士乐",
+          "count": 2,
+          "breakpoint": 2,
+          "level": 1,
+          "numList": "2|3|4",
+          "style": 1,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_jazz.png",
+          "desc": "每拥有1个处于激活状态的羁绊(唯一羁绊除外)，你的队伍就会获得额外生命值和伤害增幅。\n(2)1%【生命上限】，1%【伤害加成】\n(3)1.5%【生命上限】，1.5%【伤害加成】\n(4)【爵士乐】弈子额外获得50%该加成。 额外生命值：0.0% 额外伤害加成：0.00%"
+        },
+        {
+          "key": "362",
+          "name": "舞者",
+          "count": 2,
+          "breakpoint": 2,
+          "level": 1,
+          "numList": "2|4|6",
+          "style": 1,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_slayer.png",
+          "desc": "【舞者】获得攻击速度和全能吸血，这些加成基于其已损失生命值，至多提升至100%。\n(2)20%【攻击速度】，8%【全能吸血】\n(4)35%【攻击速度】，10%【全能吸血】\n(6)55%【攻击速度】，12%【全能吸血】"
+        },
+        {
+          "key": "357",
+          "name": "主宰",
+          "count": 2,
+          "breakpoint": 2,
+          "level": 1,
+          "numList": "2|4|6",
+          "style": 1,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_juggernaut.png",
+          "desc": "【主宰】获得伤害减免，且基于其已损失生命值而提升。\n(2)18%【伤害减免】至25%【伤害减免】\n(4)28%【伤害减免】至35%【伤害减免】\n(6)35%【伤害减免】至48%【伤害减免】"
+        }
+      ],
+      "topAugments": [
+        {
+          "name": "闪若金鳞",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/allthatshimmers2.png",
+          "desc": "开启一个武器库并选择一个生成金币的神器，并获得1个【装备拆卸器】。"
+        },
+        {
+          "name": "扩展包++",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/boosterpack2.png",
+          "desc": "获得价值26金币的随机弈子。(保证至少一个5费弈子！)  (每个弈子都有小几率拥有全息效果！)"
+        },
+        {
+          "name": "投资+",
+          "rarity": "prismatic",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/invested3.png",
+          "desc": "获得26金币。在每个回合开始时，在50金币之上，每拥有10金币就会获得1次永久的刷新(最多80金币)。"
+        },
+        {
+          "name": "四喜临门",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/goodfourtune2.png",
+          "desc": "开启一个由2星4费弈子组成的商店。你只能购买其中一个。获得16金币。"
+        },
+        {
+          "name": "获得28金币",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/windfall2.png",
+          "desc": "获得28金币。"
+        },
+        {
+          "name": "升级咯！",
+          "rarity": "prismatic",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/levelup3.png",
+          "desc": "即刻获得8经验值。在你购买经验值的时候，免费获得额外的2经验值。"
+        }
+      ],
+      "conditions": [],
+      "placementDistribution": [],
+      "count": 363,
+      "avg": 4.41,
+      "pickRate": 0.25,
+      "win": 24.52,
+      "top4": 47.93,
+      "playRate": 0.00249,
+      "score": 4.2268,
+      "sampleRated": true,
+      "insightKey": "",
+      "latestPatchStats": {
+        "count": 363,
+        "games": 363,
+        "pick_rate": 0.0031,
+        "avg_rank": 3.842,
+        "top4_rate": 0.5923,
+        "win_rate": 0.2967
+      },
+      "detailEarlyBoards": [
+        {
+          "level": 4,
+          "units": [
+            {
+              "id": "11551",
+              "api_name": "纳尔",
+              "name": "纳尔",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_gnar.png"
+            },
+            {
+              "id": "12556",
+              "api_name": "贾克斯",
+              "name": "贾克斯",
+              "cost": 2,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_jax.png"
+            },
+            {
+              "id": "13566",
+              "api_name": "佛耶戈",
+              "name": "佛耶戈",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_viego.png"
+            },
+            {
+              "id": "13557",
+              "api_name": "加里奥",
+              "name": "加里奥",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_galio.png"
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "units": [
+            {
+              "id": "12556",
+              "api_name": "贾克斯",
+              "name": "贾克斯",
+              "cost": 2,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_jax.png"
+            },
+            {
+              "id": "13566",
+              "api_name": "佛耶戈",
+              "name": "佛耶戈",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_viego.png"
+            },
+            {
+              "id": "11551",
+              "api_name": "纳尔",
+              "name": "纳尔",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_gnar.png"
+            },
+            {
+              "id": "13557",
+              "api_name": "加里奥",
+              "name": "加里奥",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_galio.png"
+            }
+          ]
+        },
+        {
+          "level": 7,
+          "units": [
+            {
+              "id": "12556",
+              "api_name": "贾克斯",
+              "name": "贾克斯",
+              "cost": 2,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_jax.png"
+            },
+            {
+              "id": "14569",
+              "api_name": "约里克",
+              "name": "约里克",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yorick.png"
+            },
+            {
+              "id": "13566",
+              "api_name": "佛耶戈",
+              "name": "佛耶戈",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_viego.png"
+            },
+            {
+              "id": "11551",
+              "api_name": "纳尔",
+              "name": "纳尔",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_gnar.png"
+            },
+            {
+              "id": "13557",
+              "api_name": "加里奥",
+              "name": "加里奥",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_galio.png"
+            },
+            {
+              "id": "14554",
+              "api_name": "盖伦",
+              "name": "盖伦",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_garen.png"
+            }
+          ]
+        }
+      ],
+      "gameVersion": "19.2d"
+    },
+    {
       "clusterId": "maomi_e40jvt",
-      "rank": 9,
+      "rank": 11,
       "tier": "B",
       "rawTier": "T2",
       "title": "3迅击鼓手·凯尔&梅尔",
@@ -7919,7 +9899,7 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": true,
           "isTank": false,
-          "freq": 0.921,
+          "freq": 0.918,
           "avgTier": 1.89,
           "avgItems": 2.9
         },
@@ -7939,9 +9919,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": true,
           "isCore": true,
           "isTank": false,
-          "freq": 0.896,
-          "avgTier": 1.78,
-          "avgItems": 2.25
+          "freq": 0.901,
+          "avgTier": 1.76,
+          "avgItems": 2.23
         },
         {
           "key": "DA_Yorick19",
@@ -7959,7 +9939,7 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": true,
-          "freq": 0.894,
+          "freq": 0.882,
           "avgTier": 1.8,
           "avgItems": 2.37
         },
@@ -7979,9 +9959,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.548,
-          "avgTier": 1.51,
-          "avgItems": 2.28
+          "freq": 0.55,
+          "avgTier": 1.47,
+          "avgItems": 2.27
         },
         {
           "key": "DA_Locke19",
@@ -7999,9 +9979,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.768,
-          "avgTier": 1.77,
-          "avgItems": 0.75
+          "freq": 0.77,
+          "avgTier": 1.76,
+          "avgItems": 0.72
         },
         {
           "key": "DA_Galio19",
@@ -8019,8 +9999,8 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.925,
-          "avgTier": 1.85,
+          "freq": 0.935,
+          "avgTier": 1.83,
           "avgItems": 0.78
         },
         {
@@ -8040,9 +10020,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.885,
-          "avgTier": 1.85,
-          "avgItems": 0.38
+          "freq": 0.884,
+          "avgTier": 1.84,
+          "avgItems": 0.39
         },
         {
           "key": "DA_Bard19",
@@ -8060,9 +10040,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.754,
-          "avgTier": 1.62,
-          "avgItems": 0.2
+          "freq": 0.779,
+          "avgTier": 1.6,
+          "avgItems": 0.19
         },
         {
           "key": "DA_Olaf19",
@@ -8081,8 +10061,8 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.898,
-          "avgTier": 1.78,
+          "freq": 0.888,
+          "avgTier": 1.77,
           "avgItems": 0.04
         }
       ],
@@ -8103,9 +10083,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 89,
               "avgPlacement": 4.28,
               "placementDelta": 0.01,
-              "rawPlayRate": 0.899,
-              "rawAvgRank": 4.58,
-              "rawDelta": 0.07
+              "rawPlayRate": 0.904,
+              "rawAvgRank": 4.68,
+              "rawDelta": 0.08
             },
             {
               "id": "2038",
@@ -8119,9 +10099,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 70.8,
               "avgPlacement": 4.2,
               "placementDelta": -0.08,
-              "rawPlayRate": 0.709,
-              "rawAvgRank": 4.44,
-              "rawDelta": -0.07
+              "rawPlayRate": 0.708,
+              "rawAvgRank": 4.54,
+              "rawDelta": -0.06
             },
             {
               "id": "2046",
@@ -8136,7 +10116,7 @@ window.JCC_LINEUP_DATA = {
               "avgPlacement": 4.14,
               "placementDelta": -0.14,
               "rawPlayRate": 0.23,
-              "rawAvgRank": 4.48,
+              "rawAvgRank": 4.58,
               "rawDelta": -0.02
             },
             {
@@ -8151,12 +10131,12 @@ window.JCC_LINEUP_DATA = {
               "playRate": 17.7,
               "avgPlacement": 4.04,
               "placementDelta": -0.24,
-              "rawPlayRate": 0.182,
-              "rawAvgRank": 4.21,
-              "rawDelta": -0.3
+              "rawPlayRate": 0.183,
+              "rawAvgRank": 4.31,
+              "rawDelta": -0.29
             }
           ],
-          "freq": 0.921,
+          "freq": 0.918,
           "avgTier": 1.89,
           "isCarry": true,
           "isTank": false
@@ -8177,8 +10157,8 @@ window.JCC_LINEUP_DATA = {
               "playRate": 49.2,
               "avgPlacement": 3.92,
               "placementDelta": -0.35,
-              "rawPlayRate": 0.555,
-              "rawAvgRank": 4.2,
+              "rawPlayRate": 0.545,
+              "rawAvgRank": 4.29,
               "rawDelta": -0.31
             },
             {
@@ -8193,9 +10173,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 25.1,
               "avgPlacement": 3.91,
               "placementDelta": -0.37,
-              "rawPlayRate": 0.398,
-              "rawAvgRank": 4.24,
-              "rawDelta": -0.26
+              "rawPlayRate": 0.399,
+              "rawAvgRank": 4.33,
+              "rawDelta": -0.27
             },
             {
               "id": "2022",
@@ -8209,9 +10189,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 19.7,
               "avgPlacement": 4.13,
               "placementDelta": -0.14,
-              "rawPlayRate": 0.18,
-              "rawAvgRank": 4.25,
-              "rawDelta": -0.26
+              "rawPlayRate": 0.178,
+              "rawAvgRank": 4.32,
+              "rawDelta": -0.28
             },
             {
               "id": "2009",
@@ -8225,13 +10205,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 17.5,
               "avgPlacement": 3.95,
               "placementDelta": -0.33,
-              "rawPlayRate": 0.189,
-              "rawAvgRank": 4.17,
-              "rawDelta": -0.34
+              "rawPlayRate": 0.184,
+              "rawAvgRank": 4.24,
+              "rawDelta": -0.36
             }
           ],
-          "freq": 0.896,
-          "avgTier": 1.78,
+          "freq": 0.901,
+          "avgTier": 1.76,
           "isCarry": true,
           "isTank": false
         },
@@ -8251,9 +10231,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 65.2,
               "avgPlacement": 4.01,
               "placementDelta": -0.27,
-              "rawPlayRate": 0.694,
-              "rawAvgRank": 4.23,
-              "rawDelta": -0.28
+              "rawPlayRate": 0.693,
+              "rawAvgRank": 4.34,
+              "rawDelta": -0.26
             },
             {
               "id": "2034",
@@ -8267,9 +10247,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 37,
               "avgPlacement": 3.98,
               "placementDelta": -0.29,
-              "rawPlayRate": 0.294,
-              "rawAvgRank": 4.05,
-              "rawDelta": -0.46
+              "rawPlayRate": 0.289,
+              "rawAvgRank": 4.19,
+              "rawDelta": -0.41
             },
             {
               "id": "2025",
@@ -8284,27 +10264,27 @@ window.JCC_LINEUP_DATA = {
               "avgPlacement": 4.02,
               "placementDelta": -0.25,
               "rawPlayRate": 0.313,
-              "rawAvgRank": 4.16,
-              "rawDelta": -0.34
+              "rawAvgRank": 4.24,
+              "rawDelta": -0.36
             },
             {
-              "id": "2018",
-              "key": "MAOMI_2018",
-              "name": "冕卫",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/crownguard.png",
-              "effect": "战斗开始时：获得持续8秒的相当于20%最大生命值的护盾值。  携带者获得的所有治疗量和护盾值提升20%。",
+              "id": "2023",
+              "key": "MAOMI_2023",
+              "name": "圣盾使的誓约",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2023.png",
+              "effect": "战斗开始时：获得20法力值。  在40%生命值时，获得15法力值和相当于20%最大生命值的护盾值。",
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 13.5,
-              "avgPlacement": 3.86,
-              "placementDelta": -0.41,
+              "playRate": 11.1,
+              "avgPlacement": 3.9,
+              "placementDelta": -0.38,
               "rawPlayRate": 0.187,
-              "rawAvgRank": 4.15,
-              "rawDelta": -0.36
+              "rawAvgRank": 4.23,
+              "rawDelta": -0.37
             }
           ],
-          "freq": 0.894,
+          "freq": 0.882,
           "avgTier": 1.8,
           "isCarry": false,
           "isTank": true
@@ -8325,9 +10305,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 20.599999999999998,
               "avgPlacement": 2.66,
               "placementDelta": -1.62,
-              "rawPlayRate": 0.362,
-              "rawAvgRank": 3.01,
-              "rawDelta": -1.5
+              "rawPlayRate": 0.355,
+              "rawAvgRank": 3.16,
+              "rawDelta": -1.44
             },
             {
               "id": "2006",
@@ -8341,9 +10321,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 18.8,
               "avgPlacement": 2.67,
               "placementDelta": -1.6,
-              "rawPlayRate": 0.245,
-              "rawAvgRank": 3.04,
-              "rawDelta": -1.47
+              "rawPlayRate": 0.244,
+              "rawAvgRank": 3.15,
+              "rawDelta": -1.45
             },
             {
               "id": "2005",
@@ -8357,8 +10337,8 @@ window.JCC_LINEUP_DATA = {
               "playRate": 17.4,
               "avgPlacement": 2.62,
               "placementDelta": -1.66,
-              "rawPlayRate": 0.22,
-              "rawAvgRank": 2.94,
+              "rawPlayRate": 0.214,
+              "rawAvgRank": 3.02,
               "rawDelta": -1.57
             },
             {
@@ -8373,13 +10353,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 9,
               "avgPlacement": 2.62,
               "placementDelta": -1.66,
-              "rawPlayRate": 0.234,
-              "rawAvgRank": 3.22,
-              "rawDelta": -1.29
+              "rawPlayRate": 0.248,
+              "rawAvgRank": 3.34,
+              "rawDelta": -1.26
             }
           ],
-          "freq": 0.548,
-          "avgTier": 1.51,
+          "freq": 0.55,
+          "avgTier": 1.47,
           "isCarry": false,
           "isTank": false
         },
@@ -8396,11 +10376,11 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 25.2,
-              "avgPlacement": 4.27,
+              "playRate": 24.4,
+              "avgPlacement": 4.36,
               "placementDelta": -0.23,
-              "rawPlayRate": 0.252,
-              "rawAvgRank": 4.27,
+              "rawPlayRate": 0.244,
+              "rawAvgRank": 4.36,
               "rawDelta": -0.23
             },
             {
@@ -8415,13 +10395,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 7.3,
               "avgPlacement": 4.22,
               "placementDelta": -0.06,
-              "rawPlayRate": 0.045,
-              "rawAvgRank": 4.99,
-              "rawDelta": 0.48
+              "rawPlayRate": 0.044,
+              "rawAvgRank": 5.12,
+              "rawDelta": 0.52
             }
           ],
-          "freq": 0.768,
-          "avgTier": 1.77,
+          "freq": 0.77,
+          "avgTier": 1.76,
           "isCarry": false,
           "isTank": false
         },
@@ -8441,29 +10421,29 @@ window.JCC_LINEUP_DATA = {
               "playRate": 10.5,
               "avgPlacement": 4.95,
               "placementDelta": 0.68,
-              "rawPlayRate": 0.113,
-              "rawAvgRank": 5.36,
-              "rawDelta": 0.86
+              "rawPlayRate": 0.117,
+              "rawAvgRank": 5.42,
+              "rawDelta": 0.82
             },
             {
-              "id": "2023",
-              "key": "MAOMI_2023",
-              "name": "圣盾使的誓约",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2023.png",
-              "effect": "战斗开始时：获得20法力值。  在40%生命值时，获得15法力值和相当于20%最大生命值的护盾值。",
+              "id": "2025",
+              "key": "MAOMI_2025",
+              "name": "振奋盔甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+              "effect": "每秒回复2%已损失生命值。",
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 4.1000000000000005,
-              "avgPlacement": 4.2,
-              "placementDelta": -0.08,
-              "rawPlayRate": 0.06,
-              "rawAvgRank": 4.51,
-              "rawDelta": 0
+              "playRate": 5.5,
+              "avgPlacement": 4.85,
+              "placementDelta": 0.57,
+              "rawPlayRate": 0.062,
+              "rawAvgRank": 5.1,
+              "rawDelta": 0.5
             }
           ],
-          "freq": 0.925,
-          "avgTier": 1.85,
+          "freq": 0.935,
+          "avgTier": 1.83,
           "isCarry": false,
           "isTank": false
         },
@@ -8483,9 +10463,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 7.3999999999999995,
               "avgPlacement": 5.01,
               "placementDelta": 0.73,
-              "rawPlayRate": 0.048,
-              "rawAvgRank": 5.69,
-              "rawDelta": 1.19
+              "rawPlayRate": 0.049,
+              "rawAvgRank": 5.77,
+              "rawDelta": 1.17
             },
             {
               "id": "2044",
@@ -8496,16 +10476,16 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 4.5,
-              "avgPlacement": 4.69,
-              "placementDelta": 0.18,
-              "rawPlayRate": 0.045,
-              "rawAvgRank": 4.69,
-              "rawDelta": 0.18
+              "playRate": 4.6,
+              "avgPlacement": 4.71,
+              "placementDelta": 0.11,
+              "rawPlayRate": 0.046,
+              "rawAvgRank": 4.71,
+              "rawDelta": 0.11
             }
           ],
-          "freq": 0.885,
-          "avgTier": 1.85,
+          "freq": 0.884,
+          "avgTier": 1.84,
           "isCarry": false,
           "isTank": false
         },
@@ -8522,12 +10502,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 2.5,
-              "avgPlacement": 4.87,
-              "placementDelta": 0.36,
-              "rawPlayRate": 0.025,
-              "rawAvgRank": 4.87,
-              "rawDelta": 0.36
+              "playRate": 2.4,
+              "avgPlacement": 5.02,
+              "placementDelta": 0.42,
+              "rawPlayRate": 0.024,
+              "rawAvgRank": 5.02,
+              "rawDelta": 0.42
             },
             {
               "id": "2020",
@@ -8538,16 +10518,16 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 2,
-              "avgPlacement": 4.87,
-              "placementDelta": 0.37,
-              "rawPlayRate": 0.02,
-              "rawAvgRank": 4.87,
-              "rawDelta": 0.37
+              "playRate": 1.9,
+              "avgPlacement": 4.93,
+              "placementDelta": 0.33,
+              "rawPlayRate": 0.019,
+              "rawAvgRank": 4.93,
+              "rawDelta": 0.33
             }
           ],
-          "freq": 0.754,
-          "avgTier": 1.62,
+          "freq": 0.779,
+          "avgTier": 1.6,
           "isCarry": false,
           "isTank": false
         },
@@ -8564,12 +10544,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 0.6,
-              "avgPlacement": 5.15,
-              "placementDelta": 0.65,
-              "rawPlayRate": 0.006,
-              "rawAvgRank": 5.15,
-              "rawDelta": 0.65
+              "playRate": 0.5,
+              "avgPlacement": 5.48,
+              "placementDelta": 0.89,
+              "rawPlayRate": 0.005,
+              "rawAvgRank": 5.48,
+              "rawDelta": 0.89
             },
             {
               "id": "2028",
@@ -8581,15 +10561,15 @@ window.JCC_LINEUP_DATA = {
               "type": "standard",
               "typeLabel": "成型装备",
               "playRate": 0.4,
-              "avgPlacement": 6.09,
-              "placementDelta": 1.58,
+              "avgPlacement": 6.05,
+              "placementDelta": 1.46,
               "rawPlayRate": 0.004,
-              "rawAvgRank": 6.09,
-              "rawDelta": 1.58
+              "rawAvgRank": 6.05,
+              "rawDelta": 1.46
             }
           ],
-          "freq": 0.898,
-          "avgTier": 1.78,
+          "freq": 0.888,
+          "avgTier": 1.77,
           "isCarry": false,
           "isTank": false
         }
@@ -8724,22 +10704,22 @@ window.JCC_LINEUP_DATA = {
       ],
       "conditions": [],
       "placementDistribution": [],
-      "count": 25820,
-      "avg": 4.506,
-      "pickRate": 18.76,
-      "win": 11.51,
-      "top4": 49.49,
-      "playRate": 0.18762,
-      "score": 4.2849,
+      "count": 26657,
+      "avg": 4.598,
+      "pickRate": 18.28,
+      "win": 10.65,
+      "top4": 47.68,
+      "playRate": 0.18282,
+      "score": 4.3843,
       "sampleRated": true,
       "insightKey": "maomi_e40jvt",
       "latestPatchStats": {
-        "count": 13176,
-        "games": 8384,
-        "pick_rate": 0.1565,
-        "avg_rank": 4.455,
-        "top4_rate": 0.5028,
-        "win_rate": 0.117
+        "count": 18292,
+        "games": 11675,
+        "pick_rate": 0.155,
+        "avg_rank": 4.524,
+        "top4_rate": 0.4892,
+        "win_rate": 0.1106
       },
       "detailEarlyBoards": [
         {
@@ -8826,13 +10806,6 @@ window.JCC_LINEUP_DATA = {
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_kayle.png"
             },
             {
-              "id": "11558",
-              "api_name": "奥拉夫",
-              "name": "奥拉夫",
-              "cost": 1,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_olaf.png"
-            },
-            {
               "id": "14561",
               "api_name": "梅尔",
               "name": "梅尔",
@@ -8840,11 +10813,11 @@ window.JCC_LINEUP_DATA = {
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_mel.png"
             },
             {
-              "id": "14569",
-              "api_name": "约里克",
-              "name": "约里克",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yorick.png"
+              "id": "11558",
+              "api_name": "奥拉夫",
+              "name": "奥拉夫",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_olaf.png"
             },
             {
               "id": "13563",
@@ -8854,11 +10827,18 @@ window.JCC_LINEUP_DATA = {
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_swain.png"
             },
             {
-              "id": "14560",
-              "api_name": "洛克",
-              "name": "洛克",
+              "id": "14569",
+              "api_name": "约里克",
+              "name": "约里克",
               "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_locke.png"
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yorick.png"
+            },
+            {
+              "id": "13554",
+              "api_name": "巴德",
+              "name": "巴德",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_bard.png"
             }
           ]
         }
@@ -8867,1034 +10847,8 @@ window.JCC_LINEUP_DATA = {
       "gameCode": "【阵容码】#3迅击鼓手·凯尔&梅尔#MjIwMDY4MDA1NTY0MzE3MTgxNzk3MTcwODg1NDY1"
     },
     {
-      "clusterId": "maomi_k45t82",
-      "rank": 10,
-      "tier": "B",
-      "rawTier": "T2",
-      "title": "3五杀乐队·崔斯特&薇恩",
-      "mainTrait": "五杀乐队",
-      "carryKey": "DA_TwistedFate19",
-      "units": [
-        {
-          "key": "DA_TwistedFate19",
-          "id": "919004",
-          "name": "崔斯特",
-          "cost": 5,
-          "img": "assets/heroes/919004.jpg",
-          "traits": [
-            "探戈",
-            "花式射手"
-          ],
-          "star": null,
-          "position": "4,1",
-          "isCarry": true,
-          "isSubCarry": false,
-          "isCore": true,
-          "isTank": false,
-          "freq": 0.779,
-          "avgTier": 1.64,
-          "avgItems": 2.5
-        },
-        {
-          "key": "DA_Vayne19",
-          "id": "919067",
-          "name": "薇恩",
-          "cost": 4,
-          "img": "assets/heroes/919067.jpg",
-          "traits": [
-            "摇滚恶魔",
-            "花式射手"
-          ],
-          "star": null,
-          "position": "4,2",
-          "isCarry": false,
-          "isSubCarry": true,
-          "isCore": true,
-          "isTank": false,
-          "freq": 0.633,
-          "avgTier": 1.89,
-          "avgItems": 2.27
-        },
-        {
-          "key": "DA_Yorick19",
-          "id": "919083",
-          "name": "约里克",
-          "cost": 4,
-          "img": "assets/heroes/919083.jpg",
-          "traits": [
-            "五杀乐队",
-            "主宰"
-          ],
-          "star": null,
-          "position": "1,1",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": true,
-          "freq": 0.878,
-          "avgTier": 1.74,
-          "avgItems": 2.14
-        },
-        {
-          "key": "DA_Smeech19",
-          "id": "919958",
-          "name": "史密奇",
-          "cost": 5,
-          "img": "assets/heroes/919958.jpg",
-          "traits": [
-            "爵士乐",
-            "舞者"
-          ],
-          "star": null,
-          "position": "2,1",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.604,
-          "avgTier": 1.56,
-          "avgItems": 2.44
-        },
-        {
-          "key": "DA_Mel19",
-          "id": "919800",
-          "name": "梅尔",
-          "cost": 4,
-          "img": "assets/heroes/919800.jpg",
-          "traits": [
-            "R&B",
-            "法师"
-          ],
-          "star": null,
-          "position": "2,2",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.634,
-          "avgTier": 1.63,
-          "avgItems": 1.05
-        },
-        {
-          "key": "DA_Galio19",
-          "id": "919003",
-          "name": "加里奥",
-          "cost": 3,
-          "img": "assets/heroes/919003.jpg",
-          "traits": [
-            "爵士乐",
-            "主唱"
-          ],
-          "star": null,
-          "position": "2,3",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.817,
-          "avgTier": 1.77,
-          "avgItems": 0.79
-        },
-        {
-          "key": "DA_Swain19",
-          "id": "919050",
-          "name": "斯维因",
-          "cost": 3,
-          "img": "assets/heroes/919050.jpg",
-          "traits": [
-            "摇滚恶魔",
-            "法师",
-            "主唱"
-          ],
-          "star": null,
-          "position": "2,4",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.803,
-          "avgTier": 1.79,
-          "avgItems": 0.49
-        },
-        {
-          "key": "DA_Viego19",
-          "id": "919234",
-          "name": "佛耶戈",
-          "cost": 3,
-          "img": "assets/heroes/919234.jpg",
-          "traits": [
-            "五杀乐队",
-            "编舞师",
-            "舞者"
-          ],
-          "star": null,
-          "position": "2,5",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.583,
-          "avgTier": 1.55,
-          "avgItems": 0.11
-        },
-        {
-          "key": "DA_Olaf19",
-          "id": "919002",
-          "name": "奥拉夫",
-          "cost": 1,
-          "img": "assets/heroes/919002.jpg",
-          "traits": [
-            "五杀乐队",
-            "摇滚恶魔",
-            "主宰"
-          ],
-          "star": null,
-          "position": "2,6",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.902,
-          "avgTier": 1.79,
-          "avgItems": 0.07
-        }
-      ],
-      "builds": [
-        {
-          "unitKey": "DA_TwistedFate19",
-          "unitName": "崔斯特",
-          "items": [
-            {
-              "id": "2010",
-              "key": "MAOMI_2010",
-              "name": "鬼索的狂暴之刃",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
-              "effect": "每秒获得7%可叠加的攻击速度。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 62.4,
-              "avgPlacement": 4.14,
-              "placementDelta": -0.4,
-              "rawPlayRate": 0.624,
-              "rawAvgRank": 4.14,
-              "rawDelta": -0.4
-            },
-            {
-              "id": "2038",
-              "key": "MAOMI_2038",
-              "name": "珠光护手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
-              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 35.8,
-              "avgPlacement": 3.93,
-              "placementDelta": -0.6,
-              "rawPlayRate": 0.358,
-              "rawAvgRank": 3.93,
-              "rawDelta": -0.6
-            },
-            {
-              "id": "2011",
-              "key": "MAOMI_2011",
-              "name": "虚空之杖",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
-              "effect": "攻击和技能伤害都会对目标施加持续5秒的30%魔抗击碎。这个效果不会叠加。  魔抗击碎：降低魔法抗性",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 33.900000000000006,
-              "avgPlacement": 3.98,
-              "placementDelta": -0.56,
-              "rawPlayRate": 0.339,
-              "rawAvgRank": 3.98,
-              "rawDelta": -0.56
-            },
-            {
-              "id": "2016",
-              "key": "MAOMI_2016",
-              "name": "班克斯的魔法帽",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2016.png",
-              "effect": "从所有来源中获得15%额外法术加成。这顶不起眼的帽子可以帮助你创造，或毁灭，这个世界本身。  额外法术加成:0%",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 14.000000000000002,
-              "avgPlacement": 3.62,
-              "placementDelta": -0.92,
-              "rawPlayRate": 0.14,
-              "rawAvgRank": 3.62,
-              "rawDelta": -0.92
-            }
-          ],
-          "freq": 0.779,
-          "avgTier": 1.64,
-          "isCarry": true,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Vayne19",
-          "unitName": "薇恩",
-          "items": [
-            {
-              "id": "2010",
-              "key": "MAOMI_2010",
-              "name": "鬼索的狂暴之刃",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
-              "effect": "每秒获得7%可叠加的攻击速度。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 66.7,
-              "avgPlacement": 5.32,
-              "placementDelta": 0.78,
-              "rawPlayRate": 0.667,
-              "rawAvgRank": 5.32,
-              "rawDelta": 0.78
-            },
-            {
-              "id": "2001",
-              "key": "MAOMI_2001",
-              "name": "无尽之刃",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
-              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 49.7,
-              "avgPlacement": 5.52,
-              "placementDelta": 0.98,
-              "rawPlayRate": 0.497,
-              "rawAvgRank": 5.52,
-              "rawDelta": 0.98
-            },
-            {
-              "id": "2037",
-              "key": "MAOMI_2037",
-              "name": "最后的轻语",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
-              "effect": "来自攻击和技能的伤害会对目标施加持续3秒的30%护甲击碎。这个效果不会叠加。  护甲击碎：降低护甲值",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 22,
-              "avgPlacement": 5.01,
-              "placementDelta": 0.47,
-              "rawPlayRate": 0.22,
-              "rawAvgRank": 5.01,
-              "rawDelta": 0.47
-            },
-            {
-              "id": "2013",
-              "key": "MAOMI_2013",
-              "name": "海妖之怒",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/krakensfury.png",
-              "effect": "攻击提供3.5%可叠加的物理加成，至多至15次攻击。在15次攻击后，获得15%攻击速度。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 18.8,
-              "avgPlacement": 4.78,
-              "placementDelta": 0.24,
-              "rawPlayRate": 0.188,
-              "rawAvgRank": 4.78,
-              "rawDelta": 0.24
-            }
-          ],
-          "freq": 0.633,
-          "avgTier": 1.89,
-          "isCarry": true,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Yorick19",
-          "unitName": "约里克",
-          "items": [
-            {
-              "id": "2028",
-              "key": "MAOMI_2028",
-              "name": "石像鬼石板甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
-              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 54.1,
-              "avgPlacement": 4.13,
-              "placementDelta": -0.4,
-              "rawPlayRate": 0.541,
-              "rawAvgRank": 4.13,
-              "rawDelta": -0.4
-            },
-            {
-              "id": "2025",
-              "key": "MAOMI_2025",
-              "name": "振奋盔甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
-              "effect": "每秒回复2%已损失生命值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 31.3,
-              "avgPlacement": 4.31,
-              "placementDelta": -0.23,
-              "rawPlayRate": 0.313,
-              "rawAvgRank": 4.31,
-              "rawDelta": -0.23
-            },
-            {
-              "id": "2034",
-              "key": "MAOMI_2034",
-              "name": "狂徒铠甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
-              "effect": "获得18%最大生命值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 24.7,
-              "avgPlacement": 3.83,
-              "placementDelta": -0.71,
-              "rawPlayRate": 0.247,
-              "rawAvgRank": 3.83,
-              "rawDelta": -0.71
-            },
-            {
-              "id": "2023",
-              "key": "MAOMI_2023",
-              "name": "圣盾使的誓约",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2023.png",
-              "effect": "战斗开始时：获得20法力值。  在40%生命值时，获得15法力值和相当于20%最大生命值的护盾值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 19,
-              "avgPlacement": 4.14,
-              "placementDelta": -0.4,
-              "rawPlayRate": 0.19,
-              "rawAvgRank": 4.14,
-              "rawDelta": -0.4
-            }
-          ],
-          "freq": 0.878,
-          "avgTier": 1.74,
-          "isCarry": false,
-          "isTank": true
-        },
-        {
-          "unitKey": "DA_Smeech19",
-          "unitName": "史密奇",
-          "items": [
-            {
-              "id": "2001",
-              "key": "MAOMI_2001",
-              "name": "无尽之刃",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
-              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 42.3,
-              "avgPlacement": 3.57,
-              "placementDelta": -0.97,
-              "rawPlayRate": 0.423,
-              "rawAvgRank": 3.57,
-              "rawDelta": -0.97
-            },
-            {
-              "id": "2007",
-              "key": "MAOMI_2007",
-              "name": "斯特拉克的挑战护手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png",
-              "effect": "在60%生命值时，获得相当于携带者40%最大生命值的护盾值，在4秒内快速衰减。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 37.5,
-              "avgPlacement": 3.15,
-              "placementDelta": -1.39,
-              "rawPlayRate": 0.375,
-              "rawAvgRank": 3.15,
-              "rawDelta": -1.39
-            },
-            {
-              "id": "2006",
-              "key": "MAOMI_2006",
-              "name": "汲取剑",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2006.png",
-              "effect": "每场战斗仅触发1次：在50%生命值时，获得相当于25%最大生命值的护盾值。在该效果触发后，获得15%全能汲取，持续至战斗结束。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 23.799999999999997,
-              "avgPlacement": 3.25,
-              "placementDelta": -1.29,
-              "rawPlayRate": 0.238,
-              "rawAvgRank": 3.25,
-              "rawDelta": -1.29
-            },
-            {
-              "id": "2005",
-              "key": "MAOMI_2005",
-              "name": "夜之锋刃",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2005.png",
-              "effect": "救主灵刃：在40%生命值时，短暂变为不可被选取状态、摆脱负面效果、并治疗15%已损失生命值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 23,
-              "avgPlacement": 3.14,
-              "placementDelta": -1.4,
-              "rawPlayRate": 0.23,
-              "rawAvgRank": 3.14,
-              "rawDelta": -1.4
-            }
-          ],
-          "freq": 0.604,
-          "avgTier": 1.56,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Mel19",
-          "unitName": "梅尔",
-          "items": [
-            {
-              "id": "2011",
-              "key": "MAOMI_2011",
-              "name": "虚空之杖",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
-              "effect": "攻击和技能伤害都会对目标施加持续5秒的30%魔抗击碎。这个效果不会叠加。  魔抗击碎：降低魔法抗性",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 14.000000000000002,
-              "avgPlacement": 3.89,
-              "placementDelta": -0.65,
-              "rawPlayRate": 0.14,
-              "rawAvgRank": 3.89,
-              "rawDelta": -0.65
-            },
-            {
-              "id": "2020",
-              "key": "MAOMI_2020",
-              "name": "莫雷洛秘典",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2020.png",
-              "effect": "攻击和技能的伤害对敌人们造成持续10秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 10.100000000000001,
-              "avgPlacement": 4.66,
-              "placementDelta": 0.13,
-              "rawPlayRate": 0.101,
-              "rawAvgRank": 4.66,
-              "rawDelta": 0.13
-            },
-            {
-              "id": "2022",
-              "key": "MAOMI_2022",
-              "name": "蓝霸符",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png",
-              "effect": "战斗开始时：获得10法力值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 8.200000000000001,
-              "avgPlacement": 4.6,
-              "placementDelta": 0.06,
-              "rawPlayRate": 0.082,
-              "rawAvgRank": 4.6,
-              "rawDelta": 0.06
-            },
-            {
-              "id": "2038",
-              "key": "MAOMI_2038",
-              "name": "珠光护手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
-              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 8.200000000000001,
-              "avgPlacement": 4.76,
-              "placementDelta": 0.22,
-              "rawPlayRate": 0.082,
-              "rawAvgRank": 4.76,
-              "rawDelta": 0.22
-            }
-          ],
-          "freq": 0.634,
-          "avgTier": 1.63,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Galio19",
-          "unitName": "加里奥",
-          "items": [
-            {
-              "id": "2028",
-              "key": "MAOMI_2028",
-              "name": "石像鬼石板甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
-              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 10.299999999999999,
-              "avgPlacement": 5.4,
-              "placementDelta": 0.86,
-              "rawPlayRate": 0.103,
-              "rawAvgRank": 5.4,
-              "rawDelta": 0.86
-            },
-            {
-              "id": "2032",
-              "key": "MAOMI_2032",
-              "name": "薄暮法袍",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
-              "effect": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。  护甲击碎：降低护甲值",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 7.1,
-              "avgPlacement": 4.61,
-              "placementDelta": 0.07,
-              "rawPlayRate": 0.071,
-              "rawAvgRank": 4.61,
-              "rawDelta": 0.07
-            }
-          ],
-          "freq": 0.817,
-          "avgTier": 1.77,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Swain19",
-          "unitName": "斯维因",
-          "items": [
-            {
-              "id": "2028",
-              "key": "MAOMI_2028",
-              "name": "石像鬼石板甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
-              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 6,
-              "avgPlacement": 5.78,
-              "placementDelta": 1.25,
-              "rawPlayRate": 0.06,
-              "rawAvgRank": 5.78,
-              "rawDelta": 1.25
-            },
-            {
-              "id": "2032",
-              "key": "MAOMI_2032",
-              "name": "薄暮法袍",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
-              "effect": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。  护甲击碎：降低护甲值",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 4.8,
-              "avgPlacement": 4.98,
-              "placementDelta": 0.44,
-              "rawPlayRate": 0.048,
-              "rawAvgRank": 4.98,
-              "rawDelta": 0.44
-            }
-          ],
-          "freq": 0.803,
-          "avgTier": 1.79,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Viego19",
-          "unitName": "佛耶戈",
-          "items": [
-            {
-              "id": "2044",
-              "key": "MAOMI_2044",
-              "name": "秘法手套",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
-              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 1.3,
-              "avgPlacement": 4.78,
-              "placementDelta": 0.24,
-              "rawPlayRate": 0.013,
-              "rawAvgRank": 4.78,
-              "rawDelta": 0.24
-            },
-            {
-              "id": "41910",
-              "key": "MAOMI_41910",
-              "name": "摇滚恶魔纹章",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41910.png",
-              "effect": "携带者获得【摇滚恶魔】特质/职业。",
-              "category": "emblem",
-              "type": "emblem",
-              "typeLabel": "转职纹章",
-              "playRate": 1.2,
-              "avgPlacement": 4.41,
-              "placementDelta": -0.13,
-              "rawPlayRate": 0.012,
-              "rawAvgRank": 4.41,
-              "rawDelta": -0.13
-            }
-          ],
-          "freq": 0.583,
-          "avgTier": 1.55,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Olaf19",
-          "unitName": "奥拉夫",
-          "items": [
-            {
-              "id": "2028",
-              "key": "MAOMI_2028",
-              "name": "石像鬼石板甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
-              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 0.8,
-              "avgPlacement": 6.35,
-              "placementDelta": 1.81,
-              "rawPlayRate": 0.008,
-              "rawAvgRank": 6.35,
-              "rawDelta": 1.81
-            },
-            {
-              "id": "2044",
-              "key": "MAOMI_2044",
-              "name": "秘法手套",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
-              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 0.8,
-              "avgPlacement": 5.18,
-              "placementDelta": 0.64,
-              "rawPlayRate": 0.008,
-              "rawAvgRank": 5.18,
-              "rawDelta": 0.64
-            }
-          ],
-          "freq": 0.902,
-          "avgTier": 1.79,
-          "isCarry": false,
-          "isTank": false
-        }
-      ],
-      "traits": [
-        {
-          "key": "533",
-          "name": "探戈",
-          "count": 1,
-          "breakpoint": 1,
-          "level": 1,
-          "numList": "1",
-          "style": 5,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_tango.png",
-          "desc": "【崔斯特】将相距最近的友军标记为他的【探戈舞伴】。他们燃起激情，获得15%攻击速度。他们的伤害会对敌人们造成持续3秒的1%灼烧效果和33%重伤效果。 灼烧：每秒造成相当于目标一部分最大生命值的真实伤害 重伤：降低受到的治疗量"
-        },
-        {
-          "key": "509",
-          "name": "五杀乐队",
-          "count": 3,
-          "breakpoint": 3,
-          "level": 1,
-          "numList": "3|5|7",
-          "style": 1,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_pentakill.png",
-          "desc": "【五杀乐队】成员获得物理加成和法术加成。 生命值最先低于10%的少量敌人会被终结，并在原地召唤1个己方【恶鬼】。\n(3)15%【物理加成】【法术加成】，2个敌人\n(5)35%【物理加成】【法术加成】，3个敌人\n(7)40%【物理加成】【法术加成】，4个敌人。第一个倒下的敌人转而在原地召唤【铁娘子】40%【物理加成】【法术加成】，开始狂舞！！！！！！！。"
-        },
-        {
-          "key": "511",
-          "name": "摇滚恶魔",
-          "count": 3,
-          "breakpoint": 3,
-          "level": 1,
-          "numList": "3|4|5|7",
-          "style": 1,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_rock.png",
-          "desc": "(3)召唤【地狱偶像】。 |(4)他会治疗相当于【摇滚恶魔】弈子10%造成伤害的生命值。 |(5)施放技能时，他会向最大的敌群发射一道巨型冲击波！ |(7)他每存活3秒，就会向附近的敌人射出2道飞弹，造成相当于【摇滚恶魔】弈子18%造成伤害的魔法伤害。 【地狱偶像】的强度会基于你的【摇滚恶魔】弈子总星级提升。\n(3)召唤【地狱偶像】。\n(4)他会治疗相当于【摇滚恶魔】弈子10%造成伤害的生命值。\n(5)施放技能时，他会向最大的敌群发射一道巨型冲击波！\n(7)他每存活3秒，就会向附近的敌人射出2道飞弹，造成相当于【摇滚恶魔】弈子18%造成伤害的魔法伤害。 【地狱偶像】的强度会基于你的【摇滚恶魔】弈子总星级提升。"
-        },
-        {
-          "key": "352",
-          "name": "法师",
-          "count": 2,
-          "breakpoint": 2,
-          "level": 1,
-          "numList": "2|4|6",
-          "style": 1,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_arcanist.png",
-          "desc": "你的队伍获得法术加成，【法师】获得更多。\n(2)12%【法术加成】，【法师】获得25%【法术加成】\n(4)18%【法术加成】，【法师】获得50%【法术加成】\n(6)35%【法术加成】，【法师】获得80%【法术加成】"
-        },
-        {
-          "key": "365",
-          "name": "花式射手",
-          "count": 2,
-          "breakpoint": 2,
-          "level": 1,
-          "numList": "2|3|4",
-          "style": 1,
-          "icon": "https://maomitft.com/s19_preview_assets/traits_official/%E8%8A%B1%E5%BC%8F%E5%B0%84%E6%89%8B.png",
-          "desc": "【花式射手】的攻击和技能会弹射。每次弹射会造成相当于一部分前一次伤害的弹射伤害。\n(2)1次弹射；造成前一次伤害的22%\n(3)1次弹射；造成前一次伤害的30%\n(4)2次弹射；造成前一次伤害的30%"
-        },
-        {
-          "key": "506",
-          "name": "爵士乐",
-          "count": 2,
-          "breakpoint": 2,
-          "level": 1,
-          "numList": "2|3|4",
-          "style": 1,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_jazz.png",
-          "desc": "每拥有1个处于激活状态的羁绊(唯一羁绊除外)，你的队伍就会获得额外生命值和伤害增幅。\n(2)1%【生命上限】，1%【伤害加成】\n(3)1.5%【生命上限】，1.5%【伤害加成】\n(4)【爵士乐】弈子额外获得50%该加成。 额外生命值：0.0% 额外伤害加成：0.00%"
-        },
-        {
-          "key": "362",
-          "name": "舞者",
-          "count": 2,
-          "breakpoint": 2,
-          "level": 1,
-          "numList": "2|4|6",
-          "style": 1,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_slayer.png",
-          "desc": "【舞者】获得攻击速度和全能吸血，这些加成基于其已损失生命值，至多提升至100%。\n(2)20%【攻击速度】，8%【全能吸血】\n(4)35%【攻击速度】，10%【全能吸血】\n(6)55%【攻击速度】，12%【全能吸血】"
-        },
-        {
-          "key": "364",
-          "name": "主唱",
-          "count": 2,
-          "breakpoint": 2,
-          "level": 1,
-          "numList": "2|4|6",
-          "style": 1,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_frontman.png",
-          "desc": "你的队伍获得100【生命上限】生命值。【主唱】获得更多(生命值高，肺活量才大……唱歌的【斗士】？)。当他们在战斗中首次施放技能后，该加成还会提升。\n(2)15%【生命上限】，提升至25%【生命上限】\n(4)22%【生命上限】，提升至40%【生命上限】\n(6)35%【生命上限】，提升至60%【生命上限】"
-        },
-        {
-          "key": "357",
-          "name": "主宰",
-          "count": 2,
-          "breakpoint": 2,
-          "level": 1,
-          "numList": "2|4|6",
-          "style": 1,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_juggernaut.png",
-          "desc": "【主宰】获得伤害减免，且基于其已损失生命值而提升。\n(2)18%【伤害减免】至25%【伤害减免】\n(4)28%【伤害减免】至35%【伤害减免】\n(6)35%【伤害减免】至48%【伤害减免】"
-        },
-        {
-          "key": "510",
-          "name": "R&B",
-          "count": 1,
-          "breakpoint": 1,
-          "level": 1,
-          "numList": "1|2",
-          "style": 1,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_rb.png",
-          "desc": "(1)己方弈子沉浸在R&B(节奏布鲁斯)的歌声之中，你的队伍受到的技能伤害减少6%。 |(2)你最强大的那个【梅尔】和【芮尔】会将彼此灵魂相连。【梅尔】受到伤害的70%会转移给【芮尔】。【芮尔】治疗相当于【梅尔】25%造成伤害的生命值。\n(1)己方弈子沉浸在R&B(节奏布鲁斯)的歌声之中，你的队伍受到的技能伤害减少6%。\n(2)你最强大的那个【梅尔】和【芮尔】会将彼此灵魂相连。【梅尔】受到伤害的70%会转移给【芮尔】。【芮尔】治疗相当于【梅尔】25%造成伤害的生命值。"
-        }
-      ],
-      "topAugments": [
-        {
-          "name": "四喜临门",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/goodfourtune2.png",
-          "desc": "开启一个由2星4费弈子组成的商店。你只能购买其中一个。获得16金币。"
-        },
-        {
-          "name": "扩展包++",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/boosterpack2.png",
-          "desc": "获得价值26金币的随机弈子。(保证至少一个5费弈子！)  (每个弈子都有小几率拥有全息效果！)"
-        },
-        {
-          "name": "闪若金鳞",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/allthatshimmers2.png",
-          "desc": "开启一个武器库并选择一个生成金币的神器，并获得1个【装备拆卸器】。"
-        },
-        {
-          "name": "获得28金币",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/windfall2.png",
-          "desc": "获得28金币。"
-        },
-        {
-          "name": "便携锻炉",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/portableforge2.png",
-          "desc": "从4件神器中选出1件。  神器是可以提供独特效果的强力装备。"
-        },
-        {
-          "name": "投资+",
-          "rarity": "prismatic",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/invested3.png",
-          "desc": "获得26金币。在每个回合开始时，在50金币之上，每拥有10金币就会获得1次永久的刷新(最多80金币)。"
-        }
-      ],
-      "conditions": [],
-      "placementDistribution": [],
-      "count": 2418,
-      "avg": 4.539,
-      "pickRate": 1.76,
-      "win": 20.55,
-      "top4": 46.82,
-      "playRate": 0.01757,
-      "score": 4.3063,
-      "sampleRated": true,
-      "insightKey": "",
-      "latestPatchStats": {
-        "count": 1837,
-        "games": 1685,
-        "pick_rate": 0.0218,
-        "avg_rank": 4.022,
-        "top4_rate": 0.5607,
-        "win_rate": 0.2477
-      },
-      "detailEarlyBoards": [
-        {
-          "level": 4,
-          "units": [
-            {
-              "id": "11558",
-              "api_name": "奥拉夫",
-              "name": "奥拉夫",
-              "cost": 1,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_olaf.png"
-            },
-            {
-              "id": "13557",
-              "api_name": "加里奥",
-              "name": "加里奥",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_galio.png"
-            },
-            {
-              "id": "13563",
-              "api_name": "斯维因",
-              "name": "斯维因",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_swain.png"
-            },
-            {
-              "id": "13566",
-              "api_name": "佛耶戈",
-              "name": "佛耶戈",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_viego.png"
-            }
-          ]
-        },
-        {
-          "level": 6,
-          "units": [
-            {
-              "id": "11558",
-              "api_name": "奥拉夫",
-              "name": "奥拉夫",
-              "cost": 1,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_olaf.png"
-            },
-            {
-              "id": "13557",
-              "api_name": "加里奥",
-              "name": "加里奥",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_galio.png"
-            },
-            {
-              "id": "13563",
-              "api_name": "斯维因",
-              "name": "斯维因",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_swain.png"
-            },
-            {
-              "id": "13566",
-              "api_name": "佛耶戈",
-              "name": "佛耶戈",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_viego.png"
-            }
-          ]
-        },
-        {
-          "level": 7,
-          "units": [
-            {
-              "id": "11558",
-              "api_name": "奥拉夫",
-              "name": "奥拉夫",
-              "cost": 1,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_olaf.png"
-            },
-            {
-              "id": "14569",
-              "api_name": "约里克",
-              "name": "约里克",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yorick.png"
-            },
-            {
-              "id": "13557",
-              "api_name": "加里奥",
-              "name": "加里奥",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_galio.png"
-            },
-            {
-              "id": "13563",
-              "api_name": "斯维因",
-              "name": "斯维因",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_swain.png"
-            },
-            {
-              "id": "14561",
-              "api_name": "梅尔",
-              "name": "梅尔",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_mel.png"
-            },
-            {
-              "id": "14564",
-              "api_name": "薇恩",
-              "name": "薇恩",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_vayne.png"
-            },
-            {
-              "id": "13566",
-              "api_name": "佛耶戈",
-              "name": "佛耶戈",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_viego.png"
-            }
-          ]
-        }
-      ],
-      "gameVersion": "19.2d"
-    },
-    {
       "clusterId": "maomi_1opu64m",
-      "rank": 11,
+      "rank": 12,
       "tier": "B",
       "rawTier": "T2",
       "title": "4舞者·永恩&亚索",
@@ -9917,9 +10871,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": true,
           "isTank": false,
-          "freq": 0.994,
+          "freq": 0.993,
           "avgTier": 1.88,
-          "avgItems": 2.77
+          "avgItems": 2.76
         },
         {
           "key": "DA_Yasuo19",
@@ -9937,7 +10891,7 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": true,
           "isCore": true,
           "isTank": false,
-          "freq": 0.957,
+          "freq": 0.991,
           "avgTier": 1.94,
           "avgItems": 2.66
         },
@@ -9957,9 +10911,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": true,
-          "freq": 0.964,
-          "avgTier": 1.79,
-          "avgItems": 2.71
+          "freq": 0.973,
+          "avgTier": 1.8,
+          "avgItems": 2.72
         },
         {
           "key": "DA_TwistedFate19",
@@ -9977,9 +10931,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.414,
+          "freq": 0.435,
           "avgTier": 1.38,
-          "avgItems": 1.2
+          "avgItems": 1.23
         },
         {
           "key": "DA_Leona19",
@@ -9998,8 +10952,8 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.923,
-          "avgTier": 1.75,
+          "freq": 0.927,
+          "avgTier": 1.76,
           "avgItems": 0.91
         },
         {
@@ -10020,27 +10974,7 @@ window.JCC_LINEUP_DATA = {
           "isTank": false,
           "freq": 0.487,
           "avgTier": 1.59,
-          "avgItems": 0.62
-        },
-        {
-          "key": "DA_KSante19",
-          "id": "919897",
-          "name": "奎桑提",
-          "cost": 3,
-          "img": "assets/heroes/919897.jpg",
-          "traits": [
-            "心之钢",
-            "护卫"
-          ],
-          "star": null,
-          "position": "2,3",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.969,
-          "avgTier": 1.81,
-          "avgItems": 0.27
+          "avgItems": 0.61
         },
         {
           "key": "DA_Viego19",
@@ -10059,9 +10993,29 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.967,
+          "freq": 0.989,
           "avgTier": 1.76,
           "avgItems": 0.08
+        },
+        {
+          "key": "DA_KSante19",
+          "id": "919897",
+          "name": "奎桑提",
+          "cost": 3,
+          "img": "assets/heroes/919897.jpg",
+          "traits": [
+            "心之钢",
+            "护卫"
+          ],
+          "star": null,
+          "position": "2,3",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.971,
+          "avgTier": 1.81,
+          "avgItems": 0.27
         },
         {
           "key": "DA_Kayn19",
@@ -10079,7 +11033,7 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.958,
+          "freq": 0.983,
           "avgTier": 1.8,
           "avgItems": 0.02
         }
@@ -10101,9 +11055,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 52.2,
               "avgPlacement": 4.88,
               "placementDelta": -0.18,
-              "rawPlayRate": 0.392,
-              "rawAvgRank": 4.49,
-              "rawDelta": -0.19
+              "rawPlayRate": 0.393,
+              "rawAvgRank": 4.44,
+              "rawDelta": -0.18
             },
             {
               "id": "2037",
@@ -10114,12 +11068,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 20.9,
-              "avgPlacement": 4.57,
-              "placementDelta": -0.11,
-              "rawPlayRate": 0.209,
-              "rawAvgRank": 4.57,
-              "rawDelta": -0.11
+              "playRate": 21.2,
+              "avgPlacement": 4.53,
+              "placementDelta": -0.1,
+              "rawPlayRate": 0.212,
+              "rawAvgRank": 4.53,
+              "rawDelta": -0.1
             },
             {
               "id": "2001",
@@ -10133,9 +11087,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 5.7,
               "avgPlacement": 5.64,
               "placementDelta": 0.59,
-              "rawPlayRate": 0.624,
-              "rawAvgRank": 4.4,
-              "rawDelta": -0.28
+              "rawPlayRate": 0.645,
+              "rawAvgRank": 4.35,
+              "rawDelta": -0.27
             },
             {
               "id": "2045",
@@ -10149,12 +11103,12 @@ window.JCC_LINEUP_DATA = {
               "playRate": 2.3,
               "avgPlacement": 5.72,
               "placementDelta": 0.67,
-              "rawPlayRate": 0.164,
-              "rawAvgRank": 4.19,
-              "rawDelta": -0.49
+              "rawPlayRate": 0.171,
+              "rawAvgRank": 4.12,
+              "rawDelta": -0.5
             }
           ],
-          "freq": 0.994,
+          "freq": 0.993,
           "avgTier": 1.88,
           "isCarry": true,
           "isTank": false
@@ -10172,12 +11126,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 59.699999999999996,
+              "playRate": 59.599999999999994,
               "avgPlacement": 4.52,
-              "placementDelta": -0.16,
-              "rawPlayRate": 0.597,
+              "placementDelta": -0.11,
+              "rawPlayRate": 0.596,
               "rawAvgRank": 4.52,
-              "rawDelta": -0.16
+              "rawDelta": -0.11
             },
             {
               "id": "2039",
@@ -10188,12 +11142,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 34.1,
+              "playRate": 33.7,
               "avgPlacement": 4.52,
-              "placementDelta": -0.16,
-              "rawPlayRate": 0.341,
+              "placementDelta": -0.11,
+              "rawPlayRate": 0.337,
               "rawAvgRank": 4.52,
-              "rawDelta": -0.16
+              "rawDelta": -0.11
             },
             {
               "id": "2037",
@@ -10204,12 +11158,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 20.599999999999998,
-              "avgPlacement": 4.54,
-              "placementDelta": -0.14,
-              "rawPlayRate": 0.206,
-              "rawAvgRank": 4.54,
-              "rawDelta": -0.14
+              "playRate": 20.7,
+              "avgPlacement": 4.5,
+              "placementDelta": -0.12,
+              "rawPlayRate": 0.207,
+              "rawAvgRank": 4.5,
+              "rawDelta": -0.12
             },
             {
               "id": "2007",
@@ -10222,13 +11176,13 @@ window.JCC_LINEUP_DATA = {
               "typeLabel": "成型装备",
               "playRate": 19.8,
               "avgPlacement": 4.29,
-              "placementDelta": -0.39,
+              "placementDelta": -0.34,
               "rawPlayRate": 0.198,
               "rawAvgRank": 4.29,
-              "rawDelta": -0.39
+              "rawDelta": -0.34
             }
           ],
-          "freq": 0.957,
+          "freq": 0.991,
           "avgTier": 1.94,
           "isCarry": true,
           "isTank": false
@@ -10249,9 +11203,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 66.9,
               "avgPlacement": 4.68,
               "placementDelta": -0.37,
-              "rawPlayRate": 0.604,
-              "rawAvgRank": 4.52,
-              "rawDelta": -0.16
+              "rawPlayRate": 0.601,
+              "rawAvgRank": 4.49,
+              "rawDelta": -0.14
             },
             {
               "id": "2007",
@@ -10265,9 +11219,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 66.5,
               "avgPlacement": 4.62,
               "placementDelta": -0.43,
-              "rawPlayRate": 0.774,
-              "rawAvgRank": 4.42,
-              "rawDelta": -0.26
+              "rawPlayRate": 0.786,
+              "rawAvgRank": 4.39,
+              "rawDelta": -0.24
             },
             {
               "id": "2018",
@@ -10281,9 +11235,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 35.4,
               "avgPlacement": 4.52,
               "placementDelta": -0.53,
-              "rawPlayRate": 0.738,
-              "rawAvgRank": 4.33,
-              "rawDelta": -0.35
+              "rawPlayRate": 0.755,
+              "rawAvgRank": 4.3,
+              "rawDelta": -0.32
             },
             {
               "id": "2023",
@@ -10297,13 +11251,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 6.9,
               "avgPlacement": 4.87,
               "placementDelta": -0.18,
-              "rawPlayRate": 0.167,
-              "rawAvgRank": 4.53,
-              "rawDelta": -0.15
+              "rawPlayRate": 0.169,
+              "rawAvgRank": 4.51,
+              "rawDelta": -0.11
             }
           ],
-          "freq": 0.964,
-          "avgTier": 1.79,
+          "freq": 0.973,
+          "avgTier": 1.8,
           "isCarry": false,
           "isTank": true
         },
@@ -10320,12 +11274,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 24.5,
-              "avgPlacement": 3.81,
-              "placementDelta": -0.88,
-              "rawPlayRate": 0.245,
-              "rawAvgRank": 3.81,
-              "rawDelta": -0.88
+              "playRate": 25.7,
+              "avgPlacement": 3.79,
+              "placementDelta": -0.84,
+              "rawPlayRate": 0.257,
+              "rawAvgRank": 3.79,
+              "rawDelta": -0.84
             },
             {
               "id": "2011",
@@ -10336,12 +11290,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 10.299999999999999,
-              "avgPlacement": 3.56,
-              "placementDelta": -1.12,
-              "rawPlayRate": 0.103,
-              "rawAvgRank": 3.56,
-              "rawDelta": -1.12
+              "playRate": 10.6,
+              "avgPlacement": 3.54,
+              "placementDelta": -1.09,
+              "rawPlayRate": 0.106,
+              "rawAvgRank": 3.54,
+              "rawDelta": -1.09
             },
             {
               "id": "2037",
@@ -10352,15 +11306,15 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 9.9,
-              "avgPlacement": 3.33,
-              "placementDelta": -1.35,
-              "rawPlayRate": 0.099,
-              "rawAvgRank": 3.33,
-              "rawDelta": -1.35
+              "playRate": 10.2,
+              "avgPlacement": 3.42,
+              "placementDelta": -1.21,
+              "rawPlayRate": 0.102,
+              "rawAvgRank": 3.42,
+              "rawDelta": -1.21
             }
           ],
-          "freq": 0.414,
+          "freq": 0.435,
           "avgTier": 1.38,
           "isCarry": false,
           "isTank": false
@@ -10379,11 +11333,11 @@ window.JCC_LINEUP_DATA = {
               "type": "standard",
               "typeLabel": "成型装备",
               "playRate": 16.900000000000002,
-              "avgPlacement": 4.08,
-              "placementDelta": -0.6,
+              "avgPlacement": 4.04,
+              "placementDelta": -0.59,
               "rawPlayRate": 0.169,
-              "rawAvgRank": 4.08,
-              "rawDelta": -0.6
+              "rawAvgRank": 4.04,
+              "rawDelta": -0.59
             },
             {
               "id": "2028",
@@ -10397,9 +11351,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 16,
               "avgPlacement": 5.18,
               "placementDelta": 0.13,
-              "rawPlayRate": 0.104,
-              "rawAvgRank": 5.24,
-              "rawDelta": 0.56
+              "rawPlayRate": 0.1,
+              "rawAvgRank": 5.17,
+              "rawDelta": 0.54
             },
             {
               "id": "2018",
@@ -10414,12 +11368,12 @@ window.JCC_LINEUP_DATA = {
               "avgPlacement": 4.93,
               "placementDelta": -0.12,
               "rawPlayRate": 0.082,
-              "rawAvgRank": 5.24,
+              "rawAvgRank": 5.19,
               "rawDelta": 0.56
             }
           ],
-          "freq": 0.923,
-          "avgTier": 1.75,
+          "freq": 0.927,
+          "avgTier": 1.76,
           "isCarry": false,
           "isTank": false
         },
@@ -10439,9 +11393,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 17,
               "avgPlacement": 4.76,
               "placementDelta": -0.29,
-              "rawPlayRate": 0.112,
-              "rawAvgRank": 4.52,
-              "rawDelta": -0.16
+              "rawPlayRate": 0.111,
+              "rawAvgRank": 4.49,
+              "rawDelta": -0.13
             },
             {
               "id": "2020",
@@ -10455,55 +11409,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 10.7,
               "avgPlacement": 4.84,
               "placementDelta": -0.21,
-              "rawPlayRate": 0.119,
-              "rawAvgRank": 4.82,
-              "rawDelta": 0.14
+              "rawPlayRate": 0.12,
+              "rawAvgRank": 4.84,
+              "rawDelta": 0.22
             }
           ],
           "freq": 0.487,
           "avgTier": 1.59,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_KSante19",
-          "unitName": "奎桑提",
-          "items": [
-            {
-              "id": "2032",
-              "key": "MAOMI_2032",
-              "name": "薄暮法袍",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
-              "effect": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。  护甲击碎：降低护甲值",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 5.4,
-              "avgPlacement": 4.59,
-              "placementDelta": -0.09,
-              "rawPlayRate": 0.054,
-              "rawAvgRank": 4.59,
-              "rawDelta": -0.09
-            },
-            {
-              "id": "2044",
-              "key": "MAOMI_2044",
-              "name": "秘法手套",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
-              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 2.6,
-              "avgPlacement": 4.32,
-              "placementDelta": -0.36,
-              "rawPlayRate": 0.026,
-              "rawAvgRank": 4.32,
-              "rawDelta": -0.36
-            }
-          ],
-          "freq": 0.969,
-          "avgTier": 1.81,
           "isCarry": false,
           "isTank": false
         },
@@ -10520,13 +11432,39 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 2.3,
-              "avgPlacement": 4.31,
-              "placementDelta": -0.37,
-              "rawPlayRate": 0.023,
-              "rawAvgRank": 4.31,
-              "rawDelta": -0.37
+              "playRate": 2.1,
+              "avgPlacement": 4.3,
+              "placementDelta": -0.33,
+              "rawPlayRate": 0.021,
+              "rawAvgRank": 4.3,
+              "rawDelta": -0.33
             },
+            {
+              "id": "2009",
+              "key": "MAOMI_2009",
+              "name": "红霸符",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2009.png",
+              "effect": "攻击和技能的伤害对敌人们造成持续5秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 0.4,
+              "avgPlacement": 4.43,
+              "placementDelta": -0.19,
+              "rawPlayRate": 0.004,
+              "rawAvgRank": 4.43,
+              "rawDelta": -0.19
+            }
+          ],
+          "freq": 0.989,
+          "avgTier": 1.76,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_KSante19",
+          "unitName": "奎桑提",
+          "items": [
             {
               "id": "2032",
               "key": "MAOMI_2032",
@@ -10536,16 +11474,32 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 0.4,
-              "avgPlacement": 4.47,
-              "placementDelta": -0.21,
-              "rawPlayRate": 0.004,
-              "rawAvgRank": 4.47,
-              "rawDelta": -0.21
+              "playRate": 5.5,
+              "avgPlacement": 4.55,
+              "placementDelta": -0.07,
+              "rawPlayRate": 0.055,
+              "rawAvgRank": 4.55,
+              "rawDelta": -0.07
+            },
+            {
+              "id": "2044",
+              "key": "MAOMI_2044",
+              "name": "秘法手套",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 2.5,
+              "avgPlacement": 4.18,
+              "placementDelta": -0.44,
+              "rawPlayRate": 0.025,
+              "rawAvgRank": 4.18,
+              "rawDelta": -0.44
             }
           ],
-          "freq": 0.967,
-          "avgTier": 1.76,
+          "freq": 0.971,
+          "avgTier": 1.81,
           "isCarry": false,
           "isTank": false
         },
@@ -10562,12 +11516,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 0.5,
-              "avgPlacement": 4.88,
-              "placementDelta": 0.2,
-              "rawPlayRate": 0.005,
-              "rawAvgRank": 4.88,
-              "rawDelta": 0.2
+              "playRate": 0.4,
+              "avgPlacement": 4.78,
+              "placementDelta": 0.15,
+              "rawPlayRate": 0.004,
+              "rawAvgRank": 4.78,
+              "rawDelta": 0.15
             },
             {
               "id": "2036",
@@ -10579,14 +11533,14 @@ window.JCC_LINEUP_DATA = {
               "type": "standard",
               "typeLabel": "成型装备",
               "playRate": 0.2,
-              "avgPlacement": 3.88,
-              "placementDelta": -0.8,
+              "avgPlacement": 4.15,
+              "placementDelta": -0.47,
               "rawPlayRate": 0.002,
-              "rawAvgRank": 3.88,
-              "rawDelta": -0.8
+              "rawAvgRank": 4.15,
+              "rawDelta": -0.47
             }
           ],
-          "freq": 0.958,
+          "freq": 0.983,
           "avgTier": 1.8,
           "isCarry": false,
           "isTank": false
@@ -10686,36 +11640,36 @@ window.JCC_LINEUP_DATA = {
           "desc": "从5件光明武器中选出1件。获得1个【装备拆卸器】。  光明武器是各个成装的超级加强版。"
         },
         {
-          "name": "大百宝袋",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/grabbag2.png",
-          "desc": "获得3件随机基础装备、2金币和1个【装备重铸器】。  【装备重铸器】允许你将任一装备随机成另一件装备。"
-        },
-        {
           "name": "战斗机编队 II",
           "rarity": "gold",
           "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/fighterflight2.png",
           "desc": "你的战士和刺客移动得更快，并获得18%攻击速度。当生命值低于50%时，这些加成翻倍。"
+        },
+        {
+          "name": "大百宝袋",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/grabbag2.png",
+          "desc": "获得3件随机基础装备、2金币和1个【装备重铸器】。  【装备重铸器】允许你将任一装备随机成另一件装备。"
         }
       ],
       "conditions": [],
       "placementDistribution": [],
-      "count": 20777,
-      "avg": 4.681,
-      "pickRate": 15.1,
-      "win": 7.5,
-      "top4": 48.1,
-      "playRate": 0.15098,
-      "score": 4.4694,
+      "count": 20784,
+      "avg": 4.624,
+      "pickRate": 14.25,
+      "win": 7.53,
+      "top4": 49.21,
+      "playRate": 0.14254,
+      "score": 4.4096,
       "sampleRated": true,
       "insightKey": "maomi_1opu64m",
       "latestPatchStats": {
-        "count": 12180,
-        "games": 8187,
-        "pick_rate": 0.1447,
-        "avg_rank": 4.566,
-        "top4_rate": 0.5009,
-        "win_rate": 0.081
+        "count": 16748,
+        "games": 11331,
+        "pick_rate": 0.142,
+        "avg_rank": 4.567,
+        "top4_rate": 0.5014,
+        "win_rate": 0.0792
       },
       "detailEarlyBoards": [
         {
@@ -10729,18 +11683,18 @@ window.JCC_LINEUP_DATA = {
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_kayn.png"
             },
             {
-              "id": "13558",
-              "api_name": "奎桑提",
-              "name": "奎桑提",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ksante.png"
-            },
-            {
               "id": "13566",
               "api_name": "佛耶戈",
               "name": "佛耶戈",
               "cost": 3,
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_viego.png"
+            },
+            {
+              "id": "13558",
+              "api_name": "奎桑提",
+              "name": "奎桑提",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ksante.png"
             },
             {
               "id": "14568",
@@ -10755,13 +11709,6 @@ window.JCC_LINEUP_DATA = {
           "level": 6,
           "units": [
             {
-              "id": "13558",
-              "api_name": "奎桑提",
-              "name": "奎桑提",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ksante.png"
-            },
-            {
               "id": "13566",
               "api_name": "佛耶戈",
               "name": "佛耶戈",
@@ -10774,6 +11721,13 @@ window.JCC_LINEUP_DATA = {
               "name": "凯隐",
               "cost": 1,
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_kayn.png"
+            },
+            {
+              "id": "13558",
+              "api_name": "奎桑提",
+              "name": "奎桑提",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ksante.png"
             }
           ]
         },
@@ -10788,11 +11742,11 @@ window.JCC_LINEUP_DATA = {
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yone.png"
             },
             {
-              "id": "13558",
-              "api_name": "奎桑提",
-              "name": "奎桑提",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ksante.png"
+              "id": "14567",
+              "api_name": "亚索",
+              "name": "亚索",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yasuo.png"
             },
             {
               "id": "13566",
@@ -10802,13 +11756,6 @@ window.JCC_LINEUP_DATA = {
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_viego.png"
             },
             {
-              "id": "14554",
-              "api_name": "盖伦",
-              "name": "盖伦",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_garen.png"
-            },
-            {
               "id": "11553",
               "api_name": "凯隐",
               "name": "凯隐",
@@ -10816,11 +11763,18 @@ window.JCC_LINEUP_DATA = {
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_kayn.png"
             },
             {
-              "id": "14567",
-              "api_name": "亚索",
-              "name": "亚索",
+              "id": "14554",
+              "api_name": "盖伦",
+              "name": "盖伦",
               "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yasuo.png"
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_garen.png"
+            },
+            {
+              "id": "13558",
+              "api_name": "奎桑提",
+              "name": "奎桑提",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ksante.png"
             },
             {
               "id": "14559",
@@ -10834,1009 +11788,6 @@ window.JCC_LINEUP_DATA = {
       ],
       "gameVersion": "19.2d",
       "gameCode": "【阵容码】#4舞者·永恩&亚索#MjIwMDg5OTczNTgwNDk2MzgxNzk3OTQxMDA1ODY5"
-    },
-    {
-      "clusterId": "maomi_1b8vk7h",
-      "rank": 12,
-      "tier": "B",
-      "rawTier": "T2",
-      "title": "3心之钢·厄斐琉斯&崔斯特",
-      "mainTrait": "心之钢",
-      "carryKey": "DA_Aphelios19",
-      "units": [
-        {
-          "key": "DA_Aphelios19",
-          "id": "919523",
-          "name": "厄斐琉斯",
-          "cost": 5,
-          "img": "assets/heroes/919523.jpg",
-          "traits": [
-            "心之钢"
-          ],
-          "star": null,
-          "position": "4,7",
-          "isCarry": true,
-          "isSubCarry": false,
-          "isCore": true,
-          "isTank": false,
-          "freq": 0.971,
-          "avgTier": 1.56,
-          "avgItems": 2.96
-        },
-        {
-          "key": "DA_TwistedFate19",
-          "id": "919004",
-          "name": "崔斯特",
-          "cost": 5,
-          "img": "assets/heroes/919004.jpg",
-          "traits": [
-            "探戈",
-            "花式射手"
-          ],
-          "star": null,
-          "position": "4,6",
-          "isCarry": false,
-          "isSubCarry": true,
-          "isCore": true,
-          "isTank": false,
-          "freq": 0.631,
-          "avgTier": 1.48,
-          "avgItems": 1.53
-        },
-        {
-          "key": "DA_Garen19",
-          "id": "919086",
-          "name": "盖伦",
-          "cost": 4,
-          "img": "assets/heroes/919086.jpg",
-          "traits": [
-            "合成器浪潮",
-            "编舞师"
-          ],
-          "star": null,
-          "position": "1,4",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": true,
-          "isTank": true,
-          "freq": 0.717,
-          "avgTier": 1.73,
-          "avgItems": 2.47
-        },
-        {
-          "key": "DA_DrMundo19",
-          "id": "919036",
-          "name": "蒙多医生",
-          "cost": 5,
-          "img": "assets/heroes/919036.jpg",
-          "traits": [
-            "唱片大亨",
-            "经纪人"
-          ],
-          "star": null,
-          "position": "1,4",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.695,
-          "avgTier": 1.52,
-          "avgItems": 1.22
-        },
-        {
-          "key": "DA_Nunu19",
-          "id": "919020",
-          "name": "努努和威朗普",
-          "cost": 5,
-          "img": "assets/heroes/919020.jpg",
-          "traits": [
-            "迪斯科",
-            "主唱"
-          ],
-          "star": null,
-          "position": "2,1",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.517,
-          "avgTier": 1.56,
-          "avgItems": 0.71
-        },
-        {
-          "key": "DA_Leona19",
-          "id": "919089",
-          "name": "蕾欧娜",
-          "cost": 4,
-          "img": "assets/heroes/919089.jpg",
-          "traits": [
-            "K/DA",
-            "护卫",
-            "经纪人"
-          ],
-          "star": null,
-          "position": "2,4",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.932,
-          "avgTier": 1.73,
-          "avgItems": 1
-        },
-        {
-          "key": "DA_Alune19",
-          "id": "919955",
-          "name": "拉露恩",
-          "cost": 4,
-          "img": "assets/heroes/919955.jpg",
-          "traits": [
-            "心之钢",
-            "经纪人",
-            "天才"
-          ],
-          "star": null,
-          "position": "4,1",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.493,
-          "avgTier": 1.72,
-          "avgItems": 0.45
-        },
-        {
-          "key": "DA_KSante19",
-          "id": "919897",
-          "name": "奎桑提",
-          "cost": 3,
-          "img": "assets/heroes/919897.jpg",
-          "traits": [
-            "心之钢",
-            "护卫"
-          ],
-          "star": null,
-          "position": "2,3",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.941,
-          "avgTier": 1.79,
-          "avgItems": 0.54
-        },
-        {
-          "key": "DA_Sett19",
-          "id": "919875",
-          "name": "瑟提",
-          "cost": 1,
-          "img": "assets/heroes/919875.jpg",
-          "traits": [
-            "心之钢",
-            "主唱"
-          ],
-          "star": null,
-          "position": "2,2",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.701,
-          "avgTier": 1.74,
-          "avgItems": 0.07
-        }
-      ],
-      "builds": [
-        {
-          "unitKey": "DA_Aphelios19",
-          "unitName": "厄斐琉斯",
-          "items": [
-            {
-              "id": "2010",
-              "key": "MAOMI_2010",
-              "name": "鬼索的狂暴之刃",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
-              "effect": "每秒获得7%可叠加的攻击速度。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 95.1,
-              "avgPlacement": 4.14,
-              "placementDelta": -0.01,
-              "rawPlayRate": 0.998,
-              "rawAvgRank": 4.71,
-              "rawDelta": -0.02
-            },
-            {
-              "id": "2001",
-              "key": "MAOMI_2001",
-              "name": "无尽之刃",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
-              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 79.60000000000001,
-              "avgPlacement": 4.12,
-              "placementDelta": -0.03,
-              "rawPlayRate": 0.802,
-              "rawAvgRank": 4.66,
-              "rawDelta": -0.07
-            },
-            {
-              "id": "2013",
-              "key": "MAOMI_2013",
-              "name": "海妖之怒",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/krakensfury.png",
-              "effect": "攻击提供3.5%可叠加的物理加成，至多至15次攻击。在15次攻击后，获得15%攻击速度。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 21.9,
-              "avgPlacement": 4.07,
-              "placementDelta": -0.08,
-              "rawPlayRate": 0.3,
-              "rawAvgRank": 4.44,
-              "rawDelta": -0.29
-            },
-            {
-              "id": "2037",
-              "key": "MAOMI_2037",
-              "name": "最后的轻语",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
-              "effect": "来自攻击和技能的伤害会对目标施加持续3秒的30%护甲击碎。这个效果不会叠加。  护甲击碎：降低护甲值",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 20.200000000000003,
-              "avgPlacement": 4.18,
-              "placementDelta": 0.02,
-              "rawPlayRate": 0.203,
-              "rawAvgRank": 4.96,
-              "rawDelta": 0.23
-            }
-          ],
-          "freq": 0.971,
-          "avgTier": 1.56,
-          "isCarry": true,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_TwistedFate19",
-          "unitName": "崔斯特",
-          "items": [
-            {
-              "id": "2010",
-              "key": "MAOMI_2010",
-              "name": "鬼索的狂暴之刃",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
-              "effect": "每秒获得7%可叠加的攻击速度。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 26.200000000000003,
-              "avgPlacement": 3.94,
-              "placementDelta": -0.79,
-              "rawPlayRate": 0.262,
-              "rawAvgRank": 3.94,
-              "rawDelta": -0.79
-            },
-            {
-              "id": "2037",
-              "key": "MAOMI_2037",
-              "name": "最后的轻语",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
-              "effect": "来自攻击和技能的伤害会对目标施加持续3秒的30%护甲击碎。这个效果不会叠加。  护甲击碎：降低护甲值",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 16.6,
-              "avgPlacement": 3.76,
-              "placementDelta": -0.97,
-              "rawPlayRate": 0.166,
-              "rawAvgRank": 3.76,
-              "rawDelta": -0.97
-            },
-            {
-              "id": "2038",
-              "key": "MAOMI_2038",
-              "name": "珠光护手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
-              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 13.600000000000001,
-              "avgPlacement": 3.7,
-              "placementDelta": -1.03,
-              "rawPlayRate": 0.136,
-              "rawAvgRank": 3.7,
-              "rawDelta": -1.03
-            },
-            {
-              "id": "2011",
-              "key": "MAOMI_2011",
-              "name": "虚空之杖",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
-              "effect": "攻击和技能伤害都会对目标施加持续5秒的30%魔抗击碎。这个效果不会叠加。  魔抗击碎：降低魔法抗性",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 12.9,
-              "avgPlacement": 3.6,
-              "placementDelta": -1.13,
-              "rawPlayRate": 0.129,
-              "rawAvgRank": 3.6,
-              "rawDelta": -1.13
-            }
-          ],
-          "freq": 0.631,
-          "avgTier": 1.48,
-          "isCarry": true,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Garen19",
-          "unitName": "盖伦",
-          "items": [
-            {
-              "id": "2028",
-              "key": "MAOMI_2028",
-              "name": "石像鬼石板甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
-              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 51.7,
-              "avgPlacement": 3.98,
-              "placementDelta": -0.17,
-              "rawPlayRate": 0.555,
-              "rawAvgRank": 4.6,
-              "rawDelta": -0.13
-            },
-            {
-              "id": "2007",
-              "key": "MAOMI_2007",
-              "name": "斯特拉克的挑战护手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png",
-              "effect": "在60%生命值时，获得相当于携带者40%最大生命值的护盾值，在4秒内快速衰减。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 32.1,
-              "avgPlacement": 3.66,
-              "placementDelta": -0.5,
-              "rawPlayRate": 0.661,
-              "rawAvgRank": 4.31,
-              "rawDelta": -0.42
-            },
-            {
-              "id": "2018",
-              "key": "MAOMI_2018",
-              "name": "冕卫",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/crownguard.png",
-              "effect": "战斗开始时：获得持续8秒的相当于20%最大生命值的护盾值。  携带者获得的所有治疗量和护盾值提升20%。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 25.900000000000002,
-              "avgPlacement": 3.68,
-              "placementDelta": -0.47,
-              "rawPlayRate": 0.47,
-              "rawAvgRank": 4.22,
-              "rawDelta": -0.51
-            },
-            {
-              "id": "2023",
-              "key": "MAOMI_2023",
-              "name": "圣盾使的誓约",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2023.png",
-              "effect": "战斗开始时：获得20法力值。  在40%生命值时，获得15法力值和相当于20%最大生命值的护盾值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 7.7,
-              "avgPlacement": 3.93,
-              "placementDelta": -0.23,
-              "rawPlayRate": 0.245,
-              "rawAvgRank": 4.6,
-              "rawDelta": -0.13
-            }
-          ],
-          "freq": 0.717,
-          "avgTier": 1.73,
-          "isCarry": false,
-          "isTank": true
-        },
-        {
-          "unitKey": "DA_DrMundo19",
-          "unitName": "蒙多医生",
-          "items": [
-            {
-              "id": "2028",
-              "key": "MAOMI_2028",
-              "name": "石像鬼石板甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
-              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 17.2,
-              "avgPlacement": 2.8,
-              "placementDelta": -1.35,
-              "rawPlayRate": 0.156,
-              "rawAvgRank": 3.16,
-              "rawDelta": -1.57
-            },
-            {
-              "id": "2034",
-              "key": "MAOMI_2034",
-              "name": "狂徒铠甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
-              "effect": "获得18%最大生命值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 12.9,
-              "avgPlacement": 2.73,
-              "placementDelta": -1.42,
-              "rawPlayRate": 0.148,
-              "rawAvgRank": 2.95,
-              "rawDelta": -1.78
-            },
-            {
-              "id": "2032",
-              "key": "MAOMI_2032",
-              "name": "薄暮法袍",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
-              "effect": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。  护甲击碎：降低护甲值",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 10.5,
-              "avgPlacement": 2.76,
-              "placementDelta": -1.4,
-              "rawPlayRate": 0.16,
-              "rawAvgRank": 3.07,
-              "rawDelta": -1.66
-            },
-            {
-              "id": "2025",
-              "key": "MAOMI_2025",
-              "name": "振奋盔甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
-              "effect": "每秒回复2%已损失生命值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 9.700000000000001,
-              "avgPlacement": 2.86,
-              "placementDelta": -1.3,
-              "rawPlayRate": 0.155,
-              "rawAvgRank": 3.05,
-              "rawDelta": -1.68
-            }
-          ],
-          "freq": 0.695,
-          "avgTier": 1.52,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Nunu19",
-          "unitName": "努努和威朗普",
-          "items": [
-            {
-              "id": "2044",
-              "key": "MAOMI_2044",
-              "name": "秘法手套",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
-              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 16.2,
-              "avgPlacement": 3.41,
-              "placementDelta": -1.32,
-              "rawPlayRate": 0.162,
-              "rawAvgRank": 3.41,
-              "rawDelta": -1.32
-            },
-            {
-              "id": "2024",
-              "key": "MAOMI_2024",
-              "name": "适应性头盔",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/adaptivehelm.png",
-              "effect": "从所有来源中获得额外的15%法力值。携带者获得基于其角色定位的一个额外加成：  坦克和战士：获得35护甲和魔抗。  其它角色定位：获得10%物理加成和法术加成。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 4.8,
-              "avgPlacement": 3.46,
-              "placementDelta": -1.27,
-              "rawPlayRate": 0.048,
-              "rawAvgRank": 3.46,
-              "rawDelta": -1.27
-            }
-          ],
-          "freq": 0.517,
-          "avgTier": 1.56,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Leona19",
-          "unitName": "蕾欧娜",
-          "items": [
-            {
-              "id": "2028",
-              "key": "MAOMI_2028",
-              "name": "石像鬼石板甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
-              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 11.3,
-              "avgPlacement": 4.88,
-              "placementDelta": 0.73,
-              "rawPlayRate": 0.146,
-              "rawAvgRank": 5.32,
-              "rawDelta": 0.59
-            },
-            {
-              "id": "2032",
-              "key": "MAOMI_2032",
-              "name": "薄暮法袍",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
-              "effect": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。  护甲击碎：降低护甲值",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 9.9,
-              "avgPlacement": 3.94,
-              "placementDelta": -0.21,
-              "rawPlayRate": 0.159,
-              "rawAvgRank": 4.65,
-              "rawDelta": -0.08
-            },
-            {
-              "id": "2025",
-              "key": "MAOMI_2025",
-              "name": "振奋盔甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
-              "effect": "每秒回复2%已损失生命值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 5.3,
-              "avgPlacement": 4.45,
-              "placementDelta": 0.29,
-              "rawPlayRate": 0.107,
-              "rawAvgRank": 4.91,
-              "rawDelta": 0.17
-            },
-            {
-              "id": "2023",
-              "key": "MAOMI_2023",
-              "name": "圣盾使的誓约",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2023.png",
-              "effect": "战斗开始时：获得20法力值。  在40%生命值时，获得15法力值和相当于20%最大生命值的护盾值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 2.9000000000000004,
-              "avgPlacement": 3.93,
-              "placementDelta": -0.23,
-              "rawPlayRate": 0.083,
-              "rawAvgRank": 4.87,
-              "rawDelta": 0.13
-            }
-          ],
-          "freq": 0.932,
-          "avgTier": 1.73,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Alune19",
-          "unitName": "拉露恩",
-          "items": [
-            {
-              "id": "2020",
-              "key": "MAOMI_2020",
-              "name": "莫雷洛秘典",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2020.png",
-              "effect": "攻击和技能的伤害对敌人们造成持续10秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 3.8,
-              "avgPlacement": 3.77,
-              "placementDelta": -0.39,
-              "rawPlayRate": 0.076,
-              "rawAvgRank": 5.15,
-              "rawDelta": 0.42
-            },
-            {
-              "id": "2009",
-              "key": "MAOMI_2009",
-              "name": "红霸符",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2009.png",
-              "effect": "攻击和技能的伤害对敌人们造成持续5秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 3.6999999999999997,
-              "avgPlacement": 3.88,
-              "placementDelta": -0.28,
-              "rawPlayRate": 0.054,
-              "rawAvgRank": 5.08,
-              "rawDelta": 0.35
-            }
-          ],
-          "freq": 0.493,
-          "avgTier": 1.72,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_KSante19",
-          "unitName": "奎桑提",
-          "items": [
-            {
-              "id": "2028",
-              "key": "MAOMI_2028",
-              "name": "石像鬼石板甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
-              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 8.3,
-              "avgPlacement": 5.31,
-              "placementDelta": 0.57,
-              "rawPlayRate": 0.083,
-              "rawAvgRank": 5.31,
-              "rawDelta": 0.57
-            },
-            {
-              "id": "2032",
-              "key": "MAOMI_2032",
-              "name": "薄暮法袍",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
-              "effect": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。  护甲击碎：降低护甲值",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 2.4,
-              "avgPlacement": 5.2,
-              "placementDelta": 1.05,
-              "rawPlayRate": 0.085,
-              "rawAvgRank": 5.07,
-              "rawDelta": 0.34
-            }
-          ],
-          "freq": 0.941,
-          "avgTier": 1.79,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Sett19",
-          "unitName": "瑟提",
-          "items": [
-            {
-              "id": "2032",
-              "key": "MAOMI_2032",
-              "name": "薄暮法袍",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
-              "effect": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。  护甲击碎：降低护甲值",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 0.7000000000000001,
-              "avgPlacement": 5.69,
-              "placementDelta": 0.95,
-              "rawPlayRate": 0.007,
-              "rawAvgRank": 5.69,
-              "rawDelta": 0.95
-            },
-            {
-              "id": "2028",
-              "key": "MAOMI_2028",
-              "name": "石像鬼石板甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
-              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 0.6,
-              "avgPlacement": 5.55,
-              "placementDelta": 0.82,
-              "rawPlayRate": 0.006,
-              "rawAvgRank": 5.55,
-              "rawDelta": 0.82
-            }
-          ],
-          "freq": 0.701,
-          "avgTier": 1.74,
-          "isCarry": false,
-          "isTank": false
-        }
-      ],
-      "traits": [
-        {
-          "key": "528",
-          "name": "唱片大亨",
-          "count": 1,
-          "breakpoint": 1,
-          "level": 1,
-          "numList": "1",
-          "style": 5,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_recordmogul.png",
-          "desc": "现在以及每4回合获得一份【唱片合约】。签约的弈子获得5%伤害增幅，并且其在击杀时会为【蒙多医生】永久提升25生命值。 总生命值：0 下一个合约：0/4 当【录音艺人】被出售或移至备战席时，【唱片合约】会返还。"
-        },
-        {
-          "key": "518",
-          "name": "迪斯科",
-          "count": 1,
-          "breakpoint": 1,
-          "level": 1,
-          "numList": "1",
-          "style": 5,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_disco.png",
-          "desc": "你的队伍每秒治疗0.8%最大生命值。 在施放5次之后，进入【迪斯科狂热】，从而为你的队伍提供125%【攻击速度】攻击速度。"
-        },
-        {
-          "key": "532",
-          "name": "合成器浪潮",
-          "count": 1,
-          "breakpoint": 1,
-          "level": 1,
-          "numList": "1",
-          "style": 5,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_synthwave.png",
-          "desc": "合成器浪潮，一种电子音乐流派。在35%生命值时，获得持续4秒的护盾，数额相当于本场战斗中获得的35%【生命上限】治疗和护盾效果。 上场战斗获得的护盾值：0"
-        },
-        {
-          "key": "533",
-          "name": "探戈",
-          "count": 1,
-          "breakpoint": 1,
-          "level": 1,
-          "numList": "1",
-          "style": 5,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_tango.png",
-          "desc": "【崔斯特】将相距最近的友军标记为他的【探戈舞伴】。他们燃起激情，获得15%攻击速度。他们的伤害会对敌人们造成持续3秒的1%灼烧效果和33%重伤效果。 灼烧：每秒造成相当于目标一部分最大生命值的真实伤害 重伤：降低受到的治疗量"
-        },
-        {
-          "key": "359",
-          "name": "经纪人",
-          "count": 3,
-          "breakpoint": 3,
-          "level": 2,
-          "numList": "2|3|4",
-          "style": 3,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_manager.png",
-          "desc": "获得1个【聚光灯格】。在开战时位于该格内的友军，在战斗开始时以及每过5秒会获得加成。\n(2)6%【物理加成】【法术加成】\n(3)以及8法力值\n(4)以及他们还会掉落1金币！(总计：0金币)"
-        },
-        {
-          "key": "504",
-          "name": "心之钢",
-          "count": 4,
-          "breakpoint": 3,
-          "level": 2,
-          "numList": "1|3|5|7",
-          "style": 1,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_heartsteel.png",
-          "desc": "(1)【心之钢】成员为你的队伍提供加成。 |(3)选择1个【本命】，强化其技能。 |(5)选择第2个【本命】。 |(7)【心之钢】弈子额外获得140%已激活的【心之钢】加成。 瑟提：75【生命上限】 凯隐：7%【物理加成】 伊泽瑞尔：10%【暴击率】 奎桑提：8【护甲】【魔法抗性】 拉露恩：7%【法术加成】 永恩：5%【全能吸血】 厄斐琉斯：6%【攻击速度】 纹章：3%【伤害减免】 娑娜：5%治疗/护盾提升\n(1)【心之钢】成员为你的队伍提供加成。\n(3)选择1个【本命】，强化其技能。\n(5)选择第2个【本命】。\n(7)【心之钢】弈子额外获得140%已激活的【心之钢】加成。 瑟提：75【生命上限】 凯隐：7%【物理加成】 伊泽瑞尔：10%【暴击率】 奎桑提：8【护甲】【魔法抗性】 拉露恩：7%【法术加成】 永恩：5%【全能吸血】 厄斐琉斯：6%【攻击速度】 纹章：3%【伤害减免】 娑娜：5%治疗/护盾提升"
-        },
-        {
-          "key": "353",
-          "name": "护卫",
-          "count": 2,
-          "breakpoint": 2,
-          "level": 1,
-          "numList": "2|4|6",
-          "style": 1,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_bodyguard.png",
-          "desc": "只要至少一名护卫存活时，你的队伍将获得15点护甲和魔抗。护卫会获得更多。\n(2)获得22【护甲】【魔法抗性】护甲和魔抗\n(4)获得55【护甲】【魔法抗性】护甲和魔抗\n(6)获得100【护甲】【魔法抗性】护甲和魔抗。"
-        },
-        {
-          "key": "364",
-          "name": "主唱",
-          "count": 2,
-          "breakpoint": 2,
-          "level": 1,
-          "numList": "2|4|6",
-          "style": 1,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_frontman.png",
-          "desc": "你的队伍获得100【生命上限】生命值。【主唱】获得更多(生命值高，肺活量才大……唱歌的【斗士】？)。当他们在战斗中首次施放技能后，该加成还会提升。\n(2)15%【生命上限】，提升至25%【生命上限】\n(4)22%【生命上限】，提升至40%【生命上限】\n(6)35%【生命上限】，提升至60%【生命上限】"
-        }
-      ],
-      "topAugments": [
-        {
-          "name": "四喜临门",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/goodfourtune2.png",
-          "desc": "开启一个由2星4费弈子组成的商店。你只能购买其中一个。获得16金币。"
-        },
-        {
-          "name": "扩展包++",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/boosterpack2.png",
-          "desc": "获得价值26金币的随机弈子。(保证至少一个5费弈子！)  (每个弈子都有小几率拥有全息效果！)"
-        },
-        {
-          "name": "闪若金鳞",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/allthatshimmers2.png",
-          "desc": "开启一个武器库并选择一个生成金币的神器，并获得1个【装备拆卸器】。"
-        },
-        {
-          "name": "获得28金币",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/windfall2.png",
-          "desc": "获得28金币。"
-        },
-        {
-          "name": "投资+",
-          "rarity": "prismatic",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/invested3.png",
-          "desc": "获得26金币。在每个回合开始时，在50金币之上，每拥有10金币就会获得1次永久的刷新(最多80金币)。"
-        },
-        {
-          "name": "盗宗逆徒",
-          "rarity": "prismatic",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/duplicatordeal3.png",
-          "desc": "获得3个【英雄复制器】。但你不能再将弈子升至3星。"
-        }
-      ],
-      "conditions": [],
-      "placementDistribution": [],
-      "count": 10371,
-      "avg": 4.699,
-      "pickRate": 7.54,
-      "win": 15.75,
-      "top4": 45.35,
-      "playRate": 0.07536,
-      "score": 4.4784,
-      "sampleRated": true,
-      "insightKey": "maomi_1b8vk7h",
-      "latestPatchStats": {
-        "count": 3938,
-        "games": 3380,
-        "pick_rate": 0.0468,
-        "avg_rank": 4.19,
-        "top4_rate": 0.5368,
-        "win_rate": 0.2197
-      },
-      "detailEarlyBoards": [
-        {
-          "level": 4,
-          "units": [
-            {
-              "id": "11559",
-              "api_name": "瑟提",
-              "name": "瑟提",
-              "cost": 1,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_sett.png"
-            },
-            {
-              "id": "13558",
-              "api_name": "奎桑提",
-              "name": "奎桑提",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ksante.png"
-            },
-            {
-              "id": "14559",
-              "api_name": "蕾欧娜",
-              "name": "蕾欧娜",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_leona.png"
-            },
-            {
-              "id": "14554",
-              "api_name": "盖伦",
-              "name": "盖伦",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_garen.png"
-            }
-          ]
-        },
-        {
-          "level": 6,
-          "units": [
-            {
-              "id": "11559",
-              "api_name": "瑟提",
-              "name": "瑟提",
-              "cost": 1,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_sett.png"
-            },
-            {
-              "id": "13558",
-              "api_name": "奎桑提",
-              "name": "奎桑提",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ksante.png"
-            },
-            {
-              "id": "14559",
-              "api_name": "蕾欧娜",
-              "name": "蕾欧娜",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_leona.png"
-            },
-            {
-              "id": "14554",
-              "api_name": "盖伦",
-              "name": "盖伦",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_garen.png"
-            },
-            {
-              "id": "13550",
-              "api_name": "拉露恩",
-              "name": "拉露恩",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_alune.png"
-            },
-            {
-              "id": "15552",
-              "api_name": "厄斐琉斯",
-              "name": "厄斐琉斯",
-              "cost": 5,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_aphelios.png"
-            }
-          ]
-        },
-        {
-          "level": 7,
-          "units": [
-            {
-              "id": "13558",
-              "api_name": "奎桑提",
-              "name": "奎桑提",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ksante.png"
-            },
-            {
-              "id": "14559",
-              "api_name": "蕾欧娜",
-              "name": "蕾欧娜",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_leona.png"
-            },
-            {
-              "id": "14554",
-              "api_name": "盖伦",
-              "name": "盖伦",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_garen.png"
-            },
-            {
-              "id": "11559",
-              "api_name": "瑟提",
-              "name": "瑟提",
-              "cost": 1,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_sett.png"
-            },
-            {
-              "id": "13550",
-              "api_name": "拉露恩",
-              "name": "拉露恩",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_alune.png"
-            }
-          ]
-        }
-      ],
-      "gameVersion": "19.2d",
-      "gameCode": "【阵容码】#3心之钢·厄斐琉斯&崔斯特#MTA5OTg0OTM2MTk3NzYwNzExNzk4MTQyMDcxNDAx"
     },
     {
       "clusterId": "maomi_1sj7lb2",
@@ -11862,9 +11813,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": true,
           "isTank": false,
-          "freq": 0.941,
+          "freq": 0.935,
           "avgTier": 2.78,
-          "avgItems": 2.75
+          "avgItems": 2.73
         },
         {
           "key": "DA_Teemo19",
@@ -11882,9 +11833,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": true,
           "isCore": true,
           "isTank": false,
-          "freq": 0.933,
+          "freq": 0.931,
           "avgTier": 1.31,
-          "avgItems": 2.69
+          "avgItems": 2.7
         },
         {
           "key": "DA_Kobuko19",
@@ -11902,7 +11853,7 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": true,
-          "freq": 0.999,
+          "freq": 1,
           "avgTier": 3,
           "avgItems": 2.81
         },
@@ -11922,9 +11873,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.707,
-          "avgTier": 1.54,
-          "avgItems": 1.65
+          "freq": 0.702,
+          "avgTier": 1.55,
+          "avgItems": 1.67
         },
         {
           "key": "DA_Swain19",
@@ -11943,9 +11894,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.941,
+          "freq": 0.936,
           "avgTier": 2.11,
-          "avgItems": 1
+          "avgItems": 0.98
         },
         {
           "key": "DA_Lulu19",
@@ -11963,9 +11914,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.991,
-          "avgTier": 2.83,
-          "avgItems": 0.31
+          "freq": 0.99,
+          "avgTier": 2.84,
+          "avgItems": 0.33
         },
         {
           "key": "DA_Tristana19",
@@ -11983,9 +11934,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.944,
+          "freq": 0.94,
           "avgTier": 2.79,
-          "avgItems": 0.59
+          "avgItems": 0.61
         },
         {
           "key": "DA_Ziggs19",
@@ -12004,9 +11955,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.993,
+          "freq": 0.992,
           "avgTier": 3,
-          "avgItems": 0.7
+          "avgItems": 0.67
         }
       ],
       "builds": [
@@ -12026,9 +11977,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 66.10000000000001,
               "avgPlacement": 3.05,
               "placementDelta": -0.01,
-              "rawPlayRate": 0.288,
-              "rawAvgRank": 4.94,
-              "rawDelta": 0.21
+              "rawPlayRate": 0.281,
+              "rawAvgRank": 4.91,
+              "rawDelta": 0.13
             },
             {
               "id": "2004",
@@ -12042,9 +11993,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 55.2,
               "avgPlacement": 3.04,
               "placementDelta": -0.02,
-              "rawPlayRate": 0.331,
-              "rawAvgRank": 4.69,
-              "rawDelta": -0.05
+              "rawPlayRate": 0.317,
+              "rawAvgRank": 4.68,
+              "rawDelta": -0.09
             },
             {
               "id": "2011",
@@ -12058,8 +12009,8 @@ window.JCC_LINEUP_DATA = {
               "playRate": 35.3,
               "avgPlacement": 2.99,
               "placementDelta": -0.07,
-              "rawPlayRate": 0.681,
-              "rawAvgRank": 4.54,
+              "rawPlayRate": 0.679,
+              "rawAvgRank": 4.58,
               "rawDelta": -0.19
             },
             {
@@ -12074,12 +12025,12 @@ window.JCC_LINEUP_DATA = {
               "playRate": 17.299999999999997,
               "avgPlacement": 2.9,
               "placementDelta": -0.16,
-              "rawPlayRate": 0.563,
-              "rawAvgRank": 4.59,
-              "rawDelta": -0.14
+              "rawPlayRate": 0.562,
+              "rawAvgRank": 4.65,
+              "rawDelta": -0.12
             }
           ],
-          "freq": 0.941,
+          "freq": 0.935,
           "avgTier": 2.78,
           "isCarry": true,
           "isTank": false
@@ -12100,8 +12051,8 @@ window.JCC_LINEUP_DATA = {
               "playRate": 31.3,
               "avgPlacement": 2.55,
               "placementDelta": -0.51,
-              "rawPlayRate": 0.679,
-              "rawAvgRank": 4.27,
+              "rawPlayRate": 0.688,
+              "rawAvgRank": 4.31,
               "rawDelta": -0.47
             },
             {
@@ -12116,9 +12067,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 26.6,
               "avgPlacement": 2.56,
               "placementDelta": -0.51,
-              "rawPlayRate": 0.438,
-              "rawAvgRank": 4.21,
-              "rawDelta": -0.52
+              "rawPlayRate": 0.443,
+              "rawAvgRank": 4.26,
+              "rawDelta": -0.51
             },
             {
               "id": "2016",
@@ -12132,9 +12083,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 11.600000000000001,
               "avgPlacement": 2.4,
               "placementDelta": -0.66,
-              "rawPlayRate": 0.217,
+              "rawPlayRate": 0.216,
               "rawAvgRank": 4.21,
-              "rawDelta": -0.52
+              "rawDelta": -0.57
             },
             {
               "id": "2014",
@@ -12148,12 +12099,12 @@ window.JCC_LINEUP_DATA = {
               "playRate": 8.7,
               "avgPlacement": 2.36,
               "placementDelta": -0.7,
-              "rawPlayRate": 0.198,
-              "rawAvgRank": 3.78,
-              "rawDelta": -0.95
+              "rawPlayRate": 0.2,
+              "rawAvgRank": 3.87,
+              "rawDelta": -0.91
             }
           ],
-          "freq": 0.933,
+          "freq": 0.931,
           "avgTier": 1.31,
           "isCarry": true,
           "isTank": false
@@ -12174,9 +12125,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 90.60000000000001,
               "avgPlacement": 3.03,
               "placementDelta": -0.03,
-              "rawPlayRate": 1.071,
-              "rawAvgRank": 4.71,
-              "rawDelta": -0.03
+              "rawPlayRate": 1.076,
+              "rawAvgRank": 4.75,
+              "rawDelta": -0.02
             },
             {
               "id": "2034",
@@ -12190,8 +12141,8 @@ window.JCC_LINEUP_DATA = {
               "playRate": 56.599999999999994,
               "avgPlacement": 3.06,
               "placementDelta": 0,
-              "rawPlayRate": 0.415,
-              "rawAvgRank": 4.71,
+              "rawPlayRate": 0.424,
+              "rawAvgRank": 4.76,
               "rawDelta": -0.02
             },
             {
@@ -12206,9 +12157,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 38.1,
               "avgPlacement": 3.03,
               "placementDelta": -0.03,
-              "rawPlayRate": 0.353,
-              "rawAvgRank": 4.72,
-              "rawDelta": -0.01
+              "rawPlayRate": 0.358,
+              "rawAvgRank": 4.71,
+              "rawDelta": -0.06
             },
             {
               "id": "2018",
@@ -12222,12 +12173,12 @@ window.JCC_LINEUP_DATA = {
               "playRate": 16.6,
               "avgPlacement": 2.91,
               "placementDelta": -0.15,
-              "rawPlayRate": 0.214,
-              "rawAvgRank": 4.75,
-              "rawDelta": 0.01
+              "rawPlayRate": 0.21,
+              "rawAvgRank": 4.81,
+              "rawDelta": 0.04
             }
           ],
-          "freq": 0.999,
+          "freq": 1,
           "avgTier": 3,
           "isCarry": false,
           "isTank": true
@@ -12248,9 +12199,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 13.100000000000001,
               "avgPlacement": 2.18,
               "placementDelta": -0.88,
-              "rawPlayRate": 0.415,
-              "rawAvgRank": 3.45,
-              "rawDelta": -1.28
+              "rawPlayRate": 0.426,
+              "rawAvgRank": 3.54,
+              "rawDelta": -1.24
             },
             {
               "id": "2028",
@@ -12264,9 +12215,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 9.5,
               "avgPlacement": 2.23,
               "placementDelta": -0.83,
-              "rawPlayRate": 0.231,
-              "rawAvgRank": 3.5,
-              "rawDelta": -1.24
+              "rawPlayRate": 0.235,
+              "rawAvgRank": 3.66,
+              "rawDelta": -1.12
             },
             {
               "id": "2018",
@@ -12280,9 +12231,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 7.000000000000001,
               "avgPlacement": 2.18,
               "placementDelta": -0.89,
-              "rawPlayRate": 0.264,
-              "rawAvgRank": 3.37,
-              "rawDelta": -1.37
+              "rawPlayRate": 0.266,
+              "rawAvgRank": 3.43,
+              "rawDelta": -1.34
             },
             {
               "id": "2023",
@@ -12296,13 +12247,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 6.9,
               "avgPlacement": 2.06,
               "placementDelta": -1,
-              "rawPlayRate": 0.12,
-              "rawAvgRank": 3.34,
-              "rawDelta": -1.4
+              "rawPlayRate": 0.122,
+              "rawAvgRank": 3.47,
+              "rawDelta": -1.31
             }
           ],
-          "freq": 0.707,
-          "avgTier": 1.54,
+          "freq": 0.702,
+          "avgTier": 1.55,
           "isCarry": false,
           "isTank": false
         },
@@ -12322,9 +12273,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 12.2,
               "avgPlacement": 2.99,
               "placementDelta": -0.07,
-              "rawPlayRate": 0.14,
+              "rawPlayRate": 0.133,
               "rawAvgRank": 4.67,
-              "rawDelta": -0.07
+              "rawDelta": -0.11
             },
             {
               "id": "2044",
@@ -12335,12 +12286,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 11.4,
-              "avgPlacement": 4.54,
-              "placementDelta": -0.19,
-              "rawPlayRate": 0.114,
-              "rawAvgRank": 4.54,
-              "rawDelta": -0.19
+              "playRate": 11.799999999999999,
+              "avgPlacement": 4.64,
+              "placementDelta": -0.13,
+              "rawPlayRate": 0.118,
+              "rawAvgRank": 4.64,
+              "rawDelta": -0.13
             },
             {
               "id": "2034",
@@ -12355,11 +12306,11 @@ window.JCC_LINEUP_DATA = {
               "avgPlacement": 2.93,
               "placementDelta": -0.13,
               "rawPlayRate": 0.087,
-              "rawAvgRank": 4.85,
-              "rawDelta": 0.12
+              "rawAvgRank": 4.65,
+              "rawDelta": -0.12
             }
           ],
-          "freq": 0.941,
+          "freq": 0.936,
           "avgTier": 2.11,
           "isCarry": false,
           "isTank": false
@@ -12377,12 +12328,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 10,
-              "avgPlacement": 4.23,
-              "placementDelta": -0.51,
-              "rawPlayRate": 0.1,
-              "rawAvgRank": 4.23,
-              "rawDelta": -0.51
+              "playRate": 9.4,
+              "avgPlacement": 4.32,
+              "placementDelta": -0.46,
+              "rawPlayRate": 0.094,
+              "rawAvgRank": 4.32,
+              "rawDelta": -0.46
             },
             {
               "id": "2004",
@@ -12396,13 +12347,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 4.7,
               "avgPlacement": 2.6,
               "placementDelta": -0.46,
-              "rawPlayRate": 0.033,
-              "rawAvgRank": 3.73,
-              "rawDelta": -1
+              "rawPlayRate": 0.035,
+              "rawAvgRank": 3.61,
+              "rawDelta": -1.16
             }
           ],
-          "freq": 0.991,
-          "avgTier": 2.83,
+          "freq": 0.99,
+          "avgTier": 2.84,
           "isCarry": false,
           "isTank": false
         },
@@ -12420,11 +12371,11 @@ window.JCC_LINEUP_DATA = {
               "type": "standard",
               "typeLabel": "成型装备",
               "playRate": 12,
-              "avgPlacement": 4.48,
-              "placementDelta": -0.25,
+              "avgPlacement": 4.62,
+              "placementDelta": -0.15,
               "rawPlayRate": 0.12,
-              "rawAvgRank": 4.48,
-              "rawDelta": -0.25
+              "rawAvgRank": 4.62,
+              "rawDelta": -0.15
             },
             {
               "id": "2001",
@@ -12438,12 +12389,12 @@ window.JCC_LINEUP_DATA = {
               "playRate": 5.800000000000001,
               "avgPlacement": 2.86,
               "placementDelta": -0.2,
-              "rawPlayRate": 0.083,
-              "rawAvgRank": 4.33,
-              "rawDelta": -0.4
+              "rawPlayRate": 0.086,
+              "rawAvgRank": 4.41,
+              "rawDelta": -0.37
             }
           ],
-          "freq": 0.944,
+          "freq": 0.94,
           "avgTier": 2.79,
           "isCarry": false,
           "isTank": false
@@ -12464,28 +12415,28 @@ window.JCC_LINEUP_DATA = {
               "playRate": 41.3,
               "avgPlacement": 3.03,
               "placementDelta": -0.03,
-              "rawPlayRate": 0.15,
-              "rawAvgRank": 4.75,
-              "rawDelta": 0.01
+              "rawPlayRate": 0.145,
+              "rawAvgRank": 4.69,
+              "rawDelta": -0.09
             },
             {
-              "id": "2038",
-              "key": "MAOMI_2038",
-              "name": "珠光护手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
-              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "id": "2044",
+              "key": "MAOMI_2044",
+              "name": "秘法手套",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 23.400000000000002,
-              "avgPlacement": 3.1,
-              "placementDelta": 0.04,
-              "rawPlayRate": 0.091,
-              "rawAvgRank": 5.41,
-              "rawDelta": 0.68
+              "playRate": 8.1,
+              "avgPlacement": 4.66,
+              "placementDelta": -0.11,
+              "rawPlayRate": 0.081,
+              "rawAvgRank": 4.66,
+              "rawDelta": -0.11
             }
           ],
-          "freq": 0.993,
+          "freq": 0.992,
           "avgTier": 3,
           "isCarry": false,
           "isTank": false
@@ -12596,36 +12547,36 @@ window.JCC_LINEUP_DATA = {
           "desc": "每回合获得1次免费的商店刷新。获得2金币。"
         },
         {
-          "name": "能量圣杯",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/renamechaliceofpower2.png",
-          "desc": "获得1个【能量圣杯】，该装备能提供25%法术加成和1法力回复给携带者和同一排2格内的友军。"
-        },
-        {
           "name": "专属定制",
           "rarity": "gold",
           "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/exclusivecustomization2.png",
           "desc": "获得1个【幸运装备宝箱】和1个【装备拆卸器】和7金币。  对1个弈子使用【幸运装备宝箱】，即可从1个推荐装备武器库中进行选择！"
+        },
+        {
+          "name": "能量圣杯",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/renamechaliceofpower2.png",
+          "desc": "获得1个【能量圣杯】，该装备能提供25%法术加成和1法力回复给携带者和同一排2格内的友军。"
         }
       ],
       "conditions": [],
       "placementDistribution": [],
-      "count": 3289,
-      "avg": 4.734,
-      "pickRate": 2.39,
-      "win": 11.92,
-      "top4": 43.9,
-      "playRate": 0.0239,
-      "score": 4.5065,
+      "count": 3032,
+      "avg": 4.777,
+      "pickRate": 2.08,
+      "win": 10.82,
+      "top4": 42.61,
+      "playRate": 0.02079,
+      "score": 4.5493,
       "sampleRated": true,
       "insightKey": "maomi_1sj7lb2",
       "latestPatchStats": {
-        "count": 1429,
-        "games": 1418,
-        "pick_rate": 0.017,
-        "avg_rank": 4.559,
-        "top4_rate": 0.4577,
-        "win_rate": 0.1176
+        "count": 1859,
+        "games": 1845,
+        "pick_rate": 0.0158,
+        "avg_rank": 4.597,
+        "top4_rate": 0.4497,
+        "win_rate": 0.1114
       },
       "detailEarlyBoards": [
         {
@@ -12693,18 +12644,18 @@ window.JCC_LINEUP_DATA = {
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_tristana.png"
             },
             {
-              "id": "12567",
-              "api_name": "萨勒芬妮",
-              "name": "萨勒芬妮",
-              "cost": 2,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_seraphine.png"
-            },
-            {
               "id": "13563",
               "api_name": "斯维因",
               "name": "斯维因",
               "cost": 3,
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_swain.png"
+            },
+            {
+              "id": "12567",
+              "api_name": "萨勒芬妮",
+              "name": "萨勒芬妮",
+              "cost": 2,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_seraphine.png"
             }
           ]
         },
@@ -12740,18 +12691,18 @@ window.JCC_LINEUP_DATA = {
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_tristana.png"
             },
             {
-              "id": "12567",
-              "api_name": "萨勒芬妮",
-              "name": "萨勒芬妮",
-              "cost": 2,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_seraphine.png"
-            },
-            {
               "id": "13563",
               "api_name": "斯维因",
               "name": "斯维因",
               "cost": 3,
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_swain.png"
+            },
+            {
+              "id": "12567",
+              "api_name": "萨勒芬妮",
+              "name": "萨勒芬妮",
+              "cost": 2,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_seraphine.png"
             },
             {
               "id": "14554",
@@ -12766,8 +12717,1027 @@ window.JCC_LINEUP_DATA = {
       "gameVersion": "19.2d"
     },
     {
-      "clusterId": "maomi_1rv1c5j",
+      "clusterId": "maomi_1unkn8i",
       "rank": 14,
+      "tier": "B",
+      "rawTier": "T2",
+      "title": "5心之钢·厄斐琉斯&永恩",
+      "mainTrait": "心之钢",
+      "carryKey": "DA_Aphelios19",
+      "units": [
+        {
+          "key": "DA_Aphelios19",
+          "id": "919523",
+          "name": "厄斐琉斯",
+          "cost": 5,
+          "img": "assets/heroes/919523.jpg",
+          "traits": [
+            "心之钢"
+          ],
+          "star": null,
+          "position": "4,7",
+          "isCarry": true,
+          "isSubCarry": false,
+          "isCore": true,
+          "isTank": false,
+          "freq": 0.948,
+          "avgTier": 1.53,
+          "avgItems": 2.92
+        },
+        {
+          "key": "DA_Yone19",
+          "id": "919777",
+          "name": "永恩",
+          "cost": 4,
+          "img": "assets/heroes/919777.jpg",
+          "traits": [
+            "心之钢",
+            "舞者"
+          ],
+          "star": null,
+          "position": "4,2",
+          "isCarry": false,
+          "isSubCarry": true,
+          "isCore": true,
+          "isTank": false,
+          "freq": 0.531,
+          "avgTier": 1.78,
+          "avgItems": 1.86
+        },
+        {
+          "key": "DA_Garen19",
+          "id": "919086",
+          "name": "盖伦",
+          "cost": 4,
+          "img": "assets/heroes/919086.jpg",
+          "traits": [
+            "合成器浪潮",
+            "编舞师"
+          ],
+          "star": null,
+          "position": "1,4",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": true,
+          "isTank": true,
+          "freq": 0.701,
+          "avgTier": 1.73,
+          "avgItems": 2.47
+        },
+        {
+          "key": "DA_DrMundo19",
+          "id": "919036",
+          "name": "蒙多医生",
+          "cost": 5,
+          "img": "assets/heroes/919036.jpg",
+          "traits": [
+            "唱片大亨",
+            "经纪人"
+          ],
+          "star": null,
+          "position": "1,4",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.655,
+          "avgTier": 1.51,
+          "avgItems": 1.19
+        },
+        {
+          "key": "DA_TwistedFate19",
+          "id": "919004",
+          "name": "崔斯特",
+          "cost": 5,
+          "img": "assets/heroes/919004.jpg",
+          "traits": [
+            "探戈",
+            "花式射手"
+          ],
+          "star": null,
+          "position": "4,6",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.588,
+          "avgTier": 1.46,
+          "avgItems": 1.5
+        },
+        {
+          "key": "DA_Leona19",
+          "id": "919089",
+          "name": "蕾欧娜",
+          "cost": 4,
+          "img": "assets/heroes/919089.jpg",
+          "traits": [
+            "K/DA",
+            "护卫",
+            "经纪人"
+          ],
+          "star": null,
+          "position": "2,4",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.939,
+          "avgTier": 1.72,
+          "avgItems": 1.02
+        },
+        {
+          "key": "DA_Alune19",
+          "id": "919955",
+          "name": "拉露恩",
+          "cost": 4,
+          "img": "assets/heroes/919955.jpg",
+          "traits": [
+            "心之钢",
+            "经纪人",
+            "天才"
+          ],
+          "star": null,
+          "position": "4,1",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.504,
+          "avgTier": 1.68,
+          "avgItems": 0.45
+        },
+        {
+          "key": "DA_KSante19",
+          "id": "919897",
+          "name": "奎桑提",
+          "cost": 3,
+          "img": "assets/heroes/919897.jpg",
+          "traits": [
+            "心之钢",
+            "护卫"
+          ],
+          "star": null,
+          "position": "2,3",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.958,
+          "avgTier": 1.79,
+          "avgItems": 0.62
+        },
+        {
+          "key": "DA_Sett19",
+          "id": "919875",
+          "name": "瑟提",
+          "cost": 1,
+          "img": "assets/heroes/919875.jpg",
+          "traits": [
+            "心之钢",
+            "主唱"
+          ],
+          "star": null,
+          "position": "2,1",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.68,
+          "avgTier": 1.74,
+          "avgItems": 0.08
+        }
+      ],
+      "builds": [
+        {
+          "unitKey": "DA_Aphelios19",
+          "unitName": "厄斐琉斯",
+          "items": [
+            {
+              "id": "2010",
+              "key": "MAOMI_2010",
+              "name": "鬼索的狂暴之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+              "effect": "每秒获得7%可叠加的攻击速度。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 95.1,
+              "avgPlacement": 4.14,
+              "placementDelta": -0.01,
+              "rawPlayRate": 0.991,
+              "rawAvgRank": 4.73,
+              "rawDelta": -0.06
+            },
+            {
+              "id": "2001",
+              "key": "MAOMI_2001",
+              "name": "无尽之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 79.60000000000001,
+              "avgPlacement": 4.12,
+              "placementDelta": -0.03,
+              "rawPlayRate": 0.785,
+              "rawAvgRank": 4.68,
+              "rawDelta": -0.11
+            },
+            {
+              "id": "2013",
+              "key": "MAOMI_2013",
+              "name": "海妖之怒",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/krakensfury.png",
+              "effect": "攻击提供3.5%可叠加的物理加成，至多至15次攻击。在15次攻击后，获得15%攻击速度。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 21.9,
+              "avgPlacement": 4.07,
+              "placementDelta": -0.08,
+              "rawPlayRate": 0.295,
+              "rawAvgRank": 4.47,
+              "rawDelta": -0.32
+            },
+            {
+              "id": "2037",
+              "key": "MAOMI_2037",
+              "name": "最后的轻语",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
+              "effect": "来自攻击和技能的伤害会对目标施加持续3秒的30%护甲击碎。这个效果不会叠加。  护甲击碎：降低护甲值",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 20.200000000000003,
+              "avgPlacement": 4.18,
+              "placementDelta": 0.02,
+              "rawPlayRate": 0.192,
+              "rawAvgRank": 4.98,
+              "rawDelta": 0.18
+            }
+          ],
+          "freq": 0.948,
+          "avgTier": 1.53,
+          "isCarry": true,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Yone19",
+          "unitName": "永恩",
+          "items": [
+            {
+              "id": "2039",
+              "key": "MAOMI_2039",
+              "name": "正义之手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2039.png",
+              "effect": "获得2个效果： -18%物理加成和18%法术加成。 -12%全能汲取。  生命值高于50%时，物理加成和法术加成翻倍。生命值低于50%时，全能汲取效果翻倍。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 15.8,
+              "avgPlacement": 4.59,
+              "placementDelta": 0.44,
+              "rawPlayRate": 0.195,
+              "rawAvgRank": 4.39,
+              "rawDelta": -0.41
+            },
+            {
+              "id": "2007",
+              "key": "MAOMI_2007",
+              "name": "斯特拉克的挑战护手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png",
+              "effect": "在60%生命值时，获得相当于携带者40%最大生命值的护盾值，在4秒内快速衰减。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 9.6,
+              "avgPlacement": 4.65,
+              "placementDelta": 0.5,
+              "rawPlayRate": 0.107,
+              "rawAvgRank": 4.13,
+              "rawDelta": -0.67
+            },
+            {
+              "id": "2001",
+              "key": "MAOMI_2001",
+              "name": "无尽之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 7.8,
+              "avgPlacement": 4.77,
+              "placementDelta": 0.62,
+              "rawPlayRate": 0.271,
+              "rawAvgRank": 4.45,
+              "rawDelta": -0.35
+            },
+            {
+              "id": "2037",
+              "key": "MAOMI_2037",
+              "name": "最后的轻语",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
+              "effect": "来自攻击和技能的伤害会对目标施加持续3秒的30%护甲击碎。这个效果不会叠加。  护甲击碎：降低护甲值",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 5.6000000000000005,
+              "avgPlacement": 4.12,
+              "placementDelta": -0.03,
+              "rawPlayRate": 0.131,
+              "rawAvgRank": 4.58,
+              "rawDelta": -0.22
+            }
+          ],
+          "freq": 0.531,
+          "avgTier": 1.78,
+          "isCarry": true,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Garen19",
+          "unitName": "盖伦",
+          "items": [
+            {
+              "id": "2028",
+              "key": "MAOMI_2028",
+              "name": "石像鬼石板甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 51.7,
+              "avgPlacement": 3.98,
+              "placementDelta": -0.17,
+              "rawPlayRate": 0.554,
+              "rawAvgRank": 4.63,
+              "rawDelta": -0.17
+            },
+            {
+              "id": "2007",
+              "key": "MAOMI_2007",
+              "name": "斯特拉克的挑战护手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png",
+              "effect": "在60%生命值时，获得相当于携带者40%最大生命值的护盾值，在4秒内快速衰减。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 32.1,
+              "avgPlacement": 3.66,
+              "placementDelta": -0.5,
+              "rawPlayRate": 0.65,
+              "rawAvgRank": 4.39,
+              "rawDelta": -0.4
+            },
+            {
+              "id": "2018",
+              "key": "MAOMI_2018",
+              "name": "冕卫",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/crownguard.png",
+              "effect": "战斗开始时：获得持续8秒的相当于20%最大生命值的护盾值。  携带者获得的所有治疗量和护盾值提升20%。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 25.900000000000002,
+              "avgPlacement": 3.68,
+              "placementDelta": -0.47,
+              "rawPlayRate": 0.484,
+              "rawAvgRank": 4.31,
+              "rawDelta": -0.49
+            },
+            {
+              "id": "2023",
+              "key": "MAOMI_2023",
+              "name": "圣盾使的誓约",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2023.png",
+              "effect": "战斗开始时：获得20法力值。  在40%生命值时，获得15法力值和相当于20%最大生命值的护盾值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 7.7,
+              "avgPlacement": 3.93,
+              "placementDelta": -0.23,
+              "rawPlayRate": 0.243,
+              "rawAvgRank": 4.59,
+              "rawDelta": -0.21
+            }
+          ],
+          "freq": 0.701,
+          "avgTier": 1.73,
+          "isCarry": false,
+          "isTank": true
+        },
+        {
+          "unitKey": "DA_DrMundo19",
+          "unitName": "蒙多医生",
+          "items": [
+            {
+              "id": "2028",
+              "key": "MAOMI_2028",
+              "name": "石像鬼石板甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 17.2,
+              "avgPlacement": 2.8,
+              "placementDelta": -1.35,
+              "rawPlayRate": 0.156,
+              "rawAvgRank": 3.23,
+              "rawDelta": -1.57
+            },
+            {
+              "id": "2034",
+              "key": "MAOMI_2034",
+              "name": "狂徒铠甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+              "effect": "获得18%最大生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 12.9,
+              "avgPlacement": 2.73,
+              "placementDelta": -1.42,
+              "rawPlayRate": 0.145,
+              "rawAvgRank": 3,
+              "rawDelta": -1.79
+            },
+            {
+              "id": "2032",
+              "key": "MAOMI_2032",
+              "name": "薄暮法袍",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
+              "effect": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。  护甲击碎：降低护甲值",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 10.5,
+              "avgPlacement": 2.76,
+              "placementDelta": -1.4,
+              "rawPlayRate": 0.152,
+              "rawAvgRank": 3.12,
+              "rawDelta": -1.67
+            },
+            {
+              "id": "2025",
+              "key": "MAOMI_2025",
+              "name": "振奋盔甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+              "effect": "每秒回复2%已损失生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 9.700000000000001,
+              "avgPlacement": 2.86,
+              "placementDelta": -1.3,
+              "rawPlayRate": 0.146,
+              "rawAvgRank": 3.06,
+              "rawDelta": -1.74
+            }
+          ],
+          "freq": 0.655,
+          "avgTier": 1.51,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_TwistedFate19",
+          "unitName": "崔斯特",
+          "items": [
+            {
+              "id": "2010",
+              "key": "MAOMI_2010",
+              "name": "鬼索的狂暴之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+              "effect": "每秒获得7%可叠加的攻击速度。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 25.5,
+              "avgPlacement": 3.95,
+              "placementDelta": -0.85,
+              "rawPlayRate": 0.255,
+              "rawAvgRank": 3.95,
+              "rawDelta": -0.85
+            },
+            {
+              "id": "2037",
+              "key": "MAOMI_2037",
+              "name": "最后的轻语",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
+              "effect": "来自攻击和技能的伤害会对目标施加持续3秒的30%护甲击碎。这个效果不会叠加。  护甲击碎：降低护甲值",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 15.5,
+              "avgPlacement": 3.75,
+              "placementDelta": -1.05,
+              "rawPlayRate": 0.155,
+              "rawAvgRank": 3.75,
+              "rawDelta": -1.05
+            },
+            {
+              "id": "2038",
+              "key": "MAOMI_2038",
+              "name": "珠光护手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 13.3,
+              "avgPlacement": 3.81,
+              "placementDelta": -0.98,
+              "rawPlayRate": 0.133,
+              "rawAvgRank": 3.81,
+              "rawDelta": -0.98
+            },
+            {
+              "id": "2011",
+              "key": "MAOMI_2011",
+              "name": "虚空之杖",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
+              "effect": "攻击和技能伤害都会对目标施加持续5秒的30%魔抗击碎。这个效果不会叠加。  魔抗击碎：降低魔法抗性",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 12.8,
+              "avgPlacement": 3.62,
+              "placementDelta": -1.18,
+              "rawPlayRate": 0.128,
+              "rawAvgRank": 3.62,
+              "rawDelta": -1.18
+            }
+          ],
+          "freq": 0.588,
+          "avgTier": 1.46,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Leona19",
+          "unitName": "蕾欧娜",
+          "items": [
+            {
+              "id": "2028",
+              "key": "MAOMI_2028",
+              "name": "石像鬼石板甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 11.3,
+              "avgPlacement": 4.88,
+              "placementDelta": 0.73,
+              "rawPlayRate": 0.152,
+              "rawAvgRank": 5.32,
+              "rawDelta": 0.52
+            },
+            {
+              "id": "2032",
+              "key": "MAOMI_2032",
+              "name": "薄暮法袍",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
+              "effect": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。  护甲击碎：降低护甲值",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 9.9,
+              "avgPlacement": 3.94,
+              "placementDelta": -0.21,
+              "rawPlayRate": 0.159,
+              "rawAvgRank": 4.61,
+              "rawDelta": -0.19
+            },
+            {
+              "id": "2025",
+              "key": "MAOMI_2025",
+              "name": "振奋盔甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+              "effect": "每秒回复2%已损失生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 5.3,
+              "avgPlacement": 4.45,
+              "placementDelta": 0.29,
+              "rawPlayRate": 0.111,
+              "rawAvgRank": 4.94,
+              "rawDelta": 0.14
+            },
+            {
+              "id": "2023",
+              "key": "MAOMI_2023",
+              "name": "圣盾使的誓约",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2023.png",
+              "effect": "战斗开始时：获得20法力值。  在40%生命值时，获得15法力值和相当于20%最大生命值的护盾值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 2.9000000000000004,
+              "avgPlacement": 3.93,
+              "placementDelta": -0.23,
+              "rawPlayRate": 0.087,
+              "rawAvgRank": 4.83,
+              "rawDelta": 0.04
+            }
+          ],
+          "freq": 0.939,
+          "avgTier": 1.72,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Alune19",
+          "unitName": "拉露恩",
+          "items": [
+            {
+              "id": "2020",
+              "key": "MAOMI_2020",
+              "name": "莫雷洛秘典",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2020.png",
+              "effect": "攻击和技能的伤害对敌人们造成持续10秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 3.8,
+              "avgPlacement": 3.77,
+              "placementDelta": -0.39,
+              "rawPlayRate": 0.082,
+              "rawAvgRank": 5.13,
+              "rawDelta": 0.34
+            },
+            {
+              "id": "2009",
+              "key": "MAOMI_2009",
+              "name": "红霸符",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2009.png",
+              "effect": "攻击和技能的伤害对敌人们造成持续5秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 3.6999999999999997,
+              "avgPlacement": 3.88,
+              "placementDelta": -0.28,
+              "rawPlayRate": 0.055,
+              "rawAvgRank": 5.23,
+              "rawDelta": 0.43
+            }
+          ],
+          "freq": 0.504,
+          "avgTier": 1.68,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_KSante19",
+          "unitName": "奎桑提",
+          "items": [
+            {
+              "id": "2028",
+              "key": "MAOMI_2028",
+              "name": "石像鬼石板甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 9.8,
+              "avgPlacement": 5.29,
+              "placementDelta": 0.5,
+              "rawPlayRate": 0.098,
+              "rawAvgRank": 5.29,
+              "rawDelta": 0.5
+            },
+            {
+              "id": "2032",
+              "key": "MAOMI_2032",
+              "name": "薄暮法袍",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
+              "effect": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。  护甲击碎：降低护甲值",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 2.4,
+              "avgPlacement": 5.2,
+              "placementDelta": 1.05,
+              "rawPlayRate": 0.096,
+              "rawAvgRank": 5.04,
+              "rawDelta": 0.24
+            }
+          ],
+          "freq": 0.958,
+          "avgTier": 1.79,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Sett19",
+          "unitName": "瑟提",
+          "items": [
+            {
+              "id": "2032",
+              "key": "MAOMI_2032",
+              "name": "薄暮法袍",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
+              "effect": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。  护甲击碎：降低护甲值",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 0.8,
+              "avgPlacement": 5.77,
+              "placementDelta": 0.97,
+              "rawPlayRate": 0.008,
+              "rawAvgRank": 5.77,
+              "rawDelta": 0.97
+            },
+            {
+              "id": "2001",
+              "key": "MAOMI_2001",
+              "name": "无尽之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 0.7000000000000001,
+              "avgPlacement": 3.42,
+              "placementDelta": -1.38,
+              "rawPlayRate": 0.007,
+              "rawAvgRank": 3.42,
+              "rawDelta": -1.38
+            }
+          ],
+          "freq": 0.68,
+          "avgTier": 1.74,
+          "isCarry": false,
+          "isTank": false
+        }
+      ],
+      "traits": [
+        {
+          "key": "528",
+          "name": "唱片大亨",
+          "count": 1,
+          "breakpoint": 1,
+          "level": 1,
+          "numList": "1",
+          "style": 5,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_recordmogul.png",
+          "desc": "现在以及每4回合获得一份【唱片合约】。签约的弈子获得5%伤害增幅，并且其在击杀时会为【蒙多医生】永久提升25生命值。 总生命值：0 下一个合约：0/4 当【录音艺人】被出售或移至备战席时，【唱片合约】会返还。"
+        },
+        {
+          "key": "532",
+          "name": "合成器浪潮",
+          "count": 1,
+          "breakpoint": 1,
+          "level": 1,
+          "numList": "1",
+          "style": 5,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_synthwave.png",
+          "desc": "合成器浪潮，一种电子音乐流派。在35%生命值时，获得持续4秒的护盾，数额相当于本场战斗中获得的35%【生命上限】治疗和护盾效果。 上场战斗获得的护盾值：0"
+        },
+        {
+          "key": "533",
+          "name": "探戈",
+          "count": 1,
+          "breakpoint": 1,
+          "level": 1,
+          "numList": "1",
+          "style": 5,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_tango.png",
+          "desc": "【崔斯特】将相距最近的友军标记为他的【探戈舞伴】。他们燃起激情，获得15%攻击速度。他们的伤害会对敌人们造成持续3秒的1%灼烧效果和33%重伤效果。 灼烧：每秒造成相当于目标一部分最大生命值的真实伤害 重伤：降低受到的治疗量"
+        },
+        {
+          "key": "359",
+          "name": "经纪人",
+          "count": 3,
+          "breakpoint": 3,
+          "level": 2,
+          "numList": "2|3|4",
+          "style": 3,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_manager.png",
+          "desc": "获得1个【聚光灯格】。在开战时位于该格内的友军，在战斗开始时以及每过5秒会获得加成。\n(2)6%【物理加成】【法术加成】\n(3)以及8法力值\n(4)以及他们还会掉落1金币！(总计：0金币)"
+        },
+        {
+          "key": "504",
+          "name": "心之钢",
+          "count": 5,
+          "breakpoint": 5,
+          "level": 3,
+          "numList": "1|3|5|7",
+          "style": 2,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_heartsteel.png",
+          "desc": "(1)【心之钢】成员为你的队伍提供加成。 |(3)选择1个【本命】，强化其技能。 |(5)选择第2个【本命】。 |(7)【心之钢】弈子额外获得140%已激活的【心之钢】加成。 瑟提：75【生命上限】 凯隐：7%【物理加成】 伊泽瑞尔：10%【暴击率】 奎桑提：8【护甲】【魔法抗性】 拉露恩：7%【法术加成】 永恩：5%【全能吸血】 厄斐琉斯：6%【攻击速度】 纹章：3%【伤害减免】 娑娜：5%治疗/护盾提升\n(1)【心之钢】成员为你的队伍提供加成。\n(3)选择1个【本命】，强化其技能。\n(5)选择第2个【本命】。\n(7)【心之钢】弈子额外获得140%已激活的【心之钢】加成。 瑟提：75【生命上限】 凯隐：7%【物理加成】 伊泽瑞尔：10%【暴击率】 奎桑提：8【护甲】【魔法抗性】 拉露恩：7%【法术加成】 永恩：5%【全能吸血】 厄斐琉斯：6%【攻击速度】 纹章：3%【伤害减免】 娑娜：5%治疗/护盾提升"
+        },
+        {
+          "key": "353",
+          "name": "护卫",
+          "count": 2,
+          "breakpoint": 2,
+          "level": 1,
+          "numList": "2|4|6",
+          "style": 1,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_bodyguard.png",
+          "desc": "只要至少一名护卫存活时，你的队伍将获得15点护甲和魔抗。护卫会获得更多。\n(2)获得22【护甲】【魔法抗性】护甲和魔抗\n(4)获得55【护甲】【魔法抗性】护甲和魔抗\n(6)获得100【护甲】【魔法抗性】护甲和魔抗。"
+        }
+      ],
+      "topAugments": [
+        {
+          "name": "四喜临门",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/goodfourtune2.png",
+          "desc": "开启一个由2星4费弈子组成的商店。你只能购买其中一个。获得16金币。"
+        },
+        {
+          "name": "扩展包++",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/boosterpack2.png",
+          "desc": "获得价值26金币的随机弈子。(保证至少一个5费弈子！)  (每个弈子都有小几率拥有全息效果！)"
+        },
+        {
+          "name": "获得28金币",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/windfall2.png",
+          "desc": "获得28金币。"
+        },
+        {
+          "name": "闪若金鳞",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/allthatshimmers2.png",
+          "desc": "开启一个武器库并选择一个生成金币的神器，并获得1个【装备拆卸器】。"
+        },
+        {
+          "name": "投资+",
+          "rarity": "prismatic",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/invested3.png",
+          "desc": "获得26金币。在每个回合开始时，在50金币之上，每拥有10金币就会获得1次永久的刷新(最多80金币)。"
+        },
+        {
+          "name": "盗宗逆徒",
+          "rarity": "prismatic",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/duplicatordeal3.png",
+          "desc": "获得3个【英雄复制器】。但你不能再将弈子升至3星。"
+        }
+      ],
+      "conditions": [],
+      "placementDistribution": [],
+      "count": 12343,
+      "avg": 4.796,
+      "pickRate": 8.47,
+      "win": 14.26,
+      "top4": 43.76,
+      "playRate": 0.08465,
+      "score": 4.583,
+      "sampleRated": true,
+      "insightKey": "maomi_1unkn8i",
+      "latestPatchStats": {
+        "count": 4720,
+        "games": 4247,
+        "pick_rate": 0.04,
+        "avg_rank": 4.848,
+        "top4_rate": 0.4333,
+        "win_rate": 0.1201
+      },
+      "detailEarlyBoards": [
+        {
+          "level": 4,
+          "units": [
+            {
+              "id": "11559",
+              "api_name": "瑟提",
+              "name": "瑟提",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_sett.png"
+            },
+            {
+              "id": "13558",
+              "api_name": "奎桑提",
+              "name": "奎桑提",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ksante.png"
+            },
+            {
+              "id": "14559",
+              "api_name": "蕾欧娜",
+              "name": "蕾欧娜",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_leona.png"
+            },
+            {
+              "id": "14554",
+              "api_name": "盖伦",
+              "name": "盖伦",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_garen.png"
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "units": [
+            {
+              "id": "11559",
+              "api_name": "瑟提",
+              "name": "瑟提",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_sett.png"
+            },
+            {
+              "id": "13558",
+              "api_name": "奎桑提",
+              "name": "奎桑提",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ksante.png"
+            },
+            {
+              "id": "14559",
+              "api_name": "蕾欧娜",
+              "name": "蕾欧娜",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_leona.png"
+            },
+            {
+              "id": "14554",
+              "api_name": "盖伦",
+              "name": "盖伦",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_garen.png"
+            },
+            {
+              "id": "14568",
+              "api_name": "永恩",
+              "name": "永恩",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yone.png"
+            },
+            {
+              "id": "13550",
+              "api_name": "拉露恩",
+              "name": "拉露恩",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_alune.png"
+            }
+          ]
+        },
+        {
+          "level": 7,
+          "units": [
+            {
+              "id": "13558",
+              "api_name": "奎桑提",
+              "name": "奎桑提",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ksante.png"
+            },
+            {
+              "id": "14559",
+              "api_name": "蕾欧娜",
+              "name": "蕾欧娜",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_leona.png"
+            },
+            {
+              "id": "14554",
+              "api_name": "盖伦",
+              "name": "盖伦",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_garen.png"
+            },
+            {
+              "id": "11559",
+              "api_name": "瑟提",
+              "name": "瑟提",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_sett.png"
+            },
+            {
+              "id": "14568",
+              "api_name": "永恩",
+              "name": "永恩",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yone.png"
+            },
+            {
+              "id": "13550",
+              "api_name": "拉露恩",
+              "name": "拉露恩",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_alune.png"
+            }
+          ]
+        }
+      ],
+      "gameVersion": "19.2d"
+    },
+    {
+      "clusterId": "maomi_1rv1c5j",
+      "rank": 15,
       "tier": "B",
       "rawTier": "T2",
       "title": "6主宰·卡尔萨斯&萨勒芬妮",
@@ -12790,9 +13760,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": true,
           "isTank": false,
-          "freq": 0.937,
-          "avgTier": 2.93,
-          "avgItems": 2.89
+          "freq": 0.949,
+          "avgTier": 2.92,
+          "avgItems": 2.88
         },
         {
           "key": "DA_SeraphineIndie19",
@@ -12809,9 +13779,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": true,
           "isCore": true,
           "isTank": false,
-          "freq": 0.724,
-          "avgTier": 2.53,
-          "avgItems": 2.57
+          "freq": 0.728,
+          "avgTier": 2.55,
+          "avgItems": 2.52
         },
         {
           "key": "DA_Annie19",
@@ -12830,9 +13800,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": true,
-          "freq": 0.969,
+          "freq": 0.966,
           "avgTier": 2.81,
-          "avgItems": 2.45
+          "avgItems": 2.43
         },
         {
           "key": "DA_Yorick19",
@@ -12850,9 +13820,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.784,
-          "avgTier": 1.43,
-          "avgItems": 0.65
+          "freq": 0.781,
+          "avgTier": 1.39,
+          "avgItems": 0.6
         },
         {
           "key": "DA_Zac19",
@@ -12870,9 +13840,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.567,
-          "avgTier": 1.56,
-          "avgItems": 0.93
+          "freq": 0.552,
+          "avgTier": 1.52,
+          "avgItems": 0.85
         },
         {
           "key": "DA_Braum19",
@@ -12890,9 +13860,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.426,
-          "avgTier": 1.76,
-          "avgItems": 0.34
+          "freq": 0.414,
+          "avgTier": 1.77,
+          "avgItems": 0.37
         },
         {
           "key": "DA_Gragas19",
@@ -12910,9 +13880,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.704,
-          "avgTier": 2.72,
-          "avgItems": 1.28
+          "freq": 0.695,
+          "avgTier": 2.71,
+          "avgItems": 1.33
         },
         {
           "key": "DA_Olaf19",
@@ -12931,9 +13901,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.94,
+          "freq": 0.948,
           "avgTier": 2.68,
-          "avgItems": 0.62
+          "avgItems": 0.69
         }
       ],
       "builds": [
@@ -12953,9 +13923,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 73.3,
               "avgPlacement": 4.13,
               "placementDelta": -0.05,
-              "rawPlayRate": 0.546,
-              "rawAvgRank": 4.97,
-              "rawDelta": 0.1
+              "rawPlayRate": 0.534,
+              "rawAvgRank": 5.03,
+              "rawDelta": 0.03
             },
             {
               "id": "2017",
@@ -12969,9 +13939,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 34,
               "avgPlacement": 3.78,
               "placementDelta": -0.4,
-              "rawPlayRate": 0.404,
-              "rawAvgRank": 5.15,
-              "rawDelta": 0.28
+              "rawPlayRate": 0.418,
+              "rawAvgRank": 5.27,
+              "rawDelta": 0.27
             },
             {
               "id": "2016",
@@ -12985,9 +13955,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 30.8,
               "avgPlacement": 4.08,
               "placementDelta": -0.1,
-              "rawPlayRate": 0.865,
-              "rawAvgRank": 4.78,
-              "rawDelta": -0.09
+              "rawPlayRate": 0.876,
+              "rawAvgRank": 4.94,
+              "rawDelta": -0.06
             },
             {
               "id": "2022",
@@ -13001,13 +13971,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 26.6,
               "avgPlacement": 3.94,
               "placementDelta": -0.24,
-              "rawPlayRate": 0.228,
-              "rawAvgRank": 4.73,
-              "rawDelta": -0.14
+              "rawPlayRate": 0.219,
+              "rawAvgRank": 4.69,
+              "rawDelta": -0.32
             }
           ],
-          "freq": 0.937,
-          "avgTier": 2.93,
+          "freq": 0.949,
+          "avgTier": 2.92,
           "isCarry": true,
           "isTank": false
         },
@@ -13027,9 +13997,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 58.5,
               "avgPlacement": 3.92,
               "placementDelta": -0.26,
-              "rawPlayRate": 0.678,
-              "rawAvgRank": 4.7,
-              "rawDelta": -0.17
+              "rawPlayRate": 0.671,
+              "rawAvgRank": 4.66,
+              "rawDelta": -0.34
             },
             {
               "id": "2004",
@@ -13043,9 +14013,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 33.900000000000006,
               "avgPlacement": 3.86,
               "placementDelta": -0.32,
-              "rawPlayRate": 0.26,
-              "rawAvgRank": 4.19,
-              "rawDelta": -0.68
+              "rawPlayRate": 0.239,
+              "rawAvgRank": 4.11,
+              "rawDelta": -0.89
             },
             {
               "id": "2020",
@@ -13059,9 +14029,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 20.3,
               "avgPlacement": 3.89,
               "placementDelta": -0.29,
-              "rawPlayRate": 0.413,
-              "rawAvgRank": 4.49,
-              "rawDelta": -0.38
+              "rawPlayRate": 0.419,
+              "rawAvgRank": 4.59,
+              "rawDelta": -0.41
             },
             {
               "id": "2009",
@@ -13075,13 +14045,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 19.400000000000002,
               "avgPlacement": 4.03,
               "placementDelta": -0.15,
-              "rawPlayRate": 0.238,
-              "rawAvgRank": 4.89,
-              "rawDelta": 0.02
+              "rawPlayRate": 0.237,
+              "rawAvgRank": 4.84,
+              "rawDelta": -0.17
             }
           ],
-          "freq": 0.724,
-          "avgTier": 2.53,
+          "freq": 0.728,
+          "avgTier": 2.55,
           "isCarry": true,
           "isTank": false
         },
@@ -13101,9 +14071,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 66.2,
               "avgPlacement": 4.1,
               "placementDelta": -0.08,
-              "rawPlayRate": 0.753,
-              "rawAvgRank": 4.85,
-              "rawDelta": -0.02
+              "rawPlayRate": 0.73,
+              "rawAvgRank": 4.92,
+              "rawDelta": -0.08
             },
             {
               "id": "2034",
@@ -13117,9 +14087,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 39,
               "avgPlacement": 4.14,
               "placementDelta": -0.04,
-              "rawPlayRate": 0.366,
-              "rawAvgRank": 4.77,
-              "rawDelta": -0.1
+              "rawPlayRate": 0.368,
+              "rawAvgRank": 4.88,
+              "rawDelta": -0.12
             },
             {
               "id": "2025",
@@ -13133,9 +14103,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 23.599999999999998,
               "avgPlacement": 4.05,
               "placementDelta": -0.13,
-              "rawPlayRate": 0.265,
-              "rawAvgRank": 4.69,
-              "rawDelta": -0.18
+              "rawPlayRate": 0.25,
+              "rawAvgRank": 4.91,
+              "rawDelta": -0.09
             },
             {
               "id": "2018",
@@ -13149,12 +14119,12 @@ window.JCC_LINEUP_DATA = {
               "playRate": 18.2,
               "avgPlacement": 3.63,
               "placementDelta": -0.55,
-              "rawPlayRate": 0.252,
-              "rawAvgRank": 4.47,
-              "rawDelta": -0.4
+              "rawPlayRate": 0.263,
+              "rawAvgRank": 4.54,
+              "rawDelta": -0.46
             }
           ],
-          "freq": 0.969,
+          "freq": 0.966,
           "avgTier": 2.81,
           "isCarry": false,
           "isTank": true
@@ -13172,12 +14142,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 8.1,
-              "avgPlacement": 3.98,
-              "placementDelta": -0.89,
-              "rawPlayRate": 0.081,
-              "rawAvgRank": 3.98,
-              "rawDelta": -0.89
+              "playRate": 8.6,
+              "avgPlacement": 4.2,
+              "placementDelta": -0.8,
+              "rawPlayRate": 0.086,
+              "rawAvgRank": 4.2,
+              "rawDelta": -0.8
             },
             {
               "id": "2028",
@@ -13191,13 +14161,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 5.1,
               "avgPlacement": 3.96,
               "placementDelta": -0.22,
-              "rawPlayRate": 0.088,
-              "rawAvgRank": 4.43,
-              "rawDelta": -0.44
+              "rawPlayRate": 0.074,
+              "rawAvgRank": 4.87,
+              "rawDelta": -0.13
             }
           ],
-          "freq": 0.784,
-          "avgTier": 1.43,
+          "freq": 0.781,
+          "avgTier": 1.39,
           "isCarry": false,
           "isTank": false
         },
@@ -13217,9 +14187,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 7.6,
               "avgPlacement": 3.3,
               "placementDelta": -0.88,
-              "rawPlayRate": 0.106,
-              "rawAvgRank": 4.58,
-              "rawDelta": -0.29
+              "rawPlayRate": 0.094,
+              "rawAvgRank": 4.57,
+              "rawDelta": -0.43
             },
             {
               "id": "2034",
@@ -13233,29 +14203,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 6.5,
               "avgPlacement": 2.96,
               "placementDelta": -1.22,
-              "rawPlayRate": 0.084,
-              "rawAvgRank": 4.32,
-              "rawDelta": -0.55
-            },
-            {
-              "id": "2023",
-              "key": "MAOMI_2023",
-              "name": "圣盾使的誓约",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2023.png",
-              "effect": "战斗开始时：获得20法力值。  在40%生命值时，获得15法力值和相当于20%最大生命值的护盾值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 4.2,
-              "avgPlacement": 2.53,
-              "placementDelta": -1.65,
-              "rawPlayRate": 0.087,
-              "rawAvgRank": 3.2,
-              "rawDelta": -1.67
+              "rawPlayRate": 0.081,
+              "rawAvgRank": 4.27,
+              "rawDelta": -0.73
             }
           ],
-          "freq": 0.567,
-          "avgTier": 1.56,
+          "freq": 0.552,
+          "avgTier": 1.52,
           "isCarry": false,
           "isTank": false
         },
@@ -13272,32 +14226,32 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 5.8999999999999995,
+              "playRate": 6.5,
               "avgPlacement": 5.22,
-              "placementDelta": 0.35,
-              "rawPlayRate": 0.059,
+              "placementDelta": 0.22,
+              "rawPlayRate": 0.065,
               "rawAvgRank": 5.22,
-              "rawDelta": 0.35
+              "rawDelta": 0.22
             },
             {
-              "id": "2019",
-              "key": "MAOMI_2019",
-              "name": "离子火花",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2019.png",
-              "effect": "对2格内的敌人们施加30%魔抗击碎。在敌人施放一次技能时，对该敌人造成相当于该敌人150%法力值消耗的魔法伤害。 魔抗击碎：降低魔抗值",
+              "id": "2028",
+              "key": "MAOMI_2028",
+              "name": "石像鬼石板甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 3.3000000000000003,
-              "avgPlacement": 4.1,
-              "placementDelta": -0.77,
-              "rawPlayRate": 0.033,
-              "rawAvgRank": 4.1,
-              "rawDelta": -0.77
+              "playRate": 4,
+              "avgPlacement": 5.27,
+              "placementDelta": 0.27,
+              "rawPlayRate": 0.04,
+              "rawAvgRank": 5.27,
+              "rawDelta": 0.27
             }
           ],
-          "freq": 0.426,
-          "avgTier": 1.76,
+          "freq": 0.414,
+          "avgTier": 1.77,
           "isCarry": false,
           "isTank": false
         },
@@ -13317,9 +14271,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 19.1,
               "avgPlacement": 4.08,
               "placementDelta": -0.1,
-              "rawPlayRate": 0.183,
-              "rawAvgRank": 4.95,
-              "rawDelta": 0.07
+              "rawPlayRate": 0.212,
+              "rawAvgRank": 4.99,
+              "rawDelta": -0.01
             },
             {
               "id": "2044",
@@ -13330,11 +14284,11 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 15.7,
-              "avgPlacement": 4.7,
+              "playRate": 15.6,
+              "avgPlacement": 4.84,
               "placementDelta": -0.17,
-              "rawPlayRate": 0.157,
-              "rawAvgRank": 4.7,
+              "rawPlayRate": 0.156,
+              "rawAvgRank": 4.84,
               "rawDelta": -0.17
             },
             {
@@ -13349,9 +14303,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 13.3,
               "avgPlacement": 3.75,
               "placementDelta": -0.43,
-              "rawPlayRate": 0.129,
-              "rawAvgRank": 4.63,
-              "rawDelta": -0.24
+              "rawPlayRate": 0.137,
+              "rawAvgRank": 4.55,
+              "rawDelta": -0.45
             },
             {
               "id": "2007",
@@ -13365,13 +14319,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 5.6000000000000005,
               "avgPlacement": 4.59,
               "placementDelta": 0.41,
-              "rawPlayRate": 0.122,
-              "rawAvgRank": 4.61,
-              "rawDelta": -0.26
+              "rawPlayRate": 0.105,
+              "rawAvgRank": 4.51,
+              "rawDelta": -0.49
             }
           ],
-          "freq": 0.704,
-          "avgTier": 2.72,
+          "freq": 0.695,
+          "avgTier": 2.71,
           "isCarry": false,
           "isTank": false
         },
@@ -13388,12 +14342,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 12.1,
-              "avgPlacement": 4.83,
-              "placementDelta": -0.04,
-              "rawPlayRate": 0.121,
-              "rawAvgRank": 4.83,
-              "rawDelta": -0.04
+              "playRate": 12.2,
+              "avgPlacement": 4.92,
+              "placementDelta": -0.08,
+              "rawPlayRate": 0.122,
+              "rawAvgRank": 4.92,
+              "rawDelta": -0.08
             },
             {
               "id": "2010",
@@ -13404,15 +14358,15 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 8.1,
-              "avgPlacement": 4.76,
-              "placementDelta": -0.11,
-              "rawPlayRate": 0.081,
-              "rawAvgRank": 4.76,
-              "rawDelta": -0.11
+              "playRate": 9.4,
+              "avgPlacement": 4.98,
+              "placementDelta": -0.02,
+              "rawPlayRate": 0.094,
+              "rawAvgRank": 4.98,
+              "rawDelta": -0.02
             }
           ],
-          "freq": 0.94,
+          "freq": 0.948,
           "avgTier": 2.68,
           "isCarry": false,
           "isTank": false
@@ -13478,6 +14432,12 @@ window.JCC_LINEUP_DATA = {
           "desc": "获得1个【大天使之杖】。如果【大天使之杖】的携带者拥有110%或以上的法术加成，【大天使之杖】还会为其额外提供2法力回复。"
         },
         {
+          "name": "狂斧渐强音",
+          "rarity": "silver",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/axecrescendo1.png",
+          "desc": "获得1个【奥拉夫】。你最强大的那个【奥拉夫】成为一个远程物理射手。他的技能现在是单体目标技能，每次施放都会使该技能变得更强。"
+        },
+        {
           "name": "便携锻炉",
           "rarity": "gold",
           "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/portableforge2.png",
@@ -13490,36 +14450,30 @@ window.JCC_LINEUP_DATA = {
           "desc": "从5件光明武器中选出1件。获得1个【装备拆卸器】。  光明武器是各个成装的超级加强版。"
         },
         {
-          "name": "狂斧渐强音",
-          "rarity": "silver",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/axecrescendo1.png",
-          "desc": "获得1个【奥拉夫】。你最强大的那个【奥拉夫】成为一个远程物理射手。他的技能现在是单体目标技能，每次施放都会使该技能变得更强。"
-        },
-        {
-          "name": "嘀个痛快！ I",
-          "rarity": "silver",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/rollingfordays1.png",
-          "desc": "获得10次免费刷新。"
+          "name": "法杖溢流",
+          "rarity": "prismatic",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/wandoverflow3.png",
+          "desc": "获得4个【无用大棒】。你的【无用大棒】提供+5%攻击速度。"
         }
       ],
       "conditions": [],
       "placementDistribution": [],
-      "count": 713,
-      "avg": 4.871,
-      "pickRate": 0.52,
-      "win": 5.33,
-      "top4": 44.88,
-      "playRate": 0.00518,
-      "score": 4.5361,
+      "count": 672,
+      "avg": 5.001,
+      "pickRate": 0.46,
+      "win": 5.8,
+      "top4": 41.52,
+      "playRate": 0.00461,
+      "score": 4.6204,
       "sampleRated": true,
       "insightKey": "maomi_1rv1c5j",
       "latestPatchStats": {
-        "count": 295,
-        "games": 293,
-        "pick_rate": 0.0035,
-        "avg_rank": 4.888,
-        "top4_rate": 0.461,
-        "win_rate": 0.0678
+        "count": 392,
+        "games": 389,
+        "pick_rate": 0.0033,
+        "avg_rank": 4.875,
+        "top4_rate": 0.4515,
+        "win_rate": 0.0791
       },
       "detailEarlyBoards": [
         {
@@ -13533,18 +14487,18 @@ window.JCC_LINEUP_DATA = {
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_annie.png"
             },
             {
-              "id": "11558",
-              "api_name": "奥拉夫",
-              "name": "奥拉夫",
-              "cost": 1,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_olaf.png"
-            },
-            {
               "id": "12557",
               "api_name": "卡尔萨斯",
               "name": "卡尔萨斯",
               "cost": 2,
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_karthus.png"
+            },
+            {
+              "id": "11558",
+              "api_name": "奥拉夫",
+              "name": "奥拉夫",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_olaf.png"
             },
             {
               "id": "12567",
@@ -13566,18 +14520,18 @@ window.JCC_LINEUP_DATA = {
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_annie.png"
             },
             {
-              "id": "11558",
-              "api_name": "奥拉夫",
-              "name": "奥拉夫",
-              "cost": 1,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_olaf.png"
-            },
-            {
               "id": "12557",
               "api_name": "卡尔萨斯",
               "name": "卡尔萨斯",
               "cost": 2,
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_karthus.png"
+            },
+            {
+              "id": "11558",
+              "api_name": "奥拉夫",
+              "name": "奥拉夫",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_olaf.png"
             },
             {
               "id": "12567",
@@ -13613,18 +14567,18 @@ window.JCC_LINEUP_DATA = {
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_annie.png"
             },
             {
-              "id": "11558",
-              "api_name": "奥拉夫",
-              "name": "奥拉夫",
-              "cost": 1,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_olaf.png"
-            },
-            {
               "id": "12557",
               "api_name": "卡尔萨斯",
               "name": "卡尔萨斯",
               "cost": 2,
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_karthus.png"
+            },
+            {
+              "id": "11558",
+              "api_name": "奥拉夫",
+              "name": "奥拉夫",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_olaf.png"
             },
             {
               "id": "14569",
@@ -13661,8 +14615,887 @@ window.JCC_LINEUP_DATA = {
       "gameCode": "【阵容码】#6主宰·卡尔萨斯&萨勒芬妮#MTA5OTg0OTMxNDc0NDI4MzMxNzk3NzQ5MDg5NjQ3"
     },
     {
+      "clusterId": "maomi_gmf3kd",
+      "rank": 16,
+      "tier": "D",
+      "rawTier": "Trap",
+      "title": "4主宰·辛德拉&玛尔扎哈",
+      "mainTrait": "主宰",
+      "carryKey": "DA_Syndra19",
+      "units": [
+        {
+          "key": "DA_Syndra19",
+          "id": "919134",
+          "name": "辛德拉",
+          "cost": 3,
+          "img": "assets/heroes/919134.jpg",
+          "traits": [
+            "海之歌",
+            "编舞师"
+          ],
+          "star": 3,
+          "position": "4,7",
+          "isCarry": true,
+          "isSubCarry": false,
+          "isCore": true,
+          "isTank": false,
+          "freq": 0.865,
+          "avgTier": 2.72,
+          "avgItems": 2.84
+        },
+        {
+          "key": "DA_Malzahar19",
+          "id": "919090",
+          "name": "玛尔扎哈",
+          "cost": 3,
+          "img": "assets/heroes/919090.jpg",
+          "traits": [
+            "作曲家",
+            "天才"
+          ],
+          "star": 3,
+          "position": "4,6",
+          "isCarry": false,
+          "isSubCarry": true,
+          "isCore": true,
+          "isTank": false,
+          "freq": 0.781,
+          "avgTier": 2.56,
+          "avgItems": 2.46
+        },
+        {
+          "key": "DA_Zac19",
+          "id": "919154",
+          "name": "扎克",
+          "cost": 4,
+          "img": "assets/heroes/919154.jpg",
+          "traits": [
+            "海之歌",
+            "主宰"
+          ],
+          "star": null,
+          "position": "2,6",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": true,
+          "freq": 0.96,
+          "avgTier": 1.69,
+          "avgItems": 1.42
+        },
+        {
+          "key": "DA_Garen19",
+          "id": "919086",
+          "name": "盖伦",
+          "cost": 4,
+          "img": "assets/heroes/919086.jpg",
+          "traits": [
+            "合成器浪潮",
+            "编舞师"
+          ],
+          "star": null,
+          "position": "2,6",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.423,
+          "avgTier": 1.34,
+          "avgItems": 0.93
+        },
+        {
+          "key": "DA_Ekko19",
+          "id": "919245",
+          "name": "艾克",
+          "cost": 3,
+          "img": "assets/heroes/919245.jpg",
+          "traits": [
+            "真实伤害",
+            "主宰",
+            "天才"
+          ],
+          "star": null,
+          "position": "1,4",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.828,
+          "avgTier": 2.35,
+          "avgItems": 1.39
+        },
+        {
+          "key": "DA_Braum19",
+          "id": "919201",
+          "name": "布隆",
+          "cost": 3,
+          "img": "assets/heroes/919201.jpg",
+          "traits": [
+            "大触打击乐",
+            "主宰"
+          ],
+          "star": null,
+          "position": "1,4",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.763,
+          "avgTier": 2.24,
+          "avgItems": 1.35
+        },
+        {
+          "key": "DA_Taric19",
+          "id": "919044",
+          "name": "塔里克",
+          "cost": 1,
+          "img": "assets/heroes/919044.jpg",
+          "traits": [
+            "海之歌",
+            "主宰"
+          ],
+          "star": null,
+          "position": "2,7",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.855,
+          "avgTier": 2.01,
+          "avgItems": 0.13
+        }
+      ],
+      "builds": [
+        {
+          "unitKey": "DA_Syndra19",
+          "unitName": "辛德拉",
+          "items": [
+            {
+              "id": "2038",
+              "key": "MAOMI_2038",
+              "name": "珠光护手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 70.5,
+              "avgPlacement": 4.26,
+              "placementDelta": -0.28,
+              "rawPlayRate": 0.744,
+              "rawAvgRank": 5.13,
+              "rawDelta": -0.05
+            },
+            {
+              "id": "2016",
+              "key": "MAOMI_2016",
+              "name": "班克斯的魔法帽",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2016.png",
+              "effect": "从所有来源中获得15%额外法术加成。这顶不起眼的帽子可以帮助你创造，或毁灭，这个世界本身。  额外法术加成:0%",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 33.4,
+              "avgPlacement": 4.21,
+              "placementDelta": -0.33,
+              "rawPlayRate": 0.306,
+              "rawAvgRank": 4.64,
+              "rawDelta": -0.55
+            },
+            {
+              "id": "2017",
+              "key": "MAOMI_2017",
+              "name": "大天使之杖",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2017.png",
+              "effect": "战斗开始时：在战斗期间，每5秒获得20%法术加成。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 22.400000000000002,
+              "avgPlacement": 4.12,
+              "placementDelta": -0.42,
+              "rawPlayRate": 0.303,
+              "rawAvgRank": 5.17,
+              "rawDelta": -0.02
+            },
+            {
+              "id": "2022",
+              "key": "MAOMI_2022",
+              "name": "蓝霸符",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png",
+              "effect": "战斗开始时：获得10法力值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 12.7,
+              "avgPlacement": 4.87,
+              "placementDelta": 0.33,
+              "rawPlayRate": 0.226,
+              "rawAvgRank": 5.52,
+              "rawDelta": 0.33
+            }
+          ],
+          "freq": 0.865,
+          "avgTier": 2.72,
+          "isCarry": true,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Malzahar19",
+          "unitName": "玛尔扎哈",
+          "items": [
+            {
+              "id": "2038",
+              "key": "MAOMI_2038",
+              "name": "珠光护手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 49.3,
+              "avgPlacement": 4.65,
+              "placementDelta": 0.11,
+              "rawPlayRate": 0.413,
+              "rawAvgRank": 5.36,
+              "rawDelta": 0.18
+            },
+            {
+              "id": "2046",
+              "key": "MAOMI_2046",
+              "name": "巨人捕手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2046.png",
+              "effect": "对抗坦克时获得15%额外伤害增幅。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 22.2,
+              "avgPlacement": 4.62,
+              "placementDelta": 0.08,
+              "rawPlayRate": 0.25,
+              "rawAvgRank": 5.11,
+              "rawDelta": -0.08
+            },
+            {
+              "id": "2020",
+              "key": "MAOMI_2020",
+              "name": "莫雷洛秘典",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2020.png",
+              "effect": "攻击和技能的伤害对敌人们造成持续10秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 16.3,
+              "avgPlacement": 3.87,
+              "placementDelta": -0.67,
+              "rawPlayRate": 0.254,
+              "rawAvgRank": 4.98,
+              "rawDelta": -0.21
+            },
+            {
+              "id": "2017",
+              "key": "MAOMI_2017",
+              "name": "大天使之杖",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2017.png",
+              "effect": "战斗开始时：在战斗期间，每5秒获得20%法术加成。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 13.200000000000001,
+              "avgPlacement": 4.02,
+              "placementDelta": -0.52,
+              "rawPlayRate": 0.212,
+              "rawAvgRank": 4.98,
+              "rawDelta": -0.2
+            }
+          ],
+          "freq": 0.781,
+          "avgTier": 2.56,
+          "isCarry": true,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Zac19",
+          "unitName": "扎克",
+          "items": [
+            {
+              "id": "2028",
+              "key": "MAOMI_2028",
+              "name": "石像鬼石板甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 24.5,
+              "avgPlacement": 4.52,
+              "placementDelta": -0.02,
+              "rawPlayRate": 0.296,
+              "rawAvgRank": 5.3,
+              "rawDelta": 0.11
+            },
+            {
+              "id": "2034",
+              "key": "MAOMI_2034",
+              "name": "狂徒铠甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+              "effect": "获得18%最大生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 14.000000000000002,
+              "avgPlacement": 4.47,
+              "placementDelta": -0.07,
+              "rawPlayRate": 0.165,
+              "rawAvgRank": 4.95,
+              "rawDelta": -0.24
+            },
+            {
+              "id": "2025",
+              "key": "MAOMI_2025",
+              "name": "振奋盔甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+              "effect": "每秒回复2%已损失生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 12.1,
+              "avgPlacement": 4.41,
+              "placementDelta": -0.13,
+              "rawPlayRate": 0.128,
+              "rawAvgRank": 4.97,
+              "rawDelta": -0.22
+            },
+            {
+              "id": "2029",
+              "key": "MAOMI_2029",
+              "name": "日炎斗篷",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2329.png",
+              "effect": "获得8%最大生命值。  每过2秒，对2格内的一名敌人施加持续10秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 11.600000000000001,
+              "avgPlacement": 4.07,
+              "placementDelta": -0.47,
+              "rawPlayRate": 0.089,
+              "rawAvgRank": 5.11,
+              "rawDelta": -0.07
+            }
+          ],
+          "freq": 0.96,
+          "avgTier": 1.69,
+          "isCarry": false,
+          "isTank": true
+        },
+        {
+          "unitKey": "DA_Garen19",
+          "unitName": "盖伦",
+          "items": [
+            {
+              "id": "2007",
+              "key": "MAOMI_2007",
+              "name": "斯特拉克的挑战护手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png",
+              "effect": "在60%生命值时，获得相当于携带者40%最大生命值的护盾值，在4秒内快速衰减。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 25.7,
+              "avgPlacement": 3.96,
+              "placementDelta": -0.58,
+              "rawPlayRate": 0.228,
+              "rawAvgRank": 4.9,
+              "rawDelta": -0.29
+            },
+            {
+              "id": "2028",
+              "key": "MAOMI_2028",
+              "name": "石像鬼石板甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 19.900000000000002,
+              "avgPlacement": 3.97,
+              "placementDelta": -0.57,
+              "rawPlayRate": 0.143,
+              "rawAvgRank": 5.5,
+              "rawDelta": 0.31
+            },
+            {
+              "id": "2018",
+              "key": "MAOMI_2018",
+              "name": "冕卫",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/crownguard.png",
+              "effect": "战斗开始时：获得持续8秒的相当于20%最大生命值的护盾值。  携带者获得的所有治疗量和护盾值提升20%。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 8.799999999999999,
+              "avgPlacement": 3.73,
+              "placementDelta": -0.81,
+              "rawPlayRate": 0.101,
+              "rawAvgRank": 4.84,
+              "rawDelta": -0.35
+            }
+          ],
+          "freq": 0.423,
+          "avgTier": 1.34,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Ekko19",
+          "unitName": "艾克",
+          "items": [
+            {
+              "id": "2028",
+              "key": "MAOMI_2028",
+              "name": "石像鬼石板甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 29.7,
+              "avgPlacement": 4.23,
+              "placementDelta": -0.31,
+              "rawPlayRate": 0.373,
+              "rawAvgRank": 5.15,
+              "rawDelta": -0.04
+            },
+            {
+              "id": "2034",
+              "key": "MAOMI_2034",
+              "name": "狂徒铠甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+              "effect": "获得18%最大生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 17.7,
+              "avgPlacement": 4.06,
+              "placementDelta": -0.48,
+              "rawPlayRate": 0.141,
+              "rawAvgRank": 4.93,
+              "rawDelta": -0.26
+            },
+            {
+              "id": "2025",
+              "key": "MAOMI_2025",
+              "name": "振奋盔甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+              "effect": "每秒回复2%已损失生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 14.000000000000002,
+              "avgPlacement": 4.3,
+              "placementDelta": -0.24,
+              "rawPlayRate": 0.156,
+              "rawAvgRank": 4.79,
+              "rawDelta": -0.4
+            },
+            {
+              "id": "2018",
+              "key": "MAOMI_2018",
+              "name": "冕卫",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/crownguard.png",
+              "effect": "战斗开始时：获得持续8秒的相当于20%最大生命值的护盾值。  携带者获得的所有治疗量和护盾值提升20%。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 5.5,
+              "avgPlacement": 3.73,
+              "placementDelta": -0.81,
+              "rawPlayRate": 0.09,
+              "rawAvgRank": 4.35,
+              "rawDelta": -0.84
+            }
+          ],
+          "freq": 0.828,
+          "avgTier": 2.35,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Braum19",
+          "unitName": "布隆",
+          "items": [
+            {
+              "id": "2028",
+              "key": "MAOMI_2028",
+              "name": "石像鬼石板甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 35.4,
+              "avgPlacement": 4.38,
+              "placementDelta": -0.16,
+              "rawPlayRate": 0.354,
+              "rawAvgRank": 4.78,
+              "rawDelta": -0.41
+            },
+            {
+              "id": "2034",
+              "key": "MAOMI_2034",
+              "name": "狂徒铠甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+              "effect": "获得18%最大生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 18.5,
+              "avgPlacement": 4.4,
+              "placementDelta": -0.14,
+              "rawPlayRate": 0.17,
+              "rawAvgRank": 4.63,
+              "rawDelta": -0.56
+            },
+            {
+              "id": "2025",
+              "key": "MAOMI_2025",
+              "name": "振奋盔甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+              "effect": "每秒回复2%已损失生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 13.4,
+              "avgPlacement": 3.98,
+              "placementDelta": -0.56,
+              "rawPlayRate": 0.116,
+              "rawAvgRank": 4.75,
+              "rawDelta": -0.44
+            },
+            {
+              "id": "2023",
+              "key": "MAOMI_2023",
+              "name": "圣盾使的誓约",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2023.png",
+              "effect": "战斗开始时：获得20法力值。  在40%生命值时，获得15法力值和相当于20%最大生命值的护盾值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 4.8,
+              "avgPlacement": 4.4,
+              "placementDelta": -0.14,
+              "rawPlayRate": 0.081,
+              "rawAvgRank": 4.67,
+              "rawDelta": -0.52
+            }
+          ],
+          "freq": 0.763,
+          "avgTier": 2.24,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Taric19",
+          "unitName": "塔里克",
+          "items": [
+            {
+              "id": "2044",
+              "key": "MAOMI_2044",
+              "name": "秘法手套",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 1.9,
+              "avgPlacement": 5.08,
+              "placementDelta": -0.1,
+              "rawPlayRate": 0.019,
+              "rawAvgRank": 5.08,
+              "rawDelta": -0.1
+            },
+            {
+              "id": "2028",
+              "key": "MAOMI_2028",
+              "name": "石像鬼石板甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 1.6,
+              "avgPlacement": 5.7,
+              "placementDelta": 0.51,
+              "rawPlayRate": 0.016,
+              "rawAvgRank": 5.7,
+              "rawDelta": 0.51
+            }
+          ],
+          "freq": 0.855,
+          "avgTier": 2.01,
+          "isCarry": false,
+          "isTank": false
+        }
+      ],
+      "traits": [
+        {
+          "key": "532",
+          "name": "合成器浪潮",
+          "count": 1,
+          "breakpoint": 1,
+          "level": 1,
+          "numList": "1",
+          "style": 5,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_synthwave.png",
+          "desc": "合成器浪潮，一种电子音乐流派。在35%生命值时，获得持续4秒的护盾，数额相当于本场战斗中获得的35%【生命上限】治疗和护盾效果。 上场战斗获得的护盾值：0"
+        },
+        {
+          "key": "516",
+          "name": "作曲家",
+          "count": 1,
+          "breakpoint": 1,
+          "level": 1,
+          "numList": "1",
+          "style": 5,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_composer.png",
+          "desc": "神秘乐器可能会出现在你的商店中。每种稀有度各有一个。 你每拥有一个，你的队伍就会获得3%【法术加成】法术加成。【玛尔扎哈】获得双倍该加成。 如果他造成了60000伤害，并且你拥有全部5种乐器，那么【玛尔扎哈】将创作出他的杰作，从而解锁【纳什男爵】。 队伍加成：0%【法术加成】 已造成伤害：0/60000"
+        },
+        {
+          "key": "357",
+          "name": "主宰",
+          "count": 4,
+          "breakpoint": 4,
+          "level": 2,
+          "numList": "2|4|6",
+          "style": 2,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_juggernaut.png",
+          "desc": "【主宰】获得伤害减免，且基于其已损失生命值而提升。\n(2)18%【伤害减免】至25%【伤害减免】\n(4)28%【伤害减免】至35%【伤害减免】\n(6)35%【伤害减免】至48%【伤害减免】"
+        },
+        {
+          "key": "508",
+          "name": "海之歌",
+          "count": 3,
+          "breakpoint": 3,
+          "level": 1,
+          "numList": "3|5|7",
+          "style": 1,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_oceansong.png",
+          "desc": "获得可放置的乐器，能够强化邻格的友军。被强化的友军每3秒回复2%生命值。 被强化的【海之歌】弈子获得攻击速度并且每3秒回复法力值。\n(3)1件乐器；25%【攻击速度】，5法力值\n(5)2件乐器；45%【攻击速度】，9法力值\n(7)以及每10秒，一阵和煦的海风拂面吹来，治疗【海之歌】弈子20%【生命上限】生命值并为其提供30法力值。"
+        },
+        {
+          "key": "354",
+          "name": "编舞师",
+          "count": 2,
+          "breakpoint": 2,
+          "level": 1,
+          "numList": "2|3|4|5",
+          "style": 1,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_choreographer.png",
+          "desc": "战斗开始时，位于前2排的友军获得护盾值。其他友军获得伤害增幅。【编舞师】获得2倍该加成。\n(2)150护盾值；6%【伤害加成】\n(3)225护盾值；9%【伤害加成】\n(4)375护盾值；13%【伤害加成】\n(5)550护盾值；18%【伤害加成】"
+        },
+        {
+          "key": "366",
+          "name": "天才",
+          "count": 2,
+          "breakpoint": 2,
+          "level": 1,
+          "numList": "2|3|4|5",
+          "style": 1,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_tradigy.png",
+          "desc": "你的队伍获得1法力回复。【天才】获得更多。\n(2)2【法力回复】\n(3)3【法力回复】\n(4)5【法力回复】\n(5)6【法力回复】；生命值最低的友军治疗自身相当于【天才】10%造成伤害的生命值。"
+        }
+      ],
+      "topAugments": [
+        {
+          "name": "炽天使之拥",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/seraphimsstaff2.png",
+          "desc": "获得1个【大天使之杖】。如果【大天使之杖】的携带者拥有110%或以上的法术加成，【大天使之杖】还会为其额外提供2法力回复。"
+        },
+        {
+          "name": "大百宝袋",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/grabbag2.png",
+          "desc": "获得3件随机基础装备、2金币和1个【装备重铸器】。  【装备重铸器】允许你将任一装备随机成另一件装备。"
+        },
+        {
+          "name": "便携锻炉",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/portableforge2.png",
+          "desc": "从4件神器中选出1件。  神器是可以提供独特效果的强力装备。"
+        },
+        {
+          "name": "更要命的帽子",
+          "rarity": "prismatic",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/deadliercaps3.png",
+          "desc": "获得1个【班克斯的魔法帽】。【班克斯的魔法帽】提供1法力回复，并且它的携带者每参与击败一次，它就会永久获得1%法术加成。"
+        },
+        {
+          "name": "光明圣物",
+          "rarity": "prismatic",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/radiantrelics3.png",
+          "desc": "从5件光明武器中选出1件。获得1个【装备拆卸器】。  光明武器是各个成装的超级加强版。"
+        },
+        {
+          "name": "英勇福袋++",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/heroicgrabbag2.png",
+          "desc": "获得2个【次级英雄复制器】和14金币。  这个物品允许你能复制一个3费或以下的弈子。"
+        }
+      ],
+      "conditions": [],
+      "placementDistribution": [],
+      "count": 726,
+      "avg": 5.187,
+      "pickRate": 0.5,
+      "win": 5.51,
+      "top4": 36.09,
+      "playRate": 0.00498,
+      "score": 4.7644,
+      "sampleRated": true,
+      "insightKey": "maomi_gmf3kd",
+      "latestPatchStats": {
+        "count": 514,
+        "games": 506,
+        "pick_rate": 0.0044,
+        "avg_rank": 5.165,
+        "top4_rate": 0.3696,
+        "win_rate": 0.0389
+      },
+      "detailEarlyBoards": [
+        {
+          "level": 4,
+          "units": [
+            {
+              "id": "11560",
+              "api_name": "塔里克",
+              "name": "塔里克",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_taric.png"
+            },
+            {
+              "id": "13564",
+              "api_name": "辛德拉",
+              "name": "辛德拉",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_syndra.png"
+            },
+            {
+              "id": "13555",
+              "api_name": "艾克",
+              "name": "艾克",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ekko.png"
+            },
+            {
+              "id": "13560",
+              "api_name": "玛尔扎哈",
+              "name": "玛尔扎哈",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_malzahar.png"
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "units": [
+            {
+              "id": "13564",
+              "api_name": "辛德拉",
+              "name": "辛德拉",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_syndra.png"
+            },
+            {
+              "id": "11560",
+              "api_name": "塔里克",
+              "name": "塔里克",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_taric.png"
+            },
+            {
+              "id": "13555",
+              "api_name": "艾克",
+              "name": "艾克",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ekko.png"
+            },
+            {
+              "id": "13560",
+              "api_name": "玛尔扎哈",
+              "name": "玛尔扎哈",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_malzahar.png"
+            },
+            {
+              "id": "13552",
+              "api_name": "布隆",
+              "name": "布隆",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_braum.png"
+            }
+          ]
+        },
+        {
+          "level": 7,
+          "units": [
+            {
+              "id": "14570",
+              "api_name": "扎克",
+              "name": "扎克",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_zac.png"
+            },
+            {
+              "id": "13564",
+              "api_name": "辛德拉",
+              "name": "辛德拉",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_syndra.png"
+            },
+            {
+              "id": "11560",
+              "api_name": "塔里克",
+              "name": "塔里克",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_taric.png"
+            },
+            {
+              "id": "13555",
+              "api_name": "艾克",
+              "name": "艾克",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ekko.png"
+            },
+            {
+              "id": "13560",
+              "api_name": "玛尔扎哈",
+              "name": "玛尔扎哈",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_malzahar.png"
+            },
+            {
+              "id": "13552",
+              "api_name": "布隆",
+              "name": "布隆",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_braum.png"
+            },
+            {
+              "id": "14554",
+              "api_name": "盖伦",
+              "name": "盖伦",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_garen.png"
+            }
+          ]
+        }
+      ],
+      "gameVersion": "19.2d"
+    },
+    {
       "clusterId": "maomi_p1xuxl",
-      "rank": 15,
+      "rank": 17,
       "tier": "C",
       "rawTier": "T3",
       "title": "4古典乐·烬&梅尔",
@@ -13685,9 +15518,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": true,
           "isTank": false,
-          "freq": 0.995,
-          "avgTier": 1.97,
-          "avgItems": 2.92
+          "freq": 0.994,
+          "avgTier": 1.96,
+          "avgItems": 2.91
         },
         {
           "key": "DA_Mel19",
@@ -13705,9 +15538,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": true,
           "isCore": true,
           "isTank": false,
-          "freq": 0.763,
+          "freq": 0.776,
           "avgTier": 1.63,
-          "avgItems": 1.64
+          "avgItems": 1.63
         },
         {
           "key": "DA_Thresh19",
@@ -13725,9 +15558,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": true,
-          "freq": 0.967,
+          "freq": 0.98,
           "avgTier": 1.98,
-          "avgItems": 2.87
+          "avgItems": 2.85
         },
         {
           "key": "DA_Vladimir19",
@@ -13745,9 +15578,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.884,
+          "freq": 0.894,
           "avgTier": 1.33,
-          "avgItems": 1.54
+          "avgItems": 1.5
         },
         {
           "key": "DA_Smeech19",
@@ -13765,9 +15598,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.379,
-          "avgTier": 1.31,
-          "avgItems": 1.9
+          "freq": 0.393,
+          "avgTier": 1.33,
+          "avgItems": 1.96
         },
         {
           "key": "DA_Galio19",
@@ -13785,9 +15618,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.904,
+          "freq": 0.921,
           "avgTier": 1.77,
-          "avgItems": 0.52
+          "avgItems": 0.48
         },
         {
           "key": "DA_KSante19",
@@ -13805,9 +15638,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.8,
-          "avgTier": 1.74,
-          "avgItems": 0.34
+          "freq": 0.814,
+          "avgTier": 1.73,
+          "avgItems": 0.32
         },
         {
           "key": "DA_Lucian19",
@@ -13826,9 +15659,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.891,
-          "avgTier": 1.55,
-          "avgItems": 0.15
+          "freq": 0.896,
+          "avgTier": 1.56,
+          "avgItems": 0.16
         },
         {
           "key": "DA_Nasus19",
@@ -13846,9 +15679,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.851,
-          "avgTier": 1.73,
-          "avgItems": 0.22
+          "freq": 0.857,
+          "avgTier": 1.74,
+          "avgItems": 0.24
         }
       ],
       "builds": [
@@ -13868,9 +15701,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 82.8,
               "avgPlacement": 4.82,
               "placementDelta": -0.04,
-              "rawPlayRate": 0.869,
-              "rawAvgRank": 5.07,
-              "rawDelta": -0.02
+              "rawPlayRate": 0.874,
+              "rawAvgRank": 5.11,
+              "rawDelta": 0.02
             },
             {
               "id": "2037",
@@ -13884,7 +15717,7 @@ window.JCC_LINEUP_DATA = {
               "playRate": 58.199999999999996,
               "avgPlacement": 4.77,
               "placementDelta": -0.08,
-              "rawPlayRate": 0.525,
+              "rawPlayRate": 0.519,
               "rawAvgRank": 5.06,
               "rawDelta": -0.03
             },
@@ -13900,9 +15733,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 50.5,
               "avgPlacement": 4.59,
               "placementDelta": -0.27,
-              "rawPlayRate": 0.423,
-              "rawAvgRank": 5,
-              "rawDelta": -0.1
+              "rawPlayRate": 0.415,
+              "rawAvgRank": 5.01,
+              "rawDelta": -0.08
             },
             {
               "id": "2010",
@@ -13916,13 +15749,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 22.400000000000002,
               "avgPlacement": 4.99,
               "placementDelta": 0.13,
-              "rawPlayRate": 0.36,
-              "rawAvgRank": 4.99,
-              "rawDelta": -0.1
+              "rawPlayRate": 0.393,
+              "rawAvgRank": 4.93,
+              "rawDelta": -0.16
             }
           ],
-          "freq": 0.995,
-          "avgTier": 1.97,
+          "freq": 0.994,
+          "avgTier": 1.96,
           "isCarry": true,
           "isTank": false
         },
@@ -13939,12 +15772,12 @@ window.JCC_LINEUP_DATA = {
               "category": "emblem",
               "type": "emblem",
               "typeLabel": "转职纹章",
-              "playRate": 18.5,
-              "avgPlacement": 5.16,
-              "placementDelta": 0.07,
-              "rawPlayRate": 0.185,
-              "rawAvgRank": 5.16,
-              "rawDelta": 0.07
+              "playRate": 17.1,
+              "avgPlacement": 5.14,
+              "placementDelta": 0.06,
+              "rawPlayRate": 0.171,
+              "rawAvgRank": 5.14,
+              "rawDelta": 0.06
             },
             {
               "id": "2020",
@@ -13959,8 +15792,8 @@ window.JCC_LINEUP_DATA = {
               "avgPlacement": 4.39,
               "placementDelta": -0.46,
               "rawPlayRate": 0.342,
-              "rawAvgRank": 4.87,
-              "rawDelta": -0.23
+              "rawAvgRank": 4.82,
+              "rawDelta": -0.26
             },
             {
               "id": "2011",
@@ -13974,9 +15807,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 12.6,
               "avgPlacement": 4.52,
               "placementDelta": -0.33,
-              "rawPlayRate": 0.13,
-              "rawAvgRank": 4.86,
-              "rawDelta": -0.24
+              "rawPlayRate": 0.143,
+              "rawAvgRank": 4.85,
+              "rawDelta": -0.23
             },
             {
               "id": "2009",
@@ -13990,12 +15823,12 @@ window.JCC_LINEUP_DATA = {
               "playRate": 11.600000000000001,
               "avgPlacement": 4.54,
               "placementDelta": -0.32,
-              "rawPlayRate": 0.138,
-              "rawAvgRank": 5.02,
-              "rawDelta": -0.08
+              "rawPlayRate": 0.135,
+              "rawAvgRank": 4.94,
+              "rawDelta": -0.15
             }
           ],
-          "freq": 0.763,
+          "freq": 0.776,
           "avgTier": 1.63,
           "isCarry": true,
           "isTank": false
@@ -14016,9 +15849,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 72.6,
               "avgPlacement": 4.58,
               "placementDelta": -0.27,
-              "rawPlayRate": 0.834,
-              "rawAvgRank": 5.21,
-              "rawDelta": 0.12
+              "rawPlayRate": 0.822,
+              "rawAvgRank": 5.13,
+              "rawDelta": 0.04
             },
             {
               "id": "2034",
@@ -14032,9 +15865,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 42.5,
               "avgPlacement": 4.56,
               "placementDelta": -0.3,
-              "rawPlayRate": 0.307,
-              "rawAvgRank": 4.97,
-              "rawDelta": -0.12
+              "rawPlayRate": 0.301,
+              "rawAvgRank": 4.89,
+              "rawDelta": -0.19
             },
             {
               "id": "2018",
@@ -14048,9 +15881,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 36.8,
               "avgPlacement": 4.5,
               "placementDelta": -0.36,
-              "rawPlayRate": 0.397,
+              "rawPlayRate": 0.391,
               "rawAvgRank": 5.03,
-              "rawDelta": -0.06
+              "rawDelta": -0.05
             },
             {
               "id": "2025",
@@ -14064,12 +15897,12 @@ window.JCC_LINEUP_DATA = {
               "playRate": 35.199999999999996,
               "avgPlacement": 4.59,
               "placementDelta": -0.26,
-              "rawPlayRate": 0.439,
+              "rawPlayRate": 0.441,
               "rawAvgRank": 5,
-              "rawDelta": -0.09
+              "rawDelta": -0.08
             }
           ],
-          "freq": 0.967,
+          "freq": 0.98,
           "avgTier": 1.98,
           "isCarry": false,
           "isTank": true
@@ -14090,9 +15923,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 21.7,
               "avgPlacement": 4.36,
               "placementDelta": -0.5,
-              "rawPlayRate": 0.154,
-              "rawAvgRank": 4.74,
-              "rawDelta": -0.36
+              "rawPlayRate": 0.143,
+              "rawAvgRank": 4.77,
+              "rawDelta": -0.32
             },
             {
               "id": "2022",
@@ -14106,9 +15939,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 20.3,
               "avgPlacement": 4.38,
               "placementDelta": -0.47,
-              "rawPlayRate": 0.203,
+              "rawPlayRate": 0.194,
               "rawAvgRank": 4.85,
-              "rawDelta": -0.25
+              "rawDelta": -0.24
             },
             {
               "id": "2020",
@@ -14122,9 +15955,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 8.5,
               "avgPlacement": 4.1,
               "placementDelta": -0.76,
-              "rawPlayRate": 0.125,
-              "rawAvgRank": 4.77,
-              "rawDelta": -0.33
+              "rawPlayRate": 0.122,
+              "rawAvgRank": 4.78,
+              "rawDelta": -0.31
             },
             {
               "id": "2024",
@@ -14138,12 +15971,12 @@ window.JCC_LINEUP_DATA = {
               "playRate": 7.6,
               "avgPlacement": 4.4,
               "placementDelta": -0.46,
-              "rawPlayRate": 0.125,
-              "rawAvgRank": 4.6,
-              "rawDelta": -0.49
+              "rawPlayRate": 0.129,
+              "rawAvgRank": 4.55,
+              "rawDelta": -0.54
             }
           ],
-          "freq": 0.884,
+          "freq": 0.894,
           "avgTier": 1.33,
           "isCarry": false,
           "isTank": false
@@ -14161,28 +15994,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 21.5,
-              "avgPlacement": 3.32,
-              "placementDelta": -1.78,
-              "rawPlayRate": 0.215,
-              "rawAvgRank": 3.32,
-              "rawDelta": -1.78
-            },
-            {
-              "id": "2005",
-              "key": "MAOMI_2005",
-              "name": "夜之锋刃",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2005.png",
-              "effect": "救主灵刃：在40%生命值时，短暂变为不可被选取状态、摆脱负面效果、并治疗15%已损失生命值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 19.1,
-              "avgPlacement": 2.85,
-              "placementDelta": -2.25,
-              "rawPlayRate": 0.191,
-              "rawAvgRank": 2.85,
-              "rawDelta": -2.25
+              "playRate": 21.9,
+              "avgPlacement": 3.35,
+              "placementDelta": -1.74,
+              "rawPlayRate": 0.219,
+              "rawAvgRank": 3.35,
+              "rawDelta": -1.74
             },
             {
               "id": "41917",
@@ -14193,32 +16010,48 @@ window.JCC_LINEUP_DATA = {
               "category": "emblem",
               "type": "emblem",
               "typeLabel": "转职纹章",
-              "playRate": 17.299999999999997,
-              "avgPlacement": 2.61,
-              "placementDelta": -2.49,
-              "rawPlayRate": 0.173,
-              "rawAvgRank": 2.61,
-              "rawDelta": -2.49
+              "playRate": 20.3,
+              "avgPlacement": 2.79,
+              "placementDelta": -2.29,
+              "rawPlayRate": 0.203,
+              "rawAvgRank": 2.79,
+              "rawDelta": -2.29
             },
             {
-              "id": "2006",
-              "key": "MAOMI_2006",
-              "name": "汲取剑",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2006.png",
-              "effect": "每场战斗仅触发1次：在50%生命值时，获得相当于25%最大生命值的护盾值。在该效果触发后，获得15%全能汲取，持续至战斗结束。",
+              "id": "2005",
+              "key": "MAOMI_2005",
+              "name": "夜之锋刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2005.png",
+              "effect": "救主灵刃：在40%生命值时，短暂变为不可被选取状态、摆脱负面效果、并治疗15%已损失生命值。",
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 15.7,
-              "avgPlacement": 3.15,
-              "placementDelta": -1.95,
-              "rawPlayRate": 0.157,
-              "rawAvgRank": 3.15,
-              "rawDelta": -1.95
+              "playRate": 17.9,
+              "avgPlacement": 2.96,
+              "placementDelta": -2.13,
+              "rawPlayRate": 0.179,
+              "rawAvgRank": 2.96,
+              "rawDelta": -2.13
+            },
+            {
+              "id": "2001",
+              "key": "MAOMI_2001",
+              "name": "无尽之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 17.299999999999997,
+              "avgPlacement": 3.16,
+              "placementDelta": -1.92,
+              "rawPlayRate": 0.173,
+              "rawAvgRank": 3.16,
+              "rawDelta": -1.92
             }
           ],
-          "freq": 0.379,
-          "avgTier": 1.31,
+          "freq": 0.393,
+          "avgTier": 1.33,
           "isCarry": false,
           "isTank": false
         },
@@ -14238,9 +16071,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 5.2,
               "avgPlacement": 4.6,
               "placementDelta": -0.26,
-              "rawPlayRate": 0.061,
-              "rawAvgRank": 4.62,
-              "rawDelta": -0.47
+              "rawPlayRate": 0.056,
+              "rawAvgRank": 4.72,
+              "rawDelta": -0.36
             },
             {
               "id": "2032",
@@ -14254,12 +16087,12 @@ window.JCC_LINEUP_DATA = {
               "playRate": 5.2,
               "avgPlacement": 4.44,
               "placementDelta": -0.42,
-              "rawPlayRate": 0.071,
-              "rawAvgRank": 4.38,
-              "rawDelta": -0.71
+              "rawPlayRate": 0.07,
+              "rawAvgRank": 4.49,
+              "rawDelta": -0.6
             }
           ],
-          "freq": 0.904,
+          "freq": 0.921,
           "avgTier": 1.77,
           "isCarry": false,
           "isTank": false
@@ -14277,12 +16110,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 4.6,
-              "avgPlacement": 4,
-              "placementDelta": -1.1,
-              "rawPlayRate": 0.046,
-              "rawAvgRank": 4,
-              "rawDelta": -1.1
+              "playRate": 4.1000000000000005,
+              "avgPlacement": 4.12,
+              "placementDelta": -0.97,
+              "rawPlayRate": 0.041,
+              "rawAvgRank": 4.12,
+              "rawDelta": -0.97
             },
             {
               "id": "2032",
@@ -14296,13 +16129,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 3.3000000000000003,
               "avgPlacement": 4.61,
               "placementDelta": -0.25,
-              "rawPlayRate": 0.048,
-              "rawAvgRank": 5.08,
-              "rawDelta": -0.02
+              "rawPlayRate": 0.043,
+              "rawAvgRank": 5.02,
+              "rawDelta": -0.06
             }
           ],
-          "freq": 0.8,
-          "avgTier": 1.74,
+          "freq": 0.814,
+          "avgTier": 1.73,
           "isCarry": false,
           "isTank": false
         },
@@ -14319,12 +16152,12 @@ window.JCC_LINEUP_DATA = {
               "category": "emblem",
               "type": "emblem",
               "typeLabel": "转职纹章",
-              "playRate": 3.1,
-              "avgPlacement": 5.5,
-              "placementDelta": 0.4,
-              "rawPlayRate": 0.031,
-              "rawAvgRank": 5.5,
-              "rawDelta": 0.4
+              "playRate": 2.9000000000000004,
+              "avgPlacement": 5.73,
+              "placementDelta": 0.64,
+              "rawPlayRate": 0.029,
+              "rawAvgRank": 5.73,
+              "rawDelta": 0.64
             },
             {
               "id": "2037",
@@ -14335,16 +16168,16 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 1.7999999999999998,
-              "avgPlacement": 5.56,
-              "placementDelta": 0.47,
-              "rawPlayRate": 0.018,
-              "rawAvgRank": 5.56,
-              "rawDelta": 0.47
+              "playRate": 2,
+              "avgPlacement": 5.35,
+              "placementDelta": 0.26,
+              "rawPlayRate": 0.02,
+              "rawAvgRank": 5.35,
+              "rawDelta": 0.26
             }
           ],
-          "freq": 0.891,
-          "avgTier": 1.55,
+          "freq": 0.896,
+          "avgTier": 1.56,
           "isCarry": false,
           "isTank": false
         },
@@ -14361,12 +16194,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 2.4,
-              "avgPlacement": 4.43,
-              "placementDelta": -0.67,
-              "rawPlayRate": 0.024,
-              "rawAvgRank": 4.43,
-              "rawDelta": -0.67
+              "playRate": 2.7,
+              "avgPlacement": 4.48,
+              "placementDelta": -0.6,
+              "rawPlayRate": 0.027,
+              "rawAvgRank": 4.48,
+              "rawDelta": -0.6
             },
             {
               "id": "2032",
@@ -14380,13 +16213,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 2.1,
               "avgPlacement": 4.5,
               "placementDelta": -0.36,
-              "rawPlayRate": 0.031,
-              "rawAvgRank": 4.96,
-              "rawDelta": -0.13
+              "rawPlayRate": 0.037,
+              "rawAvgRank": 4.7,
+              "rawDelta": -0.39
             }
           ],
-          "freq": 0.851,
-          "avgTier": 1.73,
+          "freq": 0.857,
+          "avgTier": 1.74,
           "isCarry": false,
           "isTank": false
         }
@@ -14483,16 +16316,16 @@ window.JCC_LINEUP_DATA = {
       ],
       "topAugments": [
         {
-          "name": "在剧院中永生",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/immortalizedintheater2.png",
-          "desc": "最先阵亡的3名友军会变为雕像。当雕像阵亡时，其会使邻格的敌人陷入【沉醉】4秒。获得1个【卡特琳娜】和1个【烈娜塔·戈拉斯克】。"
-        },
-        {
           "name": "四喜临门",
           "rarity": "gold",
           "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/goodfourtune2.png",
           "desc": "开启一个由2星4费弈子组成的商店。你只能购买其中一个。获得16金币。"
+        },
+        {
+          "name": "在剧院中永生",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/immortalizedintheater2.png",
+          "desc": "最先阵亡的3名友军会变为雕像。当雕像阵亡时，其会使邻格的敌人陷入【沉醉】4秒。获得1个【卡特琳娜】和1个【烈娜塔·戈拉斯克】。"
         },
         {
           "name": "扩展包++",
@@ -14501,42 +16334,42 @@ window.JCC_LINEUP_DATA = {
           "desc": "获得价值26金币的随机弈子。(保证至少一个5费弈子！)  (每个弈子都有小几率拥有全息效果！)"
         },
         {
-          "name": "大百宝袋",
+          "name": "专属定制",
           "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/grabbag2.png",
-          "desc": "获得3件随机基础装备、2金币和1个【装备重铸器】。  【装备重铸器】允许你将任一装备随机成另一件装备。"
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/exclusivecustomization2.png",
+          "desc": "获得1个【幸运装备宝箱】和1个【装备拆卸器】和7金币。  对1个弈子使用【幸运装备宝箱】，即可从1个推荐装备武器库中进行选择！"
+        },
+        {
+          "name": "获得28金币",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/windfall2.png",
+          "desc": "获得28金币。"
         },
         {
           "name": "光明圣物",
           "rarity": "prismatic",
           "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/radiantrelics3.png",
           "desc": "从5件光明武器中选出1件。获得1个【装备拆卸器】。  光明武器是各个成装的超级加强版。"
-        },
-        {
-          "name": "专属定制",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/exclusivecustomization2.png",
-          "desc": "获得1个【幸运装备宝箱】和1个【装备拆卸器】和7金币。  对1个弈子使用【幸运装备宝箱】，即可从1个推荐装备武器库中进行选择！"
         }
       ],
       "conditions": [],
       "placementDistribution": [],
-      "count": 1008,
-      "avg": 5.095,
-      "pickRate": 0.73,
-      "win": 7.84,
-      "top4": 37.2,
-      "playRate": 0.00732,
-      "score": 4.7454,
+      "count": 1266,
+      "avg": 5.085,
+      "pickRate": 0.87,
+      "win": 8.06,
+      "top4": 36.81,
+      "playRate": 0.00868,
+      "score": 4.7675,
       "sampleRated": true,
       "insightKey": "maomi_p1xuxl",
       "latestPatchStats": {
-        "count": 750,
-        "games": 730,
-        "pick_rate": 0.0089,
-        "avg_rank": 4.897,
-        "top4_rate": 0.4067,
-        "win_rate": 0.0907
+        "count": 1008,
+        "games": 979,
+        "pick_rate": 0.0085,
+        "avg_rank": 4.925,
+        "top4_rate": 0.3929,
+        "win_rate": 0.0903
       },
       "detailEarlyBoards": [
         {
@@ -14663,1871 +16496,6 @@ window.JCC_LINEUP_DATA = {
       "gameVersion": "19.2d"
     },
     {
-      "clusterId": "maomi_gmf3kd",
-      "rank": 16,
-      "tier": "D",
-      "rawTier": "Trap",
-      "title": "4主宰·辛德拉&玛尔扎哈",
-      "mainTrait": "主宰",
-      "carryKey": "DA_Syndra19",
-      "units": [
-        {
-          "key": "DA_Syndra19",
-          "id": "919134",
-          "name": "辛德拉",
-          "cost": 3,
-          "img": "assets/heroes/919134.jpg",
-          "traits": [
-            "海之歌",
-            "编舞师"
-          ],
-          "star": 3,
-          "position": "4,7",
-          "isCarry": true,
-          "isSubCarry": false,
-          "isCore": true,
-          "isTank": false,
-          "freq": 0.934,
-          "avgTier": 2.73,
-          "avgItems": 2.88
-        },
-        {
-          "key": "DA_Malzahar19",
-          "id": "919090",
-          "name": "玛尔扎哈",
-          "cost": 3,
-          "img": "assets/heroes/919090.jpg",
-          "traits": [
-            "作曲家",
-            "天才"
-          ],
-          "star": 3,
-          "position": "4,6",
-          "isCarry": false,
-          "isSubCarry": true,
-          "isCore": true,
-          "isTank": false,
-          "freq": 0.788,
-          "avgTier": 2.56,
-          "avgItems": 2.46
-        },
-        {
-          "key": "DA_Ekko19",
-          "id": "919245",
-          "name": "艾克",
-          "cost": 3,
-          "img": "assets/heroes/919245.jpg",
-          "traits": [
-            "真实伤害",
-            "主宰",
-            "天才"
-          ],
-          "star": null,
-          "position": "1,4",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": true,
-          "freq": 0.804,
-          "avgTier": 2.38,
-          "avgItems": 1.47
-        },
-        {
-          "key": "DA_Zac19",
-          "id": "919154",
-          "name": "扎克",
-          "cost": 4,
-          "img": "assets/heroes/919154.jpg",
-          "traits": [
-            "海之歌",
-            "主宰"
-          ],
-          "star": null,
-          "position": "2,6",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.956,
-          "avgTier": 1.66,
-          "avgItems": 1.31
-        },
-        {
-          "key": "DA_Garen19",
-          "id": "919086",
-          "name": "盖伦",
-          "cost": 4,
-          "img": "assets/heroes/919086.jpg",
-          "traits": [
-            "合成器浪潮",
-            "编舞师"
-          ],
-          "star": null,
-          "position": "2,6",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.459,
-          "avgTier": 1.33,
-          "avgItems": 0.96
-        },
-        {
-          "key": "DA_Braum19",
-          "id": "919201",
-          "name": "布隆",
-          "cost": 3,
-          "img": "assets/heroes/919201.jpg",
-          "traits": [
-            "大触打击乐",
-            "主宰"
-          ],
-          "star": null,
-          "position": "1,4",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.755,
-          "avgTier": 2.28,
-          "avgItems": 1.42
-        },
-        {
-          "key": "DA_Taric19",
-          "id": "919044",
-          "name": "塔里克",
-          "cost": 1,
-          "img": "assets/heroes/919044.jpg",
-          "traits": [
-            "海之歌",
-            "主宰"
-          ],
-          "star": null,
-          "position": "2,7",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.918,
-          "avgTier": 2.03,
-          "avgItems": 0.13
-        }
-      ],
-      "builds": [
-        {
-          "unitKey": "DA_Syndra19",
-          "unitName": "辛德拉",
-          "items": [
-            {
-              "id": "2038",
-              "key": "MAOMI_2038",
-              "name": "珠光护手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
-              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 70.5,
-              "avgPlacement": 4.26,
-              "placementDelta": -0.28,
-              "rawPlayRate": 0.759,
-              "rawAvgRank": 5.15,
-              "rawDelta": -0.14
-            },
-            {
-              "id": "2016",
-              "key": "MAOMI_2016",
-              "name": "班克斯的魔法帽",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2016.png",
-              "effect": "从所有来源中获得15%额外法术加成。这顶不起眼的帽子可以帮助你创造，或毁灭，这个世界本身。  额外法术加成:0%",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 33.4,
-              "avgPlacement": 4.21,
-              "placementDelta": -0.33,
-              "rawPlayRate": 0.312,
-              "rawAvgRank": 4.69,
-              "rawDelta": -0.6
-            },
-            {
-              "id": "2017",
-              "key": "MAOMI_2017",
-              "name": "大天使之杖",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2017.png",
-              "effect": "战斗开始时：在战斗期间，每5秒获得20%法术加成。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 22.400000000000002,
-              "avgPlacement": 4.12,
-              "placementDelta": -0.42,
-              "rawPlayRate": 0.303,
-              "rawAvgRank": 5.24,
-              "rawDelta": -0.05
-            },
-            {
-              "id": "2022",
-              "key": "MAOMI_2022",
-              "name": "蓝霸符",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2222.png",
-              "effect": "战斗开始时：获得10法力值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 12.7,
-              "avgPlacement": 4.87,
-              "placementDelta": 0.33,
-              "rawPlayRate": 0.218,
-              "rawAvgRank": 5.52,
-              "rawDelta": 0.23
-            }
-          ],
-          "freq": 0.934,
-          "avgTier": 2.73,
-          "isCarry": true,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Malzahar19",
-          "unitName": "玛尔扎哈",
-          "items": [
-            {
-              "id": "2038",
-              "key": "MAOMI_2038",
-              "name": "珠光护手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
-              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 49.3,
-              "avgPlacement": 4.65,
-              "placementDelta": 0.11,
-              "rawPlayRate": 0.413,
-              "rawAvgRank": 5.47,
-              "rawDelta": 0.18
-            },
-            {
-              "id": "2046",
-              "key": "MAOMI_2046",
-              "name": "巨人捕手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2046.png",
-              "effect": "对抗坦克时获得15%额外伤害增幅。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 22.2,
-              "avgPlacement": 4.62,
-              "placementDelta": 0.08,
-              "rawPlayRate": 0.259,
-              "rawAvgRank": 5.22,
-              "rawDelta": -0.07
-            },
-            {
-              "id": "2020",
-              "key": "MAOMI_2020",
-              "name": "莫雷洛秘典",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2020.png",
-              "effect": "攻击和技能的伤害对敌人们造成持续10秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 16.3,
-              "avgPlacement": 3.87,
-              "placementDelta": -0.67,
-              "rawPlayRate": 0.253,
-              "rawAvgRank": 5.05,
-              "rawDelta": -0.24
-            },
-            {
-              "id": "2009",
-              "key": "MAOMI_2009",
-              "name": "红霸符",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2009.png",
-              "effect": "攻击和技能的伤害对敌人们造成持续5秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 15.1,
-              "avgPlacement": 4.35,
-              "placementDelta": -0.18,
-              "rawPlayRate": 0.219,
-              "rawAvgRank": 5.35,
-              "rawDelta": 0.06
-            }
-          ],
-          "freq": 0.788,
-          "avgTier": 2.56,
-          "isCarry": true,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Ekko19",
-          "unitName": "艾克",
-          "items": [
-            {
-              "id": "2028",
-              "key": "MAOMI_2028",
-              "name": "石像鬼石板甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
-              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 29.7,
-              "avgPlacement": 4.23,
-              "placementDelta": -0.31,
-              "rawPlayRate": 0.409,
-              "rawAvgRank": 5.11,
-              "rawDelta": -0.18
-            },
-            {
-              "id": "2034",
-              "key": "MAOMI_2034",
-              "name": "狂徒铠甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
-              "effect": "获得18%最大生命值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 17.7,
-              "avgPlacement": 4.06,
-              "placementDelta": -0.48,
-              "rawPlayRate": 0.147,
-              "rawAvgRank": 5.07,
-              "rawDelta": -0.22
-            },
-            {
-              "id": "2025",
-              "key": "MAOMI_2025",
-              "name": "振奋盔甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
-              "effect": "每秒回复2%已损失生命值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 14.000000000000002,
-              "avgPlacement": 4.3,
-              "placementDelta": -0.24,
-              "rawPlayRate": 0.162,
-              "rawAvgRank": 4.73,
-              "rawDelta": -0.56
-            },
-            {
-              "id": "2018",
-              "key": "MAOMI_2018",
-              "name": "冕卫",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/crownguard.png",
-              "effect": "战斗开始时：获得持续8秒的相当于20%最大生命值的护盾值。  携带者获得的所有治疗量和护盾值提升20%。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 5.5,
-              "avgPlacement": 3.73,
-              "placementDelta": -0.81,
-              "rawPlayRate": 0.09,
-              "rawAvgRank": 4.73,
-              "rawDelta": -0.56
-            }
-          ],
-          "freq": 0.804,
-          "avgTier": 2.38,
-          "isCarry": false,
-          "isTank": true
-        },
-        {
-          "unitKey": "DA_Zac19",
-          "unitName": "扎克",
-          "items": [
-            {
-              "id": "2028",
-              "key": "MAOMI_2028",
-              "name": "石像鬼石板甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
-              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 24.5,
-              "avgPlacement": 4.52,
-              "placementDelta": -0.02,
-              "rawPlayRate": 0.263,
-              "rawAvgRank": 5.48,
-              "rawDelta": 0.19
-            },
-            {
-              "id": "2034",
-              "key": "MAOMI_2034",
-              "name": "狂徒铠甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
-              "effect": "获得18%最大生命值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 14.000000000000002,
-              "avgPlacement": 4.47,
-              "placementDelta": -0.07,
-              "rawPlayRate": 0.145,
-              "rawAvgRank": 5.08,
-              "rawDelta": -0.21
-            },
-            {
-              "id": "2025",
-              "key": "MAOMI_2025",
-              "name": "振奋盔甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
-              "effect": "每秒回复2%已损失生命值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 12.1,
-              "avgPlacement": 4.41,
-              "placementDelta": -0.13,
-              "rawPlayRate": 0.12,
-              "rawAvgRank": 5.19,
-              "rawDelta": -0.11
-            },
-            {
-              "id": "2029",
-              "key": "MAOMI_2029",
-              "name": "日炎斗篷",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2329.png",
-              "effect": "获得8%最大生命值。  每过2秒，对2格内的一名敌人施加持续10秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 11.600000000000001,
-              "avgPlacement": 4.07,
-              "placementDelta": -0.47,
-              "rawPlayRate": 0.09,
-              "rawAvgRank": 5.19,
-              "rawDelta": -0.1
-            }
-          ],
-          "freq": 0.956,
-          "avgTier": 1.66,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Garen19",
-          "unitName": "盖伦",
-          "items": [
-            {
-              "id": "2007",
-              "key": "MAOMI_2007",
-              "name": "斯特拉克的挑战护手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png",
-              "effect": "在60%生命值时，获得相当于携带者40%最大生命值的护盾值，在4秒内快速衰减。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 25.7,
-              "avgPlacement": 3.96,
-              "placementDelta": -0.58,
-              "rawPlayRate": 0.237,
-              "rawAvgRank": 4.94,
-              "rawDelta": -0.35
-            },
-            {
-              "id": "2028",
-              "key": "MAOMI_2028",
-              "name": "石像鬼石板甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
-              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 19.900000000000002,
-              "avgPlacement": 3.97,
-              "placementDelta": -0.57,
-              "rawPlayRate": 0.165,
-              "rawAvgRank": 5.74,
-              "rawDelta": 0.45
-            },
-            {
-              "id": "2018",
-              "key": "MAOMI_2018",
-              "name": "冕卫",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/crownguard.png",
-              "effect": "战斗开始时：获得持续8秒的相当于20%最大生命值的护盾值。  携带者获得的所有治疗量和护盾值提升20%。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 8.799999999999999,
-              "avgPlacement": 3.73,
-              "placementDelta": -0.81,
-              "rawPlayRate": 0.1,
-              "rawAvgRank": 4.68,
-              "rawDelta": -0.61
-            }
-          ],
-          "freq": 0.459,
-          "avgTier": 1.33,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Braum19",
-          "unitName": "布隆",
-          "items": [
-            {
-              "id": "2028",
-              "key": "MAOMI_2028",
-              "name": "石像鬼石板甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
-              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 35.4,
-              "avgPlacement": 4.38,
-              "placementDelta": -0.16,
-              "rawPlayRate": 0.383,
-              "rawAvgRank": 4.75,
-              "rawDelta": -0.54
-            },
-            {
-              "id": "2034",
-              "key": "MAOMI_2034",
-              "name": "狂徒铠甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
-              "effect": "获得18%最大生命值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 18.5,
-              "avgPlacement": 4.4,
-              "placementDelta": -0.14,
-              "rawPlayRate": 0.187,
-              "rawAvgRank": 4.66,
-              "rawDelta": -0.63
-            },
-            {
-              "id": "2025",
-              "key": "MAOMI_2025",
-              "name": "振奋盔甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
-              "effect": "每秒回复2%已损失生命值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 13.4,
-              "avgPlacement": 3.98,
-              "placementDelta": -0.56,
-              "rawPlayRate": 0.129,
-              "rawAvgRank": 4.56,
-              "rawDelta": -0.73
-            },
-            {
-              "id": "2023",
-              "key": "MAOMI_2023",
-              "name": "圣盾使的誓约",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2023.png",
-              "effect": "战斗开始时：获得20法力值。  在40%生命值时，获得15法力值和相当于20%最大生命值的护盾值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 4.8,
-              "avgPlacement": 4.4,
-              "placementDelta": -0.14,
-              "rawPlayRate": 0.081,
-              "rawAvgRank": 4.54,
-              "rawDelta": -0.75
-            }
-          ],
-          "freq": 0.755,
-          "avgTier": 2.28,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Taric19",
-          "unitName": "塔里克",
-          "items": [
-            {
-              "id": "2044",
-              "key": "MAOMI_2044",
-              "name": "秘法手套",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
-              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 2.7,
-              "avgPlacement": 4.87,
-              "placementDelta": -0.42,
-              "rawPlayRate": 0.027,
-              "rawAvgRank": 4.87,
-              "rawDelta": -0.42
-            },
-            {
-              "id": "2028",
-              "key": "MAOMI_2028",
-              "name": "石像鬼石板甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
-              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 1.7999999999999998,
-              "avgPlacement": 5.1,
-              "placementDelta": -0.19,
-              "rawPlayRate": 0.018,
-              "rawAvgRank": 5.1,
-              "rawDelta": -0.19
-            }
-          ],
-          "freq": 0.918,
-          "avgTier": 2.03,
-          "isCarry": false,
-          "isTank": false
-        }
-      ],
-      "traits": [
-        {
-          "key": "532",
-          "name": "合成器浪潮",
-          "count": 1,
-          "breakpoint": 1,
-          "level": 1,
-          "numList": "1",
-          "style": 5,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_synthwave.png",
-          "desc": "合成器浪潮，一种电子音乐流派。在35%生命值时，获得持续4秒的护盾，数额相当于本场战斗中获得的35%【生命上限】治疗和护盾效果。 上场战斗获得的护盾值：0"
-        },
-        {
-          "key": "516",
-          "name": "作曲家",
-          "count": 1,
-          "breakpoint": 1,
-          "level": 1,
-          "numList": "1",
-          "style": 5,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_composer.png",
-          "desc": "神秘乐器可能会出现在你的商店中。每种稀有度各有一个。 你每拥有一个，你的队伍就会获得3%【法术加成】法术加成。【玛尔扎哈】获得双倍该加成。 如果他造成了60000伤害，并且你拥有全部5种乐器，那么【玛尔扎哈】将创作出他的杰作，从而解锁【纳什男爵】。 队伍加成：0%【法术加成】 已造成伤害：0/60000"
-        },
-        {
-          "key": "357",
-          "name": "主宰",
-          "count": 4,
-          "breakpoint": 4,
-          "level": 2,
-          "numList": "2|4|6",
-          "style": 2,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_juggernaut.png",
-          "desc": "【主宰】获得伤害减免，且基于其已损失生命值而提升。\n(2)18%【伤害减免】至25%【伤害减免】\n(4)28%【伤害减免】至35%【伤害减免】\n(6)35%【伤害减免】至48%【伤害减免】"
-        },
-        {
-          "key": "508",
-          "name": "海之歌",
-          "count": 3,
-          "breakpoint": 3,
-          "level": 1,
-          "numList": "3|5|7",
-          "style": 1,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_oceansong.png",
-          "desc": "获得可放置的乐器，能够强化邻格的友军。被强化的友军每3秒回复2%生命值。 被强化的【海之歌】弈子获得攻击速度并且每3秒回复法力值。\n(3)1件乐器；25%【攻击速度】，5法力值\n(5)2件乐器；45%【攻击速度】，9法力值\n(7)以及每10秒，一阵和煦的海风拂面吹来，治疗【海之歌】弈子20%【生命上限】生命值并为其提供30法力值。"
-        },
-        {
-          "key": "354",
-          "name": "编舞师",
-          "count": 2,
-          "breakpoint": 2,
-          "level": 1,
-          "numList": "2|3|4|5",
-          "style": 1,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_choreographer.png",
-          "desc": "战斗开始时，位于前2排的友军获得护盾值。其他友军获得伤害增幅。【编舞师】获得2倍该加成。\n(2)150护盾值；6%【伤害加成】\n(3)225护盾值；9%【伤害加成】\n(4)375护盾值；13%【伤害加成】\n(5)550护盾值；18%【伤害加成】"
-        },
-        {
-          "key": "366",
-          "name": "天才",
-          "count": 2,
-          "breakpoint": 2,
-          "level": 1,
-          "numList": "2|3|4|5",
-          "style": 1,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_tradigy.png",
-          "desc": "你的队伍获得1法力回复。【天才】获得更多。\n(2)2【法力回复】\n(3)3【法力回复】\n(4)5【法力回复】\n(5)6【法力回复】；生命值最低的友军治疗自身相当于【天才】10%造成伤害的生命值。"
-        }
-      ],
-      "topAugments": [
-        {
-          "name": "炽天使之拥",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/seraphimsstaff2.png",
-          "desc": "获得1个【大天使之杖】。如果【大天使之杖】的携带者拥有110%或以上的法术加成，【大天使之杖】还会为其额外提供2法力回复。"
-        },
-        {
-          "name": "团队建设",
-          "rarity": "silver",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/buildinganarmy1.png",
-          "desc": "获得1个【次级英雄复制器】。在5个玩家对战回合后获得另一个。  这个物品允许你能复制一个3费或以下的弈子。  剩余回合数：0"
-        },
-        {
-          "name": "大百宝袋",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/grabbag2.png",
-          "desc": "获得3件随机基础装备、2金币和1个【装备重铸器】。  【装备重铸器】允许你将任一装备随机成另一件装备。"
-        },
-        {
-          "name": "光明圣物",
-          "rarity": "prismatic",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/radiantrelics3.png",
-          "desc": "从5件光明武器中选出1件。获得1个【装备拆卸器】。  光明武器是各个成装的超级加强版。"
-        },
-        {
-          "name": "英勇福袋++",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/heroicgrabbag2.png",
-          "desc": "获得2个【次级英雄复制器】和14金币。  这个物品允许你能复制一个3费或以下的弈子。"
-        },
-        {
-          "name": "便携锻炉",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/portableforge2.png",
-          "desc": "从4件神器中选出1件。  神器是可以提供独特效果的强力装备。"
-        }
-      ],
-      "conditions": [],
-      "placementDistribution": [],
-      "count": 608,
-      "avg": 5.291,
-      "pickRate": 0.44,
-      "win": 4.28,
-      "top4": 33.39,
-      "playRate": 0.00442,
-      "score": 4.8035,
-      "sampleRated": true,
-      "insightKey": "maomi_gmf3kd",
-      "latestPatchStats": {
-        "count": 439,
-        "games": 431,
-        "pick_rate": 0.0052,
-        "avg_rank": 5.155,
-        "top4_rate": 0.3667,
-        "win_rate": 0.0387
-      },
-      "detailEarlyBoards": [
-        {
-          "level": 4,
-          "units": [
-            {
-              "id": "11560",
-              "api_name": "塔里克",
-              "name": "塔里克",
-              "cost": 1,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_taric.png"
-            },
-            {
-              "id": "13564",
-              "api_name": "辛德拉",
-              "name": "辛德拉",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_syndra.png"
-            },
-            {
-              "id": "13555",
-              "api_name": "艾克",
-              "name": "艾克",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ekko.png"
-            },
-            {
-              "id": "13560",
-              "api_name": "玛尔扎哈",
-              "name": "玛尔扎哈",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_malzahar.png"
-            }
-          ]
-        },
-        {
-          "level": 6,
-          "units": [
-            {
-              "id": "13564",
-              "api_name": "辛德拉",
-              "name": "辛德拉",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_syndra.png"
-            },
-            {
-              "id": "11560",
-              "api_name": "塔里克",
-              "name": "塔里克",
-              "cost": 1,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_taric.png"
-            },
-            {
-              "id": "13555",
-              "api_name": "艾克",
-              "name": "艾克",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ekko.png"
-            },
-            {
-              "id": "13560",
-              "api_name": "玛尔扎哈",
-              "name": "玛尔扎哈",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_malzahar.png"
-            },
-            {
-              "id": "13552",
-              "api_name": "布隆",
-              "name": "布隆",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_braum.png"
-            }
-          ]
-        },
-        {
-          "level": 7,
-          "units": [
-            {
-              "id": "14570",
-              "api_name": "扎克",
-              "name": "扎克",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_zac.png"
-            },
-            {
-              "id": "13564",
-              "api_name": "辛德拉",
-              "name": "辛德拉",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_syndra.png"
-            },
-            {
-              "id": "11560",
-              "api_name": "塔里克",
-              "name": "塔里克",
-              "cost": 1,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_taric.png"
-            },
-            {
-              "id": "13555",
-              "api_name": "艾克",
-              "name": "艾克",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_ekko.png"
-            },
-            {
-              "id": "13560",
-              "api_name": "玛尔扎哈",
-              "name": "玛尔扎哈",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_malzahar.png"
-            },
-            {
-              "id": "13552",
-              "api_name": "布隆",
-              "name": "布隆",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_braum.png"
-            },
-            {
-              "id": "14554",
-              "api_name": "盖伦",
-              "name": "盖伦",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_garen.png"
-            }
-          ]
-        }
-      ],
-      "gameVersion": "19.2d"
-    },
-    {
-      "clusterId": "maomi_rq9w15",
-      "rank": 17,
-      "tier": "C",
-      "rawTier": "T3",
-      "title": "4花式射手·薇恩&崔斯特",
-      "mainTrait": "花式射手",
-      "carryKey": "DA_Vayne19",
-      "units": [
-        {
-          "key": "DA_Vayne19",
-          "id": "919067",
-          "name": "薇恩",
-          "cost": 4,
-          "img": "assets/heroes/919067.jpg",
-          "traits": [
-            "摇滚恶魔",
-            "花式射手"
-          ],
-          "star": null,
-          "position": "4,7",
-          "isCarry": true,
-          "isSubCarry": false,
-          "isCore": true,
-          "isTank": false,
-          "freq": 0.959,
-          "avgTier": 1.96,
-          "avgItems": 2.87
-        },
-        {
-          "key": "DA_TwistedFate19",
-          "id": "919004",
-          "name": "崔斯特",
-          "cost": 5,
-          "img": "assets/heroes/919004.jpg",
-          "traits": [
-            "探戈",
-            "花式射手"
-          ],
-          "star": null,
-          "position": "4,6",
-          "isCarry": false,
-          "isSubCarry": true,
-          "isCore": true,
-          "isTank": false,
-          "freq": 0.727,
-          "avgTier": 1.41,
-          "avgItems": 2.03
-        },
-        {
-          "key": "DA_Zac19",
-          "id": "919154",
-          "name": "扎克",
-          "cost": 4,
-          "img": "assets/heroes/919154.jpg",
-          "traits": [
-            "海之歌",
-            "主宰"
-          ],
-          "star": null,
-          "position": "1,4",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": true,
-          "freq": 0.79,
-          "avgTier": 1.96,
-          "avgItems": 2.7
-        },
-        {
-          "key": "DA_Vi19",
-          "id": "919254",
-          "name": "蔚",
-          "cost": 5,
-          "img": "assets/heroes/919254.jpg",
-          "traits": [
-            "电子舞曲",
-            "主宰"
-          ],
-          "star": null,
-          "position": "2,1",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.188,
-          "avgTier": 1.58,
-          "avgItems": 1.34
-        },
-        {
-          "key": "DA_Yorick19",
-          "id": "919083",
-          "name": "约里克",
-          "cost": 4,
-          "img": "assets/heroes/919083.jpg",
-          "traits": [
-            "五杀乐队",
-            "主宰"
-          ],
-          "star": null,
-          "position": "1,4",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.907,
-          "avgTier": 1.69,
-          "avgItems": 1.55
-        },
-        {
-          "key": "DA_Draven19",
-          "id": "919119",
-          "name": "德莱文",
-          "cost": 3,
-          "img": "assets/heroes/919119.jpg",
-          "traits": [
-            "大触打击乐",
-            "花式射手"
-          ],
-          "star": null,
-          "position": "4,1",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.809,
-          "avgTier": 1.93,
-          "avgItems": 1.08
-        },
-        {
-          "key": "DA_Braum19",
-          "id": "919201",
-          "name": "布隆",
-          "cost": 3,
-          "img": "assets/heroes/919201.jpg",
-          "traits": [
-            "大触打击乐",
-            "主宰"
-          ],
-          "star": null,
-          "position": "1,4",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.809,
-          "avgTier": 1.89,
-          "avgItems": 0.62
-        },
-        {
-          "key": "DA_Gnar19",
-          "id": "919150",
-          "name": "纳尔",
-          "cost": 1,
-          "img": "assets/heroes/919150.jpg",
-          "traits": [
-            "五杀乐队",
-            "花式射手"
-          ],
-          "star": null,
-          "position": "4,1",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.91,
-          "avgTier": 1.8,
-          "avgItems": 0.12
-        },
-        {
-          "key": "DA_Olaf19",
-          "id": "919002",
-          "name": "奥拉夫",
-          "cost": 1,
-          "img": "assets/heroes/919002.jpg",
-          "traits": [
-            "五杀乐队",
-            "摇滚恶魔",
-            "主宰"
-          ],
-          "star": null,
-          "position": "1,2",
-          "isCarry": false,
-          "isSubCarry": false,
-          "isCore": false,
-          "isTank": false,
-          "freq": 0.904,
-          "avgTier": 1.81,
-          "avgItems": 0.06
-        }
-      ],
-      "builds": [
-        {
-          "unitKey": "DA_Vayne19",
-          "unitName": "薇恩",
-          "items": [
-            {
-              "id": "2010",
-              "key": "MAOMI_2010",
-              "name": "鬼索的狂暴之刃",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
-              "effect": "每秒获得7%可叠加的攻击速度。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 88.7,
-              "avgPlacement": 3.69,
-              "placementDelta": -0.01,
-              "rawPlayRate": 0.886,
-              "rawAvgRank": 5.04,
-              "rawDelta": -0.02
-            },
-            {
-              "id": "2001",
-              "key": "MAOMI_2001",
-              "name": "无尽之刃",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
-              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 61.199999999999996,
-              "avgPlacement": 3.69,
-              "placementDelta": -0.01,
-              "rawPlayRate": 0.697,
-              "rawAvgRank": 5.07,
-              "rawDelta": 0.02
-            },
-            {
-              "id": "2013",
-              "key": "MAOMI_2013",
-              "name": "海妖之怒",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/krakensfury.png",
-              "effect": "攻击提供3.5%可叠加的物理加成，至多至15次攻击。在15次攻击后，获得15%攻击速度。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 36.8,
-              "avgPlacement": 3.6,
-              "placementDelta": -0.1,
-              "rawPlayRate": 0.27,
-              "rawAvgRank": 4.89,
-              "rawDelta": -0.16
-            },
-            {
-              "id": "2045",
-              "key": "MAOMI_2045",
-              "name": "锐利之刃",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2045.png",
-              "effect": "从所有来源中获得15%额外物理加成。  额外物理加成：0%",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 29.099999999999998,
-              "avgPlacement": 3.62,
-              "placementDelta": -0.08,
-              "rawPlayRate": 0.339,
-              "rawAvgRank": 4.83,
-              "rawDelta": -0.22
-            }
-          ],
-          "freq": 0.959,
-          "avgTier": 1.96,
-          "isCarry": true,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_TwistedFate19",
-          "unitName": "崔斯特",
-          "items": [
-            {
-              "id": "2010",
-              "key": "MAOMI_2010",
-              "name": "鬼索的狂暴之刃",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
-              "effect": "每秒获得7%可叠加的攻击速度。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 29.4,
-              "avgPlacement": 3.37,
-              "placementDelta": -0.33,
-              "rawPlayRate": 0.395,
-              "rawAvgRank": 4.28,
-              "rawDelta": -0.78
-            },
-            {
-              "id": "2038",
-              "key": "MAOMI_2038",
-              "name": "珠光护手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
-              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 15.5,
-              "avgPlacement": 3.29,
-              "placementDelta": -0.41,
-              "rawPlayRate": 0.232,
-              "rawAvgRank": 4.05,
-              "rawDelta": -1
-            },
-            {
-              "id": "2046",
-              "key": "MAOMI_2046",
-              "name": "巨人捕手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2046.png",
-              "effect": "对抗坦克时获得15%额外伤害增幅。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 11.5,
-              "avgPlacement": 3.23,
-              "placementDelta": -0.47,
-              "rawPlayRate": 0.124,
-              "rawAvgRank": 4.08,
-              "rawDelta": -0.98
-            },
-            {
-              "id": "2011",
-              "key": "MAOMI_2011",
-              "name": "虚空之杖",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
-              "effect": "攻击和技能伤害都会对目标施加持续5秒的30%魔抗击碎。这个效果不会叠加。  魔抗击碎：降低魔法抗性",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 10.5,
-              "avgPlacement": 3.13,
-              "placementDelta": -0.57,
-              "rawPlayRate": 0.16,
-              "rawAvgRank": 4.06,
-              "rawDelta": -0.99
-            }
-          ],
-          "freq": 0.727,
-          "avgTier": 1.41,
-          "isCarry": true,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Zac19",
-          "unitName": "扎克",
-          "items": [
-            {
-              "id": "2028",
-              "key": "MAOMI_2028",
-              "name": "石像鬼石板甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
-              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 59.5,
-              "avgPlacement": 3.65,
-              "placementDelta": -0.05,
-              "rawPlayRate": 0.629,
-              "rawAvgRank": 4.92,
-              "rawDelta": -0.14
-            },
-            {
-              "id": "2025",
-              "key": "MAOMI_2025",
-              "name": "振奋盔甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
-              "effect": "每秒回复2%已损失生命值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 40.6,
-              "avgPlacement": 3.68,
-              "placementDelta": -0.02,
-              "rawPlayRate": 0.409,
-              "rawAvgRank": 4.87,
-              "rawDelta": -0.18
-            },
-            {
-              "id": "2034",
-              "key": "MAOMI_2034",
-              "name": "狂徒铠甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
-              "effect": "获得18%最大生命值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 36.199999999999996,
-              "avgPlacement": 3.54,
-              "placementDelta": -0.16,
-              "rawPlayRate": 0.317,
-              "rawAvgRank": 4.77,
-              "rawDelta": -0.28
-            },
-            {
-              "id": "2023",
-              "key": "MAOMI_2023",
-              "name": "圣盾使的誓约",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2023.png",
-              "effect": "战斗开始时：获得20法力值。  在40%生命值时，获得15法力值和相当于20%最大生命值的护盾值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 20.5,
-              "avgPlacement": 3.58,
-              "placementDelta": -0.12,
-              "rawPlayRate": 0.355,
-              "rawAvgRank": 4.87,
-              "rawDelta": -0.19
-            }
-          ],
-          "freq": 0.79,
-          "avgTier": 1.96,
-          "isCarry": false,
-          "isTank": true
-        },
-        {
-          "unitKey": "DA_Vi19",
-          "unitName": "蔚",
-          "items": [
-            {
-              "id": "2007",
-              "key": "MAOMI_2007",
-              "name": "斯特拉克的挑战护手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/steraksgage.png",
-              "effect": "在60%生命值时，获得相当于携带者40%最大生命值的护盾值，在4秒内快速衰减。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 20,
-              "avgPlacement": 3.48,
-              "placementDelta": -1.57,
-              "rawPlayRate": 0.2,
-              "rawAvgRank": 3.48,
-              "rawDelta": -1.57
-            },
-            {
-              "id": "2044",
-              "key": "MAOMI_2044",
-              "name": "秘法手套",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
-              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 14.000000000000002,
-              "avgPlacement": 3.29,
-              "placementDelta": -1.77,
-              "rawPlayRate": 0.14,
-              "rawAvgRank": 3.29,
-              "rawDelta": -1.77
-            },
-            {
-              "id": "2006",
-              "key": "MAOMI_2006",
-              "name": "汲取剑",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2006.png",
-              "effect": "每场战斗仅触发1次：在50%生命值时，获得相当于25%最大生命值的护盾值。在该效果触发后，获得15%全能汲取，持续至战斗结束。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 11.799999999999999,
-              "avgPlacement": 3.02,
-              "placementDelta": -2.04,
-              "rawPlayRate": 0.118,
-              "rawAvgRank": 3.02,
-              "rawDelta": -2.04
-            },
-            {
-              "id": "2012",
-              "key": "MAOMI_2012",
-              "name": "泰坦的坚决",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2052.png",
-              "effect": "在攻击或受到伤害时获得2%物理加成和法术加成，至多可叠加25次。  在叠满层数后，获得15%最大生命值，并获得不可阻挡效果。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 10.6,
-              "avgPlacement": 3.51,
-              "placementDelta": -1.55,
-              "rawPlayRate": 0.106,
-              "rawAvgRank": 3.51,
-              "rawDelta": -1.55
-            }
-          ],
-          "freq": 0.188,
-          "avgTier": 1.58,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Yorick19",
-          "unitName": "约里克",
-          "items": [
-            {
-              "id": "2028",
-              "key": "MAOMI_2028",
-              "name": "石像鬼石板甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
-              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 26.400000000000002,
-              "avgPlacement": 3.52,
-              "placementDelta": -0.18,
-              "rawPlayRate": 0.252,
-              "rawAvgRank": 4.6,
-              "rawDelta": -0.45
-            },
-            {
-              "id": "2025",
-              "key": "MAOMI_2025",
-              "name": "振奋盔甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
-              "effect": "每秒回复2%已损失生命值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 20.4,
-              "avgPlacement": 3.47,
-              "placementDelta": -0.23,
-              "rawPlayRate": 0.178,
-              "rawAvgRank": 4.66,
-              "rawDelta": -0.39
-            },
-            {
-              "id": "2032",
-              "key": "MAOMI_2032",
-              "name": "薄暮法袍",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
-              "effect": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。  护甲击碎：降低护甲值",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 19.1,
-              "avgPlacement": 3.42,
-              "placementDelta": -0.28,
-              "rawPlayRate": 0.193,
-              "rawAvgRank": 4.48,
-              "rawDelta": -0.57
-            },
-            {
-              "id": "2034",
-              "key": "MAOMI_2034",
-              "name": "狂徒铠甲",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
-              "effect": "获得18%最大生命值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 17.4,
-              "avgPlacement": 3.36,
-              "placementDelta": -0.34,
-              "rawPlayRate": 0.137,
-              "rawAvgRank": 4.39,
-              "rawDelta": -0.66
-            }
-          ],
-          "freq": 0.907,
-          "avgTier": 1.69,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Draven19",
-          "unitName": "德莱文",
-          "items": [
-            {
-              "id": "2037",
-              "key": "MAOMI_2037",
-              "name": "最后的轻语",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
-              "effect": "来自攻击和技能的伤害会对目标施加持续3秒的30%护甲击碎。这个效果不会叠加。  护甲击碎：降低护甲值",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 27.200000000000003,
-              "avgPlacement": 3.36,
-              "placementDelta": -0.34,
-              "rawPlayRate": 0.211,
-              "rawAvgRank": 5.04,
-              "rawDelta": -0.01
-            },
-            {
-              "id": "2001",
-              "key": "MAOMI_2001",
-              "name": "无尽之刃",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
-              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 25.7,
-              "avgPlacement": 3.46,
-              "placementDelta": -0.24,
-              "rawPlayRate": 0.169,
-              "rawAvgRank": 5.08,
-              "rawDelta": 0.03
-            },
-            {
-              "id": "2004",
-              "key": "MAOMI_2004",
-              "name": "朔极之矛",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
-              "effect": "每次普攻提供5额外法力值。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 16.2,
-              "avgPlacement": 3.52,
-              "placementDelta": -0.18,
-              "rawPlayRate": 0.095,
-              "rawAvgRank": 5.08,
-              "rawDelta": 0.02
-            }
-          ],
-          "freq": 0.809,
-          "avgTier": 1.93,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Braum19",
-          "unitName": "布隆",
-          "items": [
-            {
-              "id": "2032",
-              "key": "MAOMI_2032",
-              "name": "薄暮法袍",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
-              "effect": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。  护甲击碎：降低护甲值",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 7.8,
-              "avgPlacement": 3.92,
-              "placementDelta": 0.21,
-              "rawPlayRate": 0.087,
-              "rawAvgRank": 5.16,
-              "rawDelta": 0.1
-            },
-            {
-              "id": "2044",
-              "key": "MAOMI_2044",
-              "name": "秘法手套",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
-              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 7.7,
-              "avgPlacement": 4.82,
-              "placementDelta": -0.24,
-              "rawPlayRate": 0.077,
-              "rawAvgRank": 4.82,
-              "rawDelta": -0.24
-            }
-          ],
-          "freq": 0.809,
-          "avgTier": 1.89,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Gnar19",
-          "unitName": "纳尔",
-          "items": [
-            {
-              "id": "2036",
-              "key": "MAOMI_2036",
-              "name": "金铲铲冠冕",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2036.png",
-              "effect": "你的队伍获得+1最大队伍规模。  在你赢下战斗时，有10%几率掉落1金币。  “……某位英雄的心……”",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 1.3,
-              "avgPlacement": 3.94,
-              "placementDelta": -1.12,
-              "rawPlayRate": 0.013,
-              "rawAvgRank": 3.94,
-              "rawDelta": -1.12
-            },
-            {
-              "id": "2037",
-              "key": "MAOMI_2037",
-              "name": "最后的轻语",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
-              "effect": "来自攻击和技能的伤害会对目标施加持续3秒的30%护甲击碎。这个效果不会叠加。  护甲击碎：降低护甲值",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 1.0999999999999999,
-              "avgPlacement": 4.69,
-              "placementDelta": -0.36,
-              "rawPlayRate": 0.011,
-              "rawAvgRank": 4.69,
-              "rawDelta": -0.36
-            }
-          ],
-          "freq": 0.91,
-          "avgTier": 1.8,
-          "isCarry": false,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Olaf19",
-          "unitName": "奥拉夫",
-          "items": [
-            {
-              "id": "2044",
-              "key": "MAOMI_2044",
-              "name": "秘法手套",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
-              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 1.5,
-              "avgPlacement": 4.7,
-              "placementDelta": -0.35,
-              "rawPlayRate": 0.015,
-              "rawAvgRank": 4.7,
-              "rawDelta": -0.35
-            },
-            {
-              "id": "2032",
-              "key": "MAOMI_2032",
-              "name": "薄暮法袍",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
-              "effect": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。  护甲击碎：降低护甲值",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 0.8,
-              "avgPlacement": 5.4,
-              "placementDelta": 0.35,
-              "rawPlayRate": 0.008,
-              "rawAvgRank": 5.4,
-              "rawDelta": 0.35
-            }
-          ],
-          "freq": 0.904,
-          "avgTier": 1.81,
-          "isCarry": false,
-          "isTank": false
-        }
-      ],
-      "traits": [
-        {
-          "key": "533",
-          "name": "探戈",
-          "count": 1,
-          "breakpoint": 1,
-          "level": 1,
-          "numList": "1",
-          "style": 5,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_tango.png",
-          "desc": "【崔斯特】将相距最近的友军标记为他的【探戈舞伴】。他们燃起激情，获得15%攻击速度。他们的伤害会对敌人们造成持续3秒的1%灼烧效果和33%重伤效果。 灼烧：每秒造成相当于目标一部分最大生命值的真实伤害 重伤：降低受到的治疗量"
-        },
-        {
-          "key": "365",
-          "name": "花式射手",
-          "count": 4,
-          "breakpoint": 4,
-          "level": 3,
-          "numList": "2|3|4",
-          "style": 3,
-          "icon": "https://maomitft.com/s19_preview_assets/traits_official/%E8%8A%B1%E5%BC%8F%E5%B0%84%E6%89%8B.png",
-          "desc": "【花式射手】的攻击和技能会弹射。每次弹射会造成相当于一部分前一次伤害的弹射伤害。\n(2)1次弹射；造成前一次伤害的22%\n(3)1次弹射；造成前一次伤害的30%\n(4)2次弹射；造成前一次伤害的30%"
-        },
-        {
-          "key": "357",
-          "name": "主宰",
-          "count": 5,
-          "breakpoint": 4,
-          "level": 2,
-          "numList": "2|4|6",
-          "style": 2,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_juggernaut.png",
-          "desc": "【主宰】获得伤害减免，且基于其已损失生命值而提升。\n(2)18%【伤害减免】至25%【伤害减免】\n(4)28%【伤害减免】至35%【伤害减免】\n(6)35%【伤害减免】至48%【伤害减免】"
-        },
-        {
-          "key": "509",
-          "name": "五杀乐队",
-          "count": 3,
-          "breakpoint": 3,
-          "level": 1,
-          "numList": "3|5|7",
-          "style": 1,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_pentakill.png",
-          "desc": "【五杀乐队】成员获得物理加成和法术加成。 生命值最先低于10%的少量敌人会被终结，并在原地召唤1个己方【恶鬼】。\n(3)15%【物理加成】【法术加成】，2个敌人\n(5)35%【物理加成】【法术加成】，3个敌人\n(7)40%【物理加成】【法术加成】，4个敌人。第一个倒下的敌人转而在原地召唤【铁娘子】40%【物理加成】【法术加成】，开始狂舞！！！！！！！。"
-        },
-        {
-          "key": "500",
-          "name": "大触打击乐",
-          "count": 2,
-          "breakpoint": 2,
-          "level": 1,
-          "numList": "2|3|4",
-          "style": 1,
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_illbeats.png",
-          "desc": "打开【大触打击乐混音台】以分配分贝。【大触打击乐】弈子会基于你的混音获得不同属性。你的队伍获得混音方案的50%。\n(2)10分贝\n(3)16分贝\n(4)18分贝，混音效果增强50% 生命值：0%【生命上限】 物理加成：0%【物理加成】 法术加成：0%【法术加成】 在击败时掉落金币几率：0%【金币】"
-        }
-      ],
-      "topAugments": [
-        {
-          "name": "四喜临门",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/goodfourtune2.png",
-          "desc": "开启一个由2星4费弈子组成的商店。你只能购买其中一个。获得16金币。"
-        },
-        {
-          "name": "便携锻炉",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/portableforge2.png",
-          "desc": "从4件神器中选出1件。  神器是可以提供独特效果的强力装备。"
-        },
-        {
-          "name": "扩展包++",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/boosterpack2.png",
-          "desc": "获得价值26金币的随机弈子。(保证至少一个5费弈子！)  (每个弈子都有小几率拥有全息效果！)"
-        },
-        {
-          "name": "闪若金鳞",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/allthatshimmers2.png",
-          "desc": "开启一个武器库并选择一个生成金币的神器，并获得1个【装备拆卸器】。"
-        },
-        {
-          "name": "光明圣物",
-          "rarity": "prismatic",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/radiantrelics3.png",
-          "desc": "从5件光明武器中选出1件。获得1个【装备拆卸器】。  光明武器是各个成装的超级加强版。"
-        },
-        {
-          "name": "男爵幻域",
-          "rarity": "prismatic",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/thebaronslair3.png",
-          "desc": "获得一件随机坦克装备。在战斗开始8秒后，你的弈子们会在战斗环节的剩余时间里每秒获得4%额外物理加成和法术加成，持续至战斗环节结束。  2025云顶之弈巴黎公开赛"
-        }
-      ],
-      "conditions": [],
-      "placementDistribution": [],
-      "count": 2659,
-      "avg": 5.055,
-      "pickRate": 1.93,
-      "win": 7.6,
-      "top4": 38.85,
-      "playRate": 0.01932,
-      "score": 4.8047,
-      "sampleRated": true,
-      "insightKey": "maomi_rq9w15",
-      "latestPatchStats": {
-        "count": 837,
-        "games": 816,
-        "pick_rate": 0.0099,
-        "avg_rank": 4.461,
-        "top4_rate": 0.5197,
-        "win_rate": 0.092
-      },
-      "detailEarlyBoards": [
-        {
-          "level": 4,
-          "units": [
-            {
-              "id": "11551",
-              "api_name": "纳尔",
-              "name": "纳尔",
-              "cost": 1,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_gnar.png"
-            },
-            {
-              "id": "11558",
-              "api_name": "奥拉夫",
-              "name": "奥拉夫",
-              "cost": 1,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_olaf.png"
-            },
-            {
-              "id": "14553",
-              "api_name": "德莱文",
-              "name": "德莱文",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_draven.png"
-            },
-            {
-              "id": "13552",
-              "api_name": "布隆",
-              "name": "布隆",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_braum.png"
-            }
-          ]
-        },
-        {
-          "level": 6,
-          "units": [
-            {
-              "id": "11551",
-              "api_name": "纳尔",
-              "name": "纳尔",
-              "cost": 1,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_gnar.png"
-            },
-            {
-              "id": "11558",
-              "api_name": "奥拉夫",
-              "name": "奥拉夫",
-              "cost": 1,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_olaf.png"
-            },
-            {
-              "id": "14553",
-              "api_name": "德莱文",
-              "name": "德莱文",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_draven.png"
-            },
-            {
-              "id": "13552",
-              "api_name": "布隆",
-              "name": "布隆",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_braum.png"
-            }
-          ]
-        },
-        {
-          "level": 7,
-          "units": [
-            {
-              "id": "14564",
-              "api_name": "薇恩",
-              "name": "薇恩",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_vayne.png"
-            },
-            {
-              "id": "11551",
-              "api_name": "纳尔",
-              "name": "纳尔",
-              "cost": 1,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_gnar.png"
-            },
-            {
-              "id": "14569",
-              "api_name": "约里克",
-              "name": "约里克",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yorick.png"
-            },
-            {
-              "id": "11558",
-              "api_name": "奥拉夫",
-              "name": "奥拉夫",
-              "cost": 1,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_olaf.png"
-            },
-            {
-              "id": "14553",
-              "api_name": "德莱文",
-              "name": "德莱文",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_draven.png"
-            },
-            {
-              "id": "13552",
-              "api_name": "布隆",
-              "name": "布隆",
-              "cost": 3,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_braum.png"
-            },
-            {
-              "id": "14570",
-              "api_name": "扎克",
-              "name": "扎克",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_zac.png"
-            }
-          ]
-        }
-      ],
-      "gameVersion": "19.2d",
-      "gameCode": "【阵容码】#4花式射手·薇恩&崔斯特#MjE5OTkwMzcyMjcxMDUxNjQxNzk4MjcxNjk3MjUz"
-    },
-    {
       "clusterId": "maomi_c9kz48",
       "rank": 18,
       "tier": "C",
@@ -16554,7 +16522,7 @@ window.JCC_LINEUP_DATA = {
           "isTank": false,
           "freq": 0.998,
           "avgTier": 1.96,
-          "avgItems": 2.97
+          "avgItems": 2.96
         },
         {
           "key": "DA_Mel19",
@@ -16572,9 +16540,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": true,
           "isCore": true,
           "isTank": false,
-          "freq": 0.599,
-          "avgTier": 1.63,
-          "avgItems": 1.67
+          "freq": 0.6,
+          "avgTier": 1.62,
+          "avgItems": 1.63
         },
         {
           "key": "DA_Shyvana19",
@@ -16592,7 +16560,7 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": true,
-          "freq": 0.988,
+          "freq": 0.987,
           "avgTier": 1.89,
           "avgItems": 2.74
         },
@@ -16612,9 +16580,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.392,
-          "avgTier": 1.35,
-          "avgItems": 1.28
+          "freq": 0.396,
+          "avgTier": 1.38,
+          "avgItems": 1.29
         },
         {
           "key": "DA_Yuumi19",
@@ -16632,9 +16600,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.542,
-          "avgTier": 1.75,
-          "avgItems": 0.91
+          "freq": 0.539,
+          "avgTier": 1.74,
+          "avgItems": 0.88
         },
         {
           "key": "DA_Galio19",
@@ -16652,9 +16620,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.604,
-          "avgTier": 1.76,
-          "avgItems": 0.65
+          "freq": 0.617,
+          "avgTier": 1.74,
+          "avgItems": 0.62
         },
         {
           "key": "DA_Braum19",
@@ -16672,9 +16640,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.566,
+          "freq": 0.568,
           "avgTier": 1.77,
-          "avgItems": 0.67
+          "avgItems": 0.66
         },
         {
           "key": "DA_Annie19",
@@ -16693,9 +16661,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.882,
+          "freq": 0.877,
           "avgTier": 1.83,
-          "avgItems": 0.24
+          "avgItems": 0.25
         },
         {
           "key": "DA_Lucian19",
@@ -16714,8 +16682,8 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.593,
-          "avgTier": 1.55,
+          "freq": 0.608,
+          "avgTier": 1.53,
           "avgItems": 0.1
         }
       ],
@@ -16736,8 +16704,8 @@ window.JCC_LINEUP_DATA = {
               "playRate": 91.4,
               "avgPlacement": 4.22,
               "placementDelta": -0.01,
-              "rawPlayRate": 0.928,
-              "rawAvgRank": 5.06,
+              "rawPlayRate": 0.931,
+              "rawAvgRank": 5.07,
               "rawDelta": 0
             },
             {
@@ -16752,8 +16720,8 @@ window.JCC_LINEUP_DATA = {
               "playRate": 83.3,
               "avgPlacement": 4.2,
               "placementDelta": -0.03,
-              "rawPlayRate": 0.826,
-              "rawAvgRank": 5.07,
+              "rawPlayRate": 0.821,
+              "rawAvgRank": 5.08,
               "rawDelta": 0.01
             },
             {
@@ -16768,9 +16736,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 44.3,
               "avgPlacement": 4.15,
               "placementDelta": -0.07,
-              "rawPlayRate": 0.323,
-              "rawAvgRank": 5.06,
-              "rawDelta": 0.01
+              "rawPlayRate": 0.324,
+              "rawAvgRank": 5.05,
+              "rawDelta": -0.02
             },
             {
               "id": "2045",
@@ -16784,9 +16752,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 18.6,
               "avgPlacement": 4.17,
               "placementDelta": -0.06,
-              "rawPlayRate": 0.232,
-              "rawAvgRank": 5.06,
-              "rawDelta": 0
+              "rawPlayRate": 0.225,
+              "rawAvgRank": 5.07,
+              "rawDelta": 0.01
             }
           ],
           "freq": 0.998,
@@ -16810,9 +16778,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 24.3,
               "avgPlacement": 3.98,
               "placementDelta": -0.24,
-              "rawPlayRate": 0.16,
-              "rawAvgRank": 4.89,
-              "rawDelta": -0.17
+              "rawPlayRate": 0.154,
+              "rawAvgRank": 4.81,
+              "rawDelta": -0.25
             },
             {
               "id": "2020",
@@ -16826,9 +16794,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 23.5,
               "avgPlacement": 3.83,
               "placementDelta": -0.4,
-              "rawPlayRate": 0.287,
-              "rawAvgRank": 4.88,
-              "rawDelta": -0.17
+              "rawPlayRate": 0.277,
+              "rawAvgRank": 4.87,
+              "rawDelta": -0.19
             },
             {
               "id": "2011",
@@ -16842,9 +16810,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 20.1,
               "avgPlacement": 3.77,
               "placementDelta": -0.45,
-              "rawPlayRate": 0.164,
-              "rawAvgRank": 4.57,
-              "rawDelta": -0.49
+              "rawPlayRate": 0.157,
+              "rawAvgRank": 4.63,
+              "rawDelta": -0.43
             },
             {
               "id": "2009",
@@ -16858,13 +16826,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 14.2,
               "avgPlacement": 3.89,
               "placementDelta": -0.34,
-              "rawPlayRate": 0.168,
-              "rawAvgRank": 4.95,
-              "rawDelta": -0.11
+              "rawPlayRate": 0.164,
+              "rawAvgRank": 4.94,
+              "rawDelta": -0.12
             }
           ],
-          "freq": 0.599,
-          "avgTier": 1.63,
+          "freq": 0.6,
+          "avgTier": 1.62,
           "isCarry": true,
           "isTank": false
         },
@@ -16884,9 +16852,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 73.3,
               "avgPlacement": 4.06,
               "placementDelta": -0.17,
-              "rawPlayRate": 0.728,
-              "rawAvgRank": 4.88,
-              "rawDelta": -0.18
+              "rawPlayRate": 0.722,
+              "rawAvgRank": 4.9,
+              "rawDelta": -0.17
             },
             {
               "id": "2025",
@@ -16900,9 +16868,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 42.4,
               "avgPlacement": 4.07,
               "placementDelta": -0.16,
-              "rawPlayRate": 0.444,
+              "rawPlayRate": 0.447,
               "rawAvgRank": 4.9,
-              "rawDelta": -0.16
+              "rawDelta": -0.17
             },
             {
               "id": "2034",
@@ -16916,9 +16884,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 41.5,
               "avgPlacement": 4.02,
               "placementDelta": -0.21,
-              "rawPlayRate": 0.295,
-              "rawAvgRank": 4.86,
-              "rawDelta": -0.2
+              "rawPlayRate": 0.287,
+              "rawAvgRank": 4.83,
+              "rawDelta": -0.24
             },
             {
               "id": "2018",
@@ -16937,7 +16905,7 @@ window.JCC_LINEUP_DATA = {
               "rawDelta": -0.13
             }
           ],
-          "freq": 0.988,
+          "freq": 0.987,
           "avgTier": 1.89,
           "isCarry": false,
           "isTank": true
@@ -16955,28 +16923,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 15.9,
-              "avgPlacement": 4.33,
-              "placementDelta": -0.73,
-              "rawPlayRate": 0.159,
-              "rawAvgRank": 4.33,
-              "rawDelta": -0.73
-            },
-            {
-              "id": "2038",
-              "key": "MAOMI_2038",
-              "name": "珠光护手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
-              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 12.1,
-              "avgPlacement": 4.58,
-              "placementDelta": -0.48,
-              "rawPlayRate": 0.121,
-              "rawAvgRank": 4.58,
-              "rawDelta": -0.48
+              "playRate": 15.5,
+              "avgPlacement": 4.32,
+              "placementDelta": -0.74,
+              "rawPlayRate": 0.155,
+              "rawAvgRank": 4.32,
+              "rawDelta": -0.74
             },
             {
               "id": "2020",
@@ -16987,16 +16939,32 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 12,
+              "playRate": 12.7,
               "avgPlacement": 4.53,
               "placementDelta": -0.53,
-              "rawPlayRate": 0.12,
+              "rawPlayRate": 0.127,
               "rawAvgRank": 4.53,
               "rawDelta": -0.53
+            },
+            {
+              "id": "2038",
+              "key": "MAOMI_2038",
+              "name": "珠光护手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 12.2,
+              "avgPlacement": 4.57,
+              "placementDelta": -0.49,
+              "rawPlayRate": 0.122,
+              "rawAvgRank": 4.57,
+              "rawDelta": -0.49
             }
           ],
-          "freq": 0.392,
-          "avgTier": 1.35,
+          "freq": 0.396,
+          "avgTier": 1.38,
           "isCarry": false,
           "isTank": false
         },
@@ -17016,9 +16984,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 8.3,
               "avgPlacement": 3.91,
               "placementDelta": -0.32,
-              "rawPlayRate": 0.091,
-              "rawAvgRank": 4.88,
-              "rawDelta": -0.18
+              "rawPlayRate": 0.084,
+              "rawAvgRank": 4.81,
+              "rawDelta": -0.25
             },
             {
               "id": "2020",
@@ -17032,13 +17000,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 6,
               "avgPlacement": 3.93,
               "placementDelta": -0.3,
-              "rawPlayRate": 0.106,
-              "rawAvgRank": 5.12,
-              "rawDelta": 0.06
+              "rawPlayRate": 0.105,
+              "rawAvgRank": 5.21,
+              "rawDelta": 0.14
             }
           ],
-          "freq": 0.542,
-          "avgTier": 1.75,
+          "freq": 0.539,
+          "avgTier": 1.74,
           "isCarry": false,
           "isTank": false
         },
@@ -17046,22 +17014,6 @@ window.JCC_LINEUP_DATA = {
           "unitKey": "DA_Galio19",
           "unitName": "加里奥",
           "items": [
-            {
-              "id": "2044",
-              "key": "MAOMI_2044",
-              "name": "秘法手套",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
-              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 6.7,
-              "avgPlacement": 4.9,
-              "placementDelta": -0.16,
-              "rawPlayRate": 0.067,
-              "rawAvgRank": 4.9,
-              "rawDelta": -0.16
-            },
             {
               "id": "2032",
               "key": "MAOMI_2032",
@@ -17074,13 +17026,29 @@ window.JCC_LINEUP_DATA = {
               "playRate": 6.6000000000000005,
               "avgPlacement": 3.97,
               "placementDelta": -0.26,
-              "rawPlayRate": 0.099,
-              "rawAvgRank": 4.84,
-              "rawDelta": -0.21
+              "rawPlayRate": 0.09,
+              "rawAvgRank": 4.79,
+              "rawDelta": -0.28
+            },
+            {
+              "id": "2044",
+              "key": "MAOMI_2044",
+              "name": "秘法手套",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 6.4,
+              "avgPlacement": 4.89,
+              "placementDelta": -0.18,
+              "rawPlayRate": 0.064,
+              "rawAvgRank": 4.89,
+              "rawDelta": -0.18
             }
           ],
-          "freq": 0.604,
-          "avgTier": 1.76,
+          "freq": 0.617,
+          "avgTier": 1.74,
           "isCarry": false,
           "isTank": false
         },
@@ -17100,9 +17068,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 9.6,
               "avgPlacement": 3.82,
               "placementDelta": -0.41,
-              "rawPlayRate": 0.123,
-              "rawAvgRank": 4.86,
-              "rawDelta": -0.2
+              "rawPlayRate": 0.119,
+              "rawAvgRank": 4.94,
+              "rawDelta": -0.13
             },
             {
               "id": "2029",
@@ -17117,11 +17085,11 @@ window.JCC_LINEUP_DATA = {
               "avgPlacement": 3.9,
               "placementDelta": -0.33,
               "rawPlayRate": 0.066,
-              "rawAvgRank": 4.76,
-              "rawDelta": -0.3
+              "rawAvgRank": 4.8,
+              "rawDelta": -0.26
             }
           ],
-          "freq": 0.566,
+          "freq": 0.568,
           "avgTier": 1.77,
           "isCarry": false,
           "isTank": false
@@ -17139,12 +17107,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 3.9,
+              "playRate": 4.1000000000000005,
               "avgPlacement": 5.12,
-              "placementDelta": 0.07,
-              "rawPlayRate": 0.039,
+              "placementDelta": 0.06,
+              "rawPlayRate": 0.041,
               "rawAvgRank": 5.12,
-              "rawDelta": 0.07
+              "rawDelta": 0.06
             },
             {
               "id": "2044",
@@ -17155,15 +17123,15 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 2.5,
-              "avgPlacement": 4.74,
-              "placementDelta": -0.32,
-              "rawPlayRate": 0.025,
-              "rawAvgRank": 4.74,
-              "rawDelta": -0.32
+              "playRate": 2.6,
+              "avgPlacement": 4.8,
+              "placementDelta": -0.26,
+              "rawPlayRate": 0.026,
+              "rawAvgRank": 4.8,
+              "rawDelta": -0.26
             }
           ],
-          "freq": 0.882,
+          "freq": 0.877,
           "avgTier": 1.83,
           "isCarry": false,
           "isTank": false
@@ -17184,9 +17152,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 2,
               "avgPlacement": 4.24,
               "placementDelta": 0.01,
-              "rawPlayRate": 0.019,
-              "rawAvgRank": 5.24,
-              "rawDelta": 0.18
+              "rawPlayRate": 0.018,
+              "rawAvgRank": 5.29,
+              "rawDelta": 0.23
             },
             {
               "id": "2036",
@@ -17197,16 +17165,16 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 0.8999999999999999,
-              "avgPlacement": 4.58,
-              "placementDelta": -0.48,
-              "rawPlayRate": 0.009,
-              "rawAvgRank": 4.58,
-              "rawDelta": -0.48
+              "playRate": 0.8,
+              "avgPlacement": 4.56,
+              "placementDelta": -0.5,
+              "rawPlayRate": 0.008,
+              "rawAvgRank": 4.56,
+              "rawDelta": -0.5
             }
           ],
-          "freq": 0.593,
-          "avgTier": 1.55,
+          "freq": 0.608,
+          "avgTier": 1.53,
           "isCarry": false,
           "isTank": false
         }
@@ -17363,22 +17331,22 @@ window.JCC_LINEUP_DATA = {
       ],
       "conditions": [],
       "placementDistribution": [],
-      "count": 8525,
-      "avg": 5.057,
-      "pickRate": 6.2,
-      "win": 6.28,
-      "top4": 38.11,
-      "playRate": 0.06195,
-      "score": 4.865,
+      "count": 9557,
+      "avg": 5.063,
+      "pickRate": 6.55,
+      "win": 6.51,
+      "top4": 38,
+      "playRate": 0.06554,
+      "score": 4.8734,
       "sampleRated": true,
       "insightKey": "maomi_c9kz48",
       "latestPatchStats": {
-        "count": 3811,
-        "games": 3400,
-        "pick_rate": 0.0453,
-        "avg_rank": 4.769,
-        "top4_rate": 0.4366,
-        "win_rate": 0.0913
+        "count": 5618,
+        "games": 4969,
+        "pick_rate": 0.0476,
+        "avg_rank": 4.768,
+        "top4_rate": 0.4377,
+        "win_rate": 0.0918
       },
       "detailEarlyBoards": [
         {
@@ -17479,18 +17447,18 @@ window.JCC_LINEUP_DATA = {
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_galio.png"
             },
             {
-              "id": "14561",
-              "api_name": "梅尔",
-              "name": "梅尔",
-              "cost": 4,
-              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_mel.png"
-            },
-            {
               "id": "12558",
               "api_name": "卢锡安",
               "name": "卢锡安",
               "cost": 2,
               "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_lucian.png"
+            },
+            {
+              "id": "14561",
+              "api_name": "梅尔",
+              "name": "梅尔",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_mel.png"
             },
             {
               "id": "13552",
@@ -17506,11 +17474,984 @@ window.JCC_LINEUP_DATA = {
       "gameCode": "【阵容码】#3离子火花·金克丝&梅尔#MjIwMDM1MDEzMzkyOTQ5MjkxNzk4MTkxODk1MDk4"
     },
     {
-      "clusterId": "maomi_1716i7j",
+      "clusterId": "maomi_rq9w15",
       "rank": 19,
       "tier": "D",
       "rawTier": "Trap",
-      "title": "5天才·玛尔扎哈&拉克丝",
+      "title": "4花式射手·薇恩&崔斯特",
+      "mainTrait": "花式射手",
+      "carryKey": "DA_Vayne19",
+      "units": [
+        {
+          "key": "DA_Vayne19",
+          "id": "919067",
+          "name": "薇恩",
+          "cost": 4,
+          "img": "assets/heroes/919067.jpg",
+          "traits": [
+            "摇滚恶魔",
+            "花式射手"
+          ],
+          "star": null,
+          "position": "4,7",
+          "isCarry": true,
+          "isSubCarry": false,
+          "isCore": true,
+          "isTank": false,
+          "freq": 0.955,
+          "avgTier": 1.94,
+          "avgItems": 2.79
+        },
+        {
+          "key": "DA_TwistedFate19",
+          "id": "919004",
+          "name": "崔斯特",
+          "cost": 5,
+          "img": "assets/heroes/919004.jpg",
+          "traits": [
+            "探戈",
+            "花式射手"
+          ],
+          "star": null,
+          "position": "4,6",
+          "isCarry": false,
+          "isSubCarry": true,
+          "isCore": true,
+          "isTank": false,
+          "freq": 0.753,
+          "avgTier": 1.4,
+          "avgItems": 2.03
+        },
+        {
+          "key": "DA_Zac19",
+          "id": "919154",
+          "name": "扎克",
+          "cost": 4,
+          "img": "assets/heroes/919154.jpg",
+          "traits": [
+            "海之歌",
+            "主宰"
+          ],
+          "star": null,
+          "position": "1,4",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": true,
+          "freq": 0.674,
+          "avgTier": 1.96,
+          "avgItems": 2.69
+        },
+        {
+          "key": "DA_Yorick19",
+          "id": "919083",
+          "name": "约里克",
+          "cost": 4,
+          "img": "assets/heroes/919083.jpg",
+          "traits": [
+            "五杀乐队",
+            "主宰"
+          ],
+          "star": null,
+          "position": "1,4",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.891,
+          "avgTier": 1.67,
+          "avgItems": 1.59
+        },
+        {
+          "key": "DA_Draven19",
+          "id": "919119",
+          "name": "德莱文",
+          "cost": 3,
+          "img": "assets/heroes/919119.jpg",
+          "traits": [
+            "大触打击乐",
+            "花式射手"
+          ],
+          "star": null,
+          "position": "4,1",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.712,
+          "avgTier": 1.93,
+          "avgItems": 1.06
+        },
+        {
+          "key": "DA_Braum19",
+          "id": "919201",
+          "name": "布隆",
+          "cost": 3,
+          "img": "assets/heroes/919201.jpg",
+          "traits": [
+            "大触打击乐",
+            "主宰"
+          ],
+          "star": null,
+          "position": "1,4",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.705,
+          "avgTier": 1.88,
+          "avgItems": 0.65
+        },
+        {
+          "key": "DA_Swain19",
+          "id": "919050",
+          "name": "斯维因",
+          "cost": 3,
+          "img": "assets/heroes/919050.jpg",
+          "traits": [
+            "摇滚恶魔",
+            "法师",
+            "主唱"
+          ],
+          "star": null,
+          "position": "2,1",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.245,
+          "avgTier": 1.7,
+          "avgItems": 0.5
+        },
+        {
+          "key": "DA_Gnar19",
+          "id": "919150",
+          "name": "纳尔",
+          "cost": 1,
+          "img": "assets/heroes/919150.jpg",
+          "traits": [
+            "五杀乐队",
+            "花式射手"
+          ],
+          "star": null,
+          "position": "4,1",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.896,
+          "avgTier": 1.78,
+          "avgItems": 0.12
+        },
+        {
+          "key": "DA_Olaf19",
+          "id": "919002",
+          "name": "奥拉夫",
+          "cost": 1,
+          "img": "assets/heroes/919002.jpg",
+          "traits": [
+            "五杀乐队",
+            "摇滚恶魔",
+            "主宰"
+          ],
+          "star": null,
+          "position": "1,2",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.89,
+          "avgTier": 1.79,
+          "avgItems": 0.07
+        }
+      ],
+      "builds": [
+        {
+          "unitKey": "DA_Vayne19",
+          "unitName": "薇恩",
+          "items": [
+            {
+              "id": "2010",
+              "key": "MAOMI_2010",
+              "name": "鬼索的狂暴之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+              "effect": "每秒获得7%可叠加的攻击速度。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 88.7,
+              "avgPlacement": 3.69,
+              "placementDelta": -0.01,
+              "rawPlayRate": 0.855,
+              "rawAvgRank": 5.15,
+              "rawDelta": -0.04
+            },
+            {
+              "id": "2001",
+              "key": "MAOMI_2001",
+              "name": "无尽之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 61.199999999999996,
+              "avgPlacement": 3.69,
+              "placementDelta": -0.01,
+              "rawPlayRate": 0.68,
+              "rawAvgRank": 5.23,
+              "rawDelta": 0.04
+            },
+            {
+              "id": "2013",
+              "key": "MAOMI_2013",
+              "name": "海妖之怒",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/krakensfury.png",
+              "effect": "攻击提供3.5%可叠加的物理加成，至多至15次攻击。在15次攻击后，获得15%攻击速度。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 36.8,
+              "avgPlacement": 3.6,
+              "placementDelta": -0.1,
+              "rawPlayRate": 0.248,
+              "rawAvgRank": 4.89,
+              "rawDelta": -0.31
+            },
+            {
+              "id": "2045",
+              "key": "MAOMI_2045",
+              "name": "锐利之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2045.png",
+              "effect": "从所有来源中获得15%额外物理加成。  额外物理加成：0%",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 29.099999999999998,
+              "avgPlacement": 3.62,
+              "placementDelta": -0.08,
+              "rawPlayRate": 0.313,
+              "rawAvgRank": 4.97,
+              "rawDelta": -0.22
+            }
+          ],
+          "freq": 0.955,
+          "avgTier": 1.94,
+          "isCarry": true,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_TwistedFate19",
+          "unitName": "崔斯特",
+          "items": [
+            {
+              "id": "2010",
+              "key": "MAOMI_2010",
+              "name": "鬼索的狂暴之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2010.png",
+              "effect": "每秒获得7%可叠加的攻击速度。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 29.4,
+              "avgPlacement": 3.37,
+              "placementDelta": -0.33,
+              "rawPlayRate": 0.431,
+              "rawAvgRank": 4.55,
+              "rawDelta": -0.65
+            },
+            {
+              "id": "2038",
+              "key": "MAOMI_2038",
+              "name": "珠光护手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 15.5,
+              "avgPlacement": 3.29,
+              "placementDelta": -0.41,
+              "rawPlayRate": 0.234,
+              "rawAvgRank": 4.32,
+              "rawDelta": -0.87
+            },
+            {
+              "id": "2046",
+              "key": "MAOMI_2046",
+              "name": "巨人捕手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2046.png",
+              "effect": "对抗坦克时获得15%额外伤害增幅。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 11.5,
+              "avgPlacement": 3.23,
+              "placementDelta": -0.47,
+              "rawPlayRate": 0.12,
+              "rawAvgRank": 4.35,
+              "rawDelta": -0.84
+            },
+            {
+              "id": "2011",
+              "key": "MAOMI_2011",
+              "name": "虚空之杖",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/voidstaff.png",
+              "effect": "攻击和技能伤害都会对目标施加持续5秒的30%魔抗击碎。这个效果不会叠加。  魔抗击碎：降低魔法抗性",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 10.5,
+              "avgPlacement": 3.13,
+              "placementDelta": -0.57,
+              "rawPlayRate": 0.169,
+              "rawAvgRank": 4.32,
+              "rawDelta": -0.87
+            }
+          ],
+          "freq": 0.753,
+          "avgTier": 1.4,
+          "isCarry": true,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Zac19",
+          "unitName": "扎克",
+          "items": [
+            {
+              "id": "2028",
+              "key": "MAOMI_2028",
+              "name": "石像鬼石板甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 59.5,
+              "avgPlacement": 3.65,
+              "placementDelta": -0.05,
+              "rawPlayRate": 0.628,
+              "rawAvgRank": 4.99,
+              "rawDelta": -0.2
+            },
+            {
+              "id": "2025",
+              "key": "MAOMI_2025",
+              "name": "振奋盔甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+              "effect": "每秒回复2%已损失生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 40.6,
+              "avgPlacement": 3.68,
+              "placementDelta": -0.02,
+              "rawPlayRate": 0.406,
+              "rawAvgRank": 4.9,
+              "rawDelta": -0.29
+            },
+            {
+              "id": "2034",
+              "key": "MAOMI_2034",
+              "name": "狂徒铠甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+              "effect": "获得18%最大生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 36.199999999999996,
+              "avgPlacement": 3.54,
+              "placementDelta": -0.16,
+              "rawPlayRate": 0.311,
+              "rawAvgRank": 4.87,
+              "rawDelta": -0.32
+            },
+            {
+              "id": "2023",
+              "key": "MAOMI_2023",
+              "name": "圣盾使的誓约",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2023.png",
+              "effect": "战斗开始时：获得20法力值。  在40%生命值时，获得15法力值和相当于20%最大生命值的护盾值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 20.5,
+              "avgPlacement": 3.58,
+              "placementDelta": -0.12,
+              "rawPlayRate": 0.357,
+              "rawAvgRank": 4.94,
+              "rawDelta": -0.25
+            }
+          ],
+          "freq": 0.674,
+          "avgTier": 1.96,
+          "isCarry": false,
+          "isTank": true
+        },
+        {
+          "unitKey": "DA_Yorick19",
+          "unitName": "约里克",
+          "items": [
+            {
+              "id": "2028",
+              "key": "MAOMI_2028",
+              "name": "石像鬼石板甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 26.400000000000002,
+              "avgPlacement": 3.52,
+              "placementDelta": -0.18,
+              "rawPlayRate": 0.283,
+              "rawAvgRank": 4.77,
+              "rawDelta": -0.43
+            },
+            {
+              "id": "2025",
+              "key": "MAOMI_2025",
+              "name": "振奋盔甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/spiritvisage.png",
+              "effect": "每秒回复2%已损失生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 20.4,
+              "avgPlacement": 3.47,
+              "placementDelta": -0.23,
+              "rawPlayRate": 0.195,
+              "rawAvgRank": 4.82,
+              "rawDelta": -0.37
+            },
+            {
+              "id": "2032",
+              "key": "MAOMI_2032",
+              "name": "薄暮法袍",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
+              "effect": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。  护甲击碎：降低护甲值",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 19.1,
+              "avgPlacement": 3.42,
+              "placementDelta": -0.28,
+              "rawPlayRate": 0.181,
+              "rawAvgRank": 4.56,
+              "rawDelta": -0.63
+            },
+            {
+              "id": "2034",
+              "key": "MAOMI_2034",
+              "name": "狂徒铠甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2034.png",
+              "effect": "获得18%最大生命值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 17.4,
+              "avgPlacement": 3.36,
+              "placementDelta": -0.34,
+              "rawPlayRate": 0.146,
+              "rawAvgRank": 4.55,
+              "rawDelta": -0.65
+            }
+          ],
+          "freq": 0.891,
+          "avgTier": 1.67,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Draven19",
+          "unitName": "德莱文",
+          "items": [
+            {
+              "id": "2037",
+              "key": "MAOMI_2037",
+              "name": "最后的轻语",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2053.png",
+              "effect": "来自攻击和技能的伤害会对目标施加持续3秒的30%护甲击碎。这个效果不会叠加。  护甲击碎：降低护甲值",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 27.200000000000003,
+              "avgPlacement": 3.36,
+              "placementDelta": -0.34,
+              "rawPlayRate": 0.203,
+              "rawAvgRank": 5.1,
+              "rawDelta": -0.09
+            },
+            {
+              "id": "2001",
+              "key": "MAOMI_2001",
+              "name": "无尽之刃",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2001.png",
+              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 25.7,
+              "avgPlacement": 3.46,
+              "placementDelta": -0.24,
+              "rawPlayRate": 0.172,
+              "rawAvgRank": 5.15,
+              "rawDelta": -0.04
+            },
+            {
+              "id": "2004",
+              "key": "MAOMI_2004",
+              "name": "朔极之矛",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2004.png",
+              "effect": "每次普攻提供5额外法力值。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 16.2,
+              "avgPlacement": 3.52,
+              "placementDelta": -0.18,
+              "rawPlayRate": 0.099,
+              "rawAvgRank": 5.13,
+              "rawDelta": -0.06
+            }
+          ],
+          "freq": 0.712,
+          "avgTier": 1.93,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Braum19",
+          "unitName": "布隆",
+          "items": [
+            {
+              "id": "2032",
+              "key": "MAOMI_2032",
+              "name": "薄暮法袍",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
+              "effect": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。  护甲击碎：降低护甲值",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 7.8,
+              "avgPlacement": 3.92,
+              "placementDelta": 0.21,
+              "rawPlayRate": 0.088,
+              "rawAvgRank": 5.32,
+              "rawDelta": 0.13
+            },
+            {
+              "id": "2044",
+              "key": "MAOMI_2044",
+              "name": "秘法手套",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 7.3999999999999995,
+              "avgPlacement": 4.93,
+              "placementDelta": -0.26,
+              "rawPlayRate": 0.074,
+              "rawAvgRank": 4.93,
+              "rawDelta": -0.26
+            }
+          ],
+          "freq": 0.705,
+          "avgTier": 1.88,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Swain19",
+          "unitName": "斯维因",
+          "items": [
+            {
+              "id": "2028",
+              "key": "MAOMI_2028",
+              "name": "石像鬼石板甲",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2248.png",
+              "effect": "每有一个敌人正在以携带者为目标，携带者就会获得10护甲和10魔抗。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 7.199999999999999,
+              "avgPlacement": 6.45,
+              "placementDelta": 1.26,
+              "rawPlayRate": 0.072,
+              "rawAvgRank": 6.45,
+              "rawDelta": 1.26
+            },
+            {
+              "id": "2044",
+              "key": "MAOMI_2044",
+              "name": "秘法手套",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 6,
+              "avgPlacement": 5.44,
+              "placementDelta": 0.24,
+              "rawPlayRate": 0.06,
+              "rawAvgRank": 5.44,
+              "rawDelta": 0.24
+            }
+          ],
+          "freq": 0.245,
+          "avgTier": 1.7,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Gnar19",
+          "unitName": "纳尔",
+          "items": [
+            {
+              "id": "2036",
+              "key": "MAOMI_2036",
+              "name": "金铲铲冠冕",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2036.png",
+              "effect": "你的队伍获得+1最大队伍规模。  在你赢下战斗时，有10%几率掉落1金币。  “……某位英雄的心……”",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 1.2,
+              "avgPlacement": 4.21,
+              "placementDelta": -0.98,
+              "rawPlayRate": 0.012,
+              "rawAvgRank": 4.21,
+              "rawDelta": -0.98
+            },
+            {
+              "id": "2048",
+              "key": "MAOMI_2048",
+              "name": "金锅铲冠冕",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/tactician_s_cape.png",
+              "effect": "你的队伍获得+1最大队伍规模。  在战斗10秒后，有10%几率掉落1金币。  “……以及一点运气。”",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 1.2,
+              "avgPlacement": 4.79,
+              "placementDelta": -0.41,
+              "rawPlayRate": 0.012,
+              "rawAvgRank": 4.79,
+              "rawDelta": -0.41
+            }
+          ],
+          "freq": 0.896,
+          "avgTier": 1.78,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Olaf19",
+          "unitName": "奥拉夫",
+          "items": [
+            {
+              "id": "2044",
+              "key": "MAOMI_2044",
+              "name": "秘法手套",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 1.4000000000000001,
+              "avgPlacement": 4.85,
+              "placementDelta": -0.34,
+              "rawPlayRate": 0.014,
+              "rawAvgRank": 4.85,
+              "rawDelta": -0.34
+            },
+            {
+              "id": "2032",
+              "key": "MAOMI_2032",
+              "name": "薄暮法袍",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/evenshroud.png",
+              "effect": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。  护甲击碎：降低护甲值",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 0.8999999999999999,
+              "avgPlacement": 6,
+              "placementDelta": 0.81,
+              "rawPlayRate": 0.009,
+              "rawAvgRank": 6,
+              "rawDelta": 0.81
+            }
+          ],
+          "freq": 0.89,
+          "avgTier": 1.79,
+          "isCarry": false,
+          "isTank": false
+        }
+      ],
+      "traits": [
+        {
+          "key": "533",
+          "name": "探戈",
+          "count": 1,
+          "breakpoint": 1,
+          "level": 1,
+          "numList": "1",
+          "style": 5,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_tango.png",
+          "desc": "【崔斯特】将相距最近的友军标记为他的【探戈舞伴】。他们燃起激情，获得15%攻击速度。他们的伤害会对敌人们造成持续3秒的1%灼烧效果和33%重伤效果。 灼烧：每秒造成相当于目标一部分最大生命值的真实伤害 重伤：降低受到的治疗量"
+        },
+        {
+          "key": "365",
+          "name": "花式射手",
+          "count": 4,
+          "breakpoint": 4,
+          "level": 3,
+          "numList": "2|3|4",
+          "style": 3,
+          "icon": "https://maomitft.com/s19_preview_assets/traits_official/%E8%8A%B1%E5%BC%8F%E5%B0%84%E6%89%8B.png",
+          "desc": "【花式射手】的攻击和技能会弹射。每次弹射会造成相当于一部分前一次伤害的弹射伤害。\n(2)1次弹射；造成前一次伤害的22%\n(3)1次弹射；造成前一次伤害的30%\n(4)2次弹射；造成前一次伤害的30%"
+        },
+        {
+          "key": "357",
+          "name": "主宰",
+          "count": 4,
+          "breakpoint": 4,
+          "level": 2,
+          "numList": "2|4|6",
+          "style": 2,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_juggernaut.png",
+          "desc": "【主宰】获得伤害减免，且基于其已损失生命值而提升。\n(2)18%【伤害减免】至25%【伤害减免】\n(4)28%【伤害减免】至35%【伤害减免】\n(6)35%【伤害减免】至48%【伤害减免】"
+        },
+        {
+          "key": "509",
+          "name": "五杀乐队",
+          "count": 3,
+          "breakpoint": 3,
+          "level": 1,
+          "numList": "3|5|7",
+          "style": 1,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_pentakill.png",
+          "desc": "【五杀乐队】成员获得物理加成和法术加成。 生命值最先低于10%的少量敌人会被终结，并在原地召唤1个己方【恶鬼】。\n(3)15%【物理加成】【法术加成】，2个敌人\n(5)35%【物理加成】【法术加成】，3个敌人\n(7)40%【物理加成】【法术加成】，4个敌人。第一个倒下的敌人转而在原地召唤【铁娘子】40%【物理加成】【法术加成】，开始狂舞！！！！！！！。"
+        },
+        {
+          "key": "511",
+          "name": "摇滚恶魔",
+          "count": 3,
+          "breakpoint": 3,
+          "level": 1,
+          "numList": "3|4|5|7",
+          "style": 1,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_rock.png",
+          "desc": "(3)召唤【地狱偶像】。 |(4)他会治疗相当于【摇滚恶魔】弈子10%造成伤害的生命值。 |(5)施放技能时，他会向最大的敌群发射一道巨型冲击波！ |(7)他每存活3秒，就会向附近的敌人射出2道飞弹，造成相当于【摇滚恶魔】弈子18%造成伤害的魔法伤害。 【地狱偶像】的强度会基于你的【摇滚恶魔】弈子总星级提升。\n(3)召唤【地狱偶像】。\n(4)他会治疗相当于【摇滚恶魔】弈子10%造成伤害的生命值。\n(5)施放技能时，他会向最大的敌群发射一道巨型冲击波！\n(7)他每存活3秒，就会向附近的敌人射出2道飞弹，造成相当于【摇滚恶魔】弈子18%造成伤害的魔法伤害。 【地狱偶像】的强度会基于你的【摇滚恶魔】弈子总星级提升。"
+        },
+        {
+          "key": "500",
+          "name": "大触打击乐",
+          "count": 2,
+          "breakpoint": 2,
+          "level": 1,
+          "numList": "2|3|4",
+          "style": 1,
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/trait/s19_trait_icon_illbeats.png",
+          "desc": "打开【大触打击乐混音台】以分配分贝。【大触打击乐】弈子会基于你的混音获得不同属性。你的队伍获得混音方案的50%。\n(2)10分贝\n(3)16分贝\n(4)18分贝，混音效果增强50% 生命值：0%【生命上限】 物理加成：0%【物理加成】 法术加成：0%【法术加成】 在击败时掉落金币几率：0%【金币】"
+        }
+      ],
+      "topAugments": [
+        {
+          "name": "四喜临门",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/goodfourtune2.png",
+          "desc": "开启一个由2星4费弈子组成的商店。你只能购买其中一个。获得16金币。"
+        },
+        {
+          "name": "扩展包++",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/boosterpack2.png",
+          "desc": "获得价值26金币的随机弈子。(保证至少一个5费弈子！)  (每个弈子都有小几率拥有全息效果！)"
+        },
+        {
+          "name": "便携锻炉",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/portableforge2.png",
+          "desc": "从4件神器中选出1件。  神器是可以提供独特效果的强力装备。"
+        },
+        {
+          "name": "闪若金鳞",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/allthatshimmers2.png",
+          "desc": "开启一个武器库并选择一个生成金币的神器，并获得1个【装备拆卸器】。"
+        },
+        {
+          "name": "获得28金币",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/windfall2.png",
+          "desc": "获得28金币。"
+        },
+        {
+          "name": "光明圣物",
+          "rarity": "prismatic",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/radiantrelics3.png",
+          "desc": "从5件光明武器中选出1件。获得1个【装备拆卸器】。  光明武器是各个成装的超级加强版。"
+        }
+      ],
+      "conditions": [],
+      "placementDistribution": [],
+      "count": 2644,
+      "avg": 5.192,
+      "pickRate": 1.81,
+      "win": 7.64,
+      "top4": 36.57,
+      "playRate": 0.01813,
+      "score": 4.9314,
+      "sampleRated": true,
+      "insightKey": "maomi_rq9w15",
+      "latestPatchStats": {
+        "count": 1729,
+        "games": 1654,
+        "pick_rate": 0.0147,
+        "avg_rank": 5.313,
+        "top4_rate": 0.3511,
+        "win_rate": 0.0619
+      },
+      "detailEarlyBoards": [
+        {
+          "level": 4,
+          "units": [
+            {
+              "id": "11551",
+              "api_name": "纳尔",
+              "name": "纳尔",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_gnar.png"
+            },
+            {
+              "id": "11558",
+              "api_name": "奥拉夫",
+              "name": "奥拉夫",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_olaf.png"
+            },
+            {
+              "id": "14553",
+              "api_name": "德莱文",
+              "name": "德莱文",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_draven.png"
+            },
+            {
+              "id": "13552",
+              "api_name": "布隆",
+              "name": "布隆",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_braum.png"
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "units": [
+            {
+              "id": "11551",
+              "api_name": "纳尔",
+              "name": "纳尔",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_gnar.png"
+            },
+            {
+              "id": "11558",
+              "api_name": "奥拉夫",
+              "name": "奥拉夫",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_olaf.png"
+            },
+            {
+              "id": "14553",
+              "api_name": "德莱文",
+              "name": "德莱文",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_draven.png"
+            },
+            {
+              "id": "13552",
+              "api_name": "布隆",
+              "name": "布隆",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_braum.png"
+            },
+            {
+              "id": "13563",
+              "api_name": "斯维因",
+              "name": "斯维因",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_swain.png"
+            }
+          ]
+        },
+        {
+          "level": 7,
+          "units": [
+            {
+              "id": "14564",
+              "api_name": "薇恩",
+              "name": "薇恩",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_vayne.png"
+            },
+            {
+              "id": "11551",
+              "api_name": "纳尔",
+              "name": "纳尔",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_gnar.png"
+            },
+            {
+              "id": "14569",
+              "api_name": "约里克",
+              "name": "约里克",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_yorick.png"
+            },
+            {
+              "id": "11558",
+              "api_name": "奥拉夫",
+              "name": "奥拉夫",
+              "cost": 1,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_olaf.png"
+            },
+            {
+              "id": "14553",
+              "api_name": "德莱文",
+              "name": "德莱文",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_draven.png"
+            },
+            {
+              "id": "13552",
+              "api_name": "布隆",
+              "name": "布隆",
+              "cost": 3,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_braum.png"
+            },
+            {
+              "id": "14570",
+              "api_name": "扎克",
+              "name": "扎克",
+              "cost": 4,
+              "avatar": "https://game.gtimg.cn/images/lol/act/jkzlk/mode19s20/hero/s19_head_zac.png"
+            }
+          ]
+        }
+      ],
+      "gameVersion": "19.2d",
+      "gameCode": "【阵容码】#4花式射手·薇恩&崔斯特#MjE5OTkwMzcyMjcxMDUxNjQxNzk4MjcxNjk3MjUz"
+    },
+    {
+      "clusterId": "maomi_1k2zwny",
+      "rank": 20,
+      "tier": "D",
+      "rawTier": "Trap",
+      "title": "5天才·玛尔扎哈",
       "mainTrait": "天才",
       "carryKey": "DA_Malzahar19",
       "units": [
@@ -17531,28 +18472,8 @@ window.JCC_LINEUP_DATA = {
           "isCore": true,
           "isTank": false,
           "freq": 0.999,
-          "avgTier": 2.61,
+          "avgTier": 2.6,
           "avgItems": 2.86
-        },
-        {
-          "key": "DA_Lux19",
-          "id": "919099",
-          "name": "拉克丝",
-          "cost": 2,
-          "img": "assets/heroes/919099.jpg",
-          "traits": [
-            "离子火花",
-            "天才"
-          ],
-          "star": null,
-          "position": "4,1",
-          "isCarry": false,
-          "isSubCarry": true,
-          "isCore": true,
-          "isTank": false,
-          "freq": 0.68,
-          "avgTier": 2.03,
-          "avgItems": 0.95
         },
         {
           "key": "DA_Amumu19",
@@ -17569,9 +18490,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": true,
-          "freq": 0.56,
-          "avgTier": 2.64,
-          "avgItems": 2.71
+          "freq": 0.543,
+          "avgTier": 2.63,
+          "avgItems": 2.73
         },
         {
           "key": "DA_Alune19",
@@ -17590,9 +18511,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": true,
           "isTank": false,
-          "freq": 0.914,
-          "avgTier": 1.51,
-          "avgItems": 0.9
+          "freq": 0.908,
+          "avgTier": 1.5,
+          "avgItems": 0.87
         },
         {
           "key": "DA_Ekko19",
@@ -17611,9 +18532,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.964,
-          "avgTier": 2.27,
-          "avgItems": 1.53
+          "freq": 0.96,
+          "avgTier": 2.26,
+          "avgItems": 1.49
         },
         {
           "key": "DA_Braum19",
@@ -17631,9 +18552,29 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.429,
+          "freq": 0.423,
           "avgTier": 1.97,
-          "avgItems": 0.82
+          "avgItems": 0.84
+        },
+        {
+          "key": "DA_Lux19",
+          "id": "919099",
+          "name": "拉克丝",
+          "cost": 2,
+          "img": "assets/heroes/919099.jpg",
+          "traits": [
+            "离子火花",
+            "天才"
+          ],
+          "star": null,
+          "position": "4,1",
+          "isCarry": false,
+          "isSubCarry": false,
+          "isCore": false,
+          "isTank": false,
+          "freq": 0.675,
+          "avgTier": 2.01,
+          "avgItems": 0.92
         },
         {
           "key": "DA_Neeko19",
@@ -17652,9 +18593,9 @@ window.JCC_LINEUP_DATA = {
           "isSubCarry": false,
           "isCore": false,
           "isTank": false,
-          "freq": 0.668,
-          "avgTier": 1.93,
-          "avgItems": 0.15
+          "freq": 0.637,
+          "avgTier": 1.92,
+          "avgItems": 0.14
         }
       ],
       "builds": [
@@ -17674,8 +18615,8 @@ window.JCC_LINEUP_DATA = {
               "playRate": 70.5,
               "avgPlacement": 4.48,
               "placementDelta": -0.14,
-              "rawPlayRate": 0.723,
-              "rawAvgRank": 5.36,
+              "rawPlayRate": 0.713,
+              "rawAvgRank": 5.44,
               "rawDelta": 0
             },
             {
@@ -17690,9 +18631,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 37.3,
               "avgPlacement": 4.43,
               "placementDelta": -0.19,
-              "rawPlayRate": 0.452,
-              "rawAvgRank": 5.19,
-              "rawDelta": -0.17
+              "rawPlayRate": 0.455,
+              "rawAvgRank": 5.2,
+              "rawDelta": -0.24
             },
             {
               "id": "2046",
@@ -17706,9 +18647,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 28.9,
               "avgPlacement": 4.57,
               "placementDelta": -0.06,
-              "rawPlayRate": 0.377,
-              "rawAvgRank": 5.17,
-              "rawDelta": -0.19
+              "rawPlayRate": 0.375,
+              "rawAvgRank": 5.27,
+              "rawDelta": -0.17
             },
             {
               "id": "2017",
@@ -17722,87 +18663,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 26.200000000000003,
               "avgPlacement": 4.51,
               "placementDelta": -0.11,
-              "rawPlayRate": 0.352,
-              "rawAvgRank": 5.27,
-              "rawDelta": -0.09
+              "rawPlayRate": 0.358,
+              "rawAvgRank": 5.35,
+              "rawDelta": -0.08
             }
           ],
           "freq": 0.999,
-          "avgTier": 2.61,
-          "isCarry": true,
-          "isTank": false
-        },
-        {
-          "unitKey": "DA_Lux19",
-          "unitName": "拉克丝",
-          "items": [
-            {
-              "id": "2038",
-              "key": "MAOMI_2038",
-              "name": "珠光护手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
-              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 5,
-              "avgPlacement": 3.98,
-              "placementDelta": -0.64,
-              "rawPlayRate": 0.123,
-              "rawAvgRank": 4.25,
-              "rawDelta": -1.11
-            },
-            {
-              "id": "2046",
-              "key": "MAOMI_2046",
-              "name": "巨人捕手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2046.png",
-              "effect": "对抗坦克时获得15%额外伤害增幅。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 3.5999999999999996,
-              "avgPlacement": 4.12,
-              "placementDelta": -0.5,
-              "rawPlayRate": 0.096,
-              "rawAvgRank": 4.57,
-              "rawDelta": -0.79
-            },
-            {
-              "id": "2009",
-              "key": "MAOMI_2009",
-              "name": "红霸符",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2009.png",
-              "effect": "攻击和技能的伤害对敌人们造成持续5秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 2.6,
-              "avgPlacement": 4.25,
-              "placementDelta": -0.37,
-              "rawPlayRate": 0.105,
-              "rawAvgRank": 5.31,
-              "rawDelta": -0.05
-            },
-            {
-              "id": "2020",
-              "key": "MAOMI_2020",
-              "name": "莫雷洛秘典",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2020.png",
-              "effect": "攻击和技能的伤害对敌人们造成持续10秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 2.1999999999999997,
-              "avgPlacement": 4.02,
-              "placementDelta": -0.6,
-              "rawPlayRate": 0.083,
-              "rawAvgRank": 5.53,
-              "rawDelta": 0.17
-            }
-          ],
-          "freq": 0.68,
-          "avgTier": 2.03,
+          "avgTier": 2.6,
           "isCarry": true,
           "isTank": false
         },
@@ -17822,9 +18689,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 75.7,
               "avgPlacement": 4.19,
               "placementDelta": -0.44,
-              "rawPlayRate": 0.827,
-              "rawAvgRank": 4.99,
-              "rawDelta": -0.37
+              "rawPlayRate": 0.846,
+              "rawAvgRank": 5.05,
+              "rawDelta": -0.39
             },
             {
               "id": "2034",
@@ -17838,9 +18705,25 @@ window.JCC_LINEUP_DATA = {
               "playRate": 39.800000000000004,
               "avgPlacement": 4.27,
               "placementDelta": -0.35,
-              "rawPlayRate": 0.277,
-              "rawAvgRank": 5.15,
-              "rawDelta": -0.2
+              "rawPlayRate": 0.266,
+              "rawAvgRank": 5.27,
+              "rawDelta": -0.16
+            },
+            {
+              "id": "41923",
+              "key": "MAOMI_41923",
+              "name": "天才纹章",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41923.png",
+              "effect": "携带者获得【天才】特质/职业。  释放技能时，每消耗15法力值就会获得1%最大生命值。",
+              "category": "emblem",
+              "type": "emblem",
+              "typeLabel": "转职纹章",
+              "playRate": 33.7,
+              "avgPlacement": 5.06,
+              "placementDelta": -0.37,
+              "rawPlayRate": 0.337,
+              "rawAvgRank": 5.06,
+              "rawDelta": -0.37
             },
             {
               "id": "2025",
@@ -17854,29 +18737,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 32.5,
               "avgPlacement": 4.09,
               "placementDelta": -0.54,
-              "rawPlayRate": 0.388,
-              "rawAvgRank": 4.83,
-              "rawDelta": -0.53
-            },
-            {
-              "id": "41923",
-              "key": "MAOMI_41923",
-              "name": "天才纹章",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/41923.png",
-              "effect": "携带者获得【天才】特质/职业。  释放技能时，每消耗15法力值就会获得1%最大生命值。",
-              "category": "emblem",
-              "type": "emblem",
-              "typeLabel": "转职纹章",
-              "playRate": 32.4,
-              "avgPlacement": 4.99,
-              "placementDelta": -0.37,
-              "rawPlayRate": 0.324,
-              "rawAvgRank": 4.99,
-              "rawDelta": -0.37
+              "rawPlayRate": 0.386,
+              "rawAvgRank": 4.94,
+              "rawDelta": -0.5
             }
           ],
-          "freq": 0.56,
-          "avgTier": 2.64,
+          "freq": 0.543,
+          "avgTier": 2.63,
           "isCarry": false,
           "isTank": true
         },
@@ -17896,9 +18763,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 13.100000000000001,
               "avgPlacement": 4.41,
               "placementDelta": -0.21,
-              "rawPlayRate": 0.114,
-              "rawAvgRank": 5.11,
-              "rawDelta": -0.24
+              "rawPlayRate": 0.106,
+              "rawAvgRank": 5.01,
+              "rawDelta": -0.42
             },
             {
               "id": "2020",
@@ -17912,29 +18779,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 11.4,
               "avgPlacement": 3.94,
               "placementDelta": -0.68,
-              "rawPlayRate": 0.13,
-              "rawAvgRank": 5.78,
-              "rawDelta": 0.42
-            },
-            {
-              "id": "2038",
-              "key": "MAOMI_2038",
-              "name": "珠光护手",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
-              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
-              "category": "combined",
-              "type": "standard",
-              "typeLabel": "成型装备",
-              "playRate": 11.200000000000001,
-              "avgPlacement": 4.09,
-              "placementDelta": -0.54,
-              "rawPlayRate": 0.085,
-              "rawAvgRank": 5.56,
-              "rawDelta": 0.2
+              "rawPlayRate": 0.131,
+              "rawAvgRank": 5.74,
+              "rawDelta": 0.3
             }
           ],
-          "freq": 0.914,
-          "avgTier": 1.51,
+          "freq": 0.908,
+          "avgTier": 1.5,
           "isCarry": false,
           "isTank": false
         },
@@ -17954,9 +18805,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 33.2,
               "avgPlacement": 4.62,
               "placementDelta": 0,
-              "rawPlayRate": 0.34,
-              "rawAvgRank": 5.41,
-              "rawDelta": 0.06
+              "rawPlayRate": 0.329,
+              "rawAvgRank": 5.53,
+              "rawDelta": 0.1
             },
             {
               "id": "2034",
@@ -17970,9 +18821,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 20,
               "avgPlacement": 4.61,
               "placementDelta": -0.02,
-              "rawPlayRate": 0.151,
-              "rawAvgRank": 5.08,
-              "rawDelta": -0.28
+              "rawPlayRate": 0.142,
+              "rawAvgRank": 5.15,
+              "rawDelta": -0.29
             },
             {
               "id": "2025",
@@ -17986,9 +18837,9 @@ window.JCC_LINEUP_DATA = {
               "playRate": 14.6,
               "avgPlacement": 4.47,
               "placementDelta": -0.15,
-              "rawPlayRate": 0.142,
-              "rawAvgRank": 5.01,
-              "rawDelta": -0.35
+              "rawPlayRate": 0.13,
+              "rawAvgRank": 5.2,
+              "rawDelta": -0.23
             },
             {
               "id": "2018",
@@ -18002,13 +18853,13 @@ window.JCC_LINEUP_DATA = {
               "playRate": 10.6,
               "avgPlacement": 4.24,
               "placementDelta": -0.39,
-              "rawPlayRate": 0.11,
-              "rawAvgRank": 5.15,
-              "rawDelta": -0.2
+              "rawPlayRate": 0.117,
+              "rawAvgRank": 5.35,
+              "rawDelta": -0.08
             }
           ],
-          "freq": 0.964,
-          "avgTier": 2.27,
+          "freq": 0.96,
+          "avgTier": 2.26,
           "isCarry": false,
           "isTank": false
         },
@@ -18028,29 +18879,103 @@ window.JCC_LINEUP_DATA = {
               "playRate": 13.600000000000001,
               "avgPlacement": 4.3,
               "placementDelta": -0.32,
-              "rawPlayRate": 0.142,
-              "rawAvgRank": 5.02,
-              "rawDelta": -0.33
+              "rawPlayRate": 0.141,
+              "rawAvgRank": 4.93,
+              "rawDelta": -0.51
             },
             {
-              "id": "2029",
-              "key": "MAOMI_2029",
-              "name": "日炎斗篷",
-              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2329.png",
-              "effect": "获得8%最大生命值。  每过2秒，对2格内的一名敌人施加持续10秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
+              "id": "2044",
+              "key": "MAOMI_2044",
+              "name": "秘法手套",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2044.png",
+              "effect": "每一回合：装备2件随机装备。  [需要用掉3个装备格。]",
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 7.7,
-              "avgPlacement": 4.2,
-              "placementDelta": -0.42,
-              "rawPlayRate": 0.073,
-              "rawAvgRank": 5.33,
-              "rawDelta": -0.03
+              "playRate": 7.3999999999999995,
+              "avgPlacement": 4.68,
+              "placementDelta": -0.75,
+              "rawPlayRate": 0.074,
+              "rawAvgRank": 4.68,
+              "rawDelta": -0.75
             }
           ],
-          "freq": 0.429,
+          "freq": 0.423,
           "avgTier": 1.97,
+          "isCarry": false,
+          "isTank": false
+        },
+        {
+          "unitKey": "DA_Lux19",
+          "unitName": "拉克丝",
+          "items": [
+            {
+              "id": "2016",
+              "key": "MAOMI_2016",
+              "name": "班克斯的魔法帽",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2016.png",
+              "effect": "从所有来源中获得15%额外法术加成。这顶不起眼的帽子可以帮助你创造，或毁灭，这个世界本身。  额外法术加成:0%",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 8.6,
+              "avgPlacement": 4.02,
+              "placementDelta": -1.41,
+              "rawPlayRate": 0.086,
+              "rawAvgRank": 4.02,
+              "rawDelta": -1.41
+            },
+            {
+              "id": "2038",
+              "key": "MAOMI_2038",
+              "name": "珠光护手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2038.png",
+              "effect": "获得【技能暴击】。  技能暴击：技能伤害可产生暴击。额外的【技能暴击】提供10%暴击伤害。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 5,
+              "avgPlacement": 3.98,
+              "placementDelta": -0.64,
+              "rawPlayRate": 0.126,
+              "rawAvgRank": 4.15,
+              "rawDelta": -1.29
+            },
+            {
+              "id": "2046",
+              "key": "MAOMI_2046",
+              "name": "巨人捕手",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2046.png",
+              "effect": "对抗坦克时获得15%额外伤害增幅。",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 3.5999999999999996,
+              "avgPlacement": 4.12,
+              "placementDelta": -0.5,
+              "rawPlayRate": 0.086,
+              "rawAvgRank": 4.39,
+              "rawDelta": -1.05
+            },
+            {
+              "id": "2009",
+              "key": "MAOMI_2009",
+              "name": "红霸符",
+              "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/equip/2009.png",
+              "effect": "攻击和技能的伤害对敌人们造成持续5秒的1%灼烧效果和33%重伤效果。  灼烧：每秒造成目标一部分最大生命值的真实伤害 重伤：降低受到的治疗效果",
+              "category": "combined",
+              "type": "standard",
+              "typeLabel": "成型装备",
+              "playRate": 2.6,
+              "avgPlacement": 4.25,
+              "placementDelta": -0.37,
+              "rawPlayRate": 0.101,
+              "rawAvgRank": 5.42,
+              "rawDelta": -0.02
+            }
+          ],
+          "freq": 0.675,
+          "avgTier": 2.01,
           "isCarry": false,
           "isTank": false
         },
@@ -18067,12 +18992,12 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 2.1999999999999997,
-              "avgPlacement": 4,
-              "placementDelta": -1.36,
-              "rawPlayRate": 0.022,
-              "rawAvgRank": 4,
-              "rawDelta": -1.36
+              "playRate": 2,
+              "avgPlacement": 3.67,
+              "placementDelta": -1.77,
+              "rawPlayRate": 0.02,
+              "rawAvgRank": 3.67,
+              "rawDelta": -1.77
             },
             {
               "id": "2020",
@@ -18083,16 +19008,16 @@ window.JCC_LINEUP_DATA = {
               "category": "combined",
               "type": "standard",
               "typeLabel": "成型装备",
-              "playRate": 1.3,
-              "avgPlacement": 6.67,
-              "placementDelta": 1.31,
-              "rawPlayRate": 0.013,
-              "rawAvgRank": 6.67,
-              "rawDelta": 1.31
+              "playRate": 1.6,
+              "avgPlacement": 6.14,
+              "placementDelta": 0.71,
+              "rawPlayRate": 0.016,
+              "rawAvgRank": 6.14,
+              "rawDelta": 0.71
             }
           ],
-          "freq": 0.668,
-          "avgTier": 1.93,
+          "freq": 0.637,
+          "avgTier": 1.92,
           "isCarry": false,
           "isTank": false
         }
@@ -18162,22 +19087,16 @@ window.JCC_LINEUP_DATA = {
           "desc": "获得1个【班克斯的魔法帽】。【班克斯的魔法帽】提供1法力回复，并且它的携带者每参与击败一次，它就会永久获得1%法术加成。"
         },
         {
-          "name": "炽天使之拥",
-          "rarity": "gold",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/seraphimsstaff2.png",
-          "desc": "获得1个【大天使之杖】。如果【大天使之杖】的携带者拥有110%或以上的法术加成，【大天使之杖】还会为其额外提供2法力回复。"
-        },
-        {
-          "name": "光明圣物",
-          "rarity": "prismatic",
-          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/radiantrelics3.png",
-          "desc": "从5件光明武器中选出1件。获得1个【装备拆卸器】。  光明武器是各个成装的超级加强版。"
-        },
-        {
           "name": "便携锻炉",
           "rarity": "gold",
           "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/portableforge2.png",
           "desc": "从4件神器中选出1件。  神器是可以提供独特效果的强力装备。"
+        },
+        {
+          "name": "炽天使之拥",
+          "rarity": "gold",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/seraphimsstaff2.png",
+          "desc": "获得1个【大天使之杖】。如果【大天使之杖】的携带者拥有110%或以上的法术加成，【大天使之杖】还会为其额外提供2法力回复。"
         },
         {
           "name": "获得28金币",
@@ -18190,26 +19109,32 @@ window.JCC_LINEUP_DATA = {
           "rarity": "gold",
           "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/boosterpack2.png",
           "desc": "获得价值26金币的随机弈子。(保证至少一个5费弈子！)  (每个弈子都有小几率拥有全息效果！)"
+        },
+        {
+          "name": "光明圣物",
+          "rarity": "prismatic",
+          "icon": "https://game.gtimg.cn/images/lol/act/jkzlk/gamedata/hex/radiantrelics3.png",
+          "desc": "从5件光明武器中选出1件。获得1个【装备拆卸器】。  光明武器是各个成装的超级加强版。"
         }
       ],
       "conditions": [],
       "placementDistribution": [],
-      "count": 672,
-      "avg": 5.359,
-      "pickRate": 0.49,
-      "win": 5.51,
-      "top4": 31.85,
-      "playRate": 0.00488,
-      "score": 4.8688,
+      "count": 705,
+      "avg": 5.435,
+      "pickRate": 0.48,
+      "win": 5.53,
+      "top4": 30.07,
+      "playRate": 0.00483,
+      "score": 4.9329,
       "sampleRated": true,
-      "insightKey": "maomi_1716i7j",
+      "insightKey": "maomi_1k2zwny",
       "latestPatchStats": {
-        "count": 316,
-        "games": 315,
-        "pick_rate": 0.0038,
-        "avg_rank": 5.364,
-        "top4_rate": 0.3259,
-        "win_rate": 0.0601
+        "count": 698,
+        "games": 684,
+        "pick_rate": 0.0059,
+        "avg_rank": 5.711,
+        "top4_rate": 0.2521,
+        "win_rate": 0.0358
       },
       "detailEarlyBoards": [
         {
